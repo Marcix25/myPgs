@@ -24,18 +24,44 @@ function PGS_range_build(input) {
     input.addEventListener("change", update, { signal });
     // a reset puts the value back after the event, so the slider is read once it has settled
     input.form?.addEventListener("reset", () => setTimeout(update), { signal });
+
+    // a script that writes the value (input.value = 50, valueAsNumber, stepUp/stepDown) raises no event, so
+    // the painted part would stay where it was while the thumb moves. Those writes are wrapped on this one
+    // input (the prototype is left alone), and a change of min, max or value written as an attribute is
+    // observed, so the track always follows the thumb
+    const restore = [];
+    for (const name of ["value", "valueAsNumber"]) {
+        const native = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, name);
+        Object.defineProperty(input, name, {
+            configurable: true,
+            get() { return native.get.call(this); },
+            set(next) { native.set.call(this, next); update(); },
+        });
+        restore.push(() => delete input[name]);
+    }
+    for (const name of ["stepUp", "stepDown"]) {
+        input[name] = function (...args) {
+            HTMLInputElement.prototype[name].apply(this, args);
+            update();
+        };
+        restore.push(() => delete input[name]);
+    }
+    const observer = new MutationObserver(update);
+    observer.observe(input, { attributes: true, attributeFilter: ["min", "max", "value"] });
     update();
 
     const destroy = () => {
         if (API.get(input) !== api) return;
         controller.abort();
+        observer.disconnect();
+        restore.forEach(undo => undo());
         input.style.removeProperty("--_range-progress");
         API.delete(input);
     };
 
     const api = {
         element: input,
-        // for a value written by a script (input.value = ...), which raises no event
+        // reads the value again; a script that writes value, valueAsNumber or min/max no longer needs it
         update,
         destroy,
         refresh: () => {

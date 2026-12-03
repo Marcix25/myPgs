@@ -477,6 +477,7 @@
         "pgs-generated": [],
         "pgs-options": [
             "drpArrow",
+            "drpFit",
             "drpHover"
         ],
         "pgs-data": [
@@ -1403,7 +1404,9 @@
     "range": {
         "pgs": [],
         "pgs-generated": [],
-        "pgs-options": [],
+        "pgs-options": [
+            "rangePlayer"
+        ],
         "pgs-data": []
     },
     "rating": {

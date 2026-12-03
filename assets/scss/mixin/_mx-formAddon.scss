@@ -65,14 +65,14 @@
     // the rail
     --toggle-rail-background: var(--clickable-background);
     --toggle-rail-background-hover: var(--hover-background);
-    --toggle-rail-background-checked: var(--twoState-background);
+    --toggle-rail-background-checked: var(--twoState-color);
     --toggle-rail-borderColor: var(--clickable-borderColor);
     --toggle-rail-borderColor-hover: var(--hover-borderColor);
     --toggle-rail-borderColor-checked: var(--twoState-borderColor);
     // the thumb
     --toggle-thumb-background: var(--clickable-color);
     --toggle-thumb-background-hover: var(--hover-color);
-    --toggle-thumb-background-checked: var(--twoState-color);
+    --toggle-thumb-background-checked: var(--twoState-background);
     $space: 2px;
     isolation: isolate;
     @include row(nowrap);
@@ -286,9 +286,7 @@
 
     //### open up
     // the openUp state, written by the JavaScript: the list over the field, joined to its top
-    &[pgs-state~="openUp"]>:where([pgs~="_selectBox-panel"]) {
-        inset: auto 0 calc(100% - var(--border-width) + var(--listbox-offset, 0px));
-    }
+    &[pgs-state~="openUp"]>:where([pgs~="_selectBox-panel"]) { inset: auto 0 calc(100% - var(--border-width) + var(--listbox-offset, 0px)); }
 
     &[pgs-state~="openUp"]>:where([pgs~="_selectBox-button"]) {
         border-top-left-radius: 0;
@@ -327,7 +325,6 @@
             @include icon(var(--icon-glyph-magnifyingGlass), "::before");
 
             &::before { flex-shrink: 0; }
-
             &:has(> input:focus-visible) { @include focusRing(); }
 
             >:where(input) {
@@ -383,9 +380,7 @@
 
         // the box of the field is the root here: it squares its corners on the side of the list, and the list,
         // placed inside its border, is pulled out by the border on both sides, as the suggestions of a search
-        >:where([pgs~="_selectBox-panel"]) {
-            inset: calc(100% + var(--listbox-offset, 0px)) calc(var(--border-width) * -1) auto;
-        }
+        >:where([pgs~="_selectBox-panel"]) { inset: calc(100% + var(--listbox-offset, 0px)) calc(var(--border-width) * -1) auto; }
 
         &[pgs-state~="open"]:not([pgs-state~="openUp"]) {
             border-bottom-left-radius: 0;
@@ -396,9 +391,7 @@
             border-top-left-radius: 0;
             border-top-right-radius: 0;
 
-            >:where([pgs~="_selectBox-panel"]) {
-                inset: auto calc(var(--border-width) * -1) calc(100% + var(--listbox-offset, 0px));
-            }
+            >:where([pgs~="_selectBox-panel"]) { inset: auto calc(var(--border-width) * -1) calc(100% + var(--listbox-offset, 0px)); }
         }
     }
 

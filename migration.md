@@ -209,7 +209,7 @@ token string too, as `roots` does.
 | required asterisk | a label was marked by any required control after it | only by its own control (the one right after it, or inside the element right after it); a `legend` still reads the whole group |
 | label hidden with its control | hidden when anything inside it was `hidden` (an icon, a span) | hidden only when the control inside it or right after it is |
 | `textarea` | bottom-right radius 40px | the radius of an input on every corner |
-| `range` | `--range-size` `--borderRadius-texts` | `--range-size` 2.0rem: the track is the rail of a toggle and the thumb is the toggle's (grows 20% on hover; the toggle thumb grows 20% too, was 40%) |
+| `range` | `--range-size` `--borderRadius-texts` | `--range-size` 2.0rem: the thumb is the toggle's (grows 20% on hover; the toggle thumb grows 20% too, was 40%), on a track half as tall as the thumb (`--range-track-height`), centered on it; painted part `--twoState-color`, thumb `--twoState-background` framed by a ring in `--range-thumb-borderColor`, as a checked toggle; under the pointer, as a toggle, the part still to travel and the border take the hover colors (`--range-background-hover`, `--range-borderColor-hover`) and the thumb keeps its color (`--range-thumb-background-hover` was `--hover-color`) |
 
 ### New (opt-in)
 
@@ -222,6 +222,7 @@ token string too, as `roots` does.
   `selectBoxNoResults[text]`, `selectBoxChipRemove[text]`. `pgs.selectBox` ships in the `formAddon` module, so a
   `mypgs.config.json` lists `formAddon` to have it.
 - `label['labelBox']`, `legend['labelBox']`.
+- `range['rangePlayer']`: the seek bar of a media player, with the part already loaded (`--range-buffered`, `--range-buffered-background`) and the thumb shown only under the pointer, with the focus or while dragged. `range` takes a bracket for it, so a project selector on the bare token is `:is([pgs~="range"], [pgs*="range["])`.
 
 ## Search, selectBox and listbox
 
@@ -287,6 +288,7 @@ Silent changes and new features of `search`:
 | `table['tableBordered']` | `border-collapse: collapse`, the radius never showed | `border-collapse: separate; border-spacing: 0`, each cell draws its right and bottom line, the corners round; CSS of a project that drew borders per cell needs a look |
 | `modal-dialog-content-header` followed by `modal-dialog-content-scroll` | a `margin-bottom` under the header | the room is the `padding-top` of the scroll, so the text scrolls up to the border of the header; the same spacing at rest |
 | `search` squared corners while open | read from `aria-hidden="false"` on the suggestions | read from the state `open` of the search, written at the same moment |
+| `range` value written by a script (`input.value = 50`) | no event, so the painted part stayed where it was while the thumb moved; `pgs.range.api(input).update()` had to be called | the writes of `value`, `valueAsNumber`, `stepUp()`, `stepDown()` and the `min` / `max` / `value` attributes update it by themselves |
 | `--search-border` | declared, never read | gone: `--search-borderWidth` and `--search-borderColor` |
 | `stepTabs` steps | focused only when the markup gave them `tabindex="-1"` | the module adds `tabindex="-1"` where there is none (and removes it on `destroy()`); the current dot carries `aria-current="step"` |
 | `pgs.modal.api(el).button` of a modal with no button of its own | could be the `modal-button` of a modal written inside its dialog | `null` |
@@ -297,6 +299,7 @@ Silent changes and new features of `search`:
 - `modal-dialog-content-footer`: the actions under the part that scrolls, always in view.
 - `accordion['accOpenBox']`, `steps['stepsLastHighlight']`, `table['tableStriped' 'tableHover' 'tableBordered']`,
   `dropdown['drpArrow']`.
+- `dropdown['drpFit']`: keeps the content on the screen: below or above, it goes to the other side when it does not fit and that side has more room, and still taller it is capped to the room and scrolls (state `capped`, no arrow); on the left or the right it is also kept inside the screen from top to bottom.
 - `buttonGroup`: a set of buttons on a background of its own with a hairline between them, for a toolbar, a
   segmented choice or the list of a menu (`<ul pgs="buttonGroup['btgVertical' 'btgFill']">` inside a vertical
   `menu`, plain `buttonGroup` in a `menuHorizontal`); `btgVertical`, `btgFill`, `--buttonGroup-*`; a child with

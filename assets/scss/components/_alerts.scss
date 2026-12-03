@@ -13,10 +13,10 @@
     // initial, not unset: a custom property inherits, so unset would take the accent of an alert this one sits in
     --alert-accent: initial;
     --alert-background: var(--color-box);
-    --alert-color: var(--color-text);
-    --alert-content-title-color: var(--alert-accent);
+    --alert-color: var(--color-black);
+    --alert-content-icon-color: var(--alert-accent);
     --alert-padding: var(--padding-paragraphs);
-    --alert-gap: var(--gap-paragraphs);
+    --alert-gap: 0;
     --alert-icon-size: 3.5rem;
     // the countdown bar is a dormant feature of the card itself, not something Toast draws on
     // top of it: it only switches on wherever the JS is given a timeout (see _alerts.js), which
@@ -27,9 +27,9 @@
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas: "icon content dismiss" "buttons buttons buttons";
-    column-gap: var(--alert-gap);
+    column-gap: var(--alert-padding);
     row-gap: 0;
-    align-items: start;
+    align-items: center;
     width: 100%;
     padding: var(--alert-padding);
     border: var(--border-width) var(--border-color) var(--border-style);
@@ -39,6 +39,7 @@
     overflow: hidden;
     position: relative;
     margin-block: calc(var(--gap-paragraphs) / 2);
+
     // closing fades the card out: _alerts.js sets opacity 0 and removes it after 300ms
     @media (prefers-reduced-motion: no-preference) { transition: opacity 300ms ease; }
 
@@ -71,7 +72,7 @@
 
         :where([pgs~="alert-content-title"]),
         :where([pgs~="_alert-content-title"]) {
-            color: var(--alert-content-title-color);
+            // color: var(--alert-content-icon-color);
             font-weight: var(--font-weight-title);
             line-height: 1.2;
         }

@@ -13,11 +13,12 @@ Popup component that connects a control to content positioned relative to its tr
 ## PGS Options (component brackets)
 
 - `drpArrow`: draws a small arrow on the content, in its border and background colors (--dropdown-arrow-size). The arrow points back at the trigger on whichever side the content was placed, and follows it even when the viewport pushes the content off-center.
+- `drpFit`: keeps the content on the screen. Below or above its trigger, it goes to the other side when it does not fit on its own and that side has more room, and still taller than the room it is capped to it and scrolls (state capped); on the left or the right it is also kept inside the screen from top to bottom. A content longer than its own --dropdown-maxBlockSize scrolls as well (state capped), arrow or not. Without it the content stays on the side dropdownPosition asks for, as it always did.
 - `drpHover`: opens the dropdown when the pointer enters its trigger and closes it after the pointer leaves; a click of the pointer does nothing, so it does not close what the hover just opened, and keyboard activation (Enter, Space) still toggles it.
 
 ## PGS Data
 
-- `dropdownPosition`: configures the root as dropdownPosition[side alignment]; side accepts top, right, bottom, or left, while compatible alignment values are top, right, bottom, left, or center. The default is bottom center.
+- `dropdownPosition`: configures the root as dropdownPosition[side alignment]; side accepts top, right, bottom, or left, while compatible alignment values are top, right, bottom, left, or center. The default is bottom center. Left or right, the content goes to the other side when it runs off the screen; above or below it stays where asked, unless the dropdown has drpFit.
 
 ## PGS States
 
@@ -26,6 +27,7 @@ Popup component that connects a control to content positioned relative to its tr
 - `sideRight`: written on the dropdown-content in the same way, when the content is placed to the right of its trigger.
 - `sideBottom`: written on the dropdown-content in the same way, when the content is placed below its trigger, which is also where every dropdown falls back to.
 - `sideLeft`: written on the dropdown-content in the same way, when the content is placed to the left of its trigger.
+- `capped`: written on the dropdown-content of a drpFit dropdown when it is taller than the room above or below its trigger: it is as tall as that room and scrolls, and drpArrow draws no arrow, since an arrow needs a content that does not clip.
 
 ## JavaScript API
 

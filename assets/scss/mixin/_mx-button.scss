@@ -229,7 +229,7 @@
     --button-height: auto;
     --button-fontSize: 1.1rem;
     --button-borderRadius: 999px;
-    --button-gap: .2rem;
+    --button-gap: calc(var(--gap-details) / 2);
     --icon-size: var(--navSmart-icon-size, 2.2rem);
     // written as padding, not through --button-paddingInline: a button with an icon takes the short
     // variable on its left (buttonBase), which would leave the item lopsided
