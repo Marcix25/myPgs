@@ -24,12 +24,11 @@
     :where([pgs~="stepTabs-restart"]) {}
 
     :where([pgs~="stepTabs-dots"]) {
-        @include row(nowrap);
+        @include row(nowrap, var(--gap-details));
         justify-content: space-between;
         align-items: center;
         position: relative;
-        margin-inline: 10%;
-        margin-block: var(--gap-paragraphs);
+        margin: var(--gap-paragraphs);
         isolation: isolate;
 
         &::before {

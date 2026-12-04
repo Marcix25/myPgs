@@ -2852,7 +2852,7 @@
   position: relative;
   isolation: isolate;
   flex-wrap: wrap;
-  display: flex !important;
+  display: flex;
   cursor: pointer;
 }
 
@@ -2953,7 +2953,7 @@
   position: relative;
   isolation: isolate;
   flex-wrap: wrap;
-  display: flex !important;
+  display: flex;
   cursor: pointer;
 }
 
@@ -4662,8 +4662,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   justify-content: space-between;
   align-items: center;
   position: relative;
-  margin-inline: 10%;
-  margin-block: var(--gap-paragraphs);
+  margin: var(--gap-paragraphs);
   isolation: isolate;
 }
 
