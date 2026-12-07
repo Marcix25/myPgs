@@ -140,12 +140,17 @@ token string too, as `roots` does.
 | --- | --- |
 | `toggleDarkmode*` | `darkmodeToggle*` (breaking change 1) |
 | the `texts` step | the `paragraphs` step (breaking change 2) |
+| `margin['mg']`, `marginTop['mgTp']`, `padding['pd']`, `paddingBlock['pdBl']`, ... (the bare step, one per root) | gone: they wrote the default the root already gives. Delete the option (`marginTop['mgTp']` -> `marginTop`); left in place it does nothing and the space stays the same |
 
 ### New (opt-in)
 
 - The `details` step, 0.75rem: `gapDetails`, `mgDetails`, `pdDetails`, `radDetails`, `--gap-details`,
   `--padding-details`, `--margin-details`, `--borderRadius-details`, `--SIZE-details`; for the space between small
   pieces of text in a row, such as an icon and its label. Also `radSections` / `--borderRadius-sections`.
+- The padding roots take any other value: each one reads its own custom property, `--padding`, `--paddingBlock`,
+  `--paddingInline`, `--paddingTop`, `--paddingRight`, `--paddingBottom`, `--paddingLeft` (`pgs="padding"
+  style="--padding: 4rem"`); the options set the same property. `pdUnset` and the other `Unset` options give 0 even
+  inside a padded parent.
 - Dark mode that follows the operating system:
   - `<html pgs="htmlBase htmlDarkmodeFollowSystem">`: with no choice stored, the page takes the theme of the system
     and changes with it while open. Without it the page starts light, as before.

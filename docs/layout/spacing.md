@@ -13,18 +13,17 @@ Margin and padding utilities based on the same spacing scale gap uses: details (
 - `marginRight`: applies configurable spacing on the right only.
 - `marginBottom`: applies configurable spacing on the bottom only.
 - `marginLeft`: applies configurable spacing on the left only.
-- `padding`: applies configurable inner spacing on every side.
-- `paddingBlock`: applies configurable inner spacing on the block axis only.
-- `paddingInline`: applies configurable inner spacing on the inline axis only.
-- `paddingTop`: applies configurable inner spacing on the top only.
-- `paddingRight`: applies configurable inner spacing on the right only.
-- `paddingBottom`: applies configurable inner spacing on the bottom only.
-- `paddingLeft`: applies configurable inner spacing on the left only.
+- `padding`: applies configurable inner spacing on every side. The value is --padding: the options change it, and any other length can be set there (style="--padding: 4rem").
+- `paddingBlock`: applies configurable inner spacing on the block axis only. The value is --paddingBlock: the options change it, and any other length can be set there (style="--paddingBlock: 4rem").
+- `paddingInline`: applies configurable inner spacing on the inline axis only. The value is --paddingInline: the options change it, and any other length can be set there (style="--paddingInline: 4rem").
+- `paddingTop`: applies configurable inner spacing on the top only. The value is --paddingTop: the options change it, and any other length can be set there (style="--paddingTop: 4rem").
+- `paddingRight`: applies configurable inner spacing on the right only. The value is --paddingRight: the options change it, and any other length can be set there (style="--paddingRight: 4rem").
+- `paddingBottom`: applies configurable inner spacing on the bottom only. The value is --paddingBottom: the options change it, and any other length can be set there (style="--paddingBottom: 4rem").
+- `paddingLeft`: applies configurable inner spacing on the left only. The value is --paddingLeft: the options change it, and any other length can be set there (style="--paddingLeft: 4rem").
 - `gap`: applies a configurable gap between the children of an element that is a flex or grid container by other means (a main, a section), without writing it as flex or grid. Alone it draws nothing; the option says which gap. It has no effect on an element that is neither a flex nor a grid container.
 
 ## PGS Options (component brackets)
 
-- `mg`: inside margin's own bracket, an explicit way to write the same default a bare margin with no bracket already gets.
 - `mgDetails`: inside margin's own bracket, the detail spacing scale (a quarter of the base size, for small pieces of text in a row: icon and label, meta info), on every side.
 - `mgParagraphs`: inside margin's own bracket, the paragraph spacing scale (half the base size, the space between paragraphs and blocks of text), on every side; also the default with no option at all.
 - `mgElements`: inside margin's own bracket, the element spacing scale, on every side.
@@ -34,7 +33,6 @@ Margin and padding utilities based on the same spacing scale gap uses: details (
 - `mgAuto`: inside margin's own bracket, auto on every side, to center an element or push it away.
 - `mgUnset`: inside margin's own bracket, resets every side to its initial value.
 - `mgNegative`: inside margin's own bracket, negates the base (all four sides) value it's combined with, or the default margin on its own — every direction below has its own Negative instead, independent of this one.
-- `mgBl`: inside marginBlock's own bracket, an explicit way to write the same default a bare marginBlock with no bracket already gets.
 - `mgBlDetails`: inside marginBlock's own bracket, the detail spacing scale (a quarter of the base size, for small pieces of text in a row: icon and label, meta info), on the block axis only.
 - `mgBlParagraphs`: inside marginBlock's own bracket, the paragraph spacing scale (half the base size, the space between paragraphs and blocks of text), on the block axis only; also the default with no option at all.
 - `mgBlElements`: inside marginBlock's own bracket, the element spacing scale, on the block axis only.
@@ -44,7 +42,6 @@ Margin and padding utilities based on the same spacing scale gap uses: details (
 - `mgBlAuto`: inside marginBlock's own bracket, auto on the block axis only, to center an element or push it away.
 - `mgBlUnset`: inside marginBlock's own bracket, resets the block axis to its initial value.
 - `mgBlNegative`: inside marginBlock's own bracket, negates whatever value is combined with it in the same bracket, independently of the base mgNegative sign.
-- `mgIn`: inside marginInline's own bracket, an explicit way to write the same default a bare marginInline with no bracket already gets.
 - `mgInDetails`: inside marginInline's own bracket, the detail spacing scale (a quarter of the base size, for small pieces of text in a row: icon and label, meta info), on the inline axis only.
 - `mgInParagraphs`: inside marginInline's own bracket, the paragraph spacing scale (half the base size, the space between paragraphs and blocks of text), on the inline axis only; also the default with no option at all.
 - `mgInElements`: inside marginInline's own bracket, the element spacing scale, on the inline axis only.
@@ -54,7 +51,6 @@ Margin and padding utilities based on the same spacing scale gap uses: details (
 - `mgInAuto`: inside marginInline's own bracket, auto on the inline axis only, to center an element or push it away.
 - `mgInUnset`: inside marginInline's own bracket, resets the inline axis to its initial value.
 - `mgInNegative`: inside marginInline's own bracket, negates whatever value is combined with it in the same bracket, independently of the base mgNegative sign.
-- `mgTp`: inside marginTop's own bracket, an explicit way to write the same default a bare marginTop with no bracket already gets.
 - `mgTpDetails`: inside marginTop's own bracket, the detail spacing scale (a quarter of the base size, for small pieces of text in a row: icon and label, meta info), on the top only.
 - `mgTpParagraphs`: inside marginTop's own bracket, the paragraph spacing scale (half the base size, the space between paragraphs and blocks of text), on the top only; also the default with no option at all.
 - `mgTpElements`: inside marginTop's own bracket, the element spacing scale, on the top only.
@@ -64,7 +60,6 @@ Margin and padding utilities based on the same spacing scale gap uses: details (
 - `mgTpAuto`: inside marginTop's own bracket, auto on the top only, to center an element or push it away.
 - `mgTpUnset`: inside marginTop's own bracket, resets the top to its initial value.
 - `mgTpNegative`: inside marginTop's own bracket, negates whatever value is combined with it in the same bracket, independently of the base mgNegative sign.
-- `mgRt`: inside marginRight's own bracket, an explicit way to write the same default a bare marginRight with no bracket already gets.
 - `mgRtDetails`: inside marginRight's own bracket, the detail spacing scale (a quarter of the base size, for small pieces of text in a row: icon and label, meta info), on the right only.
 - `mgRtParagraphs`: inside marginRight's own bracket, the paragraph spacing scale (half the base size, the space between paragraphs and blocks of text), on the right only; also the default with no option at all.
 - `mgRtElements`: inside marginRight's own bracket, the element spacing scale, on the right only.
@@ -74,7 +69,6 @@ Margin and padding utilities based on the same spacing scale gap uses: details (
 - `mgRtAuto`: inside marginRight's own bracket, auto on the right only, to center an element or push it away.
 - `mgRtUnset`: inside marginRight's own bracket, resets the right to its initial value.
 - `mgRtNegative`: inside marginRight's own bracket, negates whatever value is combined with it in the same bracket, independently of the base mgNegative sign.
-- `mgBt`: inside marginBottom's own bracket, an explicit way to write the same default a bare marginBottom with no bracket already gets.
 - `mgBtDetails`: inside marginBottom's own bracket, the detail spacing scale (a quarter of the base size, for small pieces of text in a row: icon and label, meta info), on the bottom only.
 - `mgBtParagraphs`: inside marginBottom's own bracket, the paragraph spacing scale (half the base size, the space between paragraphs and blocks of text), on the bottom only; also the default with no option at all.
 - `mgBtElements`: inside marginBottom's own bracket, the element spacing scale, on the bottom only.
@@ -84,7 +78,6 @@ Margin and padding utilities based on the same spacing scale gap uses: details (
 - `mgBtAuto`: inside marginBottom's own bracket, auto on the bottom only, to center an element or push it away.
 - `mgBtUnset`: inside marginBottom's own bracket, resets the bottom to its initial value.
 - `mgBtNegative`: inside marginBottom's own bracket, negates whatever value is combined with it in the same bracket, independently of the base mgNegative sign.
-- `mgLt`: inside marginLeft's own bracket, an explicit way to write the same default a bare marginLeft with no bracket already gets.
 - `mgLtDetails`: inside marginLeft's own bracket, the detail spacing scale (a quarter of the base size, for small pieces of text in a row: icon and label, meta info), on the left only.
 - `mgLtParagraphs`: inside marginLeft's own bracket, the paragraph spacing scale (half the base size, the space between paragraphs and blocks of text), on the left only; also the default with no option at all.
 - `mgLtElements`: inside marginLeft's own bracket, the element spacing scale, on the left only.
@@ -94,7 +87,6 @@ Margin and padding utilities based on the same spacing scale gap uses: details (
 - `mgLtAuto`: inside marginLeft's own bracket, auto on the left only, to center an element or push it away.
 - `mgLtUnset`: inside marginLeft's own bracket, resets the left to its initial value.
 - `mgLtNegative`: inside marginLeft's own bracket, negates whatever value is combined with it in the same bracket, independently of the base mgNegative sign.
-- `pd`: inside padding's own bracket, an explicit way to write the same default a bare padding with no bracket already gets.
 - `pdDetails`: inside padding's own bracket, the detail spacing scale (a quarter of the base size, for small pieces of text in a row: icon and label, meta info), on every side.
 - `pdParagraphs`: inside padding's own bracket, the paragraph spacing scale (half the base size, the space between paragraphs and blocks of text), on every side; also the default with no option at all.
 - `pdElements`: inside padding's own bracket, the element spacing scale, on every side.
@@ -102,7 +94,6 @@ Margin and padding utilities based on the same spacing scale gap uses: details (
 - `pdSections`: inside padding's own bracket, the section spacing scale, on every side.
 - `pdPage`: inside padding's own bracket, the page padding token, on every side.
 - `pdUnset`: inside padding's own bracket, resets every side to its initial value.
-- `pdBl`: inside paddingBlock's own bracket, an explicit way to write the same default a bare paddingBlock with no bracket already gets.
 - `pdBlDetails`: inside paddingBlock's own bracket, the detail spacing scale (a quarter of the base size, for small pieces of text in a row: icon and label, meta info), on the block axis only.
 - `pdBlParagraphs`: inside paddingBlock's own bracket, the paragraph spacing scale (half the base size, the space between paragraphs and blocks of text), on the block axis only; also the default with no option at all.
 - `pdBlElements`: inside paddingBlock's own bracket, the element spacing scale, on the block axis only.
@@ -110,7 +101,6 @@ Margin and padding utilities based on the same spacing scale gap uses: details (
 - `pdBlSections`: inside paddingBlock's own bracket, the section spacing scale, on the block axis only.
 - `pdBlPage`: inside paddingBlock's own bracket, the page padding token, on the block axis only.
 - `pdBlUnset`: inside paddingBlock's own bracket, resets the block axis to its initial value.
-- `pdIn`: inside paddingInline's own bracket, an explicit way to write the same default a bare paddingInline with no bracket already gets.
 - `pdInDetails`: inside paddingInline's own bracket, the detail spacing scale (a quarter of the base size, for small pieces of text in a row: icon and label, meta info), on the inline axis only.
 - `pdInParagraphs`: inside paddingInline's own bracket, the paragraph spacing scale (half the base size, the space between paragraphs and blocks of text), on the inline axis only; also the default with no option at all.
 - `pdInElements`: inside paddingInline's own bracket, the element spacing scale, on the inline axis only.
@@ -118,7 +108,6 @@ Margin and padding utilities based on the same spacing scale gap uses: details (
 - `pdInSections`: inside paddingInline's own bracket, the section spacing scale, on the inline axis only.
 - `pdInPage`: inside paddingInline's own bracket, the page padding token, on the inline axis only.
 - `pdInUnset`: inside paddingInline's own bracket, resets the inline axis to its initial value.
-- `pdTp`: inside paddingTop's own bracket, an explicit way to write the same default a bare paddingTop with no bracket already gets.
 - `pdTpDetails`: inside paddingTop's own bracket, the detail spacing scale (a quarter of the base size, for small pieces of text in a row: icon and label, meta info), on the top only.
 - `pdTpParagraphs`: inside paddingTop's own bracket, the paragraph spacing scale (half the base size, the space between paragraphs and blocks of text), on the top only; also the default with no option at all.
 - `pdTpElements`: inside paddingTop's own bracket, the element spacing scale, on the top only.
@@ -126,7 +115,6 @@ Margin and padding utilities based on the same spacing scale gap uses: details (
 - `pdTpSections`: inside paddingTop's own bracket, the section spacing scale, on the top only.
 - `pdTpPage`: inside paddingTop's own bracket, the page padding token, on the top only.
 - `pdTpUnset`: inside paddingTop's own bracket, resets the top to its initial value.
-- `pdRt`: inside paddingRight's own bracket, an explicit way to write the same default a bare paddingRight with no bracket already gets.
 - `pdRtDetails`: inside paddingRight's own bracket, the detail spacing scale (a quarter of the base size, for small pieces of text in a row: icon and label, meta info), on the right only.
 - `pdRtParagraphs`: inside paddingRight's own bracket, the paragraph spacing scale (half the base size, the space between paragraphs and blocks of text), on the right only; also the default with no option at all.
 - `pdRtElements`: inside paddingRight's own bracket, the element spacing scale, on the right only.
@@ -134,7 +122,6 @@ Margin and padding utilities based on the same spacing scale gap uses: details (
 - `pdRtSections`: inside paddingRight's own bracket, the section spacing scale, on the right only.
 - `pdRtPage`: inside paddingRight's own bracket, the page padding token, on the right only.
 - `pdRtUnset`: inside paddingRight's own bracket, resets the right to its initial value.
-- `pdBt`: inside paddingBottom's own bracket, an explicit way to write the same default a bare paddingBottom with no bracket already gets.
 - `pdBtDetails`: inside paddingBottom's own bracket, the detail spacing scale (a quarter of the base size, for small pieces of text in a row: icon and label, meta info), on the bottom only.
 - `pdBtParagraphs`: inside paddingBottom's own bracket, the paragraph spacing scale (half the base size, the space between paragraphs and blocks of text), on the bottom only; also the default with no option at all.
 - `pdBtElements`: inside paddingBottom's own bracket, the element spacing scale, on the bottom only.
@@ -142,7 +129,6 @@ Margin and padding utilities based on the same spacing scale gap uses: details (
 - `pdBtSections`: inside paddingBottom's own bracket, the section spacing scale, on the bottom only.
 - `pdBtPage`: inside paddingBottom's own bracket, the page padding token, on the bottom only.
 - `pdBtUnset`: inside paddingBottom's own bracket, resets the bottom to its initial value.
-- `pdLt`: inside paddingLeft's own bracket, an explicit way to write the same default a bare paddingLeft with no bracket already gets.
 - `pdLtDetails`: inside paddingLeft's own bracket, the detail spacing scale (a quarter of the base size, for small pieces of text in a row: icon and label, meta info), on the left only.
 - `pdLtParagraphs`: inside paddingLeft's own bracket, the paragraph spacing scale (half the base size, the space between paragraphs and blocks of text), on the left only; also the default with no option at all.
 - `pdLtElements`: inside paddingLeft's own bracket, the element spacing scale, on the left only.
@@ -231,6 +217,15 @@ Each side of the padding is its own root component; bare, with no bracket, it al
 <p pgs="box paddingInline">Spacing on the inline axis.</p>
 <p pgs="box paddingBlock">Spacing on the block axis.</p>
 <p pgs="box padding">Spacing on every side.</p>
+```
+
+### Padding, any other value
+
+Each padding root reads its own custom property (--padding, --paddingBlock, --paddingTop, ...): a length the scale does not have goes there, in a style or in a rule of the theme. Two roots on one element never read each other's value.
+
+```html
+<span pgs="box padding" style="--padding: 4rem">--padding: 4rem</span>
+<span pgs="box padding paddingTop" style="--padding: .4rem; --paddingTop: 3rem">--padding: .4rem, --paddingTop: 3rem</span>
 ```
 
 ## Gap

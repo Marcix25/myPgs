@@ -4655,7 +4655,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 
 [pgs~=stepTabs] :where([pgs~=stepTabs-dots]) {
   display: flex;
-  --gap: var(--gap-paragraphs);
+  --gap: var(--gap-details);
   gap: var(--gap);
   flex-direction: row;
   flex-wrap: nowrap;
@@ -6760,10 +6760,6 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   margin: calc(var(--margin-paragraphs) * var(--margin-sign, 1));
 }
 
-:is([pgs~=margin], [pgs*="margin["])[pgs*="'mg'"] {
-  margin: calc(var(--margin-paragraphs) * var(--margin-sign, 1));
-}
-
 :is([pgs~=margin], [pgs*="margin["])[pgs*="'mgNegative'"] {
   --margin-sign: -1;
 }
@@ -6802,10 +6798,6 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 
 :is([pgs~=marginBlock], [pgs*="marginBlock["]) {
   --marginBlock-sign: 1;
-  margin-block: calc(var(--margin-paragraphs) * var(--marginBlock-sign, 1));
-}
-
-:is([pgs~=marginBlock], [pgs*="marginBlock["])[pgs*="'mgBl'"] {
   margin-block: calc(var(--margin-paragraphs) * var(--marginBlock-sign, 1));
 }
 
@@ -6850,10 +6842,6 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   margin-inline: calc(var(--margin-paragraphs) * var(--marginInline-sign, 1));
 }
 
-:is([pgs~=marginInline], [pgs*="marginInline["])[pgs*="'mgIn'"] {
-  margin-inline: calc(var(--margin-paragraphs) * var(--marginInline-sign, 1));
-}
-
 :is([pgs~=marginInline], [pgs*="marginInline["])[pgs*="'mgInNegative'"] {
   --marginInline-sign: -1;
 }
@@ -6892,10 +6880,6 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 
 :is([pgs~=marginTop], [pgs*="marginTop["]) {
   --marginTop-sign: 1;
-  margin-top: calc(var(--margin-paragraphs) * var(--marginTop-sign, 1));
-}
-
-:is([pgs~=marginTop], [pgs*="marginTop["])[pgs*="'mgTp'"] {
   margin-top: calc(var(--margin-paragraphs) * var(--marginTop-sign, 1));
 }
 
@@ -6940,10 +6924,6 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   margin-right: calc(var(--margin-paragraphs) * var(--marginRight-sign, 1));
 }
 
-:is([pgs~=marginRight], [pgs*="marginRight["])[pgs*="'mgRt'"] {
-  margin-right: calc(var(--margin-paragraphs) * var(--marginRight-sign, 1));
-}
-
 :is([pgs~=marginRight], [pgs*="marginRight["])[pgs*="'mgRtNegative'"] {
   --marginRight-sign: -1;
 }
@@ -6982,10 +6962,6 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 
 :is([pgs~=marginBottom], [pgs*="marginBottom["]) {
   --marginBottom-sign: 1;
-  margin-bottom: calc(var(--margin-paragraphs) * var(--marginBottom-sign, 1));
-}
-
-:is([pgs~=marginBottom], [pgs*="marginBottom["])[pgs*="'mgBt'"] {
   margin-bottom: calc(var(--margin-paragraphs) * var(--marginBottom-sign, 1));
 }
 
@@ -7030,10 +7006,6 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   margin-left: calc(var(--margin-paragraphs) * var(--marginLeft-sign, 1));
 }
 
-:is([pgs~=marginLeft], [pgs*="marginLeft["])[pgs*="'mgLt'"] {
-  margin-left: calc(var(--margin-paragraphs) * var(--marginLeft-sign, 1));
-}
-
 :is([pgs~=marginLeft], [pgs*="marginLeft["])[pgs*="'mgLtNegative'"] {
   --marginLeft-sign: -1;
 }
@@ -7071,255 +7043,234 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 }
 
 :is([pgs~=padding], [pgs*="padding["]) {
-  padding: var(--padding-paragraphs);
-}
-
-:is([pgs~=padding], [pgs*="padding["])[pgs*="'pd'"] {
-  padding: var(--padding-paragraphs);
+  --padding: var(--padding-paragraphs);
+  padding: var(--padding);
 }
 
 :is([pgs~=padding], [pgs*="padding["])[pgs*="'pdDetails'"] {
-  padding: var(--padding-details);
+  --padding: var(--padding-details);
 }
 
 :is([pgs~=padding], [pgs*="padding["])[pgs*="'pdParagraphs'"] {
-  padding: var(--padding-paragraphs);
+  --padding: var(--padding-paragraphs);
 }
 
 :is([pgs~=padding], [pgs*="padding["])[pgs*="'pdElements'"] {
-  padding: var(--padding-elements);
+  --padding: var(--padding-elements);
 }
 
 :is([pgs~=padding], [pgs*="padding["])[pgs*="'pdGroups'"] {
-  padding: var(--padding-groups);
+  --padding: var(--padding-groups);
 }
 
 :is([pgs~=padding], [pgs*="padding["])[pgs*="'pdSections'"] {
-  padding: var(--padding-sections);
+  --padding: var(--padding-sections);
 }
 
 :is([pgs~=padding], [pgs*="padding["])[pgs*="'pdPage'"] {
-  padding: var(--page-padding);
+  --padding: var(--page-padding);
 }
 
 :is([pgs~=padding], [pgs*="padding["])[pgs*="'pdUnset'"] {
-  padding: unset;
+  --padding: initial;
 }
 
 :is([pgs~=paddingBlock], [pgs*="paddingBlock["]) {
-  padding-block: var(--padding-paragraphs);
-}
-
-:is([pgs~=paddingBlock], [pgs*="paddingBlock["])[pgs*="'pdBl'"] {
-  padding-block: var(--padding-paragraphs);
+  --paddingBlock: var(--padding-paragraphs);
+  padding-block: var(--paddingBlock);
 }
 
 :is([pgs~=paddingBlock], [pgs*="paddingBlock["])[pgs*="'pdBlDetails'"] {
-  padding-block: var(--padding-details);
+  --paddingBlock: var(--padding-details);
 }
 
 :is([pgs~=paddingBlock], [pgs*="paddingBlock["])[pgs*="'pdBlParagraphs'"] {
-  padding-block: var(--padding-paragraphs);
+  --paddingBlock: var(--padding-paragraphs);
 }
 
 :is([pgs~=paddingBlock], [pgs*="paddingBlock["])[pgs*="'pdBlElements'"] {
-  padding-block: var(--padding-elements);
+  --paddingBlock: var(--padding-elements);
 }
 
 :is([pgs~=paddingBlock], [pgs*="paddingBlock["])[pgs*="'pdBlGroups'"] {
-  padding-block: var(--padding-groups);
+  --paddingBlock: var(--padding-groups);
 }
 
 :is([pgs~=paddingBlock], [pgs*="paddingBlock["])[pgs*="'pdBlSections'"] {
-  padding-block: var(--padding-sections);
+  --paddingBlock: var(--padding-sections);
 }
 
 :is([pgs~=paddingBlock], [pgs*="paddingBlock["])[pgs*="'pdBlPage'"] {
-  padding-block: var(--page-padding);
+  --paddingBlock: var(--page-padding);
 }
 
 :is([pgs~=paddingBlock], [pgs*="paddingBlock["])[pgs*="'pdBlUnset'"] {
-  padding-block: unset;
+  --paddingBlock: initial;
 }
 
 :is([pgs~=paddingInline], [pgs*="paddingInline["]) {
-  padding-inline: var(--padding-paragraphs);
-}
-
-:is([pgs~=paddingInline], [pgs*="paddingInline["])[pgs*="'pdIn'"] {
-  padding-inline: var(--padding-paragraphs);
+  --paddingInline: var(--padding-paragraphs);
+  padding-inline: var(--paddingInline);
 }
 
 :is([pgs~=paddingInline], [pgs*="paddingInline["])[pgs*="'pdInDetails'"] {
-  padding-inline: var(--padding-details);
+  --paddingInline: var(--padding-details);
 }
 
 :is([pgs~=paddingInline], [pgs*="paddingInline["])[pgs*="'pdInParagraphs'"] {
-  padding-inline: var(--padding-paragraphs);
+  --paddingInline: var(--padding-paragraphs);
 }
 
 :is([pgs~=paddingInline], [pgs*="paddingInline["])[pgs*="'pdInElements'"] {
-  padding-inline: var(--padding-elements);
+  --paddingInline: var(--padding-elements);
 }
 
 :is([pgs~=paddingInline], [pgs*="paddingInline["])[pgs*="'pdInGroups'"] {
-  padding-inline: var(--padding-groups);
+  --paddingInline: var(--padding-groups);
 }
 
 :is([pgs~=paddingInline], [pgs*="paddingInline["])[pgs*="'pdInSections'"] {
-  padding-inline: var(--padding-sections);
+  --paddingInline: var(--padding-sections);
 }
 
 :is([pgs~=paddingInline], [pgs*="paddingInline["])[pgs*="'pdInPage'"] {
-  padding-inline: var(--page-padding);
+  --paddingInline: var(--page-padding);
 }
 
 :is([pgs~=paddingInline], [pgs*="paddingInline["])[pgs*="'pdInUnset'"] {
-  padding-inline: unset;
+  --paddingInline: initial;
 }
 
 :is([pgs~=paddingTop], [pgs*="paddingTop["]) {
-  padding-top: var(--padding-paragraphs);
-}
-
-:is([pgs~=paddingTop], [pgs*="paddingTop["])[pgs*="'pdTp'"] {
-  padding-top: var(--padding-paragraphs);
+  --paddingTop: var(--padding-paragraphs);
+  padding-top: var(--paddingTop);
 }
 
 :is([pgs~=paddingTop], [pgs*="paddingTop["])[pgs*="'pdTpDetails'"] {
-  padding-top: var(--padding-details);
+  --paddingTop: var(--padding-details);
 }
 
 :is([pgs~=paddingTop], [pgs*="paddingTop["])[pgs*="'pdTpParagraphs'"] {
-  padding-top: var(--padding-paragraphs);
+  --paddingTop: var(--padding-paragraphs);
 }
 
 :is([pgs~=paddingTop], [pgs*="paddingTop["])[pgs*="'pdTpElements'"] {
-  padding-top: var(--padding-elements);
+  --paddingTop: var(--padding-elements);
 }
 
 :is([pgs~=paddingTop], [pgs*="paddingTop["])[pgs*="'pdTpGroups'"] {
-  padding-top: var(--padding-groups);
+  --paddingTop: var(--padding-groups);
 }
 
 :is([pgs~=paddingTop], [pgs*="paddingTop["])[pgs*="'pdTpSections'"] {
-  padding-top: var(--padding-sections);
+  --paddingTop: var(--padding-sections);
 }
 
 :is([pgs~=paddingTop], [pgs*="paddingTop["])[pgs*="'pdTpPage'"] {
-  padding-top: var(--page-padding);
+  --paddingTop: var(--page-padding);
 }
 
 :is([pgs~=paddingTop], [pgs*="paddingTop["])[pgs*="'pdTpUnset'"] {
-  padding-top: unset;
+  --paddingTop: initial;
 }
 
 :is([pgs~=paddingRight], [pgs*="paddingRight["]) {
-  padding-right: var(--padding-paragraphs);
-}
-
-:is([pgs~=paddingRight], [pgs*="paddingRight["])[pgs*="'pdRt'"] {
-  padding-right: var(--padding-paragraphs);
+  --paddingRight: var(--padding-paragraphs);
+  padding-right: var(--paddingRight);
 }
 
 :is([pgs~=paddingRight], [pgs*="paddingRight["])[pgs*="'pdRtDetails'"] {
-  padding-right: var(--padding-details);
+  --paddingRight: var(--padding-details);
 }
 
 :is([pgs~=paddingRight], [pgs*="paddingRight["])[pgs*="'pdRtParagraphs'"] {
-  padding-right: var(--padding-paragraphs);
+  --paddingRight: var(--padding-paragraphs);
 }
 
 :is([pgs~=paddingRight], [pgs*="paddingRight["])[pgs*="'pdRtElements'"] {
-  padding-right: var(--padding-elements);
+  --paddingRight: var(--padding-elements);
 }
 
 :is([pgs~=paddingRight], [pgs*="paddingRight["])[pgs*="'pdRtGroups'"] {
-  padding-right: var(--padding-groups);
+  --paddingRight: var(--padding-groups);
 }
 
 :is([pgs~=paddingRight], [pgs*="paddingRight["])[pgs*="'pdRtSections'"] {
-  padding-right: var(--padding-sections);
+  --paddingRight: var(--padding-sections);
 }
 
 :is([pgs~=paddingRight], [pgs*="paddingRight["])[pgs*="'pdRtPage'"] {
-  padding-right: var(--page-padding);
+  --paddingRight: var(--page-padding);
 }
 
 :is([pgs~=paddingRight], [pgs*="paddingRight["])[pgs*="'pdRtUnset'"] {
-  padding-right: unset;
+  --paddingRight: initial;
 }
 
 :is([pgs~=paddingBottom], [pgs*="paddingBottom["]) {
-  padding-bottom: var(--padding-paragraphs);
-}
-
-:is([pgs~=paddingBottom], [pgs*="paddingBottom["])[pgs*="'pdBt'"] {
-  padding-bottom: var(--padding-paragraphs);
+  --paddingBottom: var(--padding-paragraphs);
+  padding-bottom: var(--paddingBottom);
 }
 
 :is([pgs~=paddingBottom], [pgs*="paddingBottom["])[pgs*="'pdBtDetails'"] {
-  padding-bottom: var(--padding-details);
+  --paddingBottom: var(--padding-details);
 }
 
 :is([pgs~=paddingBottom], [pgs*="paddingBottom["])[pgs*="'pdBtParagraphs'"] {
-  padding-bottom: var(--padding-paragraphs);
+  --paddingBottom: var(--padding-paragraphs);
 }
 
 :is([pgs~=paddingBottom], [pgs*="paddingBottom["])[pgs*="'pdBtElements'"] {
-  padding-bottom: var(--padding-elements);
+  --paddingBottom: var(--padding-elements);
 }
 
 :is([pgs~=paddingBottom], [pgs*="paddingBottom["])[pgs*="'pdBtGroups'"] {
-  padding-bottom: var(--padding-groups);
+  --paddingBottom: var(--padding-groups);
 }
 
 :is([pgs~=paddingBottom], [pgs*="paddingBottom["])[pgs*="'pdBtSections'"] {
-  padding-bottom: var(--padding-sections);
+  --paddingBottom: var(--padding-sections);
 }
 
 :is([pgs~=paddingBottom], [pgs*="paddingBottom["])[pgs*="'pdBtPage'"] {
-  padding-bottom: var(--page-padding);
+  --paddingBottom: var(--page-padding);
 }
 
 :is([pgs~=paddingBottom], [pgs*="paddingBottom["])[pgs*="'pdBtUnset'"] {
-  padding-bottom: unset;
+  --paddingBottom: initial;
 }
 
 :is([pgs~=paddingLeft], [pgs*="paddingLeft["]) {
-  padding-left: var(--padding-paragraphs);
-}
-
-:is([pgs~=paddingLeft], [pgs*="paddingLeft["])[pgs*="'pdLt'"] {
-  padding-left: var(--padding-paragraphs);
+  --paddingLeft: var(--padding-paragraphs);
+  padding-left: var(--paddingLeft);
 }
 
 :is([pgs~=paddingLeft], [pgs*="paddingLeft["])[pgs*="'pdLtDetails'"] {
-  padding-left: var(--padding-details);
+  --paddingLeft: var(--padding-details);
 }
 
 :is([pgs~=paddingLeft], [pgs*="paddingLeft["])[pgs*="'pdLtParagraphs'"] {
-  padding-left: var(--padding-paragraphs);
+  --paddingLeft: var(--padding-paragraphs);
 }
 
 :is([pgs~=paddingLeft], [pgs*="paddingLeft["])[pgs*="'pdLtElements'"] {
-  padding-left: var(--padding-elements);
+  --paddingLeft: var(--padding-elements);
 }
 
 :is([pgs~=paddingLeft], [pgs*="paddingLeft["])[pgs*="'pdLtGroups'"] {
-  padding-left: var(--padding-groups);
+  --paddingLeft: var(--padding-groups);
 }
 
 :is([pgs~=paddingLeft], [pgs*="paddingLeft["])[pgs*="'pdLtSections'"] {
-  padding-left: var(--padding-sections);
+  --paddingLeft: var(--padding-sections);
 }
 
 :is([pgs~=paddingLeft], [pgs*="paddingLeft["])[pgs*="'pdLtPage'"] {
-  padding-left: var(--page-padding);
+  --paddingLeft: var(--page-padding);
 }
 
 :is([pgs~=paddingLeft], [pgs*="paddingLeft["])[pgs*="'pdLtUnset'"] {
-  padding-left: unset;
+  --paddingLeft: initial;
 }
 
 :is([pgs~=width], [pgs*="width["]) {

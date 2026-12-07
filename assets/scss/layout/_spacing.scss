@@ -17,7 +17,6 @@
     --margin-sign: 1;
     margin: calc(var(--margin-paragraphs) * var(--margin-sign, 1));
 
-    &[pgs*="'mg'"] { margin: calc(var(--margin-paragraphs) * var(--margin-sign, 1)); }
     &[pgs*="'mgNegative'"] { --margin-sign: -1; }
     &[pgs*="'mgDetails'"] { margin: calc(var(--margin-details) * var(--margin-sign, 1)); }
     &[pgs*="'mgParagraphs'"] { margin: calc(var(--margin-paragraphs) * var(--margin-sign, 1)); }
@@ -35,7 +34,6 @@
     --marginBlock-sign: 1;
     margin-block: calc(var(--margin-paragraphs) * var(--marginBlock-sign, 1));
 
-    &[pgs*="'mgBl'"] { margin-block: calc(var(--margin-paragraphs) * var(--marginBlock-sign, 1)); }
     &[pgs*="'mgBlNegative'"] { --marginBlock-sign: -1; }
     &[pgs*="'mgBlDetails'"] { margin-block: calc(var(--margin-details) * var(--marginBlock-sign, 1)); }
     &[pgs*="'mgBlParagraphs'"] { margin-block: calc(var(--margin-paragraphs) * var(--marginBlock-sign, 1)); }
@@ -53,7 +51,6 @@
     --marginInline-sign: 1;
     margin-inline: calc(var(--margin-paragraphs) * var(--marginInline-sign, 1));
 
-    &[pgs*="'mgIn'"] { margin-inline: calc(var(--margin-paragraphs) * var(--marginInline-sign, 1)); }
     &[pgs*="'mgInNegative'"] { --marginInline-sign: -1; }
     &[pgs*="'mgInDetails'"] { margin-inline: calc(var(--margin-details) * var(--marginInline-sign, 1)); }
     &[pgs*="'mgInParagraphs'"] { margin-inline: calc(var(--margin-paragraphs) * var(--marginInline-sign, 1)); }
@@ -71,7 +68,6 @@
     --marginTop-sign: 1;
     margin-top: calc(var(--margin-paragraphs) * var(--marginTop-sign, 1));
 
-    &[pgs*="'mgTp'"] { margin-top: calc(var(--margin-paragraphs) * var(--marginTop-sign, 1)); }
     &[pgs*="'mgTpNegative'"] { --marginTop-sign: -1; }
     &[pgs*="'mgTpDetails'"] { margin-top: calc(var(--margin-details) * var(--marginTop-sign, 1)); }
     &[pgs*="'mgTpParagraphs'"] { margin-top: calc(var(--margin-paragraphs) * var(--marginTop-sign, 1)); }
@@ -89,7 +85,6 @@
     --marginRight-sign: 1;
     margin-right: calc(var(--margin-paragraphs) * var(--marginRight-sign, 1));
 
-    &[pgs*="'mgRt'"] { margin-right: calc(var(--margin-paragraphs) * var(--marginRight-sign, 1)); }
     &[pgs*="'mgRtNegative'"] { --marginRight-sign: -1; }
     &[pgs*="'mgRtDetails'"] { margin-right: calc(var(--margin-details) * var(--marginRight-sign, 1)); }
     &[pgs*="'mgRtParagraphs'"] { margin-right: calc(var(--margin-paragraphs) * var(--marginRight-sign, 1)); }
@@ -107,7 +102,6 @@
     --marginBottom-sign: 1;
     margin-bottom: calc(var(--margin-paragraphs) * var(--marginBottom-sign, 1));
 
-    &[pgs*="'mgBt'"] { margin-bottom: calc(var(--margin-paragraphs) * var(--marginBottom-sign, 1)); }
     &[pgs*="'mgBtNegative'"] { --marginBottom-sign: -1; }
     &[pgs*="'mgBtDetails'"] { margin-bottom: calc(var(--margin-details) * var(--marginBottom-sign, 1)); }
     &[pgs*="'mgBtParagraphs'"] { margin-bottom: calc(var(--margin-paragraphs) * var(--marginBottom-sign, 1)); }
@@ -125,7 +119,6 @@
     --marginLeft-sign: 1;
     margin-left: calc(var(--margin-paragraphs) * var(--marginLeft-sign, 1));
 
-    &[pgs*="'mgLt'"] { margin-left: calc(var(--margin-paragraphs) * var(--marginLeft-sign, 1)); }
     &[pgs*="'mgLtNegative'"] { --marginLeft-sign: -1; }
     &[pgs*="'mgLtDetails'"] { margin-left: calc(var(--margin-details) * var(--marginLeft-sign, 1)); }
     &[pgs*="'mgLtParagraphs'"] { margin-left: calc(var(--margin-paragraphs) * var(--marginLeft-sign, 1)); }
@@ -143,99 +136,103 @@
 // (pdBlParagraphs, pdTpPage, ...). Base padding also uses the short "pd" prefix (pdParagraphs, ...), matching
 // the direction roots below. Same scale as margin and gap: details (smallest), paragraphs (also the default),
 // elements (base size), groups (double), sections (viewport-based, biggest).
+// Every root writes its value in a custom property of its own (--padding, --paddingBlock, --paddingTop, ...),
+// which the options change and an author can set for any other value: one root never reads another's, so
+// padding and paddingTop on one element stay apart. Unset is initial, not unset: a custom property is
+// inherited, and unset would take the one of a padded parent; initial leaves it empty, and the side goes back to 0
 :is([pgs~="padding"], [pgs*="padding\5B"]) {
-    padding: var(--padding-paragraphs);
+    --padding: var(--padding-paragraphs);
+    padding: var(--padding);
 
-    &[pgs*="'pd'"] { padding: var(--padding-paragraphs); }
-    &[pgs*="'pdDetails'"] { padding: var(--padding-details); }
-    &[pgs*="'pdParagraphs'"] { padding: var(--padding-paragraphs); }
-    &[pgs*="'pdElements'"] { padding: var(--padding-elements); }
-    &[pgs*="'pdGroups'"] { padding: var(--padding-groups); }
-    &[pgs*="'pdSections'"] { padding: var(--padding-sections); }
-    &[pgs*="'pdPage'"] { padding: var(--page-padding); }
-    &[pgs*="'pdUnset'"] { padding: unset; }
+    &[pgs*="'pdDetails'"] { --padding: var(--padding-details); }
+    &[pgs*="'pdParagraphs'"] { --padding: var(--padding-paragraphs); }
+    &[pgs*="'pdElements'"] { --padding: var(--padding-elements); }
+    &[pgs*="'pdGroups'"] { --padding: var(--padding-groups); }
+    &[pgs*="'pdSections'"] { --padding: var(--padding-sections); }
+    &[pgs*="'pdPage'"] { --padding: var(--page-padding); }
+    &[pgs*="'pdUnset'"] { --padding: initial; }
 }
 
 //## BLOCK
 :is([pgs~="paddingBlock"], [pgs*="paddingBlock\5B"]) {
-    padding-block: var(--padding-paragraphs);
+    --paddingBlock: var(--padding-paragraphs);
+    padding-block: var(--paddingBlock);
 
-    &[pgs*="'pdBl'"] { padding-block: var(--padding-paragraphs); }
-    &[pgs*="'pdBlDetails'"] { padding-block: var(--padding-details); }
-    &[pgs*="'pdBlParagraphs'"] { padding-block: var(--padding-paragraphs); }
-    &[pgs*="'pdBlElements'"] { padding-block: var(--padding-elements); }
-    &[pgs*="'pdBlGroups'"] { padding-block: var(--padding-groups); }
-    &[pgs*="'pdBlSections'"] { padding-block: var(--padding-sections); }
-    &[pgs*="'pdBlPage'"] { padding-block: var(--page-padding); }
-    &[pgs*="'pdBlUnset'"] { padding-block: unset; }
+    &[pgs*="'pdBlDetails'"] { --paddingBlock: var(--padding-details); }
+    &[pgs*="'pdBlParagraphs'"] { --paddingBlock: var(--padding-paragraphs); }
+    &[pgs*="'pdBlElements'"] { --paddingBlock: var(--padding-elements); }
+    &[pgs*="'pdBlGroups'"] { --paddingBlock: var(--padding-groups); }
+    &[pgs*="'pdBlSections'"] { --paddingBlock: var(--padding-sections); }
+    &[pgs*="'pdBlPage'"] { --paddingBlock: var(--page-padding); }
+    &[pgs*="'pdBlUnset'"] { --paddingBlock: initial; }
 }
 
 //## INLINE
 :is([pgs~="paddingInline"], [pgs*="paddingInline\5B"]) {
-    padding-inline: var(--padding-paragraphs);
+    --paddingInline: var(--padding-paragraphs);
+    padding-inline: var(--paddingInline);
 
-    &[pgs*="'pdIn'"] { padding-inline: var(--padding-paragraphs); }
-    &[pgs*="'pdInDetails'"] { padding-inline: var(--padding-details); }
-    &[pgs*="'pdInParagraphs'"] { padding-inline: var(--padding-paragraphs); }
-    &[pgs*="'pdInElements'"] { padding-inline: var(--padding-elements); }
-    &[pgs*="'pdInGroups'"] { padding-inline: var(--padding-groups); }
-    &[pgs*="'pdInSections'"] { padding-inline: var(--padding-sections); }
-    &[pgs*="'pdInPage'"] { padding-inline: var(--page-padding); }
-    &[pgs*="'pdInUnset'"] { padding-inline: unset; }
+    &[pgs*="'pdInDetails'"] { --paddingInline: var(--padding-details); }
+    &[pgs*="'pdInParagraphs'"] { --paddingInline: var(--padding-paragraphs); }
+    &[pgs*="'pdInElements'"] { --paddingInline: var(--padding-elements); }
+    &[pgs*="'pdInGroups'"] { --paddingInline: var(--padding-groups); }
+    &[pgs*="'pdInSections'"] { --paddingInline: var(--padding-sections); }
+    &[pgs*="'pdInPage'"] { --paddingInline: var(--page-padding); }
+    &[pgs*="'pdInUnset'"] { --paddingInline: initial; }
 }
 
 //## TOP
 :is([pgs~="paddingTop"], [pgs*="paddingTop\5B"]) {
-    padding-top: var(--padding-paragraphs);
+    --paddingTop: var(--padding-paragraphs);
+    padding-top: var(--paddingTop);
 
-    &[pgs*="'pdTp'"] { padding-top: var(--padding-paragraphs); }
-    &[pgs*="'pdTpDetails'"] { padding-top: var(--padding-details); }
-    &[pgs*="'pdTpParagraphs'"] { padding-top: var(--padding-paragraphs); }
-    &[pgs*="'pdTpElements'"] { padding-top: var(--padding-elements); }
-    &[pgs*="'pdTpGroups'"] { padding-top: var(--padding-groups); }
-    &[pgs*="'pdTpSections'"] { padding-top: var(--padding-sections); }
-    &[pgs*="'pdTpPage'"] { padding-top: var(--page-padding); }
-    &[pgs*="'pdTpUnset'"] { padding-top: unset; }
+    &[pgs*="'pdTpDetails'"] { --paddingTop: var(--padding-details); }
+    &[pgs*="'pdTpParagraphs'"] { --paddingTop: var(--padding-paragraphs); }
+    &[pgs*="'pdTpElements'"] { --paddingTop: var(--padding-elements); }
+    &[pgs*="'pdTpGroups'"] { --paddingTop: var(--padding-groups); }
+    &[pgs*="'pdTpSections'"] { --paddingTop: var(--padding-sections); }
+    &[pgs*="'pdTpPage'"] { --paddingTop: var(--page-padding); }
+    &[pgs*="'pdTpUnset'"] { --paddingTop: initial; }
 }
 
 //## RIGHT
 :is([pgs~="paddingRight"], [pgs*="paddingRight\5B"]) {
-    padding-right: var(--padding-paragraphs);
+    --paddingRight: var(--padding-paragraphs);
+    padding-right: var(--paddingRight);
 
-    &[pgs*="'pdRt'"] { padding-right: var(--padding-paragraphs); }
-    &[pgs*="'pdRtDetails'"] { padding-right: var(--padding-details); }
-    &[pgs*="'pdRtParagraphs'"] { padding-right: var(--padding-paragraphs); }
-    &[pgs*="'pdRtElements'"] { padding-right: var(--padding-elements); }
-    &[pgs*="'pdRtGroups'"] { padding-right: var(--padding-groups); }
-    &[pgs*="'pdRtSections'"] { padding-right: var(--padding-sections); }
-    &[pgs*="'pdRtPage'"] { padding-right: var(--page-padding); }
-    &[pgs*="'pdRtUnset'"] { padding-right: unset; }
+    &[pgs*="'pdRtDetails'"] { --paddingRight: var(--padding-details); }
+    &[pgs*="'pdRtParagraphs'"] { --paddingRight: var(--padding-paragraphs); }
+    &[pgs*="'pdRtElements'"] { --paddingRight: var(--padding-elements); }
+    &[pgs*="'pdRtGroups'"] { --paddingRight: var(--padding-groups); }
+    &[pgs*="'pdRtSections'"] { --paddingRight: var(--padding-sections); }
+    &[pgs*="'pdRtPage'"] { --paddingRight: var(--page-padding); }
+    &[pgs*="'pdRtUnset'"] { --paddingRight: initial; }
 }
 
 //## BOTTOM
 :is([pgs~="paddingBottom"], [pgs*="paddingBottom\5B"]) {
-    padding-bottom: var(--padding-paragraphs);
+    --paddingBottom: var(--padding-paragraphs);
+    padding-bottom: var(--paddingBottom);
 
-    &[pgs*="'pdBt'"] { padding-bottom: var(--padding-paragraphs); }
-    &[pgs*="'pdBtDetails'"] { padding-bottom: var(--padding-details); }
-    &[pgs*="'pdBtParagraphs'"] { padding-bottom: var(--padding-paragraphs); }
-    &[pgs*="'pdBtElements'"] { padding-bottom: var(--padding-elements); }
-    &[pgs*="'pdBtGroups'"] { padding-bottom: var(--padding-groups); }
-    &[pgs*="'pdBtSections'"] { padding-bottom: var(--padding-sections); }
-    &[pgs*="'pdBtPage'"] { padding-bottom: var(--page-padding); }
-    &[pgs*="'pdBtUnset'"] { padding-bottom: unset; }
+    &[pgs*="'pdBtDetails'"] { --paddingBottom: var(--padding-details); }
+    &[pgs*="'pdBtParagraphs'"] { --paddingBottom: var(--padding-paragraphs); }
+    &[pgs*="'pdBtElements'"] { --paddingBottom: var(--padding-elements); }
+    &[pgs*="'pdBtGroups'"] { --paddingBottom: var(--padding-groups); }
+    &[pgs*="'pdBtSections'"] { --paddingBottom: var(--padding-sections); }
+    &[pgs*="'pdBtPage'"] { --paddingBottom: var(--page-padding); }
+    &[pgs*="'pdBtUnset'"] { --paddingBottom: initial; }
 }
 
 //## LEFT
 :is([pgs~="paddingLeft"], [pgs*="paddingLeft\5B"]) {
-    padding-left: var(--padding-paragraphs);
+    --paddingLeft: var(--padding-paragraphs);
+    padding-left: var(--paddingLeft);
 
-    &[pgs*="'pdLt'"] { padding-left: var(--padding-paragraphs); }
-    &[pgs*="'pdLtDetails'"] { padding-left: var(--padding-details); }
-    &[pgs*="'pdLtParagraphs'"] { padding-left: var(--padding-paragraphs); }
-    &[pgs*="'pdLtElements'"] { padding-left: var(--padding-elements); }
-    &[pgs*="'pdLtGroups'"] { padding-left: var(--padding-groups); }
-    &[pgs*="'pdLtSections'"] { padding-left: var(--padding-sections); }
-    &[pgs*="'pdLtPage'"] { padding-left: var(--page-padding); }
-    &[pgs*="'pdLtUnset'"] { padding-left: unset; }
+    &[pgs*="'pdLtDetails'"] { --paddingLeft: var(--padding-details); }
+    &[pgs*="'pdLtParagraphs'"] { --paddingLeft: var(--padding-paragraphs); }
+    &[pgs*="'pdLtElements'"] { --paddingLeft: var(--padding-elements); }
+    &[pgs*="'pdLtGroups'"] { --paddingLeft: var(--padding-groups); }
+    &[pgs*="'pdLtSections'"] { --paddingLeft: var(--padding-sections); }
+    &[pgs*="'pdLtPage'"] { --paddingLeft: var(--page-padding); }
+    &[pgs*="'pdLtUnset'"] { --paddingLeft: initial; }
 }

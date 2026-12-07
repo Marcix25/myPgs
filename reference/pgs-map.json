@@ -968,7 +968,6 @@
         "pgs": [],
         "pgs-generated": [],
         "pgs-options": [
-            "mg",
             "mgAuto",
             "mgDetails",
             "mgElements",
@@ -985,7 +984,6 @@
         "pgs": [],
         "pgs-generated": [],
         "pgs-options": [
-            "mgBl",
             "mgBlAuto",
             "mgBlDetails",
             "mgBlElements",
@@ -1002,7 +1000,6 @@
         "pgs": [],
         "pgs-generated": [],
         "pgs-options": [
-            "mgBt",
             "mgBtAuto",
             "mgBtDetails",
             "mgBtElements",
@@ -1019,7 +1016,6 @@
         "pgs": [],
         "pgs-generated": [],
         "pgs-options": [
-            "mgIn",
             "mgInAuto",
             "mgInDetails",
             "mgInElements",
@@ -1036,7 +1032,6 @@
         "pgs": [],
         "pgs-generated": [],
         "pgs-options": [
-            "mgLt",
             "mgLtAuto",
             "mgLtDetails",
             "mgLtElements",
@@ -1053,7 +1048,6 @@
         "pgs": [],
         "pgs-generated": [],
         "pgs-options": [
-            "mgRt",
             "mgRtAuto",
             "mgRtDetails",
             "mgRtElements",
@@ -1070,7 +1064,6 @@
         "pgs": [],
         "pgs-generated": [],
         "pgs-options": [
-            "mgTp",
             "mgTpAuto",
             "mgTpDetails",
             "mgTpElements",
@@ -1228,7 +1221,6 @@
         "pgs": [],
         "pgs-generated": [],
         "pgs-options": [
-            "pd",
             "pdDetails",
             "pdElements",
             "pdGroups",
@@ -1243,7 +1235,6 @@
         "pgs": [],
         "pgs-generated": [],
         "pgs-options": [
-            "pdBl",
             "pdBlDetails",
             "pdBlElements",
             "pdBlGroups",
@@ -1258,7 +1249,6 @@
         "pgs": [],
         "pgs-generated": [],
         "pgs-options": [
-            "pdBt",
             "pdBtDetails",
             "pdBtElements",
             "pdBtGroups",
@@ -1273,7 +1263,6 @@
         "pgs": [],
         "pgs-generated": [],
         "pgs-options": [
-            "pdIn",
             "pdInDetails",
             "pdInElements",
             "pdInGroups",
@@ -1288,7 +1277,6 @@
         "pgs": [],
         "pgs-generated": [],
         "pgs-options": [
-            "pdLt",
             "pdLtDetails",
             "pdLtElements",
             "pdLtGroups",
@@ -1303,7 +1291,6 @@
         "pgs": [],
         "pgs-generated": [],
         "pgs-options": [
-            "pdRt",
             "pdRtDetails",
             "pdRtElements",
             "pdRtGroups",
@@ -1318,7 +1305,6 @@
         "pgs": [],
         "pgs-generated": [],
         "pgs-options": [
-            "pdTp",
             "pdTpDetails",
             "pdTpElements",
             "pdTpGroups",
