@@ -280,6 +280,7 @@ Silent changes and new features of `search`:
 | --- | --- | --- |
 | `dropdown` | an arrow by default | no arrow; `drpArrow` (breaking change 4) |
 | `menu` floating submenu | a dropdown with no arrow | `dropdown['drpArrow']`: the arrow points back at the toggle of the item |
+| `dropdown` radius | `--dropdown-borderRadius` (`--borderRadius-paragraphs`, 1.5rem) | the inner radius plus the padding: `--dropdown-borderRadius-inner` (`--borderRadius-elements`, the buttons of a menu inside) + `--dropdown-padding`, 3.75rem by default, worked out on the panel. `--dropdown-borderRadius` has no default any more: set, it wins. For a panel of text write `drpTooltip` (1.5rem, as before) |
 | `card`, `box` padding | `--padding-elements` (3rem), radius 4.5rem | the paragraph padding plus the detail one (2.25rem), radius 3.75rem (the inner 1.5rem plus the padding). For the old room write `card['cardLarge']` / `box['boxLarge']` |
 | `card` corners of the image | always the top ones (`R R 0 0`), in a horizontal card the left ones, wherever the image was | the corners of the card it touches: an image at the bottom the bottom ones, on the right of a horizontal card the right ones, between two contents none, alone all four; a badge or a link written before it does not count. `card-content` the same, where it had the corners of the image. An image at the top, as before, does not change |
 | `box['boxMini']` radius | `--borderRadius-paragraphs` (1.5rem), as tight as the radius inside it | the inner radius plus its padding (3rem): the corners concentric, as on every other box and card |
@@ -321,6 +322,9 @@ Silent changes and new features of `search`:
 
 ### New (opt-in)
 
+- `--table-borderRadius` (`--borderRadius-paragraphs`): the corners of a `tableBordered` table, and of its corner cells minus the line; it was written five times as a fixed value.
+- `dropdown['drpTooltip']`: the inner radius of the details, for a panel of text (1.5rem with the default padding, the radius of 5.0.8).
+- `--dropdown-borderRadius-inner` (`--borderRadius-elements`): the panel is that plus `--dropdown-padding`.
 - `card['cardLarge']`, `box['boxLarge']`: the padding of 5.0.8 (3rem, radius 4.5rem), more room than the new default.
 - `--modal-borderRadius-inner` (`--borderRadius-details`) and `--alert-borderRadius-inner` (`--borderRadius-paragraphs`), with
   `--alert-borderRadius` (it had none): the outer radius is the inner one plus the padding, as on box and card. Both look

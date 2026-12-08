@@ -12,10 +12,11 @@ A semantic table with headers and data rows in the design system styles: the hea
 
 - `tableStriped`: the rows on two alternating backgrounds, --table-row-background-even and --table-row-background-odd.
 - `tableHover`: the row under the pointer takes --table-row-background-hover and --table-row-color-hover.
-- `tableBordered`: a line round every cell and round the table, with rounded corners (--borderRadius-paragraphs). To round them the table keeps its borders separate (border-collapse: separate, with no spacing), each line still one line thick.
+- `tableBordered`: a line round every cell and round the table, with rounded corners (--table-borderRadius, default --borderRadius-paragraphs; the corner cells take it minus the line, so their background stays inside the curve). To round them the table keeps its borders separate (border-collapse: separate, with no spacing), each line still one line thick.
 
 ## CSS Variables
 
+- `--table-borderRadius`
 - `--table-row-background-even`
 - `--table-row-background-hover`
 - `--table-row-background-odd`

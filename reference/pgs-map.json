@@ -481,7 +481,8 @@
         "pgs-options": [
             "drpArrow",
             "drpFit",
-            "drpHover"
+            "drpHover",
+            "drpTooltip"
         ],
         "pgs-data": [
             "dropdownPosition"

@@ -2,7 +2,7 @@
 
 # Dropdown
 
-Popup component that connects a control to content positioned relative to its trigger and handles opening, closing, outside clicks, and Escape.
+Popup component that connects a control to content positioned relative to its trigger and handles opening, closing, outside clicks, and Escape. The radius of the panel is --dropdown-borderRadius-inner (--borderRadius-elements, the radius of the buttons of a menu inside it) plus --dropdown-padding, worked out on the panel, so a padding written on the dropdown-content counts too: change either and the corners stay concentric. Set --dropdown-borderRadius for a fixed radius instead.
 
 ## PGS
 
@@ -14,6 +14,7 @@ Popup component that connects a control to content positioned relative to its tr
 
 - `drpArrow`: draws a small arrow on the content, in its border and background colors (--dropdown-arrow-size). The arrow points back at the trigger on whichever side the content was placed, and follows it even when the viewport pushes the content off-center.
 - `drpFit`: keeps the content on the screen. Below or above its trigger, it goes to the other side when it does not fit on its own and that side has more room, and still taller than the room it is capped to it and scrolls (state capped); on the left or the right it is also kept inside the screen from top to bottom. A content longer than its own --dropdown-maxBlockSize scrolls as well (state capped), arrow or not. Without it the content stays on the side dropdownPosition asks for, as it always did.
+- `drpTooltip`: for a panel of text, with nothing inside to round: the inner radius becomes --borderRadius-details, so the panel is as round as a field (15px with the default padding) instead of following the buttons of a menu.
 - `drpHover`: opens the dropdown when the pointer enters its trigger and closes it after the pointer leaves; a click of the pointer does nothing, so it does not close what the hover just opened, and keyboard activation (Enter, Space) still toggles it.
 
 ## PGS Data
@@ -46,10 +47,14 @@ Popup component that connects a control to content positioned relative to its tr
 ### PGS
 
 - `button`: applies standard styling to dropdown controls.
+- `flex`: provides the flex layout; direction and spacing are flags in its bracket.
 - `icon`: draws the glyphs this example shows; see Icon for the whole set.
 
 ### PGS Options (component brackets)
 
+- `btnTransparent`: a button flag: the links of the menu in the first example have no background until hovered or current.
+- `column`: stacks the links of the menu in the first example.
+- `gapDetails`: the detail gap between the links of the menu in the first example.
 - `btnReverse`: a button flag: moves the short padding to the right, since the chevron of the example buttons is written after the label.
 - `icon-chevronDown`: the glyph that says this button opens something.
 
@@ -60,6 +65,7 @@ Popup component that connects a control to content positioned relative to its tr
 - `--dropdown-border`
 - `--dropdown-borderColor`
 - `--dropdown-borderRadius`
+- `--dropdown-borderRadius-inner`
 - `--dropdown-borderWidth`
 - `--dropdown-color`
 - `--dropdown-display`
@@ -75,7 +81,7 @@ Series of HTML dropdowns demonstrating the supported placement directions.
 
 ### Bottom center
 
-Default dropdown placement, opened below and centered on its trigger.
+Default dropdown placement, opened below and centered on its trigger. Its panel holds a menu: the corners follow the round buttons inside.
 
 ```html
 <span pgs="dropdown">
@@ -85,7 +91,28 @@ Default dropdown placement, opened below and centered on its trigger.
     </button>
 
     <div pgs="dropdown-content">
-        bottom center content
+        <nav pgs="flex['column' 'gapDetails']" aria-label="Pages">
+            <a pgs="button['btnTransparent']" href="#">About us</a>
+            <a pgs="button['btnTransparent']" href="#" aria-current="page">Projects</a>
+            <a pgs="button['btnTransparent']" href="#">Contact</a>
+        </nav>
+    </div>
+</span>
+```
+
+### Tooltip (drpTooltip)
+
+A panel of text, as round as a field instead of following the buttons of a menu.
+
+```html
+<span pgs="dropdown['drpTooltip']">
+    <button pgs="dropdown-button button['btnReverse']" type="button">
+        Tooltip
+        <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
+    </button>
+
+    <div pgs="dropdown-content">
+        tooltip content
     </div>
 </span>
 ```

@@ -15,6 +15,8 @@
         // read by tableHover
         --table-row-background-hover: var(--hover-background);
         --table-row-color-hover: var(--hover-color);
+        // read by tableBordered: the corners of the table; the corner cells take that minus the line
+        --table-borderRadius: var(--borderRadius-paragraphs);
 
         width: 100%;
         max-width: 100%; // never wider than its container
@@ -83,7 +85,7 @@
         :where(table) {
             border-collapse: separate;
             border-spacing: 0;
-            border-radius: var(--borderRadius-paragraphs);
+            border-radius: var(--table-borderRadius);
             border: var(--border-width) var(--border-color) var(--border-style);
             overflow: hidden;
 
@@ -101,13 +103,13 @@
             // the corner cells take the round corner too, the inner one, where a browser does not clip a table
             // with overflow; the first part is the one no other part comes before (a caption can sit above it)
             >:where(thead, tbody, tfoot):not(:where(thead, tbody, tfoot) ~ *) >:where(tr:first-child) {
-                >:where(:first-child) { border-top-left-radius: calc(var(--borderRadius-paragraphs) - var(--border-width)); }
-                >:where(:last-child) { border-top-right-radius: calc(var(--borderRadius-paragraphs) - var(--border-width)); }
+                >:where(:first-child) { border-top-left-radius: var(--table-borderRadius); }
+                >:where(:last-child) { border-top-right-radius: var(--table-borderRadius); }
             }
 
             >:where(:last-child) >:where(tr:last-child) {
-                >:where(:first-child) { border-bottom-left-radius: calc(var(--borderRadius-paragraphs) - var(--border-width)); }
-                >:where(:last-child) { border-bottom-right-radius: calc(var(--borderRadius-paragraphs) - var(--border-width)); }
+                >:where(:first-child) { border-bottom-left-radius: var(--table-borderRadius); }
+                >:where(:last-child) { border-bottom-right-radius: var(--table-borderRadius); }
             }
         }
     }
