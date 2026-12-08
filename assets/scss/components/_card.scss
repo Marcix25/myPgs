@@ -2,19 +2,50 @@
 
 //= CARD, BOX
 //# CARD
+// the corners of the parts of a card, by their place among the parts: $axis column (first on top, last at the
+// bottom) or row (first on the left, last on the right). card-imgForChild rounds its child too, the media it wraps
+@mixin _cardCorners($axis) {
+    $parts: '[pgs~="card-img"], [pgs~="card-imgForChild"], [pgs~="card-content"]';
+    $first: ':not(:is(#{$parts}) ~ *)';
+    $last: ':not(:has(~ :is(#{$parts})))';
+    $r: var(--card-img-borderRadius);
+
+    :where(#{$parts}),
+    :where([pgs~="card-imgForChild"])>* {
+        border-radius: 0;
+    }
+
+    :where(#{$parts}):where(#{$first}),
+    :where([pgs~="card-imgForChild"]):where(#{$first})>* {
+        border-start-start-radius: $r;
+
+        @if $axis ==column { border-start-end-radius: $r; }
+        @else { border-end-start-radius: $r; }
+    }
+
+    :where(#{$parts}):where(#{$last}),
+    :where([pgs~="card-imgForChild"]):where(#{$last})>* {
+        border-end-end-radius: $r;
+
+        @if $axis ==column { border-end-start-radius: $r; }
+        @else { border-start-end-radius: $r; }
+    }
+}
+
 :is([pgs~="card"], [pgs*="card\5B"]) {
     // a paragraph and a detail (2.25rem): cardLarge is the element padding, cardMini the paragraph one
     --card-padding: calc(var(--padding-paragraphs) + var(--padding-details));
     // the radius of what is inside the content, as in box: the corner of the card goes round it at the distance of the padding
     --card-borderRadius-inner: var(--borderRadius-paragraphs);
     --card-borderRadius: calc(var(--card-borderRadius-inner) + var(--card-padding));
-    --card-img-borderRadius: var(--card-borderRadius) var(--card-borderRadius) 0 0;
+    // the corner of a part of the card (card-img, card-content) where it meets a corner of the card: which corners
+    // depends on where the part is, see CORNERS
+    --card-img-borderRadius: var(--card-borderRadius);
     --card-background: var(--color-box-transparent);
     --card-img-padding: 0;
     --card-img-grow-horizontal: 2;
     --card-img-minHeight-horizontal: 300px;
     --card-content-grow-horizontal: 3;
-    --card-img-borderRadius-horizontal: var(--card-borderRadius) 0 0 var(--card-borderRadius);
     display: flex;
     flex-direction: column;
     background: var(--card-background);
@@ -54,13 +85,6 @@
 
     //## IMG
     :where([pgs~="card-img"]),
-    :where([pgs~="card-imgForChild"]) {
-        // wrapper for external media: the rules below land on its direct child
-        display: block;
-        min-width: 0;
-    }
-
-    :where([pgs~="card-img"]),
     :where([pgs~="card-imgForChild"])>* {
         display: block;
         padding: var(--card-img-padding);
@@ -70,7 +94,12 @@
         height: auto;
         margin: 0;
         object-fit: cover;
-        border-radius: var(--card-img-borderRadius);
+    }
+
+    :where([pgs~="card-imgForChild"]) {
+        // wrapper for external media: the rule above lands on its direct child
+        display: block;
+        min-width: 0;
     }
 
     //## card-content
@@ -82,36 +111,32 @@
         +:where([pgs~="card-content"]) { padding-top: calc(var(--card-padding)/ 2); }
     }
 
-    //+ card Mini
-    // options are prefixed with the component name (cardMini) so they never clash
-    &:where([pgs*="'cardMini'"]) { --card-padding: var(--padding-paragraphs); }
-
-    //+ card Large
-    // the element padding (3rem), more room than the card; the radius follows the padding, as for every card
-    &:where([pgs*="'cardLarge'"]) { --card-padding: var(--padding-elements); }
+    //## CORNERS
+    // a part rounds the corners of the card it touches, wherever it is written: the first part the ones at the start,
+    // the last the ones at the end, a part in between none, a part alone all four. First and last count only the
+    // parts (card-img, card-imgForChild, card-content): a badge or a link written before the image does not move them.
+    // In a column the start is the top; in the row of cardHorizontal / cardHorizontalFixed it is the left
+    @include _cardCorners(column);
 
     //+ card Horizontal
     //## Horizontal
     // the children of the row layout shared by cardHorizontal and cardHorizontalFixed
     @mixin _cardHorizontal() {
+        @include _cardCorners(row);
+
         :where([pgs~="card-content"]) {
-            border-radius: var(--card-img-borderRadius-horizontal);
             flex-basis: 0;
             flex-grow: var(--card-content-grow-horizontal);
         }
 
         :where([pgs~="card-img"]),
         :where([pgs~="card-imgForChild"]) {
-            border-radius: var(--card-img-borderRadius-horizontal);
             flex-basis: 0;
             flex-grow: var(--card-img-grow-horizontal);
             min-height: var(--card-img-minHeight-horizontal);
         }
 
-        :where([pgs~="card-imgForChild"])>* {
-            height: 100%;
-            border-radius: var(--card-img-borderRadius-horizontal);
-        }
+        :where([pgs~="card-imgForChild"])>* { height: 100%; }
     }
 
     &:where([pgs*="'cardHorizontal'"]) {
@@ -136,6 +161,16 @@
         flex-flow: row wrap;
         @include _cardHorizontal();
     }
+
+    //+ card Mini
+    // options are prefixed with the component name (cardMini) so they never clash
+    &:where([pgs*="'cardMini'"]) { --card-padding: var(--padding-paragraphs); }
+
+    //+ card Large
+    // the element padding (3rem), more room than the card; the radius follows the padding, as for every card
+    &:where([pgs*="'cardLarge'"]) {
+        --card-padding: var(--padding-elements);
+    }
 }
 
 //# BOX
@@ -149,7 +184,9 @@
 
     //+ large
     // the element padding (3rem), more room than the box; the radius follows it
-    &:where([pgs*="'boxLarge'"]) { --box-padding: var(--padding-elements); }
+    &:where([pgs*="'boxLarge'"]) {
+        --box-padding: var(--padding-elements);
+    }
 
     //+ navSmart
     // a frosted pill, the surface of a navSmart-element: it frosts what is behind it, so it only

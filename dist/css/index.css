@@ -493,13 +493,12 @@
   --card-padding: calc(var(--padding-paragraphs) + var(--padding-details));
   --card-borderRadius-inner: var(--borderRadius-paragraphs);
   --card-borderRadius: calc(var(--card-borderRadius-inner) + var(--card-padding));
-  --card-img-borderRadius: var(--card-borderRadius) var(--card-borderRadius) 0 0;
+  --card-img-borderRadius: var(--card-borderRadius);
   --card-background: var(--color-box-transparent);
   --card-img-padding: 0;
   --card-img-grow-horizontal: 2;
   --card-img-minHeight-horizontal: 300px;
   --card-content-grow-horizontal: 3;
-  --card-img-borderRadius-horizontal: var(--card-borderRadius) 0 0 var(--card-borderRadius);
   display: flex;
   flex-direction: column;
   background: var(--card-background);
@@ -532,12 +531,6 @@
   }
 }
 :is([pgs~=card], [pgs*="card["]) :where([pgs~=card-img]),
-:is([pgs~=card], [pgs*="card["]) :where([pgs~=card-imgForChild]) {
-  display: block;
-  min-width: 0;
-}
-
-:is([pgs~=card], [pgs*="card["]) :where([pgs~=card-img]),
 :is([pgs~=card], [pgs*="card["]) :where([pgs~=card-imgForChild]) > * {
   display: block;
   padding: var(--card-img-padding);
@@ -547,7 +540,11 @@
   height: auto;
   margin: 0;
   object-fit: cover;
-  border-radius: var(--card-img-borderRadius);
+}
+
+:is([pgs~=card], [pgs*="card["]) :where([pgs~=card-imgForChild]) {
+  display: block;
+  min-width: 0;
 }
 
 :is([pgs~=card], [pgs*="card["]) :where([pgs~=card-content]) {
@@ -563,12 +560,21 @@
   padding-top: calc(var(--card-padding) / 2);
 }
 
-:is([pgs~=card], [pgs*="card["]):where([pgs*="'cardMini'"]) {
-  --card-padding: var(--padding-paragraphs);
+:is([pgs~=card], [pgs*="card["]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]),
+:is([pgs~=card], [pgs*="card["]) :where([pgs~=card-imgForChild]) > * {
+  border-radius: 0;
 }
 
-:is([pgs~=card], [pgs*="card["]):where([pgs*="'cardLarge'"]) {
-  --card-padding: var(--padding-elements);
+:is([pgs~=card], [pgs*="card["]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]):where(:not(:is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]) ~ *)),
+:is([pgs~=card], [pgs*="card["]) :where([pgs~=card-imgForChild]):where(:not(:is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]) ~ *)) > * {
+  border-start-start-radius: var(--card-img-borderRadius);
+  border-start-end-radius: var(--card-img-borderRadius);
+}
+
+:is([pgs~=card], [pgs*="card["]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]):where(:not(:has(~ :is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content])))),
+:is([pgs~=card], [pgs*="card["]) :where([pgs~=card-imgForChild]):where(:not(:has(~ :is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content])))) > * {
+  border-end-end-radius: var(--card-img-borderRadius);
+  border-end-start-radius: var(--card-img-borderRadius);
 }
 
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) {
@@ -583,36 +589,62 @@
 }
 
 @container (min-width: 430px) {
+  :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]),
+  :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-imgForChild]) > * {
+    border-radius: 0;
+  }
+  :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]):where(:not(:is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]) ~ *)),
+  :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-imgForChild]):where(:not(:is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]) ~ *)) > * {
+    border-start-start-radius: var(--card-img-borderRadius);
+    border-end-start-radius: var(--card-img-borderRadius);
+  }
+  :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]):where(:not(:has(~ :is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content])))),
+  :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-imgForChild]):where(:not(:has(~ :is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content])))) > * {
+    border-end-end-radius: var(--card-img-borderRadius);
+    border-start-end-radius: var(--card-img-borderRadius);
+  }
   :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-content]) {
-    border-radius: var(--card-img-borderRadius-horizontal);
     flex-basis: 0;
     flex-grow: var(--card-content-grow-horizontal);
   }
   :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-img]),
   :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-imgForChild]) {
-    border-radius: var(--card-img-borderRadius-horizontal);
     flex-basis: 0;
     flex-grow: var(--card-img-grow-horizontal);
     min-height: var(--card-img-minHeight-horizontal);
   }
   :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-imgForChild]) > * {
     height: 100%;
-    border-radius: var(--card-img-borderRadius-horizontal);
   }
 }
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) {
   flex-flow: row wrap;
 }
 
+:is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]),
+:is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-imgForChild]) > * {
+  border-radius: 0;
+}
+
+:is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]):where(:not(:is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]) ~ *)),
+:is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-imgForChild]):where(:not(:is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]) ~ *)) > * {
+  border-start-start-radius: var(--card-img-borderRadius);
+  border-end-start-radius: var(--card-img-borderRadius);
+}
+
+:is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]):where(:not(:has(~ :is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content])))),
+:is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-imgForChild]):where(:not(:has(~ :is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content])))) > * {
+  border-end-end-radius: var(--card-img-borderRadius);
+  border-start-end-radius: var(--card-img-borderRadius);
+}
+
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-content]) {
-  border-radius: var(--card-img-borderRadius-horizontal);
   flex-basis: 0;
   flex-grow: var(--card-content-grow-horizontal);
 }
 
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-img]),
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-imgForChild]) {
-  border-radius: var(--card-img-borderRadius-horizontal);
   flex-basis: 0;
   flex-grow: var(--card-img-grow-horizontal);
   min-height: var(--card-img-minHeight-horizontal);
@@ -620,7 +652,14 @@
 
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-imgForChild]) > * {
   height: 100%;
-  border-radius: var(--card-img-borderRadius-horizontal);
+}
+
+:is([pgs~=card], [pgs*="card["]):where([pgs*="'cardMini'"]) {
+  --card-padding: var(--padding-paragraphs);
+}
+
+:is([pgs~=card], [pgs*="card["]):where([pgs*="'cardLarge'"]) {
+  --card-padding: var(--padding-elements);
 }
 
 :is([pgs~=box], [pgs*="box["]) {
