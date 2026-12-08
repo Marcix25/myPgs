@@ -213,6 +213,7 @@ token string too, as `roots` does.
 | `label` | white box with a border, rounded on every corner | plain text in `--label-color`, `--label-fontSize` 1.1em, `--label-weight` bold. The box is `label['labelBox']` (on one line with an ellipsis) |
 | `pgs="legend"` | the same box as `label` | the same as `label` under its own token, options included: `legend['labelBox']`, `legend['labelTab']` |
 | label to control | `margin-bottom` plus the form gap when the two were siblings | always `--label-gap` (`--gap-details`), in a wrapper, a div, or next to it in a `form` / `fieldset` / `flex['column']`; `labelTab` sets it to 0 in every context (breaking change 17 for `labelTabNoGap`) |
+| `fieldset` top | `padding-top` of the form gap (1.5rem): the legend 2.25rem from the first option, a fieldset with no legend 1.5rem empty at the top | no padding: the legend `--label-gap` (0.75rem) from the first option, as a label from its control; a fieldset with no legend starts at its first option. To keep the old room, `padding-top: var(--gap-paragraphs)` on the fieldset |
 | `--label-background` | read by every label | read only by `labelBox` and `labelTab*` |
 | required asterisk | a label was marked by any required control after it | only by its own control (the one right after it, or inside the element right after it); a `legend` still reads the whole group |
 | label hidden with its control | hidden when anything inside it was `hidden` (an icon, a span) | hidden only when the control inside it or right after it is |

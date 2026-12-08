@@ -1154,7 +1154,6 @@
   --gap: var(--form-gap, var(--gap-paragraphs));
   gap: var(--gap);
   flex-direction: column;
-  padding-top: var(--form-gap, var(--gap-paragraphs));
 }
 
 [pgs~=form] {

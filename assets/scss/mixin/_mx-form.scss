@@ -446,10 +446,11 @@
 
 //# FIELDSET & LEGEND
 //## FIELDSET
+// no room of its own above: the legend is a label, already --label-gap from the options, and a fieldset with
+// no legend starts where it is
 @mixin fieldset() {
     border: unset;
     @include column(var(--form-gap, var(--gap-paragraphs)));
-    padding-top: var(--form-gap, var(--gap-paragraphs));
 }
 
 //# FORM & FORM VALIDATE
