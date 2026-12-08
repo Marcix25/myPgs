@@ -2,7 +2,10 @@
 //# BOX
 @mixin box() {
     --box-padding: var(--padding-elements);
-    --box-borderRadius: calc(var(--borderRadius-paragraphs) + var(--box-padding));
+    // the radius of what is inside (a button, an image): the corner of the box goes round it at the distance of the
+    // padding, so a project changes the inner radius or the padding and the two corners stay concentric
+    --box-borderRadius-inner: var(--borderRadius-paragraphs);
+    --box-borderRadius: calc(var(--box-borderRadius-inner) + var(--box-padding));
     --box-background: var(--color-box-transparent);
     padding: var(--box-padding);
     background: var(--box-background);
@@ -40,10 +43,10 @@
     --box-borderRadius: 999px;
     --box-background: var(--color-box-transparent);
     --box-border: 1px solid color-mix(in srgb, var(--color-black) 8%, transparent);
-    // its own property, not the global --box-shadow, which would be inherited by every descendant
-    --boxNavSmart-shadow: 0 .8rem 3rem color-mix(in srgb, var(--color-blackFixed) 14%, transparent);
+    // a property of the box, not the global --box-shadow, which every descendant would inherit
+    --box-boxShadow: 0 .8rem 3rem color-mix(in srgb, var(--color-blackFixed) 14%, transparent);
     border: var(--box-border);
-    box-shadow: var(--boxNavSmart-shadow);
+    box-shadow: var(--box-boxShadow);
     -webkit-backdrop-filter: var(--blur) saturate(1.8);
     backdrop-filter: var(--blur) saturate(1.8);
 }

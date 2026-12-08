@@ -491,7 +491,8 @@
 
 :is([pgs~=card], [pgs*="card["]) {
   --card-padding: var(--padding-elements);
-  --card-borderRadius: calc(var(--borderRadius-paragraphs) + var(--card-padding));
+  --card-borderRadius-inner: var(--borderRadius-paragraphs);
+  --card-borderRadius: calc(var(--card-borderRadius-inner) + var(--card-padding));
   --card-img-borderRadius: var(--card-borderRadius) var(--card-borderRadius) 0 0;
   --card-background: var(--color-box-transparent);
   --card-img-padding: 0;
@@ -513,8 +514,8 @@
 
 :is([pgs~=card], [pgs*="card["]):where(a) {
   transition: var(--clickable-transition);
-  border: var(--border-width) var(--border-color) var(--border-style);
-  border-color: var(--clickable-borderColor);
+  outline: var(--border-width) var(--border-color) var(--border-style);
+  outline-color: var(--clickable-borderColor);
   color: var(--clickable-color);
   --card-background: var(--clickable-background);
 }
@@ -526,7 +527,7 @@
 @media (hover: hover) and (pointer: fine) {
   :is([pgs~=card], [pgs*="card["]):where(a):hover {
     --card-background: var(--hover-background);
-    border-color: var(--hover-borderColor);
+    outline-color: var(--hover-borderColor);
     color: var(--hover-color);
   }
 }
@@ -620,7 +621,8 @@
 
 :is([pgs~=box], [pgs*="box["]) {
   --box-padding: var(--padding-elements);
-  --box-borderRadius: calc(var(--borderRadius-paragraphs) + var(--box-padding));
+  --box-borderRadius-inner: var(--borderRadius-paragraphs);
+  --box-borderRadius: calc(var(--box-borderRadius-inner) + var(--box-padding));
   --box-background: var(--color-box-transparent);
   padding: var(--box-padding);
   background: var(--box-background);
@@ -649,7 +651,6 @@
 }
 :is([pgs~=box], [pgs*="box["]):where([pgs*="'boxMini'"]) {
   --box-padding: var(--padding-paragraphs);
-  --box-borderRadius: var(--borderRadius-paragraphs);
 }
 
 :is([pgs~=box], [pgs*="box["]):where([pgs*="'boxNavSmart'"]) {
@@ -657,9 +658,9 @@
   --box-borderRadius: 999px;
   --box-background: var(--color-box-transparent);
   --box-border: 1px solid color-mix(in srgb, var(--color-black) 8%, transparent);
-  --boxNavSmart-shadow: 0 .8rem 3rem color-mix(in srgb, var(--color-blackFixed) 14%, transparent);
+  --box-boxShadow: 0 .8rem 3rem color-mix(in srgb, var(--color-blackFixed) 14%, transparent);
   border: var(--box-border);
-  box-shadow: var(--boxNavSmart-shadow);
+  box-shadow: var(--box-boxShadow);
   -webkit-backdrop-filter: var(--blur) saturate(1.8);
   backdrop-filter: var(--blur) saturate(1.8);
 }
@@ -7931,7 +7932,8 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   align-items: stretch;
   pointer-events: auto;
   --box-padding: var(--padding-elements);
-  --box-borderRadius: calc(var(--borderRadius-paragraphs) + var(--box-padding));
+  --box-borderRadius-inner: var(--borderRadius-paragraphs);
+  --box-borderRadius: calc(var(--box-borderRadius-inner) + var(--box-padding));
   --box-background: var(--color-box-transparent);
   padding: var(--box-padding);
   background: var(--box-background);
@@ -7963,9 +7965,9 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   --box-borderRadius: 999px;
   --box-background: var(--color-box-transparent);
   --box-border: 1px solid color-mix(in srgb, var(--color-black) 8%, transparent);
-  --boxNavSmart-shadow: 0 .8rem 3rem color-mix(in srgb, var(--color-blackFixed) 14%, transparent);
+  --box-boxShadow: 0 .8rem 3rem color-mix(in srgb, var(--color-blackFixed) 14%, transparent);
   border: var(--box-border);
-  box-shadow: var(--boxNavSmart-shadow);
+  box-shadow: var(--box-boxShadow);
   -webkit-backdrop-filter: var(--blur) saturate(1.8);
   backdrop-filter: var(--blur) saturate(1.8);
   min-width: 0;

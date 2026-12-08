@@ -83,6 +83,7 @@ property for the text of a checkbox, a radio and a toggle, is now one per compon
 | `--select-chevronSize` | `--select-chevron-size` |
 | `--select-chevronInset` | `--select-chevron-inset` |
 | `--navSmart-itemHeight` | `--navSmart-item-height` |
+| `--boxNavSmart-shadow` | `--box-boxShadow` |
 | `--navSmart-itemMinWidth` | `--navSmart-item-minWidth` |
 | `--navSmart-edgeHomeIndicator` | `--navSmart-edge-homeIndicator` |
 | `--navSmart-edgePWA` | `--navSmart-edge-pwa` |
@@ -272,6 +273,8 @@ Silent changes and new features of `search`:
 | --- | --- | --- |
 | `dropdown` | an arrow by default | no arrow; `drpArrow` (breaking change 4) |
 | `menu` floating submenu | a dropdown with no arrow | `dropdown['drpArrow']`: the arrow points back at the toggle of the item |
+| `box['boxMini']` radius | `--borderRadius-paragraphs` (1.5rem), as tight as the radius inside it | the inner radius plus its padding (3rem): the corners concentric, as on every other box and card |
+| `card` on an `<a>` | a `border` in `--clickable-borderColor` | an `outline` in the same color, as `box` on an `<a>`: it takes no room, so the card is a border wider inside; a project rule on its `border-color` does nothing any more, `outline-color` does |
 | `menu` item with a submenu that opens in place | a wrapping flex row (`row`): an open submenu widened a dropdown by its own width | a grid, the link and the toggle on the first row, the submenu across the next one: the item is as wide as its widest row |
 | `menu` submenus | shown open until the module ran, the menu as wide as all of them for a moment | hidden from the first paint while their item is neither a `dropdown` nor open; without JavaScript they stay hidden and the item's own link still leads to its page |
 | `table` | zebra and hover by default | plain base (breaking change 5); `tableBordered` draws a line round every cell and round the table, radius `--borderRadius-paragraphs` |
@@ -309,6 +312,9 @@ Silent changes and new features of `search`:
 
 ### New (opt-in)
 
+- `--box-borderRadius-inner` and `--card-borderRadius-inner` (`--borderRadius-paragraphs`): the radius of what is inside;
+  the outer radius is that plus the padding, so changing either keeps the corners concentric. A project that set
+  `--box-borderRadius` or `--card-borderRadius` keeps its value.
 - `modal-dialog-content-footer`: the actions under the part that scrolls, always in view.
 - `accordion['accOpenBox']`, `steps['stepsLastHighlight']`, `table['tableStriped' 'tableHover' 'tableBordered']`,
   `dropdown['drpArrow']`.

@@ -4,7 +4,9 @@
 //# CARD
 :is([pgs~="card"], [pgs*="card\5B"]) {
     --card-padding: var(--padding-elements);
-    --card-borderRadius: calc(var(--borderRadius-paragraphs) + var(--card-padding));
+    // the radius of what is inside the content, as in box: the corner of the card goes round it at the distance of the padding
+    --card-borderRadius-inner: var(--borderRadius-paragraphs);
+    --card-borderRadius: calc(var(--card-borderRadius-inner) + var(--card-padding));
     --card-img-borderRadius: var(--card-borderRadius) var(--card-borderRadius) 0 0;
     --card-background: var(--color-box-transparent);
     --card-img-padding: 0;
@@ -27,11 +29,12 @@
     &:where(:not(:has(> :is([pgs~="card-content"], [pgs~="card-img"], [pgs~="card-imgForChild"])))) { padding: var(--card-padding); }
 
     //## LINK
-    // a card written on an <a> keeps the root's flex column: only the link look is added here
+    // a card written on an <a> keeps the root's flex column: only the link look is added here. The edge is an
+    // outline, as on a box: it takes no room, so the card keeps its size and an image flush with it fills the corner
     &:where(a) {
         transition: var(--clickable-transition);
-        border: var(--border-width) var(--border-color) var(--border-style);
-        border-color: var(--clickable-borderColor);
+        outline: var(--border-width) var(--border-color) var(--border-style);
+        outline-color: var(--clickable-borderColor);
         color: var(--clickable-color);
         --card-background: var(--clickable-background);
 
@@ -42,7 +45,7 @@
         @media (hover: hover) and (pointer: fine) {
             &:hover {
                 --card-background: var(--hover-background);
-                border-color: var(--hover-borderColor);
+                outline-color: var(--hover-borderColor);
                 color: var(--hover-color);
             }
         }
@@ -136,10 +139,8 @@
 
     //+ mini
     // options are prefixed with the component name (boxMini) so they never clash
-    &:where([pgs*="'boxMini'"]) {
-        --box-padding: var(--padding-paragraphs);
-        --box-borderRadius: var(--borderRadius-paragraphs);
-    }
+    // the padding only: the radius follows it
+    &:where([pgs*="'boxMini'"]) { --box-padding: var(--padding-paragraphs); }
 
     //+ navSmart
     // a frosted pill, the surface of a navSmart-element: it frosts what is behind it, so it only

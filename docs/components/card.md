@@ -6,18 +6,18 @@ Reusable surfaces for presenting structured card content or grouping simpler con
 
 ## PGS
 
-- `card`: identifies the main card container. Written on an `<a>` it becomes a clickable surface.
+- `card`: identifies the main card container. Written on an `<a>` it becomes a clickable surface, with an outline as its edge. Its radius is --card-borderRadius-inner (the radius of what is inside, --borderRadius-paragraphs) plus --card-padding: change either and the corners stay concentric.
 - `card-img`: identifies the main card image, written on the `<img>` or `<object>` itself; a bare image with no token inside a card is not styled.
 - `card-imgForChild`: a wrapper for card media the card does not write itself, such as an image printed by a helper or a block of elements: the card-img treatment lands on its direct child, and in cardHorizontal/cardHorizontalFixed the wrapper is the one taking the 40/60 split.
 - `card-content`: groups the text and actions of a card.
-- `box`: identifies a lightweight content container or clickable surface. Written on an `<a>` it is a clickable surface, like a card.
+- `box`: identifies a lightweight content container or clickable surface. Written on an `<a>` it is a clickable surface, like a card. Its radius is --box-borderRadius-inner plus --box-padding, as on the card.
 
 ## PGS Options (component brackets)
 
 - `cardHorizontal`: switches intrinsically between a horizontal 40/60 layout and a stacked layout according to the card's available width.
 - `cardHorizontalFixed`: the same 40/60 layout as cardHorizontal, with no container query behind it — the card reads side-by-side whatever its own width is, which is what a card already known to be wide enough, or one deliberately narrow but still meant to stay horizontal, wants instead of the responsive switch.
 - `cardMini`: reduces the content padding on the card's own card-content.
-- `boxMini`: inside box's own bracket, the same reduced padding on the box itself.
+- `boxMini`: inside box's own bracket, the same reduced padding on the box itself; the radius follows the padding.
 - `boxNavSmart`: inside box's own bracket, a frosted pill: fully rounded, with a thin border, a soft shadow and the page behind it blurred. It is the pill of a navSmart-element, and fits any floating surface that sits on top of other content.
 
 ## Related elements
@@ -31,6 +31,7 @@ Reusable surfaces for presenting structured card content or grouping simpler con
 
 - `--card-background`
 - `--card-borderRadius`
+- `--card-borderRadius-inner`
 - `--card-content-grow-horizontal`
 - `--card-img-borderRadius`
 - `--card-img-borderRadius-horizontal`
