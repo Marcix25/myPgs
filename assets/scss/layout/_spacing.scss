@@ -12,19 +12,24 @@
 // direction-prefixed scale flag inside each (mgBlParagraphs, mgTpPage, ...) instead of folded into
 // margin's own bracket. Base margin keeps the short "mg" prefix (mgParagraphs, ...); direction roots
 // add a direction letter (mgBl, mgIn, mgTp, mgRt, mgBt, mgLt).
+// Every root writes its length in a custom property of its own (--margin, --marginBlock, --marginTop, ...), as
+// padding does: the options change it, an author can set any other length there, and the sign of that root
+// multiplies it. Unset is initial: the property is left empty, and the side goes back to 0
 :is([pgs~="margin"], [pgs*="margin\5B"]) {
     // reset on every element, so a negative parent does not flip its descendants
     --margin-sign: 1;
-    margin: calc(var(--margin-paragraphs) * var(--margin-sign, 1));
+    --margin: var(--margin-paragraphs);
+    margin: calc(var(--margin) * var(--margin-sign, 1));
 
     &[pgs*="'mgNegative'"] { --margin-sign: -1; }
-    &[pgs*="'mgDetails'"] { margin: calc(var(--margin-details) * var(--margin-sign, 1)); }
-    &[pgs*="'mgParagraphs'"] { margin: calc(var(--margin-paragraphs) * var(--margin-sign, 1)); }
-    &[pgs*="'mgElements'"] { margin: calc(var(--margin-elements) * var(--margin-sign, 1)); }
-    &[pgs*="'mgGroups'"] { margin: calc(var(--margin-groups) * var(--margin-sign, 1)); }
-    &[pgs*="'mgSections'"] { margin: calc(var(--margin-sections) * var(--margin-sign, 1)); }
-    &[pgs*="'mgPage'"] { margin: calc(var(--page-padding) * var(--margin-sign, 1)); }
-    &[pgs*="'mgUnset'"] { margin: unset; }
+    &[pgs*="'mgDetails'"] { --margin: var(--margin-details); }
+    &[pgs*="'mgParagraphs'"] { --margin: var(--margin-paragraphs); }
+    &[pgs*="'mgElements'"] { --margin: var(--margin-elements); }
+    &[pgs*="'mgGroups'"] { --margin: var(--margin-groups); }
+    &[pgs*="'mgSections'"] { --margin: var(--margin-sections); }
+    &[pgs*="'mgPage'"] { --margin: var(--page-padding); }
+    &[pgs*="'mgUnset'"] { --margin: initial; }
+    // auto is not a length: it cannot be signed, so it is written on the property itself
     &[pgs*="'mgAuto'"] { margin: auto; }
 }
 
@@ -32,16 +37,17 @@
 :is([pgs~="marginBlock"], [pgs*="marginBlock\5B"]) {
     // reset on every element, so a negative parent does not flip its descendants
     --marginBlock-sign: 1;
-    margin-block: calc(var(--margin-paragraphs) * var(--marginBlock-sign, 1));
+    --marginBlock: var(--margin-paragraphs);
+    margin-block: calc(var(--marginBlock) * var(--marginBlock-sign, 1));
 
     &[pgs*="'mgBlNegative'"] { --marginBlock-sign: -1; }
-    &[pgs*="'mgBlDetails'"] { margin-block: calc(var(--margin-details) * var(--marginBlock-sign, 1)); }
-    &[pgs*="'mgBlParagraphs'"] { margin-block: calc(var(--margin-paragraphs) * var(--marginBlock-sign, 1)); }
-    &[pgs*="'mgBlElements'"] { margin-block: calc(var(--margin-elements) * var(--marginBlock-sign, 1)); }
-    &[pgs*="'mgBlGroups'"] { margin-block: calc(var(--margin-groups) * var(--marginBlock-sign, 1)); }
-    &[pgs*="'mgBlSections'"] { margin-block: calc(var(--margin-sections) * var(--marginBlock-sign, 1)); }
-    &[pgs*="'mgBlPage'"] { margin-block: calc(var(--page-padding) * var(--marginBlock-sign, 1)); }
-    &[pgs*="'mgBlUnset'"] { margin-block: unset; }
+    &[pgs*="'mgBlDetails'"] { --marginBlock: var(--margin-details); }
+    &[pgs*="'mgBlParagraphs'"] { --marginBlock: var(--margin-paragraphs); }
+    &[pgs*="'mgBlElements'"] { --marginBlock: var(--margin-elements); }
+    &[pgs*="'mgBlGroups'"] { --marginBlock: var(--margin-groups); }
+    &[pgs*="'mgBlSections'"] { --marginBlock: var(--margin-sections); }
+    &[pgs*="'mgBlPage'"] { --marginBlock: var(--page-padding); }
+    &[pgs*="'mgBlUnset'"] { --marginBlock: initial; }
     &[pgs*="'mgBlAuto'"] { margin-block: auto; }
 }
 
@@ -49,16 +55,17 @@
 :is([pgs~="marginInline"], [pgs*="marginInline\5B"]) {
     // reset on every element, so a negative parent does not flip its descendants
     --marginInline-sign: 1;
-    margin-inline: calc(var(--margin-paragraphs) * var(--marginInline-sign, 1));
+    --marginInline: var(--margin-paragraphs);
+    margin-inline: calc(var(--marginInline) * var(--marginInline-sign, 1));
 
     &[pgs*="'mgInNegative'"] { --marginInline-sign: -1; }
-    &[pgs*="'mgInDetails'"] { margin-inline: calc(var(--margin-details) * var(--marginInline-sign, 1)); }
-    &[pgs*="'mgInParagraphs'"] { margin-inline: calc(var(--margin-paragraphs) * var(--marginInline-sign, 1)); }
-    &[pgs*="'mgInElements'"] { margin-inline: calc(var(--margin-elements) * var(--marginInline-sign, 1)); }
-    &[pgs*="'mgInGroups'"] { margin-inline: calc(var(--margin-groups) * var(--marginInline-sign, 1)); }
-    &[pgs*="'mgInSections'"] { margin-inline: calc(var(--margin-sections) * var(--marginInline-sign, 1)); }
-    &[pgs*="'mgInPage'"] { margin-inline: calc(var(--page-padding) * var(--marginInline-sign, 1)); }
-    &[pgs*="'mgInUnset'"] { margin-inline: unset; }
+    &[pgs*="'mgInDetails'"] { --marginInline: var(--margin-details); }
+    &[pgs*="'mgInParagraphs'"] { --marginInline: var(--margin-paragraphs); }
+    &[pgs*="'mgInElements'"] { --marginInline: var(--margin-elements); }
+    &[pgs*="'mgInGroups'"] { --marginInline: var(--margin-groups); }
+    &[pgs*="'mgInSections'"] { --marginInline: var(--margin-sections); }
+    &[pgs*="'mgInPage'"] { --marginInline: var(--page-padding); }
+    &[pgs*="'mgInUnset'"] { --marginInline: initial; }
     &[pgs*="'mgInAuto'"] { margin-inline: auto; }
 }
 
@@ -66,16 +73,17 @@
 :is([pgs~="marginTop"], [pgs*="marginTop\5B"]) {
     // reset on every element, so a negative parent does not flip its descendants
     --marginTop-sign: 1;
-    margin-top: calc(var(--margin-paragraphs) * var(--marginTop-sign, 1));
+    --marginTop: var(--margin-paragraphs);
+    margin-top: calc(var(--marginTop) * var(--marginTop-sign, 1));
 
     &[pgs*="'mgTpNegative'"] { --marginTop-sign: -1; }
-    &[pgs*="'mgTpDetails'"] { margin-top: calc(var(--margin-details) * var(--marginTop-sign, 1)); }
-    &[pgs*="'mgTpParagraphs'"] { margin-top: calc(var(--margin-paragraphs) * var(--marginTop-sign, 1)); }
-    &[pgs*="'mgTpElements'"] { margin-top: calc(var(--margin-elements) * var(--marginTop-sign, 1)); }
-    &[pgs*="'mgTpGroups'"] { margin-top: calc(var(--margin-groups) * var(--marginTop-sign, 1)); }
-    &[pgs*="'mgTpSections'"] { margin-top: calc(var(--margin-sections) * var(--marginTop-sign, 1)); }
-    &[pgs*="'mgTpPage'"] { margin-top: calc(var(--page-padding) * var(--marginTop-sign, 1)); }
-    &[pgs*="'mgTpUnset'"] { margin-top: unset; }
+    &[pgs*="'mgTpDetails'"] { --marginTop: var(--margin-details); }
+    &[pgs*="'mgTpParagraphs'"] { --marginTop: var(--margin-paragraphs); }
+    &[pgs*="'mgTpElements'"] { --marginTop: var(--margin-elements); }
+    &[pgs*="'mgTpGroups'"] { --marginTop: var(--margin-groups); }
+    &[pgs*="'mgTpSections'"] { --marginTop: var(--margin-sections); }
+    &[pgs*="'mgTpPage'"] { --marginTop: var(--page-padding); }
+    &[pgs*="'mgTpUnset'"] { --marginTop: initial; }
     &[pgs*="'mgTpAuto'"] { margin-top: auto; }
 }
 
@@ -83,16 +91,17 @@
 :is([pgs~="marginRight"], [pgs*="marginRight\5B"]) {
     // reset on every element, so a negative parent does not flip its descendants
     --marginRight-sign: 1;
-    margin-right: calc(var(--margin-paragraphs) * var(--marginRight-sign, 1));
+    --marginRight: var(--margin-paragraphs);
+    margin-right: calc(var(--marginRight) * var(--marginRight-sign, 1));
 
     &[pgs*="'mgRtNegative'"] { --marginRight-sign: -1; }
-    &[pgs*="'mgRtDetails'"] { margin-right: calc(var(--margin-details) * var(--marginRight-sign, 1)); }
-    &[pgs*="'mgRtParagraphs'"] { margin-right: calc(var(--margin-paragraphs) * var(--marginRight-sign, 1)); }
-    &[pgs*="'mgRtElements'"] { margin-right: calc(var(--margin-elements) * var(--marginRight-sign, 1)); }
-    &[pgs*="'mgRtGroups'"] { margin-right: calc(var(--margin-groups) * var(--marginRight-sign, 1)); }
-    &[pgs*="'mgRtSections'"] { margin-right: calc(var(--margin-sections) * var(--marginRight-sign, 1)); }
-    &[pgs*="'mgRtPage'"] { margin-right: calc(var(--page-padding) * var(--marginRight-sign, 1)); }
-    &[pgs*="'mgRtUnset'"] { margin-right: unset; }
+    &[pgs*="'mgRtDetails'"] { --marginRight: var(--margin-details); }
+    &[pgs*="'mgRtParagraphs'"] { --marginRight: var(--margin-paragraphs); }
+    &[pgs*="'mgRtElements'"] { --marginRight: var(--margin-elements); }
+    &[pgs*="'mgRtGroups'"] { --marginRight: var(--margin-groups); }
+    &[pgs*="'mgRtSections'"] { --marginRight: var(--margin-sections); }
+    &[pgs*="'mgRtPage'"] { --marginRight: var(--page-padding); }
+    &[pgs*="'mgRtUnset'"] { --marginRight: initial; }
     &[pgs*="'mgRtAuto'"] { margin-right: auto; }
 }
 
@@ -100,16 +109,17 @@
 :is([pgs~="marginBottom"], [pgs*="marginBottom\5B"]) {
     // reset on every element, so a negative parent does not flip its descendants
     --marginBottom-sign: 1;
-    margin-bottom: calc(var(--margin-paragraphs) * var(--marginBottom-sign, 1));
+    --marginBottom: var(--margin-paragraphs);
+    margin-bottom: calc(var(--marginBottom) * var(--marginBottom-sign, 1));
 
     &[pgs*="'mgBtNegative'"] { --marginBottom-sign: -1; }
-    &[pgs*="'mgBtDetails'"] { margin-bottom: calc(var(--margin-details) * var(--marginBottom-sign, 1)); }
-    &[pgs*="'mgBtParagraphs'"] { margin-bottom: calc(var(--margin-paragraphs) * var(--marginBottom-sign, 1)); }
-    &[pgs*="'mgBtElements'"] { margin-bottom: calc(var(--margin-elements) * var(--marginBottom-sign, 1)); }
-    &[pgs*="'mgBtGroups'"] { margin-bottom: calc(var(--margin-groups) * var(--marginBottom-sign, 1)); }
-    &[pgs*="'mgBtSections'"] { margin-bottom: calc(var(--margin-sections) * var(--marginBottom-sign, 1)); }
-    &[pgs*="'mgBtPage'"] { margin-bottom: calc(var(--page-padding) * var(--marginBottom-sign, 1)); }
-    &[pgs*="'mgBtUnset'"] { margin-bottom: unset; }
+    &[pgs*="'mgBtDetails'"] { --marginBottom: var(--margin-details); }
+    &[pgs*="'mgBtParagraphs'"] { --marginBottom: var(--margin-paragraphs); }
+    &[pgs*="'mgBtElements'"] { --marginBottom: var(--margin-elements); }
+    &[pgs*="'mgBtGroups'"] { --marginBottom: var(--margin-groups); }
+    &[pgs*="'mgBtSections'"] { --marginBottom: var(--margin-sections); }
+    &[pgs*="'mgBtPage'"] { --marginBottom: var(--page-padding); }
+    &[pgs*="'mgBtUnset'"] { --marginBottom: initial; }
     &[pgs*="'mgBtAuto'"] { margin-bottom: auto; }
 }
 
@@ -117,16 +127,17 @@
 :is([pgs~="marginLeft"], [pgs*="marginLeft\5B"]) {
     // reset on every element, so a negative parent does not flip its descendants
     --marginLeft-sign: 1;
-    margin-left: calc(var(--margin-paragraphs) * var(--marginLeft-sign, 1));
+    --marginLeft: var(--margin-paragraphs);
+    margin-left: calc(var(--marginLeft) * var(--marginLeft-sign, 1));
 
     &[pgs*="'mgLtNegative'"] { --marginLeft-sign: -1; }
-    &[pgs*="'mgLtDetails'"] { margin-left: calc(var(--margin-details) * var(--marginLeft-sign, 1)); }
-    &[pgs*="'mgLtParagraphs'"] { margin-left: calc(var(--margin-paragraphs) * var(--marginLeft-sign, 1)); }
-    &[pgs*="'mgLtElements'"] { margin-left: calc(var(--margin-elements) * var(--marginLeft-sign, 1)); }
-    &[pgs*="'mgLtGroups'"] { margin-left: calc(var(--margin-groups) * var(--marginLeft-sign, 1)); }
-    &[pgs*="'mgLtSections'"] { margin-left: calc(var(--margin-sections) * var(--marginLeft-sign, 1)); }
-    &[pgs*="'mgLtPage'"] { margin-left: calc(var(--page-padding) * var(--marginLeft-sign, 1)); }
-    &[pgs*="'mgLtUnset'"] { margin-left: unset; }
+    &[pgs*="'mgLtDetails'"] { --marginLeft: var(--margin-details); }
+    &[pgs*="'mgLtParagraphs'"] { --marginLeft: var(--margin-paragraphs); }
+    &[pgs*="'mgLtElements'"] { --marginLeft: var(--margin-elements); }
+    &[pgs*="'mgLtGroups'"] { --marginLeft: var(--margin-groups); }
+    &[pgs*="'mgLtSections'"] { --marginLeft: var(--margin-sections); }
+    &[pgs*="'mgLtPage'"] { --marginLeft: var(--page-padding); }
+    &[pgs*="'mgLtUnset'"] { --marginLeft: initial; }
     &[pgs*="'mgLtAuto'"] { margin-left: auto; }
 }
 

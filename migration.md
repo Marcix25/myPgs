@@ -151,6 +151,9 @@ token string too, as `roots` does.
   `--paddingInline`, `--paddingTop`, `--paddingRight`, `--paddingBottom`, `--paddingLeft` (`pgs="padding"
   style="--padding: 4rem"`); the options set the same property. `pdUnset` and the other `Unset` options give 0 even
   inside a padded parent.
+- The margin roots the same: `--margin`, `--marginBlock`, `--marginInline`, `--marginTop`, `--marginRight`,
+  `--marginBottom`, `--marginLeft` take any other length, and the `Negative` option of the root flips it
+  (`pgs="marginInline['mgInNegative']" style="--marginInline: 1.5rem"`). `auto` stays the `Auto` option.
 - Dark mode that follows the operating system:
   - `<html pgs="htmlBase htmlDarkmodeFollowSystem">`: with no choice stored, the page takes the theme of the system
     and changes with it while open. Without it the page starts light, as before.

@@ -6,13 +6,13 @@ Margin and padding utilities based on the same spacing scale gap uses: details (
 
 ## PGS
 
-- `margin`: applies configurable spacing on every side.
-- `marginBlock`: applies configurable spacing on the block axis only.
-- `marginInline`: applies configurable spacing on the inline axis only.
-- `marginTop`: applies configurable spacing on the top only.
-- `marginRight`: applies configurable spacing on the right only.
-- `marginBottom`: applies configurable spacing on the bottom only.
-- `marginLeft`: applies configurable spacing on the left only.
+- `margin`: applies configurable spacing on every side. The length is --margin: the options change it, any other length can be set there (style="--margin: 4rem"), and the Negative option of the root flips it; auto is the Auto option only.
+- `marginBlock`: applies configurable spacing on the block axis only. The length is --marginBlock: the options change it, any other length can be set there (style="--marginBlock: 4rem"), and the Negative option of the root flips it; auto is the Auto option only.
+- `marginInline`: applies configurable spacing on the inline axis only. The length is --marginInline: the options change it, any other length can be set there (style="--marginInline: 4rem"), and the Negative option of the root flips it; auto is the Auto option only.
+- `marginTop`: applies configurable spacing on the top only. The length is --marginTop: the options change it, any other length can be set there (style="--marginTop: 4rem"), and the Negative option of the root flips it; auto is the Auto option only.
+- `marginRight`: applies configurable spacing on the right only. The length is --marginRight: the options change it, any other length can be set there (style="--marginRight: 4rem"), and the Negative option of the root flips it; auto is the Auto option only.
+- `marginBottom`: applies configurable spacing on the bottom only. The length is --marginBottom: the options change it, any other length can be set there (style="--marginBottom: 4rem"), and the Negative option of the root flips it; auto is the Auto option only.
+- `marginLeft`: applies configurable spacing on the left only. The length is --marginLeft: the options change it, any other length can be set there (style="--marginLeft: 4rem"), and the Negative option of the root flips it; auto is the Auto option only.
 - `padding`: applies configurable inner spacing on every side. The value is --padding: the options change it, and any other length can be set there (style="--padding: 4rem").
 - `paddingBlock`: applies configurable inner spacing on the block axis only. The value is --paddingBlock: the options change it, and any other length can be set there (style="--paddingBlock: 4rem").
 - `paddingInline`: applies configurable inner spacing on the inline axis only. The value is --paddingInline: the options change it, and any other length can be set there (style="--paddingInline: 4rem").
@@ -226,6 +226,15 @@ Each padding root reads its own custom property (--padding, --paddingBlock, --pa
 ```html
 <span pgs="box padding" style="--padding: 4rem">--padding: 4rem</span>
 <span pgs="box padding paddingTop" style="--padding: .4rem; --paddingTop: 3rem">--padding: .4rem, --paddingTop: 3rem</span>
+```
+
+### Margin, any other value
+
+Each margin root reads its own custom property too (--margin, --marginBlock, --marginTop, ...), and its Negative option flips whatever length is there. Auto is not a length: it is the Auto option only.
+
+```html
+<div pgs="box"><p pgs="box marginInline" style="--marginInline: 6rem">--marginInline: 6rem</p></div>
+<div pgs="box padding"><p pgs="box marginInline['mgInNegative']" style="--marginInline: 1.5rem">--marginInline: 1.5rem with mgInNegative: out to the edge of the box</p></div>
 ```
 
 ## Gap

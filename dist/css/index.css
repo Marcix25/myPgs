@@ -6757,7 +6757,8 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 
 :is([pgs~=margin], [pgs*="margin["]) {
   --margin-sign: 1;
-  margin: calc(var(--margin-paragraphs) * var(--margin-sign, 1));
+  --margin: var(--margin-paragraphs);
+  margin: calc(var(--margin) * var(--margin-sign, 1));
 }
 
 :is([pgs~=margin], [pgs*="margin["])[pgs*="'mgNegative'"] {
@@ -6765,31 +6766,31 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 }
 
 :is([pgs~=margin], [pgs*="margin["])[pgs*="'mgDetails'"] {
-  margin: calc(var(--margin-details) * var(--margin-sign, 1));
+  --margin: var(--margin-details);
 }
 
 :is([pgs~=margin], [pgs*="margin["])[pgs*="'mgParagraphs'"] {
-  margin: calc(var(--margin-paragraphs) * var(--margin-sign, 1));
+  --margin: var(--margin-paragraphs);
 }
 
 :is([pgs~=margin], [pgs*="margin["])[pgs*="'mgElements'"] {
-  margin: calc(var(--margin-elements) * var(--margin-sign, 1));
+  --margin: var(--margin-elements);
 }
 
 :is([pgs~=margin], [pgs*="margin["])[pgs*="'mgGroups'"] {
-  margin: calc(var(--margin-groups) * var(--margin-sign, 1));
+  --margin: var(--margin-groups);
 }
 
 :is([pgs~=margin], [pgs*="margin["])[pgs*="'mgSections'"] {
-  margin: calc(var(--margin-sections) * var(--margin-sign, 1));
+  --margin: var(--margin-sections);
 }
 
 :is([pgs~=margin], [pgs*="margin["])[pgs*="'mgPage'"] {
-  margin: calc(var(--page-padding) * var(--margin-sign, 1));
+  --margin: var(--page-padding);
 }
 
 :is([pgs~=margin], [pgs*="margin["])[pgs*="'mgUnset'"] {
-  margin: unset;
+  --margin: initial;
 }
 
 :is([pgs~=margin], [pgs*="margin["])[pgs*="'mgAuto'"] {
@@ -6798,7 +6799,8 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 
 :is([pgs~=marginBlock], [pgs*="marginBlock["]) {
   --marginBlock-sign: 1;
-  margin-block: calc(var(--margin-paragraphs) * var(--marginBlock-sign, 1));
+  --marginBlock: var(--margin-paragraphs);
+  margin-block: calc(var(--marginBlock) * var(--marginBlock-sign, 1));
 }
 
 :is([pgs~=marginBlock], [pgs*="marginBlock["])[pgs*="'mgBlNegative'"] {
@@ -6806,31 +6808,31 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 }
 
 :is([pgs~=marginBlock], [pgs*="marginBlock["])[pgs*="'mgBlDetails'"] {
-  margin-block: calc(var(--margin-details) * var(--marginBlock-sign, 1));
+  --marginBlock: var(--margin-details);
 }
 
 :is([pgs~=marginBlock], [pgs*="marginBlock["])[pgs*="'mgBlParagraphs'"] {
-  margin-block: calc(var(--margin-paragraphs) * var(--marginBlock-sign, 1));
+  --marginBlock: var(--margin-paragraphs);
 }
 
 :is([pgs~=marginBlock], [pgs*="marginBlock["])[pgs*="'mgBlElements'"] {
-  margin-block: calc(var(--margin-elements) * var(--marginBlock-sign, 1));
+  --marginBlock: var(--margin-elements);
 }
 
 :is([pgs~=marginBlock], [pgs*="marginBlock["])[pgs*="'mgBlGroups'"] {
-  margin-block: calc(var(--margin-groups) * var(--marginBlock-sign, 1));
+  --marginBlock: var(--margin-groups);
 }
 
 :is([pgs~=marginBlock], [pgs*="marginBlock["])[pgs*="'mgBlSections'"] {
-  margin-block: calc(var(--margin-sections) * var(--marginBlock-sign, 1));
+  --marginBlock: var(--margin-sections);
 }
 
 :is([pgs~=marginBlock], [pgs*="marginBlock["])[pgs*="'mgBlPage'"] {
-  margin-block: calc(var(--page-padding) * var(--marginBlock-sign, 1));
+  --marginBlock: var(--page-padding);
 }
 
 :is([pgs~=marginBlock], [pgs*="marginBlock["])[pgs*="'mgBlUnset'"] {
-  margin-block: unset;
+  --marginBlock: initial;
 }
 
 :is([pgs~=marginBlock], [pgs*="marginBlock["])[pgs*="'mgBlAuto'"] {
@@ -6839,7 +6841,8 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 
 :is([pgs~=marginInline], [pgs*="marginInline["]) {
   --marginInline-sign: 1;
-  margin-inline: calc(var(--margin-paragraphs) * var(--marginInline-sign, 1));
+  --marginInline: var(--margin-paragraphs);
+  margin-inline: calc(var(--marginInline) * var(--marginInline-sign, 1));
 }
 
 :is([pgs~=marginInline], [pgs*="marginInline["])[pgs*="'mgInNegative'"] {
@@ -6847,31 +6850,31 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 }
 
 :is([pgs~=marginInline], [pgs*="marginInline["])[pgs*="'mgInDetails'"] {
-  margin-inline: calc(var(--margin-details) * var(--marginInline-sign, 1));
+  --marginInline: var(--margin-details);
 }
 
 :is([pgs~=marginInline], [pgs*="marginInline["])[pgs*="'mgInParagraphs'"] {
-  margin-inline: calc(var(--margin-paragraphs) * var(--marginInline-sign, 1));
+  --marginInline: var(--margin-paragraphs);
 }
 
 :is([pgs~=marginInline], [pgs*="marginInline["])[pgs*="'mgInElements'"] {
-  margin-inline: calc(var(--margin-elements) * var(--marginInline-sign, 1));
+  --marginInline: var(--margin-elements);
 }
 
 :is([pgs~=marginInline], [pgs*="marginInline["])[pgs*="'mgInGroups'"] {
-  margin-inline: calc(var(--margin-groups) * var(--marginInline-sign, 1));
+  --marginInline: var(--margin-groups);
 }
 
 :is([pgs~=marginInline], [pgs*="marginInline["])[pgs*="'mgInSections'"] {
-  margin-inline: calc(var(--margin-sections) * var(--marginInline-sign, 1));
+  --marginInline: var(--margin-sections);
 }
 
 :is([pgs~=marginInline], [pgs*="marginInline["])[pgs*="'mgInPage'"] {
-  margin-inline: calc(var(--page-padding) * var(--marginInline-sign, 1));
+  --marginInline: var(--page-padding);
 }
 
 :is([pgs~=marginInline], [pgs*="marginInline["])[pgs*="'mgInUnset'"] {
-  margin-inline: unset;
+  --marginInline: initial;
 }
 
 :is([pgs~=marginInline], [pgs*="marginInline["])[pgs*="'mgInAuto'"] {
@@ -6880,7 +6883,8 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 
 :is([pgs~=marginTop], [pgs*="marginTop["]) {
   --marginTop-sign: 1;
-  margin-top: calc(var(--margin-paragraphs) * var(--marginTop-sign, 1));
+  --marginTop: var(--margin-paragraphs);
+  margin-top: calc(var(--marginTop) * var(--marginTop-sign, 1));
 }
 
 :is([pgs~=marginTop], [pgs*="marginTop["])[pgs*="'mgTpNegative'"] {
@@ -6888,31 +6892,31 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 }
 
 :is([pgs~=marginTop], [pgs*="marginTop["])[pgs*="'mgTpDetails'"] {
-  margin-top: calc(var(--margin-details) * var(--marginTop-sign, 1));
+  --marginTop: var(--margin-details);
 }
 
 :is([pgs~=marginTop], [pgs*="marginTop["])[pgs*="'mgTpParagraphs'"] {
-  margin-top: calc(var(--margin-paragraphs) * var(--marginTop-sign, 1));
+  --marginTop: var(--margin-paragraphs);
 }
 
 :is([pgs~=marginTop], [pgs*="marginTop["])[pgs*="'mgTpElements'"] {
-  margin-top: calc(var(--margin-elements) * var(--marginTop-sign, 1));
+  --marginTop: var(--margin-elements);
 }
 
 :is([pgs~=marginTop], [pgs*="marginTop["])[pgs*="'mgTpGroups'"] {
-  margin-top: calc(var(--margin-groups) * var(--marginTop-sign, 1));
+  --marginTop: var(--margin-groups);
 }
 
 :is([pgs~=marginTop], [pgs*="marginTop["])[pgs*="'mgTpSections'"] {
-  margin-top: calc(var(--margin-sections) * var(--marginTop-sign, 1));
+  --marginTop: var(--margin-sections);
 }
 
 :is([pgs~=marginTop], [pgs*="marginTop["])[pgs*="'mgTpPage'"] {
-  margin-top: calc(var(--page-padding) * var(--marginTop-sign, 1));
+  --marginTop: var(--page-padding);
 }
 
 :is([pgs~=marginTop], [pgs*="marginTop["])[pgs*="'mgTpUnset'"] {
-  margin-top: unset;
+  --marginTop: initial;
 }
 
 :is([pgs~=marginTop], [pgs*="marginTop["])[pgs*="'mgTpAuto'"] {
@@ -6921,7 +6925,8 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 
 :is([pgs~=marginRight], [pgs*="marginRight["]) {
   --marginRight-sign: 1;
-  margin-right: calc(var(--margin-paragraphs) * var(--marginRight-sign, 1));
+  --marginRight: var(--margin-paragraphs);
+  margin-right: calc(var(--marginRight) * var(--marginRight-sign, 1));
 }
 
 :is([pgs~=marginRight], [pgs*="marginRight["])[pgs*="'mgRtNegative'"] {
@@ -6929,31 +6934,31 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 }
 
 :is([pgs~=marginRight], [pgs*="marginRight["])[pgs*="'mgRtDetails'"] {
-  margin-right: calc(var(--margin-details) * var(--marginRight-sign, 1));
+  --marginRight: var(--margin-details);
 }
 
 :is([pgs~=marginRight], [pgs*="marginRight["])[pgs*="'mgRtParagraphs'"] {
-  margin-right: calc(var(--margin-paragraphs) * var(--marginRight-sign, 1));
+  --marginRight: var(--margin-paragraphs);
 }
 
 :is([pgs~=marginRight], [pgs*="marginRight["])[pgs*="'mgRtElements'"] {
-  margin-right: calc(var(--margin-elements) * var(--marginRight-sign, 1));
+  --marginRight: var(--margin-elements);
 }
 
 :is([pgs~=marginRight], [pgs*="marginRight["])[pgs*="'mgRtGroups'"] {
-  margin-right: calc(var(--margin-groups) * var(--marginRight-sign, 1));
+  --marginRight: var(--margin-groups);
 }
 
 :is([pgs~=marginRight], [pgs*="marginRight["])[pgs*="'mgRtSections'"] {
-  margin-right: calc(var(--margin-sections) * var(--marginRight-sign, 1));
+  --marginRight: var(--margin-sections);
 }
 
 :is([pgs~=marginRight], [pgs*="marginRight["])[pgs*="'mgRtPage'"] {
-  margin-right: calc(var(--page-padding) * var(--marginRight-sign, 1));
+  --marginRight: var(--page-padding);
 }
 
 :is([pgs~=marginRight], [pgs*="marginRight["])[pgs*="'mgRtUnset'"] {
-  margin-right: unset;
+  --marginRight: initial;
 }
 
 :is([pgs~=marginRight], [pgs*="marginRight["])[pgs*="'mgRtAuto'"] {
@@ -6962,7 +6967,8 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 
 :is([pgs~=marginBottom], [pgs*="marginBottom["]) {
   --marginBottom-sign: 1;
-  margin-bottom: calc(var(--margin-paragraphs) * var(--marginBottom-sign, 1));
+  --marginBottom: var(--margin-paragraphs);
+  margin-bottom: calc(var(--marginBottom) * var(--marginBottom-sign, 1));
 }
 
 :is([pgs~=marginBottom], [pgs*="marginBottom["])[pgs*="'mgBtNegative'"] {
@@ -6970,31 +6976,31 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 }
 
 :is([pgs~=marginBottom], [pgs*="marginBottom["])[pgs*="'mgBtDetails'"] {
-  margin-bottom: calc(var(--margin-details) * var(--marginBottom-sign, 1));
+  --marginBottom: var(--margin-details);
 }
 
 :is([pgs~=marginBottom], [pgs*="marginBottom["])[pgs*="'mgBtParagraphs'"] {
-  margin-bottom: calc(var(--margin-paragraphs) * var(--marginBottom-sign, 1));
+  --marginBottom: var(--margin-paragraphs);
 }
 
 :is([pgs~=marginBottom], [pgs*="marginBottom["])[pgs*="'mgBtElements'"] {
-  margin-bottom: calc(var(--margin-elements) * var(--marginBottom-sign, 1));
+  --marginBottom: var(--margin-elements);
 }
 
 :is([pgs~=marginBottom], [pgs*="marginBottom["])[pgs*="'mgBtGroups'"] {
-  margin-bottom: calc(var(--margin-groups) * var(--marginBottom-sign, 1));
+  --marginBottom: var(--margin-groups);
 }
 
 :is([pgs~=marginBottom], [pgs*="marginBottom["])[pgs*="'mgBtSections'"] {
-  margin-bottom: calc(var(--margin-sections) * var(--marginBottom-sign, 1));
+  --marginBottom: var(--margin-sections);
 }
 
 :is([pgs~=marginBottom], [pgs*="marginBottom["])[pgs*="'mgBtPage'"] {
-  margin-bottom: calc(var(--page-padding) * var(--marginBottom-sign, 1));
+  --marginBottom: var(--page-padding);
 }
 
 :is([pgs~=marginBottom], [pgs*="marginBottom["])[pgs*="'mgBtUnset'"] {
-  margin-bottom: unset;
+  --marginBottom: initial;
 }
 
 :is([pgs~=marginBottom], [pgs*="marginBottom["])[pgs*="'mgBtAuto'"] {
@@ -7003,7 +7009,8 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 
 :is([pgs~=marginLeft], [pgs*="marginLeft["]) {
   --marginLeft-sign: 1;
-  margin-left: calc(var(--margin-paragraphs) * var(--marginLeft-sign, 1));
+  --marginLeft: var(--margin-paragraphs);
+  margin-left: calc(var(--marginLeft) * var(--marginLeft-sign, 1));
 }
 
 :is([pgs~=marginLeft], [pgs*="marginLeft["])[pgs*="'mgLtNegative'"] {
@@ -7011,31 +7018,31 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 }
 
 :is([pgs~=marginLeft], [pgs*="marginLeft["])[pgs*="'mgLtDetails'"] {
-  margin-left: calc(var(--margin-details) * var(--marginLeft-sign, 1));
+  --marginLeft: var(--margin-details);
 }
 
 :is([pgs~=marginLeft], [pgs*="marginLeft["])[pgs*="'mgLtParagraphs'"] {
-  margin-left: calc(var(--margin-paragraphs) * var(--marginLeft-sign, 1));
+  --marginLeft: var(--margin-paragraphs);
 }
 
 :is([pgs~=marginLeft], [pgs*="marginLeft["])[pgs*="'mgLtElements'"] {
-  margin-left: calc(var(--margin-elements) * var(--marginLeft-sign, 1));
+  --marginLeft: var(--margin-elements);
 }
 
 :is([pgs~=marginLeft], [pgs*="marginLeft["])[pgs*="'mgLtGroups'"] {
-  margin-left: calc(var(--margin-groups) * var(--marginLeft-sign, 1));
+  --marginLeft: var(--margin-groups);
 }
 
 :is([pgs~=marginLeft], [pgs*="marginLeft["])[pgs*="'mgLtSections'"] {
-  margin-left: calc(var(--margin-sections) * var(--marginLeft-sign, 1));
+  --marginLeft: var(--margin-sections);
 }
 
 :is([pgs~=marginLeft], [pgs*="marginLeft["])[pgs*="'mgLtPage'"] {
-  margin-left: calc(var(--page-padding) * var(--marginLeft-sign, 1));
+  --marginLeft: var(--page-padding);
 }
 
 :is([pgs~=marginLeft], [pgs*="marginLeft["])[pgs*="'mgLtUnset'"] {
-  margin-left: unset;
+  --marginLeft: initial;
 }
 
 :is([pgs~=marginLeft], [pgs*="marginLeft["])[pgs*="'mgLtAuto'"] {
