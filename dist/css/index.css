@@ -493,7 +493,7 @@
   --card-padding: calc(var(--padding-paragraphs) + var(--padding-details));
   --card-borderRadius-inner: var(--borderRadius-paragraphs);
   --card-borderRadius: calc(var(--card-borderRadius-inner) + var(--card-padding));
-  --card-img-borderRadius: var(--card-borderRadius);
+  --card-child-borderRadius: var(--card-borderRadius);
   --card-background: var(--color-box-transparent);
   --card-img-padding: 0;
   --card-img-grow-horizontal: 2;
@@ -567,14 +567,14 @@
 
 :is([pgs~=card], [pgs*="card["]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]):where(:not(:is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]) ~ *)),
 :is([pgs~=card], [pgs*="card["]) :where([pgs~=card-imgForChild]):where(:not(:is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]) ~ *)) > * {
-  border-start-start-radius: var(--card-img-borderRadius);
-  border-start-end-radius: var(--card-img-borderRadius);
+  border-start-start-radius: var(--card-child-borderRadius);
+  border-start-end-radius: var(--card-child-borderRadius);
 }
 
 :is([pgs~=card], [pgs*="card["]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]):where(:not(:has(~ :is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content])))),
 :is([pgs~=card], [pgs*="card["]) :where([pgs~=card-imgForChild]):where(:not(:has(~ :is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content])))) > * {
-  border-end-end-radius: var(--card-img-borderRadius);
-  border-end-start-radius: var(--card-img-borderRadius);
+  border-end-end-radius: var(--card-child-borderRadius);
+  border-end-start-radius: var(--card-child-borderRadius);
 }
 
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) {
@@ -595,13 +595,13 @@
   }
   :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]):where(:not(:is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]) ~ *)),
   :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-imgForChild]):where(:not(:is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]) ~ *)) > * {
-    border-start-start-radius: var(--card-img-borderRadius);
-    border-end-start-radius: var(--card-img-borderRadius);
+    border-start-start-radius: var(--card-child-borderRadius);
+    border-end-start-radius: var(--card-child-borderRadius);
   }
   :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]):where(:not(:has(~ :is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content])))),
   :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-imgForChild]):where(:not(:has(~ :is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content])))) > * {
-    border-end-end-radius: var(--card-img-borderRadius);
-    border-start-end-radius: var(--card-img-borderRadius);
+    border-end-end-radius: var(--card-child-borderRadius);
+    border-start-end-radius: var(--card-child-borderRadius);
   }
   :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-content]) {
     flex-basis: 0;
@@ -628,14 +628,14 @@
 
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]):where(:not(:is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]) ~ *)),
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-imgForChild]):where(:not(:is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]) ~ *)) > * {
-  border-start-start-radius: var(--card-img-borderRadius);
-  border-end-start-radius: var(--card-img-borderRadius);
+  border-start-start-radius: var(--card-child-borderRadius);
+  border-end-start-radius: var(--card-child-borderRadius);
 }
 
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]):where(:not(:has(~ :is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content])))),
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-imgForChild]):where(:not(:has(~ :is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content])))) > * {
-  border-end-end-radius: var(--card-img-borderRadius);
-  border-start-end-radius: var(--card-img-borderRadius);
+  border-end-end-radius: var(--card-child-borderRadius);
+  border-start-end-radius: var(--card-child-borderRadius);
 }
 
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-content]) {

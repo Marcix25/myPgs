@@ -90,8 +90,8 @@ property for the text of a checkbox, a radio and a toggle, is now one per compon
 | `--checkbox-borderStyleWidth` | `--checkbox-border` |
 | `--radio-borderStyleWidth` | `--radio-border` |
 | `--toggle-borderStyleWidth` | `--toggle-border` |
-| `--card-horizontal-borderRadius-item` | gone: the corners follow where the image is (`--card-img-borderRadius`) |
-| `--card-borderRadius-item` | `--card-img-borderRadius`, one length now (the radius of a corner), not the four corners |
+| `--card-horizontal-borderRadius-item` | gone: the corners follow where the image is (`--card-child-borderRadius`) |
+| `--card-borderRadius-item` | `--card-child-borderRadius`, one length now: the radius of a corner of a child of the card (card-img, card-imgForChild, card-content) where it meets a corner of the card, not the four corners of the image |
 | `--card-horizontal-content-grow` | `--card-content-grow-horizontal` |
 | `--card-horizontal-img-grow` | `--card-img-grow-horizontal` |
 | `--card-horizontal-img-minHeight` | `--card-img-minHeight-horizontal` |

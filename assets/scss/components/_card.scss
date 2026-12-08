@@ -8,7 +8,7 @@
     $parts: '[pgs~="card-img"], [pgs~="card-imgForChild"], [pgs~="card-content"]';
     $first: ':not(:is(#{$parts}) ~ *)';
     $last: ':not(:has(~ :is(#{$parts})))';
-    $r: var(--card-img-borderRadius);
+    $r: var(--card-child-borderRadius);
 
     :where(#{$parts}),
     :where([pgs~="card-imgForChild"])>* {
@@ -38,9 +38,9 @@
     // the radius of what is inside the content, as in box: the corner of the card goes round it at the distance of the padding
     --card-borderRadius-inner: var(--borderRadius-paragraphs);
     --card-borderRadius: calc(var(--card-borderRadius-inner) + var(--card-padding));
-    // the corner of a part of the card (card-img, card-content) where it meets a corner of the card: which corners
+    // the corner of a child of the card (card-img, card-imgForChild, card-content) where it meets a corner of the card: which corners
     // depends on where the part is, see CORNERS
-    --card-img-borderRadius: var(--card-borderRadius);
+    --card-child-borderRadius: var(--card-borderRadius);
     --card-background: var(--color-box-transparent);
     --card-img-padding: 0;
     --card-img-grow-horizontal: 2;
