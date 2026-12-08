@@ -42,7 +42,6 @@
 @mixin boxNavSmart() {
     --box-padding: .4rem;
     --box-borderRadius: 999px;
-    --box-background: var(--color-box-transparent);
     --box-border: 1px solid color-mix(in srgb, var(--color-black) 8%, transparent);
     // a property of the box, not the global --box-shadow, which every descendant would inherit
     --box-boxShadow: 0 .8rem 3rem color-mix(in srgb, var(--color-blackFixed) 14%, transparent);
