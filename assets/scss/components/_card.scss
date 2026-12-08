@@ -3,7 +3,8 @@
 //= CARD, BOX
 //# CARD
 :is([pgs~="card"], [pgs*="card\5B"]) {
-    --card-padding: var(--padding-elements);
+    // a paragraph and a detail (2.25rem): cardLarge is the element padding, cardMini the paragraph one
+    --card-padding: calc(var(--padding-paragraphs) + var(--padding-details));
     // the radius of what is inside the content, as in box: the corner of the card goes round it at the distance of the padding
     --card-borderRadius-inner: var(--borderRadius-paragraphs);
     --card-borderRadius: calc(var(--card-borderRadius-inner) + var(--card-padding));
@@ -85,6 +86,11 @@
     // options are prefixed with the component name (cardMini) so they never clash
     &:where([pgs*="'cardMini'"]) { --card-padding: var(--padding-paragraphs); }
 
+    //+ card Large
+    // the element padding (3rem), more room than the card; the radius follows the padding, as for every card
+    &:where([pgs*="'cardLarge'"]) { --card-padding: var(--padding-elements); }
+
+    //+ card Horizontal
     //## Horizontal
     // the children of the row layout shared by cardHorizontal and cardHorizontalFixed
     @mixin _cardHorizontal() {
@@ -108,7 +114,6 @@
         }
     }
 
-    //+ card Horizontal
     &:where([pgs*="'cardHorizontal'"]) {
         container-type: inline-size;
         // a rule on the card itself cannot sit inside its own @container (it would query an
@@ -141,6 +146,10 @@
     // options are prefixed with the component name (boxMini) so they never clash
     // the padding only: the radius follows it
     &:where([pgs*="'boxMini'"]) { --box-padding: var(--padding-paragraphs); }
+
+    //+ large
+    // the element padding (3rem), more room than the box; the radius follows it
+    &:where([pgs*="'boxLarge'"]) { --box-padding: var(--padding-elements); }
 
     //+ navSmart
     // a frosted pill, the surface of a navSmart-element: it frosts what is behind it, so it only

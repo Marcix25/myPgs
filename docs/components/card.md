@@ -17,7 +17,9 @@ Reusable surfaces for presenting structured card content or grouping simpler con
 - `cardHorizontal`: switches intrinsically between a horizontal 40/60 layout and a stacked layout according to the card's available width.
 - `cardHorizontalFixed`: the same 40/60 layout as cardHorizontal, with no container query behind it — the card reads side-by-side whatever its own width is, which is what a card already known to be wide enough, or one deliberately narrow but still meant to stay horizontal, wants instead of the responsive switch.
 - `cardMini`: reduces the content padding on the card's own card-content.
+- `cardLarge`: more room: the content padding of an element (3rem) instead of the card's 2.25rem; the radius follows the padding.
 - `boxMini`: inside box's own bracket, the same reduced padding on the box itself; the radius follows the padding.
+- `boxLarge`: inside box's own bracket, more room: the padding of an element (3rem) instead of the box's 2.25rem; the radius follows it.
 - `boxNavSmart`: inside box's own bracket, a frosted pill: fully rounded, with a thin border, a soft shadow and the page behind it blurred. It is the pill of a navSmart-element, and fits any floating surface that sits on top of other content.
 
 ## Related elements
@@ -42,7 +44,7 @@ Reusable surfaces for presenting structured card content or grouping simpler con
 
 ## Output
 
-Standard, wrapped-image, clickable, horizontal, fixed horizontal and compact cards, followed by standard, clickable and compact boxes and the frosted boxNavSmart pill.
+Standard, wrapped-image, clickable, horizontal, fixed horizontal, large and compact cards, followed by standard, clickable, large and compact boxes and the frosted boxNavSmart pill.
 ## Examples
 
 ### Standard card
@@ -125,6 +127,21 @@ cardHorizontalFixed keeps the row layout with no container query behind it, so i
 </article>
 ```
 
+### Large card
+
+cardLarge gives the content more room than the card: the padding of an element (3rem) instead of 2.25rem, and the radius with it.
+
+```html
+<article pgs="card['cardLarge']">
+    <img pgs="card-img" src="../assets/img/placeholder.jpg" alt="Placeholder image">
+
+    <div pgs="card-content">
+        <h3>Do eiusmod tempor</h3>
+        <p>Duis aute irure dolor in reprehenderit in voluptate.</p>
+    </div>
+</article>
+```
+
 ### Compact card
 
 The compact option reduces the content padding.
@@ -160,6 +177,17 @@ The complete box surface behaves as a link.
     <h3>Dolore magna aliqua</h3>
     <p>Sunt in culpa qui officia deserunt mollit anim.</p>
 </a>
+```
+
+### Large box
+
+boxLarge gives the content more room than the box: the padding of an element (3rem) instead of 2.25rem, and the radius with it.
+
+```html
+<div pgs="box['boxLarge']">
+    <h3>Enim ad minim</h3>
+    <p>Ut labore et dolore magna aliqua ut enim.</p>
+</div>
 ```
 
 ### Compact box

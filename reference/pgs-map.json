@@ -327,6 +327,7 @@
         "pgs": [],
         "pgs-generated": [],
         "pgs-options": [
+            "boxLarge",
             "boxMini",
             "boxNavSmart"
         ],
@@ -391,6 +392,7 @@
         "pgs-options": [
             "cardHorizontal",
             "cardHorizontalFixed",
+            "cardLarge",
             "cardMini"
         ],
         "pgs-data": []

@@ -273,6 +273,7 @@ Silent changes and new features of `search`:
 | --- | --- | --- |
 | `dropdown` | an arrow by default | no arrow; `drpArrow` (breaking change 4) |
 | `menu` floating submenu | a dropdown with no arrow | `dropdown['drpArrow']`: the arrow points back at the toggle of the item |
+| `card`, `box` padding | `--padding-elements` (3rem), radius 4.5rem | the paragraph padding plus the detail one (2.25rem), radius 3.75rem (the inner 1.5rem plus the padding). For the old room write `card['cardLarge']` / `box['boxLarge']` |
 | `box['boxMini']` radius | `--borderRadius-paragraphs` (1.5rem), as tight as the radius inside it | the inner radius plus its padding (3rem): the corners concentric, as on every other box and card |
 | `card` on an `<a>` | a `border` in `--clickable-borderColor` | an `outline` in the same color, as `box` on an `<a>`: it takes no room, so the card is a border wider inside; a project rule on its `border-color` does nothing any more, `outline-color` does |
 | `menu` item with a submenu that opens in place | a wrapping flex row (`row`): an open submenu widened a dropdown by its own width | a grid, the link and the toggle on the first row, the submenu across the next one: the item is as wide as its widest row |
@@ -312,6 +313,7 @@ Silent changes and new features of `search`:
 
 ### New (opt-in)
 
+- `card['cardLarge']`, `box['boxLarge']`: the padding of 5.0.8 (3rem, radius 4.5rem), more room than the new default.
 - `--box-borderRadius-inner` and `--card-borderRadius-inner` (`--borderRadius-paragraphs`): the radius of what is inside;
   the outer radius is that plus the padding, so changing either keeps the corners concentric. A project that set
   `--box-borderRadius` or `--card-borderRadius` keeps its value.

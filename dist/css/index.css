@@ -490,7 +490,7 @@
 }
 
 :is([pgs~=card], [pgs*="card["]) {
-  --card-padding: var(--padding-elements);
+  --card-padding: calc(var(--padding-paragraphs) + var(--padding-details));
   --card-borderRadius-inner: var(--borderRadius-paragraphs);
   --card-borderRadius: calc(var(--card-borderRadius-inner) + var(--card-padding));
   --card-img-borderRadius: var(--card-borderRadius) var(--card-borderRadius) 0 0;
@@ -567,6 +567,10 @@
   --card-padding: var(--padding-paragraphs);
 }
 
+:is([pgs~=card], [pgs*="card["]):where([pgs*="'cardLarge'"]) {
+  --card-padding: var(--padding-elements);
+}
+
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) {
   container-type: inline-size;
   flex-flow: row wrap;
@@ -620,7 +624,7 @@
 }
 
 :is([pgs~=box], [pgs*="box["]) {
-  --box-padding: var(--padding-elements);
+  --box-padding: calc(var(--padding-paragraphs) + var(--padding-details));
   --box-borderRadius-inner: var(--borderRadius-paragraphs);
   --box-borderRadius: calc(var(--box-borderRadius-inner) + var(--box-padding));
   --box-background: var(--color-box-transparent);
@@ -651,6 +655,10 @@
 }
 :is([pgs~=box], [pgs*="box["]):where([pgs*="'boxMini'"]) {
   --box-padding: var(--padding-paragraphs);
+}
+
+:is([pgs~=box], [pgs*="box["]):where([pgs*="'boxLarge'"]) {
+  --box-padding: var(--padding-elements);
 }
 
 :is([pgs~=box], [pgs*="box["]):where([pgs*="'boxNavSmart'"]) {
@@ -7931,7 +7939,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   display: flex;
   align-items: stretch;
   pointer-events: auto;
-  --box-padding: var(--padding-elements);
+  --box-padding: calc(var(--padding-paragraphs) + var(--padding-details));
   --box-borderRadius-inner: var(--borderRadius-paragraphs);
   --box-borderRadius: calc(var(--box-borderRadius-inner) + var(--box-padding));
   --box-background: var(--color-box-transparent);

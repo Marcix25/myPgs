@@ -1,7 +1,8 @@
 //= BOX
 //# BOX
 @mixin box() {
-    --box-padding: var(--padding-elements);
+    // a paragraph and a detail (2.25rem): boxLarge is the element padding, boxMini the paragraph one
+    --box-padding: calc(var(--padding-paragraphs) + var(--padding-details));
     // the radius of what is inside (a button, an image): the corner of the box goes round it at the distance of the
     // padding, so a project changes the inner radius or the padding and the two corners stay concentric
     --box-borderRadius-inner: var(--borderRadius-paragraphs);
