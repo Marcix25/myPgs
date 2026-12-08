@@ -292,6 +292,7 @@
             "radDetails",
             "radElements",
             "radGroups",
+            "radPadding",
             "radParagraphs",
             "radSections",
             "radUnset"

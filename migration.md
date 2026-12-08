@@ -154,6 +154,10 @@ token string too, as `roots` does.
 - The margin roots the same: `--margin`, `--marginBlock`, `--marginInline`, `--marginTop`, `--marginRight`,
   `--marginBottom`, `--marginLeft` take any other length, and the `Negative` option of the root flips it
   (`pgs="marginInline['mgInNegative']" style="--marginInline: 1.5rem"`). `auto` stays the `Auto` option.
+- `borderRadius['radPadding']`: the padding of the element (`--padding`) added to its radius, so a box and what is
+  inside it take the same step and the corners stay concentric (padding + inner radius = outer radius). The radius
+  is `--borderRadius`, the options change it and any other length can be set there; `--borderRadius-padding` is
+  added to it, for a padding not set by the padding root. `--padding` and `--borderRadius-padding` are not inherited.
 - Dark mode that follows the operating system:
   - `<html pgs="htmlBase htmlDarkmodeFollowSystem">`: with no choice stored, the page takes the theme of the system
     and changes with it while open. Without it the page starts light, as before.

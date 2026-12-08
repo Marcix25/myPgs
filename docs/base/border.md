@@ -15,7 +15,7 @@ Border, outline and radius utilities, split out from the general-purpose set sin
 - `borderLeft`: draws the shared border on the left only.
 - `borderColor`: recolors the border, whichever of the roots above draws its width.
 - `outline`: draws the same line outside the box, taking no space in the layout; the otl* color utilities recolor it.
-- `borderRadius`: applies the standard radius (--borderRadius-elements) to any surface; its bracket picks any of the five radius scales instead (radDetails, radParagraphs, radElements, radGroups, radSections), or radUnset to square the corners off.
+- `borderRadius`: applies the standard radius (--borderRadius-elements) to any surface; its bracket picks any of the five radius scales instead (radDetails, radParagraphs, radElements, radGroups, radSections), or radUnset to square the corners off. The radius is --borderRadius, which the options change and any other length can be set in; --borderRadius-padding is added to it (nothing by default, not inherited), and radPadding fills it with the padding of the element.
 
 ## PGS Options (component brackets)
 
@@ -93,6 +93,7 @@ Border, outline and radius utilities, split out from the general-purpose set sin
 - `radGroups`: inside borderRadius's own bracket, uses the wider radius used by outer containers instead of the standard one.
 - `radSections`: inside borderRadius's own bracket, uses the widest radius, read from the section scale (viewport-based).
 - `radUnset`: inside borderRadius's own bracket, squares the corners off an element that has a radius of its own.
+- `radPadding`: inside borderRadius's own bracket, adds the padding of the element (--padding, from the padding root) to the radius, so the step names the radius of what is inside and the outer corner goes round it at the same distance: padding + inner radius = outer radius. With radUnset the radius is the padding alone. Only the padding root counts: a padding set any other way goes in --borderRadius-padding by hand.
 
 ## Related elements
 
@@ -107,6 +108,7 @@ Border, outline and radius utilities, split out from the general-purpose set sin
 - `column`: stacks the utility groups vertically.
 - `row`: arranges the examples in a row.
 - `pdSections`: inside padding's own bracket, uses the section spacing scale for the radius example's padding.
+- `pdGroups`: inside padding's own bracket, gives the inner block of the radPadding example its size.
 - `wrap`: lets the border and outline examples flow onto a second row.
 - `gapParagraphs`: spaces the examples inside a group.
 
@@ -168,4 +170,17 @@ Five radius tokens: the widest one read from the section scale, the wider one fo
 <span pgs="padding['pdSections'] border borderRadius">borderRadius</span>
 <span pgs="padding['pdSections'] border borderRadius['radParagraphs']">borderRadius['radParagraphs']</span>
 <span pgs="padding['pdSections'] border borderRadius['radDetails']">borderRadius['radDetails']</span>
+```
+
+### Radius around the padding
+
+radPadding adds the padding of the element to its radius: the box and the image inside take the same step, and the corner of the box stays the same distance from the corner of the image all the way round. Without it (right) the outer corner is as tight as the inner one and the gap widens at the corners.
+
+```html
+<div pgs="padding border borderRadius['radElements' 'radPadding']">
+    <div pgs="padding['pdGroups'] borderRadius['radElements']" style="background: var(--color-primary)"></div>
+</div>
+<div pgs="padding border borderRadius['radElements']">
+    <div pgs="padding['pdGroups'] borderRadius['radElements']" style="background: var(--color-primary)"></div>
+</div>
 ```

@@ -143,6 +143,13 @@
 }
 
 //# PADDING
+// --padding registered as not inherited: an element without the padding root has none, so a radius that adds it
+// (borderRadius['radPadding']) adds nothing instead of the padding of a parent
+@property --padding {
+    syntax: "*";
+    inherits: false;
+}
+
 // each direction has its own root (paddingBlock, paddingTop, ...) instead of being
 // folded into padding's own bracket, with a short direction-prefixed scale flag inside each
 // (pdBlParagraphs, pdTpPage, ...). Base padding also uses the short "pd" prefix (pdParagraphs, ...), matching

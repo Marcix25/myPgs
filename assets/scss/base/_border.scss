@@ -106,15 +106,26 @@
 }
 
 //# BORDER RADIUS
-:is([pgs~="borderRadius"], [pgs*="borderRadius\5B"]) {
-    border-radius: var(--borderRadius-elements);
+// registered as not inherited: an element without its own value adds nothing, it does not take the one of a parent
+@property --borderRadius-padding {
+    syntax: "*";
+    inherits: false;
+}
 
-    &[pgs*="'radDetails'"] { border-radius: var(--borderRadius-details); }
-    &[pgs*="'radParagraphs'"] { border-radius: var(--borderRadius-paragraphs); }
-    &[pgs*="'radElements'"] { border-radius: var(--borderRadius-elements); }
-    &[pgs*="'radGroups'"] { border-radius: var(--borderRadius-groups); }
-    &[pgs*="'radSections'"] { border-radius: var(--borderRadius-sections); }
-    &[pgs*="'radUnset'"] { border-radius: 0; }
+// the radius is --borderRadius, which the options change and an author can set; --borderRadius-padding is added to
+// it, nothing by default. radPadding fills it with the padding of the element (--padding, the padding root): the
+// step is then the radius of what is inside, and the corner outside goes round it at the same distance
+:is([pgs~="borderRadius"], [pgs*="borderRadius\5B"]) {
+    --borderRadius: var(--borderRadius-elements);
+    border-radius: calc(var(--borderRadius) + var(--borderRadius-padding, 0px));
+
+    &[pgs*="'radDetails'"] { --borderRadius: var(--borderRadius-details); }
+    &[pgs*="'radParagraphs'"] { --borderRadius: var(--borderRadius-paragraphs); }
+    &[pgs*="'radElements'"] { --borderRadius: var(--borderRadius-elements); }
+    &[pgs*="'radGroups'"] { --borderRadius: var(--borderRadius-groups); }
+    &[pgs*="'radSections'"] { --borderRadius: var(--borderRadius-sections); }
+    &[pgs*="'radUnset'"] { --borderRadius: 0px; }
+    &[pgs*="'radPadding'"] { --borderRadius-padding: var(--padding, 0px); }
 }
 
 //# OUTLINE

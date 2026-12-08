@@ -7048,6 +7048,10 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   margin-left: auto;
 }
 
+@property --padding {
+  syntax: "*";
+  inherits: false;
+}
 :is([pgs~=padding], [pgs*="padding["]) {
   --padding: var(--padding-paragraphs);
   padding: var(--padding);
@@ -8647,32 +8651,41 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   border-left: none;
 }
 
+@property --borderRadius-padding {
+  syntax: "*";
+  inherits: false;
+}
 :is([pgs~=borderRadius], [pgs*="borderRadius["]) {
-  border-radius: var(--borderRadius-elements);
+  --borderRadius: var(--borderRadius-elements);
+  border-radius: calc(var(--borderRadius) + var(--borderRadius-padding, 0px));
 }
 
 :is([pgs~=borderRadius], [pgs*="borderRadius["])[pgs*="'radDetails'"] {
-  border-radius: var(--borderRadius-details);
+  --borderRadius: var(--borderRadius-details);
 }
 
 :is([pgs~=borderRadius], [pgs*="borderRadius["])[pgs*="'radParagraphs'"] {
-  border-radius: var(--borderRadius-paragraphs);
+  --borderRadius: var(--borderRadius-paragraphs);
 }
 
 :is([pgs~=borderRadius], [pgs*="borderRadius["])[pgs*="'radElements'"] {
-  border-radius: var(--borderRadius-elements);
+  --borderRadius: var(--borderRadius-elements);
 }
 
 :is([pgs~=borderRadius], [pgs*="borderRadius["])[pgs*="'radGroups'"] {
-  border-radius: var(--borderRadius-groups);
+  --borderRadius: var(--borderRadius-groups);
 }
 
 :is([pgs~=borderRadius], [pgs*="borderRadius["])[pgs*="'radSections'"] {
-  border-radius: var(--borderRadius-sections);
+  --borderRadius: var(--borderRadius-sections);
 }
 
 :is([pgs~=borderRadius], [pgs*="borderRadius["])[pgs*="'radUnset'"] {
-  border-radius: 0;
+  --borderRadius: 0px;
+}
+
+:is([pgs~=borderRadius], [pgs*="borderRadius["])[pgs*="'radPadding'"] {
+  --borderRadius-padding: var(--padding, 0px);
 }
 
 :is([pgs~=outline], [pgs*="outline["]) {
