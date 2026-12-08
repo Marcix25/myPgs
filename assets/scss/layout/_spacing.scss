@@ -29,8 +29,9 @@
     &[pgs*="'mgSections'"] { --margin: var(--margin-sections); }
     &[pgs*="'mgPage'"] { --margin: var(--page-padding); }
     &[pgs*="'mgUnset'"] { --margin: initial; }
-    // auto is not a length: it cannot be signed, so it is written on the property itself
-    &[pgs*="'mgAuto'"] { margin: auto; }
+    // auto is not a length: it cannot be signed, so it is written on the property itself. In :where(), as
+    // strong as the rule above: it beats it by coming later, and a direction written further down beats it
+    &:where([pgs*="'mgAuto'"]) { margin: auto; }
 }
 
 //## BLOCK
@@ -48,7 +49,7 @@
     &[pgs*="'mgBlSections'"] { --marginBlock: var(--margin-sections); }
     &[pgs*="'mgBlPage'"] { --marginBlock: var(--page-padding); }
     &[pgs*="'mgBlUnset'"] { --marginBlock: initial; }
-    &[pgs*="'mgBlAuto'"] { margin-block: auto; }
+    &:where([pgs*="'mgBlAuto'"]) { margin-block: auto; }
 }
 
 //## INLINE
@@ -66,7 +67,7 @@
     &[pgs*="'mgInSections'"] { --marginInline: var(--margin-sections); }
     &[pgs*="'mgInPage'"] { --marginInline: var(--page-padding); }
     &[pgs*="'mgInUnset'"] { --marginInline: initial; }
-    &[pgs*="'mgInAuto'"] { margin-inline: auto; }
+    &:where([pgs*="'mgInAuto'"]) { margin-inline: auto; }
 }
 
 //## TOP
@@ -84,7 +85,7 @@
     &[pgs*="'mgTpSections'"] { --marginTop: var(--margin-sections); }
     &[pgs*="'mgTpPage'"] { --marginTop: var(--page-padding); }
     &[pgs*="'mgTpUnset'"] { --marginTop: initial; }
-    &[pgs*="'mgTpAuto'"] { margin-top: auto; }
+    &:where([pgs*="'mgTpAuto'"]) { margin-top: auto; }
 }
 
 //## RIGHT
@@ -102,7 +103,7 @@
     &[pgs*="'mgRtSections'"] { --marginRight: var(--margin-sections); }
     &[pgs*="'mgRtPage'"] { --marginRight: var(--page-padding); }
     &[pgs*="'mgRtUnset'"] { --marginRight: initial; }
-    &[pgs*="'mgRtAuto'"] { margin-right: auto; }
+    &:where([pgs*="'mgRtAuto'"]) { margin-right: auto; }
 }
 
 //## BOTTOM
@@ -120,7 +121,7 @@
     &[pgs*="'mgBtSections'"] { --marginBottom: var(--margin-sections); }
     &[pgs*="'mgBtPage'"] { --marginBottom: var(--page-padding); }
     &[pgs*="'mgBtUnset'"] { --marginBottom: initial; }
-    &[pgs*="'mgBtAuto'"] { margin-bottom: auto; }
+    &:where([pgs*="'mgBtAuto'"]) { margin-bottom: auto; }
 }
 
 //## LEFT
@@ -138,7 +139,7 @@
     &[pgs*="'mgLtSections'"] { --marginLeft: var(--margin-sections); }
     &[pgs*="'mgLtPage'"] { --marginLeft: var(--page-padding); }
     &[pgs*="'mgLtUnset'"] { --marginLeft: initial; }
-    &[pgs*="'mgLtAuto'"] { margin-left: auto; }
+    &:where([pgs*="'mgLtAuto'"]) { margin-left: auto; }
 }
 
 //# PADDING

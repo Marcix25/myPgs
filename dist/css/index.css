@@ -6793,7 +6793,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   --margin: initial;
 }
 
-:is([pgs~=margin], [pgs*="margin["])[pgs*="'mgAuto'"] {
+:is([pgs~=margin], [pgs*="margin["]):where([pgs*="'mgAuto'"]) {
   margin: auto;
 }
 
@@ -6835,7 +6835,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   --marginBlock: initial;
 }
 
-:is([pgs~=marginBlock], [pgs*="marginBlock["])[pgs*="'mgBlAuto'"] {
+:is([pgs~=marginBlock], [pgs*="marginBlock["]):where([pgs*="'mgBlAuto'"]) {
   margin-block: auto;
 }
 
@@ -6877,7 +6877,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   --marginInline: initial;
 }
 
-:is([pgs~=marginInline], [pgs*="marginInline["])[pgs*="'mgInAuto'"] {
+:is([pgs~=marginInline], [pgs*="marginInline["]):where([pgs*="'mgInAuto'"]) {
   margin-inline: auto;
 }
 
@@ -6919,7 +6919,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   --marginTop: initial;
 }
 
-:is([pgs~=marginTop], [pgs*="marginTop["])[pgs*="'mgTpAuto'"] {
+:is([pgs~=marginTop], [pgs*="marginTop["]):where([pgs*="'mgTpAuto'"]) {
   margin-top: auto;
 }
 
@@ -6961,7 +6961,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   --marginRight: initial;
 }
 
-:is([pgs~=marginRight], [pgs*="marginRight["])[pgs*="'mgRtAuto'"] {
+:is([pgs~=marginRight], [pgs*="marginRight["]):where([pgs*="'mgRtAuto'"]) {
   margin-right: auto;
 }
 
@@ -7003,7 +7003,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   --marginBottom: initial;
 }
 
-:is([pgs~=marginBottom], [pgs*="marginBottom["])[pgs*="'mgBtAuto'"] {
+:is([pgs~=marginBottom], [pgs*="marginBottom["]):where([pgs*="'mgBtAuto'"]) {
   margin-bottom: auto;
 }
 
@@ -7045,7 +7045,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   --marginLeft: initial;
 }
 
-:is([pgs~=marginLeft], [pgs*="marginLeft["])[pgs*="'mgLtAuto'"] {
+:is([pgs~=marginLeft], [pgs*="marginLeft["]):where([pgs*="'mgLtAuto'"]) {
   margin-left: auto;
 }
 
