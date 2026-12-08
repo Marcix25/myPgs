@@ -17,7 +17,7 @@
  * - headerCompactTablet: forces the compact layout from the tablet width down, even when the content still fits.
  * - headerCompactNotebook: forces the compact layout from the notebook width down, even when the content still fits.
  * - headerCompactLaptop: forces the compact layout from the laptop width down, even when the content still fits.
- * - headerBottom: pins the header to the bottom of the viewport instead of the top, at the paragraph margin from the edge. Each header-element becomes a frosted rounded box as wide as its content, with the paragraph gap between its items.
+ * - headerBottom: pins the header to the bottom of the viewport instead of the top, at the paragraph margin from the edge. Each header-element becomes a frosted rounded box as wide as its content: the option sets --header-paddingBlock and --header-paddingInline to the paragraph padding, --header-gap to the paragraph gap and --header-background to --color-box-transparent, so those variables still tune it. Its radius is --header-element-borderRadius-inner (--borderRadius-elements) plus --header-paddingBlock: change either and the corners stay concentric.
  * - headerScroll: hides the header while scrolling down and shows it again while scrolling up, only on a window up to 900px tall: on a taller one, where the header costs little of the page, it stays in place and comes back if the window grows past 900px while it is hidden.
  * - headerMain: marks the header that owns --_header-height and --_header-heightScroll, the properties that push the page content down. Only needed on a page with more than one header; without it the first one keeps them.
  *

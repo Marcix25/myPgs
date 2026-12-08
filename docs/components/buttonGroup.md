@@ -2,7 +2,7 @@
 
 # Button group
 
-A set of buttons on a background of its own, with padding, rounded corners and a hairline between them: a toolbar, a segmented choice, the separate buttons of darkmodeButtons, the list of a menu. It is only a look, with no JavaScript: the meaning comes from the markup, so give the group role="group" and an aria-label, and mark the chosen button with aria-pressed="true": it takes the checked colors of a two-state button (--button-*-twoState). Switching aria-pressed is up to your script; darkmodeButtons does it for the theme. The two lines that touch a button that is pressed, current, hovered or focused with the keyboard fade out, so its background is not cut by a hairline. On the ul of a menu its items are the li, each holding its link: write btgVertical on the list of a vertical menu, whose items the menu already stacks, so the lines are horizontal, and btgFill to make the list as wide as the menu. Tune it with --buttonGroup-background (--color-box), --buttonGroup-padding (--padding-details, also how far the lines stop from the edges), --buttonGroup-gap (--gap-details, with the line in its middle), --buttonGroup-borderRadius (the radius of a button plus the padding) and --buttonGroup-timing (400ms ease-out, how long a line takes to fade).
+A set of buttons on a background of its own, with padding, rounded corners and a hairline between them: a toolbar, a segmented choice, the separate buttons of darkmodeButtons, the list of a menu. It is only a look, with no JavaScript: the meaning comes from the markup, so give the group role="group" and an aria-label, and mark the chosen button with aria-pressed="true": it takes the checked colors of a two-state button (--button-*-twoState). Switching aria-pressed is up to your script; darkmodeButtons does it for the theme. The two lines that touch a button that is pressed, current, hovered or focused with the keyboard fade out, so its background is not cut by a hairline. On the ul of a menu its items are the li, each holding its link: write btgVertical on the list of a vertical menu, whose items the menu already stacks, so the lines are horizontal, and btgFill to make the list as wide as the menu. Tune it with --buttonGroup-background (--color-box), --buttonGroup-padding (--padding-details, also how far the lines stop from the edges), --buttonGroup-gap (--gap-details, with the line in its middle), --buttonGroup-borderRadius-inner (--borderRadius-elements, the radius of its buttons: set it when they have another, as pills or btnText), --buttonGroup-borderRadius (that radius plus the padding, so the corners stay concentric) and --buttonGroup-timing (400ms ease-out, how long a line takes to fade).
 
 ## PGS
 
@@ -42,6 +42,7 @@ A set of buttons on a background of its own, with padding, rounded corners and a
 
 - `--buttonGroup-background`
 - `--buttonGroup-borderRadius`
+- `--buttonGroup-borderRadius-inner`
 - `--buttonGroup-gap`
 - `--buttonGroup-padding`
 - `--buttonGroup-timing`

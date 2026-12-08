@@ -8,7 +8,9 @@
     --buttonGroup-background: var(--color-box);
     --buttonGroup-padding: var(--padding-details);
     --buttonGroup-gap: var(--gap-details);
-    --buttonGroup-borderRadius: calc(var(--borderRadius-elements) + var(--buttonGroup-padding));
+    // the radius of the buttons inside, the same default as --button-borderRadius: set it when they have another
+    --buttonGroup-borderRadius-inner: var(--borderRadius-elements);
+    --buttonGroup-borderRadius: calc(var(--buttonGroup-borderRadius-inner) + var(--buttonGroup-padding));
     --buttonGroup-timing: 400ms ease-out;
 
     display: flex;

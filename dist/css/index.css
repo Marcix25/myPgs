@@ -3305,7 +3305,8 @@
   --buttonGroup-background: var(--color-box);
   --buttonGroup-padding: var(--padding-details);
   --buttonGroup-gap: var(--gap-details);
-  --buttonGroup-borderRadius: calc(var(--borderRadius-elements) + var(--buttonGroup-padding));
+  --buttonGroup-borderRadius-inner: var(--borderRadius-elements);
+  --buttonGroup-borderRadius: calc(var(--buttonGroup-borderRadius-inner) + var(--buttonGroup-padding));
   --buttonGroup-timing: 400ms ease-out;
   display: flex;
   flex-wrap: nowrap;
@@ -7918,17 +7919,19 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 }
 
 :is([pgs~=header], [pgs*="header["])[pgs*="'headerBottom'"] {
+  --header-paddingBlock: var(--padding-paragraphs);
+  --header-paddingInline: var(--padding-paragraphs);
+  --header-gap: var(--gap-paragraphs);
+  --header-background: var(--color-box-transparent);
+  --header-element-borderRadius-inner: var(--borderRadius-elements);
   bottom: var(--margin-paragraphs);
   top: unset;
   align-items: center;
 }
 
 :is([pgs~=header], [pgs*="header["])[pgs*="'headerBottom'"] :where([pgs~=header-element]) {
-  gap: var(--gap-paragraphs);
   width: max-content;
-  background-color: var(--color-box-transparent);
-  border-radius: calc(var(--borderRadius-elements) + var(--padding-paragraphs));
-  padding: var(--padding-paragraphs);
+  border-radius: calc(var(--header-element-borderRadius-inner) + var(--header-paddingBlock));
 }
 
 :is([pgs~=header], [pgs*="header["])[pgs-state~=compact] {
