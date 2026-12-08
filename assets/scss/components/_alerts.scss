@@ -16,6 +16,10 @@
     --alert-color: var(--color-black);
     --alert-content-icon-color: var(--alert-accent);
     --alert-padding: var(--padding-paragraphs);
+    // the radius of what is inside, as on box and card: the corner of the alert goes round it at the distance of the
+    // padding, so changing either keeps the two concentric (1.5rem + 1.5rem, the 3rem it always had)
+    --alert-borderRadius-inner: var(--borderRadius-paragraphs);
+    --alert-borderRadius: calc(var(--alert-borderRadius-inner) + var(--alert-padding));
     --alert-gap: 0;
     --alert-icon-size: 3.5rem;
     // the countdown bar is a dormant feature of the card itself, not something Toast draws on
@@ -33,7 +37,7 @@
     width: 100%;
     padding: var(--alert-padding);
     border: var(--border-width) var(--border-color) var(--border-style);
-    border-radius: var(--borderRadius-elements);
+    border-radius: var(--alert-borderRadius);
     background: var(--alert-background);
     color: var(--alert-color);
     overflow: hidden;

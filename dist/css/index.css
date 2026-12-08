@@ -3833,7 +3833,8 @@
   --modal-color: var(--color-black);
   --modal-dialog-content-padding: var(--padding-elements);
   --modal-offset: var(--gap-paragraphs);
-  --modal-borderRadius: calc(var(--borderRadius-details) + var(--modal-dialog-content-padding));
+  --modal-borderRadius-inner: var(--borderRadius-details);
+  --modal-borderRadius: calc(var(--modal-borderRadius-inner) + var(--modal-dialog-content-padding));
   --modal-animation-timing: 333ms;
   --modal-animation-easing: cubic-bezier(0.4, 0, 0.22, 1);
   border: none;
@@ -4884,6 +4885,8 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   --alert-color: var(--color-black);
   --alert-content-icon-color: var(--alert-accent);
   --alert-padding: var(--padding-paragraphs);
+  --alert-borderRadius-inner: var(--borderRadius-paragraphs);
+  --alert-borderRadius: calc(var(--alert-borderRadius-inner) + var(--alert-padding));
   --alert-gap: 0;
   --alert-icon-size: 3.5rem;
   --_alert-timeout: initial;
@@ -4897,7 +4900,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   width: 100%;
   padding: var(--alert-padding);
   border: var(--border-width) var(--border-color) var(--border-style);
-  border-radius: var(--borderRadius-elements);
+  border-radius: var(--alert-borderRadius);
   background: var(--alert-background);
   color: var(--alert-color);
   overflow: hidden;

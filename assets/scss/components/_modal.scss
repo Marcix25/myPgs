@@ -71,7 +71,10 @@
     --modal-color: var(--color-black);
     --modal-dialog-content-padding: var(--padding-elements);
     --modal-offset: var(--gap-paragraphs);
-    --modal-borderRadius: calc(var(--borderRadius-details) + var(--modal-dialog-content-padding));
+    // the radius of what is inside the content: the corner of the dialog goes round it at the distance of the
+    // padding, as on box and card, so changing either keeps the two concentric
+    --modal-borderRadius-inner: var(--borderRadius-details);
+    --modal-borderRadius: calc(var(--modal-borderRadius-inner) + var(--modal-dialog-content-padding));
     // dialogAnimation*: duration and curve of every opening and closing animation (PhotoSwipe's own defaults)
     --modal-animation-timing: 333ms;
     --modal-animation-easing: cubic-bezier(0.4, 0, 0.22, 1);

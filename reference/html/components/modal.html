@@ -13,7 +13,7 @@
  * - modal-close: write one yourself, bare like this, anywhere inside the wrapper or the dialog to place the close button yourself; the module leaves it alone and never generates a second one. Every modal-close of the modal closes it, so there can be more than one: a cross in the header and a Cancel in the footer. One written in the modal-dialog-content-footer does not count as the close button, and the cross is still generated; a modal-close of another modal written inside the dialog closes only that one. Written on the modal-button itself, it makes that button a toggle: it opens the dialog when closed and closes it when open, the way a hamburger that turns into a cross does, and no close button is generated in the dialog.
  *
  * @pgs-generated
- * - modal-dialog: added to the dialog element on initialization, which is why the example writes a bare dialog tag.
+ * - modal-dialog: added to the dialog element on initialization, which is why the example writes a bare dialog tag. Its radius is --modal-borderRadius-inner (the radius of what is inside, --borderRadius-details) plus --modal-dialog-content-padding: change either and the corners stay concentric.
  * - _dialog: added alongside modal-dialog to carry whichever options were authored on the wrapper; never write it by hand.
  * - _modal-close: appended to the content header, or to the dialog itself when there is no header, when no modal-close was written by hand outside the footer.
  *

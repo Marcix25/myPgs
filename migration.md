@@ -315,6 +315,9 @@ Silent changes and new features of `search`:
 ### New (opt-in)
 
 - `card['cardLarge']`, `box['boxLarge']`: the padding of 5.0.8 (3rem, radius 4.5rem), more room than the new default.
+- `--modal-borderRadius-inner` (`--borderRadius-details`) and `--alert-borderRadius-inner` (`--borderRadius-paragraphs`), with
+  `--alert-borderRadius` (it had none): the outer radius is the inner one plus the padding, as on box and card. Both look
+  as before.
 - `--box-borderRadius-inner` and `--card-borderRadius-inner` (`--borderRadius-paragraphs`): the radius of what is inside;
   the outer radius is that plus the padding, so changing either keeps the corners concentric. A project that set
   `--box-borderRadius` or `--card-borderRadius` keeps its value.
