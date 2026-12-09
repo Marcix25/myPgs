@@ -239,11 +239,11 @@
     --input-border: var(--border-width) var(--border-style) transparent;
     --input-background: transparent;
     --input-borderRadius: var(--buttonGroup-borderRadius-inner, var(--borderRadius-paragraphs));
-    --_buttonGroup-inset: calc(var(--buttonGroup-padding, 0px) + var(--buttonGroup-borderWidth, 0px));
-    min-block-size: max(0px, calc(var(--input-minHeight) - var(--_buttonGroup-inset) * 2));
+    // --_buttonGroup-inset comes from the group (padding + border), 0 outside one
+    min-block-size: max(0px, calc(var(--input-minHeight) - var(--_buttonGroup-inset, 0px) * 2));
     // the least room round the text less the inset too, or the line of an input (taller than the one of a
     // button) would push a small group past a small control
-    padding-block: max(0px, calc(var(--input-paddingBlock) - var(--_buttonGroup-inset)));
+    padding-block: max(0px, calc(var(--input-paddingBlock) - var(--_buttonGroup-inset, 0px)));
     width: auto;
 }
 

@@ -836,9 +836,8 @@
   --input-border: var(--border-width) var(--border-style) transparent;
   --input-background: transparent;
   --input-borderRadius: var(--buttonGroup-borderRadius-inner, var(--borderRadius-paragraphs));
-  --_buttonGroup-inset: calc(var(--buttonGroup-padding, 0px) + var(--buttonGroup-borderWidth, 0px));
-  min-block-size: max(0px, var(--input-minHeight) - var(--_buttonGroup-inset) * 2);
-  padding-block: max(0px, var(--input-paddingBlock) - var(--_buttonGroup-inset));
+  min-block-size: max(0px, var(--input-minHeight) - var(--_buttonGroup-inset, 0px) * 2);
+  padding-block: max(0px, var(--input-paddingBlock) - var(--_buttonGroup-inset, 0px));
   width: auto;
 }
 
@@ -1982,12 +1981,11 @@
   --button-borderColor: transparent;
   --button-background: transparent;
   --button-color: var(--clickable-onlyText-color);
-  --_buttonGroup-inset: calc(var(--buttonGroup-padding, 0px) + var(--buttonGroup-borderWidth, 0px));
-  min-block-size: max(0px, var(--button-minHeight) - var(--_buttonGroup-inset) * 2);
+  min-block-size: max(0px, var(--button-minHeight) - var(--_buttonGroup-inset, 0px) * 2);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForButtonGroup'"]):where([pgs*="'btnIconOnly'"]) {
-  min-inline-size: max(0px, var(--button-minHeight) - var(--_buttonGroup-inset) * 2);
+  min-inline-size: max(0px, var(--button-minHeight) - var(--_buttonGroup-inset, 0px) * 2);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForHeader'"]) {
@@ -3414,6 +3412,7 @@
   --buttonGroup-borderColor: var(--border-color);
   --buttonGroup-borderRadius-inner: var(--borderRadius-elements);
   --buttonGroup-borderRadius: calc(var(--buttonGroup-borderRadius-inner) + var(--buttonGroup-padding) + var(--buttonGroup-borderWidth));
+  --_buttonGroup-inset: calc(var(--buttonGroup-padding) + var(--buttonGroup-borderWidth));
   --buttonGroup-timing: 400ms ease-out;
   display: flex;
   flex-wrap: nowrap;
@@ -5106,7 +5105,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   grid-area: dismiss;
   z-index: 1;
   --button-size: .7rem;
-  --button-minHeight: calc(var(--control-height) * 2 / 3);
+  --button-minHeight: var(--control-height-mini);
   align-self: start;
 }
 
@@ -5123,7 +5122,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=_alert-buttons]) :where(a, button, input) {
   --button-size: .7rem;
-  --button-minHeight: calc(var(--control-height) * 2 / 3);
+  --button-minHeight: var(--control-height-mini);
   flex: 1;
   justify-content: center;
   font-size: small;

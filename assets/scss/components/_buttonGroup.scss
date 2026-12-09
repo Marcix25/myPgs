@@ -15,6 +15,9 @@
     // the radius of the buttons inside, the same default as --button-borderRadius: set it when they have another
     --buttonGroup-borderRadius-inner: var(--borderRadius-elements);
     --buttonGroup-borderRadius: calc(var(--buttonGroup-borderRadius-inner) + var(--buttonGroup-padding) + var(--buttonGroup-borderWidth));
+    // how far the items sit from the outer edge, padding and border: btnForButtonGroup and inputForButtonGroup take
+    // twice this off their height, so the group is as tall as a control. Worked out here once, the items inherit it
+    --_buttonGroup-inset: calc(var(--buttonGroup-padding) + var(--buttonGroup-borderWidth));
     --buttonGroup-timing: 400ms ease-out;
 
     display: flex;

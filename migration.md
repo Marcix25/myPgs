@@ -146,7 +146,7 @@ token string too, as `roots` does.
 ### New (opt-in)
 
 - `--control-height` (`--SIZE-paragraphs` × 2 + `--font-size-text` + the border, 48px): the one height of the controls. Buttons, inputs, selects, the select box and the search take it: changing it resizes them all.
-- `--control-height-mini` (three quarters of `--control-height`, 36px): the height of `btnMini`, `inputMini` and the chips.
+- `--control-height-mini` (three quarters of `--control-height`, 36px): the height of `btnMini`, `inputMini`, the chips and the buttons of an alert (dismiss and actions).
 - The `details` step, 0.75rem: `gapDetails`, `mgDetails`, `pdDetails`, `radDetails`, `--gap-details`,
   `--padding-details`, `--margin-details`, `--borderRadius-details`, `--SIZE-details`; for the space between small
   pieces of text in a row, such as an icon and its label. Also `radSections` / `--borderRadius-sections`.

@@ -223,14 +223,13 @@
 //# BUTTON GROUP
 // an item of a buttonGroup: transparent, so the background of the group shows through, and as much shorter as
 // the group is padded and bordered, so the group with its buttons is as tall as a button outside it. It reads
-// what the group passes down (--buttonGroup-padding, --buttonGroup-borderWidth): outside a group both are 0 and
-// only the transparency is left
+// --_buttonGroup-inset, which the group works out and passes down: outside a group it is 0 and only the
+// transparency is left
 @mixin buttonForButtonGroup() {
     @include buttonTransparent();
-    --_buttonGroup-inset: calc(var(--buttonGroup-padding, 0px) + var(--buttonGroup-borderWidth, 0px));
-    min-block-size: max(0px, calc(var(--button-minHeight) - var(--_buttonGroup-inset) * 2));
+    min-block-size: max(0px, calc(var(--button-minHeight) - var(--_buttonGroup-inset, 0px) * 2));
 
-    &:where([pgs*="'btnIconOnly'"]) { min-inline-size: max(0px, calc(var(--button-minHeight) - var(--_buttonGroup-inset) * 2)); }
+    &:where([pgs*="'btnIconOnly'"]) { min-inline-size: max(0px, calc(var(--button-minHeight) - var(--_buttonGroup-inset, 0px) * 2)); }
 }
 
 //# HEADER & NAVSMART
