@@ -146,7 +146,7 @@ token string too, as `roots` does.
 ### New (opt-in)
 
 - `--control-height` (`--SIZE-paragraphs` × 2 + `--font-size-text` + the border, 48px): the one height of the controls. Buttons, inputs, selects, the select box and the search take it: changing it resizes them all.
-- `--control-height-mini` (three quarters of `--control-height`, 36px): the height of `btnMini`, `inputMini`, the chips and the buttons of an alert (dismiss and actions).
+- `--control-height-details` (three quarters of `--control-height`, 36px): the small step of the controls, named as the steps of the other scales: the height of `btnMini`, `inputMini`, the chips and the buttons of an alert (dismiss and actions). Set `--control-height` on `:root` and the step follows; for a single control pick the step instead of writing another `--control-height`.
 - The `details` step, 0.75rem: `gapDetails`, `mgDetails`, `pdDetails`, `radDetails`, `--gap-details`,
   `--padding-details`, `--margin-details`, `--borderRadius-details`, `--SIZE-details`; for the space between small
   pieces of text in a row, such as an icon and its label. Also `radSections` / `--borderRadius-sections`.
@@ -208,7 +208,7 @@ token string too, as `roots` does.
 | --- | --- | --- |
 | `btnVertical` icon | 1.2em (drawn at about 1.44em) | 1.45em, the same size on screen |
 | `--button-gap` | a third of `--button-size` | half of `--button-size` |
-| button height | the block padding (`--button-size`) round its label: `--button-size` × 2 + the size of its own text + the border, so a bigger label made a taller button (49px with an icon) | `--button-minHeight`: `--control-height` (48px, `btnMini` and the chips `--control-height-mini`, 36px), whatever its own text and its `--button-size`; `--button-paddingBlock` is half of `--button-size`, only the least room round a label that wraps. A rule that read `--button-paddingBlock` as the padding of a button reads `--button-minHeight` now |
+| button height | the block padding (`--button-size`) round its label: `--button-size` × 2 + the size of its own text + the border, so a bigger label made a taller button (49px with an icon) | `--button-minHeight`: `--control-height` (48px, `btnMini` and the chips `--control-height-details`, 36px), whatever its own text and its `--button-size`; `--button-paddingBlock` is half of `--button-size`, only the least room round a label that wraps. A rule that read `--button-paddingBlock` as the padding of a button reads `--button-minHeight` now |
 | `btnPaddingEqual` | `padding: var(--button-paddingBlock)` on every side | the block padding is the least one, the sides `--button-size` (1.5rem by default, as before), the room left above and below the text at the height of the button |
 | `btnText` side padding | `padding-inline: var(--button-paddingBlock)`, written as a property, so a `--button-paddingInline` of the project did nothing | `--button-paddingInline: 0px`: the label and its bottom edge are as wide as the text; set `--button-paddingInline` to give it room again |
 | `btnForHeader` border | no border style (`--button-borderStyle: unset`) | keeps the border of the button: add `btnTransparent` or `btnText` to a header button that should have none |
@@ -245,7 +245,7 @@ token string too, as `roots` does.
 ### New (opt-in)
 
 - `input['inputForButtonGroup']`: an input as an item of a `buttonGroup`, as `btnForButtonGroup`: no box of its own, the radius of the buttons of the group, its height fitted to the group.
-- `input['inputMini']`: a small input, as tall as a `btnMini` (`--control-height-mini`), with `--input-padding` .9rem.
+- `input['inputMini']`: a small input, as tall as a `btnMini` (`--control-height-details`), with `--input-padding` .9rem.
 - `selectBox`: a `<select>` wrapped in `pgs="selectBox"` gets a button and a list of its own, the same in every
   browser (combobox / listbox, keyboard of a native select, typeahead, optgroups, `multiple`); the select stays in
   the form with its value. API `pgs.selectBox.init/api`, `open()`, `close()`, `toggle()`, `isOpen()`, `update()`,

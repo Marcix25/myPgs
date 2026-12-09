@@ -44,12 +44,14 @@ $_navSmart-standIn: 0px;
         --gap-groups: #{$SIZE-groups};
         --gap-sections: #{$SIZE-sections};
         // Controls: the one height of the controls, the paragraph padding round a line of the text of the page
-        // plus the border. Inputs, selects, the search and buttons read it (a button grows or shrinks with
-        // its --button-size round it), so changing it resizes them all. It reads the token of the text, not the font
-        // of each control, so a bigger label does not make a control taller
+        // plus the border. Buttons, inputs, selects, the select box and the search read it, so changing it
+        // resizes them all. It reads the token of the text, not the font of each control, so a bigger label
+        // does not make a control taller. The steps are shares of it, as the steps of the other scales: set
+        // --control-height on :root for the whole site, and pick a step (not a new --control-height) for
+        // one control, or the steps would not follow
         --control-height: calc(#{$SIZE-paragraphs} * 2 + var(--font-size-text) + (var(--border-width) * 2));
-        // the small controls (btnMini, inputMini, the chips): three quarters of a control
-        --control-height-mini: calc(var(--control-height) * .75);
+        // the small step (btnMini, inputMini, the chips, the buttons of an alert): three quarters of a control
+        --control-height-details: calc(var(--control-height) * .75);
         // Border radius
         --borderRadius-details: #{$SIZE-details};
         --borderRadius-paragraphs: #{$SIZE-paragraphs};

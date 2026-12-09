@@ -23,7 +23,7 @@
   --gap-groups: var(--SIZE-groups);
   --gap-sections: var(--SIZE-sections);
   --control-height: calc(var(--SIZE-paragraphs) * 2 + var(--font-size-text) + (var(--border-width) * 2));
-  --control-height-mini: calc(var(--control-height) * .75);
+  --control-height-details: calc(var(--control-height) * .75);
   --borderRadius-details: var(--SIZE-details);
   --borderRadius-paragraphs: var(--SIZE-paragraphs);
   --borderRadius-elements: var(--SIZE);
@@ -829,7 +829,7 @@
 
 :is([pgs~=input], [pgs*="input["]):where([pgs*="'inputMini'"]) {
   --input-padding: .9rem;
-  --input-minHeight: var(--control-height-mini);
+  --input-minHeight: var(--control-height-details);
 }
 
 :is([pgs~=input], [pgs*="input["]):where([pgs*="'inputForButtonGroup'"]) {
@@ -1935,7 +1935,7 @@
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnMini'"]) {
   --button-size: 0.9rem;
-  --button-minHeight: var(--control-height-mini);
+  --button-minHeight: var(--control-height-details);
   display: inline-flex;
 }
 
@@ -2992,7 +2992,7 @@
 
 [pgs~=chips] label {
   --button-size: 1rem;
-  --button-minHeight: var(--control-height-mini);
+  --button-minHeight: var(--control-height-details);
   position: relative;
   isolation: isolate;
   flex-wrap: wrap;
@@ -3094,7 +3094,7 @@
 
 [pgs~=chip] {
   --button-size: 1rem;
-  --button-minHeight: var(--control-height-mini);
+  --button-minHeight: var(--control-height-details);
   position: relative;
   isolation: isolate;
   flex-wrap: wrap;
@@ -5105,7 +5105,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   grid-area: dismiss;
   z-index: 1;
   --button-size: .7rem;
-  --button-minHeight: var(--control-height-mini);
+  --button-minHeight: var(--control-height-details);
   align-self: start;
 }
 
@@ -5122,7 +5122,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=_alert-buttons]) :where(a, button, input) {
   --button-size: .7rem;
-  --button-minHeight: var(--control-height-mini);
+  --button-minHeight: var(--control-height-details);
   flex: 1;
   justify-content: center;
   font-size: small;
@@ -8226,7 +8226,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 
 [pgs~=footer] :where([pgs~=footer-legal]) button {
   --button-size: 0.9rem;
-  --button-minHeight: var(--control-height-mini);
+  --button-minHeight: var(--control-height-details);
   display: inline-flex;
   --button-size: var(--footer-legal-fontSize);
   font-size: inherit;

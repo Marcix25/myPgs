@@ -8,10 +8,10 @@
     @include inputPicker();
 
     //+ inputMini
-    // a small control, as tall as a btnMini (--control-height-mini), with the sides of a btnMini
+    // a small control, as tall as a btnMini (--control-height-details), with the sides of a btnMini
     &:where([pgs*="'inputMini'"]) {
         --input-padding: .9rem;
-        --input-minHeight: var(--control-height-mini);
+        --input-minHeight: var(--control-height-details);
     }
 
     //+ inputForButtonGroup

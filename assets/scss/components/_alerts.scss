@@ -122,7 +122,7 @@
         z-index: 1;
         --button-size: .7rem;
         // a small control, as tall as a btnMini: a small square in the corner
-        --button-minHeight: var(--control-height-mini);
+        --button-minHeight: var(--control-height-details);
         align-self: start;
     }
 
@@ -142,7 +142,7 @@
         :where(a, button, input) {
             --button-size: .7rem;
             // a small control, as tall as a btnMini and the dismiss button
-            --button-minHeight: var(--control-height-mini);
+            --button-minHeight: var(--control-height-details);
             flex: 1;
             justify-content: center;
             font-size: small;

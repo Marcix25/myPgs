@@ -172,7 +172,7 @@
 //## BUTTON MINI
 @mixin buttonMini() {
     --button-size: 0.9rem;
-    --button-minHeight: var(--control-height-mini);
+    --button-minHeight: var(--control-height-details);
     display: inline-flex;
 }
 
