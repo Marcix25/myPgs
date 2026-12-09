@@ -248,7 +248,7 @@
 
         option {
             padding: var(--select-padding);
-            border-radius: calc(var(--borderRadius-paragraphs) - var(--select-padding));
+            border-radius: calc(var(--input-borderRadius) - var(--select-padding));
             background-color: transparent;
             font-weight: var(--font-weight-text);
             color: var(--color-black);

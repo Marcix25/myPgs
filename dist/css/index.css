@@ -1553,7 +1553,7 @@
 
 :is([pgs~=select], [pgs*="select["])[multiple] option {
   padding: var(--select-padding);
-  border-radius: calc(var(--borderRadius-paragraphs) - var(--select-padding));
+  border-radius: calc(var(--input-borderRadius) - var(--select-padding));
   background-color: transparent;
   font-weight: var(--font-weight-text);
   color: var(--color-black);
@@ -3141,6 +3141,7 @@
 
 :is([pgs~=field], [pgs*="field["]) :where([pgs~=input], [pgs~=select], [pgs~=_selectBox-button]) {
   --input-padding: var(--field-padding);
+  --input-borderRadius: var(--field-borderRadius);
   padding-top: var(--field-paddingTop);
 }
 
@@ -4672,22 +4673,22 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableBordered'"]):is(table) > :where(thead, tbody, tfoot):not(:where(thead, tbody, tfoot) ~ *) > :where(tr:first-child) > :where(:first-child),
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableBordered'"]) :where(table) > :where(thead, tbody, tfoot):not(:where(thead, tbody, tfoot) ~ *) > :where(tr:first-child) > :where(:first-child) {
-  border-top-left-radius: calc(var(--table-borderRadius) - var(--border-width));
+  border-top-left-radius: var(--table-borderRadius);
 }
 
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableBordered'"]):is(table) > :where(thead, tbody, tfoot):not(:where(thead, tbody, tfoot) ~ *) > :where(tr:first-child) > :where(:last-child),
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableBordered'"]) :where(table) > :where(thead, tbody, tfoot):not(:where(thead, tbody, tfoot) ~ *) > :where(tr:first-child) > :where(:last-child) {
-  border-top-right-radius: calc(var(--table-borderRadius) - var(--border-width));
+  border-top-right-radius: var(--table-borderRadius);
 }
 
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableBordered'"]):is(table) > :where(:last-child) > :where(tr:last-child) > :where(:first-child),
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableBordered'"]) :where(table) > :where(:last-child) > :where(tr:last-child) > :where(:first-child) {
-  border-bottom-left-radius: calc(var(--table-borderRadius) - var(--border-width));
+  border-bottom-left-radius: var(--table-borderRadius);
 }
 
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableBordered'"]):is(table) > :where(:last-child) > :where(tr:last-child) > :where(:last-child),
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableBordered'"]) :where(table) > :where(:last-child) > :where(tr:last-child) > :where(:last-child) {
-  border-bottom-right-radius: calc(var(--table-borderRadius) - var(--border-width));
+  border-bottom-right-radius: var(--table-borderRadius);
 }
 
 [pgs~=tabs] :where([pgs~=tabs-panels]) :where([pgs~=tabs-panels-content])[hidden] {

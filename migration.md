@@ -222,6 +222,8 @@ token string too, as `roots` does.
 
 | what | 5.0.8 | now |
 | --- | --- | --- |
+| input, select and select box button in a `field` | their own `--input-borderRadius`: a `--field-borderRadius` of the project was covered by the corners of the control and showed nothing | `--input-borderRadius: var(--field-borderRadius)`: the control takes the radius of the field (by default the same, 1.5rem) |
+| options of a `select` with `multiple` | radius `--borderRadius-paragraphs` less half the padding, written as a fixed value | `--input-borderRadius` less half the padding: a project that changes the radius of the inputs rounds the options with it (by default the same) |
 | `label` | white box with a border, rounded on every corner | plain text in `--label-color`, `--label-fontSize` 1.1em, `--label-weight` bold. The box is `label['labelBox']` (on one line with an ellipsis) |
 | `pgs="legend"` | the same box as `label` | the same as `label` under its own token, options included: `legend['labelBox']`, `legend['labelTab']` |
 | label to control | `margin-bottom` plus the form gap when the two were siblings | always `--label-gap` (`--gap-details`), in a wrapper, a div, or next to it in a `form` / `fieldset` / `flex['column']`; `labelTab` sets it to 0 in every context (breaking change 17 for `labelTabNoGap`) |

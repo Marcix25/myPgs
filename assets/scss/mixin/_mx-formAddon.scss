@@ -569,9 +569,11 @@
     }
 
     //## INPUT SELECT
-    // the button of a select box stands in for its select, so it takes the same room for the label
+    // the button of a select box stands in for its select, so it takes the same room for the label. The control
+    // fills the field, so it takes the radius of the field too: its corners would otherwise cover the field's
     :where([pgs~="input"], [pgs~="select"], [pgs~="_selectBox-button"]) {
         --input-padding: var(--field-padding);
+        --input-borderRadius: var(--field-borderRadius);
         padding-top: var(--field-paddingTop);
     }
 
