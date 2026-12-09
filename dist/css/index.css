@@ -1822,13 +1822,13 @@
   --button-borderWidth: var(--border-width);
   --button-borderStyle: var(--border-style);
   --button-borderRadius: var(--borderRadius-elements);
-  --button-size: var(--SIZE-paragraphs);
-  --button-gap: calc(var(--button-size) / 2);
+  --button-padding: var(--SIZE-paragraphs);
+  --button-gap: calc(var(--button-padding) / 2);
   --button-fontSize: var(--font-size-text);
   --button-minHeight: var(--control-height);
-  --button-paddingBlock: calc(var(--button-size) / 2);
-  --button-paddingInline: calc(var(--button-size) * 2);
-  --button-paddingInline-short: calc(var(--button-size) * 1.5);
+  --button-paddingBlock: calc(var(--button-padding) / 2);
+  --button-paddingInline: calc(var(--button-padding) * 2);
+  --button-paddingInline-short: calc(var(--button-padding) * 1.5);
   --button-height: max-content;
   color: var(--button-color);
   background: var(--button-background);
@@ -1934,7 +1934,7 @@
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnMini'"]) {
-  --button-size: 0.9rem;
+  --button-padding: 0.9rem;
   --button-minHeight: var(--control-height-details);
   display: inline-flex;
 }
@@ -1974,7 +1974,7 @@
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnPaddingEqual'"]) {
   padding-block: var(--button-paddingBlock);
-  padding-inline: var(--button-size);
+  padding-inline: var(--button-padding);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForButtonGroup'"]) {
@@ -2006,15 +2006,15 @@
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForNavSmart'"]) {
-  --button-size: .35rem;
-  --button-paddingBlock: var(--button-size);
+  --button-padding: .35rem;
+  --button-paddingBlock: var(--button-padding);
   --button-height: auto;
   --button-minHeight: 0px;
   --button-fontSize: 1.1rem;
   --button-borderRadius: 999px;
   --button-gap: calc(var(--gap-details) / 2);
   --icon-size: var(--navSmart-icon-size, 2.2rem);
-  padding-inline: calc(var(--button-size) * 4);
+  padding-inline: calc(var(--button-padding) * 4);
   justify-content: center;
   flex-direction: column;
   align-items: center;
@@ -2991,8 +2991,9 @@
 }
 
 [pgs~=chips] label {
-  --button-size: 1rem;
+  --button-padding: 0.9rem;
   --button-minHeight: var(--control-height-details);
+  display: inline-flex;
   position: relative;
   isolation: isolate;
   flex-wrap: wrap;
@@ -3024,7 +3025,7 @@
 }
 
 [pgs~=chips] label:has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i)) {
-  padding-right: var(--button-size);
+  padding-right: var(--button-padding);
 }
 
 [pgs~=chips] label:has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
@@ -3058,7 +3059,7 @@
 }
 
 [pgs~=chips] label:has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i)) {
-  padding-left: var(--button-size);
+  padding-left: var(--button-padding);
 }
 
 [pgs~=chips] label:has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
@@ -3093,8 +3094,9 @@
 }
 
 [pgs~=chip] {
-  --button-size: 1rem;
+  --button-padding: 0.9rem;
   --button-minHeight: var(--control-height-details);
+  display: inline-flex;
   position: relative;
   isolation: isolate;
   flex-wrap: wrap;
@@ -3126,7 +3128,7 @@
 }
 
 [pgs~=chip]:has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i)) {
-  padding-right: var(--button-size);
+  padding-right: var(--button-padding);
 }
 
 [pgs~=chip]:has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
@@ -3160,7 +3162,7 @@
 }
 
 [pgs~=chip]:has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i)) {
-  padding-left: var(--button-size);
+  padding-left: var(--button-padding);
 }
 
 [pgs~=chip]:has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
@@ -3314,9 +3316,9 @@
 
 :is([pgs~=menu], [pgs*="menu["]) :where([pgs~=menu-submenuButton]),
 :is([pgs~=menu], [pgs*="menu["]) :where([pgs~=_menu-submenuButton]) {
-  --button-size: 0.4rem;
+  --button-padding: 0.4rem;
   --button-minHeight: 0px;
-  --button-paddingBlock: var(--button-size);
+  --button-paddingBlock: var(--button-padding);
   --button-borderWidth: 0px;
   --icon-size: 0.7em;
   translate: var(--menu-submenuButton-translateX);
@@ -5104,8 +5106,9 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=_alert-dismiss]) {
   grid-area: dismiss;
   z-index: 1;
-  --button-size: .7rem;
+  --button-padding: 0.9rem;
   --button-minHeight: var(--control-height-details);
+  display: inline-flex;
   align-self: start;
 }
 
@@ -5121,8 +5124,9 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 }
 
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=_alert-buttons]) :where(a, button, input) {
-  --button-size: .7rem;
+  --button-padding: 0.9rem;
   --button-minHeight: var(--control-height-details);
+  display: inline-flex;
   flex: 1;
   justify-content: center;
   font-size: small;
@@ -5353,7 +5357,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 
 :where(dialog) :is([pgs~=search], [pgs*="search["]) :where([pgs~=modal-close]),
 :where(dialog) :is([pgs~=search], [pgs*="search["]) :where([pgs~=_modal-close]) {
-  padding: var(--button-size);
+  padding: var(--button-padding);
 }
 
 @media (min-width: 430px) {
@@ -8225,10 +8229,10 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 }
 
 [pgs~=footer] :where([pgs~=footer-legal]) button {
-  --button-size: 0.9rem;
+  --button-padding: 0.9rem;
   --button-minHeight: var(--control-height-details);
   display: inline-flex;
-  --button-size: var(--footer-legal-fontSize);
+  --button-padding: var(--footer-legal-fontSize);
   font-size: inherit;
 }
 

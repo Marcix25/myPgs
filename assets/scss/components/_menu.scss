@@ -49,10 +49,10 @@
     // the generated toggle and the one written by hand look and sit the same
     :where([pgs~="menu-submenuButton"]),
     :where([pgs~="_menu-submenuButton"]) {
-        --button-size: 0.4rem;
+        --button-padding: 0.4rem;
         // as big as its small icon and its padding, not as tall as a button
         --button-minHeight: 0px;
-        --button-paddingBlock: var(--button-size);
+        --button-paddingBlock: var(--button-padding);
         --button-borderWidth: 0px;
         --icon-size: 0.7em;
         translate: var(--menu-submenuButton-translateX);

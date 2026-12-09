@@ -120,9 +120,8 @@
     :where([pgs~="_alert-dismiss"]) {
         grid-area: dismiss;
         z-index: 1;
-        --button-size: .7rem;
-        // a small control, as tall as a btnMini: a small square in the corner
-        --button-minHeight: var(--control-height-details);
+        // a small control, a btnMini: a small square in the corner
+        @include buttonMini();
         align-self: start;
     }
 
@@ -140,9 +139,8 @@
         background: color-mix(in srgb, var(--alert-background) 50%, var(--color-white) 50%);
 
         :where(a, button, input) {
-            --button-size: .7rem;
-            // a small control, as tall as a btnMini and the dismiss button
-            --button-minHeight: var(--control-height-details);
+            // a small control, a btnMini, as the dismiss button
+            @include buttonMini();
             flex: 1;
             justify-content: center;
             font-size: small;

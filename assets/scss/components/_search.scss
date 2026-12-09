@@ -116,7 +116,7 @@
 
         :where([pgs~="modal-close"]),
         :where([pgs~="_modal-close"]) {
-            padding: var(--button-size);
+            padding: var(--button-padding);
         }
     }
 

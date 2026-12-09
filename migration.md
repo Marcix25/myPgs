@@ -51,6 +51,7 @@ property for the text of a checkbox, a radio and a toggle, is now one per compon
 | --- | --- |
 | `--dropdown-inline-size` | `--dropdown-inlineSize` |
 | `--label-size` | `--label-fontSize` |
+| `--button-size` | `--button-padding` (only the sides and the gap now, see Buttons) |
 | `--badge-textSize` | `--badge-fontSize` |
 | `--breadcrumb-size` | `--breadcrumb-fontSize` |
 | `--logo-textSize` | `--logo-text-fontSize` |
@@ -185,7 +186,7 @@ token string too, as `roots` does.
 | logo of `footer-brand` | resized by the footer (`aspect-ratio: 1; height: 200px`) | not resized: write `logo['logoFooter']` for the big footer logo |
 | links of `footer` | in `footer-top` `--color-primary-strong`, bold, underlined on hover; in `footer-legal` `--footer-color`, underlined on hover | `--footer-color`, always underlined (the underline the link color at half strength), `--footer-color-hover` (default `--color-link`) on hover and keyboard focus, anywhere in the footer; bold in `footer-top`, not in `footer-legal`; a link drawn as a `button` or a `logo` keeps its own look |
 | `footer-brand` and the menu of `footer-content` | the brand a column; menu links 5px apart, an icon 18px wide before the text | no layout from the footer, and no token (breaking change 11): `flex['column']` on the brand column, `flex['column' 'gapDetails']` on the `ul` of the menu; an icon keeps its own size and color |
-| `footer-legal` | padding 60px; a logo on the left, full width below 800px of screen; text, links and buttons 1.3rem | padding `--padding-groups`, wrapping; a logo centered with the rest, full width below 800px of the legal section (container query); text, links and buttons (`--button-size`) at `--footer-legal-fontSize` (1.3rem) |
+| `footer-legal` | padding 60px; a logo on the left, full width below 800px of screen; text, links and buttons 1.3rem | padding `--padding-groups`, wrapping; a logo centered with the rest, full width below 800px of the legal section (container query); text, links and buttons (`--button-padding`) at `--footer-legal-fontSize` (1.3rem) |
 | `header['headerBottom']` compact | the box of each `header-element` 0.75rem (`--padding-details`) on the sides, 1.5rem above and below | 1.5rem on every side, as in the full layout: the option sets `--header-paddingBlock`, which compact uses for the sides |
 
 ### New (opt-in)
@@ -207,9 +208,10 @@ token string too, as `roots` does.
 | what | 5.0.8 | now |
 | --- | --- | --- |
 | `btnVertical` icon | 1.2em (drawn at about 1.44em) | 1.45em, the same size on screen |
-| `--button-gap` | a third of `--button-size` | half of `--button-size` |
-| button height | the block padding (`--button-size`) round its label: `--button-size` × 2 + the size of its own text + the border, so a bigger label made a taller button (49px with an icon) | `--button-minHeight`: `--control-height` (48px, `btnMini` and the chips `--control-height-details`, 36px), whatever its own text and its `--button-size`; `--button-paddingBlock` is half of `--button-size`, only the least room round a label that wraps. A rule that read `--button-paddingBlock` as the padding of a button reads `--button-minHeight` now |
-| `btnPaddingEqual` | `padding: var(--button-paddingBlock)` on every side | the block padding is the least one, the sides `--button-size` (1.5rem by default, as before), the room left above and below the text at the height of the button |
+| `--button-size` | the size of a button: its padding on every side, so its height too | renamed `--button-padding`: only the room on the sides (twice it, one and a half beside an icon) and the gap (half of it); the height is `--button-minHeight`. Rename `--button-size` in the project |
+| `--button-gap` | a third of `--button-size` | half of `--button-padding` |
+| button height | the block padding (`--button-size`) round its label: `--button-size` × 2 + the size of its own text + the border, so a bigger label made a taller button (49px with an icon) | `--button-minHeight`: `--control-height` (48px, `btnMini` and the chips `--control-height-details`, 36px), whatever its own text and its `--button-padding`; `--button-paddingBlock` is half of `--button-padding`, only the least room round a label that wraps. A rule that read `--button-paddingBlock` as the padding of a button reads `--button-minHeight` now |
+| `btnPaddingEqual` | `padding: var(--button-paddingBlock)` on every side | the block padding is the least one, the sides `--button-padding` (1.5rem by default, as before), the room left above and below the text at the height of the button |
 | `btnText` side padding | `padding-inline: var(--button-paddingBlock)`, written as a property, so a `--button-paddingInline` of the project did nothing | `--button-paddingInline: 0px`: the label and its bottom edge are as wide as the text; set `--button-paddingInline` to give it room again |
 | `btnForHeader` border | no border style (`--button-borderStyle: unset`) | keeps the border of the button: add `btnTransparent` or `btnText` to a header button that should have none |
 | `btnForNavSmart` with `aria-expanded="true"` | documented as current, drawn as a plain item | the current look, as for `aria-current="page"`: the item whose panel is open is highlighted |
@@ -455,7 +457,7 @@ grep -rn 'headerCompactBottom\|--header-compactBottom-active' .
 
 # 14 renamed custom properties. Hit: the new name in the table "Renamed custom properties"; a --steps-circle-color
 # of the project was the background of the circle: it becomes --steps-step-circle-background
-grep -rnE -- '(--dropdown-inline-size|--label-size|--badge-textSize|--breadcrumb-size|--logo-textSize|--footer-titleSize|--flex-flexValue|--modal-content-padding|--modal-footer-gap|--steps-circle-background|--steps-circle-color|--steps-circle-size|--steps-line-color|--steps-line-size|--range-background-thumb-hover|--range-background-thumb|--range-background-progress|--range-thumbWidth|--menu-gap-row|--menu-gap-column|--slides-sizeMaskImage|--pageShell-asideShadow-sizeMaskImage|--slides-arrowSize|--slides-arrowsSpace|--selectBox-chips-item-removeIcon|--pagination-justify|--alert-iconSize|--badge-iconSize|--checkbox-iconSize|--listbox-list-option-iconSize|--navSmart-iconSize|--select-chevronSize|--select-chevronInset|--navSmart-itemHeight|--navSmart-itemMinWidth|--navSmart-edgeHomeIndicator|--navSmart-edgePWA|--checkbox-borderStyleWidth|--radio-borderStyleWidth|--toggle-borderStyleWidth|--card-horizontal-borderRadius-item|--card-borderRadius-item|--card-horizontal-content-grow|--card-horizontal-img-grow|--card-horizontal-img-minHeight|--label-left|--checkboxRadio-labelColor)([^a-zA-Z-]|$)' .
+grep -rnE -- '(--button-size|--dropdown-inline-size|--label-size|--badge-textSize|--breadcrumb-size|--logo-textSize|--footer-titleSize|--flex-flexValue|--modal-content-padding|--modal-footer-gap|--steps-circle-background|--steps-circle-color|--steps-circle-size|--steps-line-color|--steps-line-size|--range-background-thumb-hover|--range-background-thumb|--range-background-progress|--range-thumbWidth|--menu-gap-row|--menu-gap-column|--slides-sizeMaskImage|--pageShell-asideShadow-sizeMaskImage|--slides-arrowSize|--slides-arrowsSpace|--selectBox-chips-item-removeIcon|--pagination-justify|--alert-iconSize|--badge-iconSize|--checkbox-iconSize|--listbox-list-option-iconSize|--navSmart-iconSize|--select-chevronSize|--select-chevronInset|--navSmart-itemHeight|--navSmart-itemMinWidth|--navSmart-edgeHomeIndicator|--navSmart-edgePWA|--checkbox-borderStyleWidth|--radio-borderStyleWidth|--toggle-borderStyleWidth|--card-horizontal-borderRadius-item|--card-borderRadius-item|--card-horizontal-content-grow|--card-horizontal-img-grow|--card-horizontal-img-minHeight|--label-left|--checkboxRadio-labelColor)([^a-zA-Z-]|$)' .
 
 # 15 focus() mixin. Hit: delete it (the ring is already there), or @include focusRing() inside a :focus-visible rule
 grep -rn '@include focus\b\|@include focus(' .

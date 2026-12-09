@@ -37,17 +37,18 @@
     --button-borderWidth: var(--border-width);
     --button-borderStyle: var(--border-style);
     --button-borderRadius: var(--borderRadius-elements);
-    // size
-    --button-size: var(--SIZE-paragraphs);
-    --button-gap: calc(var(--button-size) / 2);
+    // size: two settings, as every control. The height is --button-minHeight; --button-padding is the room on
+    // the sides (twice it, one and a half beside an icon) and the gap (half of it), and nothing of the height
+    --button-padding: var(--SIZE-paragraphs);
+    --button-gap: calc(var(--button-padding) / 2);
     --button-fontSize: var(--font-size-text);
-    // the height is --button-minHeight: --control-height, the height of every control, whatever its
-    // its --button-size; a smaller button (btnMini, the chips, the buttons of an alert) sets its own share of it.
+    // the height is --button-minHeight: --control-height, the height of every control, whatever its text and
+    // its --button-padding; a smaller button (btnMini, the chips, the buttons of an alert) takes the small step.
     // The block padding is only the least room round a label that wraps
     --button-minHeight: var(--control-height);
-    --button-paddingBlock: calc(var(--button-size) / 2);
-    --button-paddingInline: calc(var(--button-size) * 2);
-    --button-paddingInline-short: calc(var(--button-size) * 1.5);
+    --button-paddingBlock: calc(var(--button-padding) / 2);
+    --button-paddingInline: calc(var(--button-padding) * 2);
+    --button-paddingInline-short: calc(var(--button-padding) * 1.5);
     --button-height: max-content;
     // the colors of the resting state
     @include _buttonColor();
@@ -170,8 +171,9 @@
 }
 
 //## BUTTON MINI
+// the small step of the controls, with smaller sides: the chips and the buttons of an alert take it too
 @mixin buttonMini() {
-    --button-size: 0.9rem;
+    --button-padding: 0.9rem;
     --button-minHeight: var(--control-height-details);
     display: inline-flex;
 }
@@ -213,11 +215,11 @@
 }
 
 //## BUTTON PADDING EQUAL
-// the sides take --button-size, the room a button of that size leaves above and below its text: the label
-// keeps the same distance from every edge
+// the sides take --button-padding (not twice it), about the room left above and below the text at the height
+// of the button: the label keeps the same distance from every edge
 @mixin buttonPaddingEqual() {
     padding-block: var(--button-paddingBlock);
-    padding-inline: var(--button-size);
+    padding-inline: var(--button-padding);
 }
 
 //# BUTTON GROUP
@@ -252,8 +254,8 @@
         @include _buttonColor("-current");
     }
 
-    --button-size: .35rem;
-    --button-paddingBlock: var(--button-size);
+    --button-padding: .35rem;
+    --button-paddingBlock: var(--button-padding);
     --button-height: auto;
     // the bar sizes its items: no height of the controls
     --button-minHeight: 0px;
@@ -263,7 +265,7 @@
     --icon-size: var(--navSmart-icon-size, 2.2rem);
     // written as padding, not through --button-paddingInline: a button with an icon takes the short
     // variable on its left (buttonBase), which would leave the item lopsided
-    padding-inline: calc(var(--button-size) * 4);
+    padding-inline: calc(var(--button-padding) * 4);
     justify-content: center;
     flex-direction: column;
     align-items: center;

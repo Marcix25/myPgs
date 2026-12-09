@@ -2,6 +2,7 @@
 @use "mx-form" as *;
 @use "mx-responsive" as *;
 @use "mx-elements" as *;
+@use "mx-button" as *;
 
 //# checkboxBackground
 @mixin checkboxBackground() {
@@ -461,9 +462,8 @@
 //# CHIP
 @mixin chip() {
     //## label
-    --button-size: 1rem;
-    // a small control, as btnMini
-    --button-minHeight: var(--control-height-details);
+    // a small control, as btnMini: its height and its sides
+    @include buttonMini();
     position: relative;
     isolation: isolate;
     flex-wrap: wrap;
@@ -494,7 +494,7 @@
         //### checkbox
         &:has(input[type=checkbox]:checked) {
             &:not(:has([pgs~="icon"], [pgs*="icon\5B"], i)) {
-                padding-right: var(--button-size);
+                padding-right: var(--button-padding);
 
                 &::after {
                     color: inherit;
@@ -507,7 +507,7 @@
         //### radio
         &:has(input[type=radio]:checked) {
             &:not(:has([pgs~="icon"], [pgs*="icon\5B"], i)) {
-                padding-left: var(--button-size);
+                padding-left: var(--button-padding);
 
                 &::after {
                     order: -1;
