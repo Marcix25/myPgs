@@ -2,7 +2,7 @@
 
 # Button
 
-Button and action-link variants with sizes, emphasis, and icon-text composition defined by the design system.
+Button and action-link variants with sizes, emphasis, and icon-text composition defined by the design system. Its height is --button-minHeight: --control-height, the height every control shares, shorter or taller by the difference of --button-size from --SIZE-paragraphs on each side (4.8rem by default, 3.6rem with btnMini), so the size of its own label does not change it, changing --control-height resizes buttons and inputs together, and a component that makes its buttons smaller through --button-size makes them shorter too. The block padding (--button-paddingBlock, half of --button-size) is only the least room round a label that wraps onto more lines.
 
 ## PGS
 
@@ -10,13 +10,13 @@ Button and action-link variants with sizes, emphasis, and icon-text composition 
 
 ## PGS Options (component brackets)
 
-- `btnForButtonGroup`: for a button inside a buttonGroup: transparent like btnTransparent, so the background of the group shows through, and its block padding less the padding and the border of the group (--buttonGroup-padding, --buttonGroup-borderWidth; never below 0), so the group with its buttons is as tall as a button outside it. With btnIconOnly or btnPaddingEqual, which pad every side by the block padding, the button shrinks on every side. Outside a group only the transparency is left.
+- `btnForButtonGroup`: for a button inside a buttonGroup: transparent like btnTransparent, so the background of the group shows through, and its height less the padding and the border of the group on both sides (--buttonGroup-padding, --buttonGroup-borderWidth; never below 0), so the group with its buttons is as tall as a button outside it. An icon-only button stays square. Outside a group only the transparency is left.
 - `btnForHeader`: for a button in a header: a long label breaks instead of overflowing. It keeps the border of the button: add btnTransparent or btnText for a button with none.
 - `btnReverse`: for a button whose icon is written after the label: moves the short padding to the right side, next to the icon. It does not reorder anything, so the icon has to be written last in the markup.
 - `btnIconBoth`: for an icon on each side of the label, a glyph before it and a chevron after it for example: the short padding on both sides, instead of on the side of the one icon.
 - `btnStrong`: applies the variant with stronger visual emphasis.
-- `btnIconOnly`: identifies a compact button composed primarily of an icon.
-- `btnMini`: applies the smallest size variant.
+- `btnIconOnly`: identifies a compact button composed primarily of an icon: a square as wide as the button is tall, or as the icon and its padding when the button has no height of its own (--button-minHeight: 0px).
+- `btnMini`: applies the smallest size variant: --button-size 0.9rem, so 3.6rem tall by default.
 - `btnVertical`: stacks the content vertically, the icon above the label, with the same padding on every side.
 - `btnTwoState`: for a label marked as a button that wraps its own checkbox or radio: hides the input, which still carries the semantics and the keyboard, and draws the checked state with --button-background-twoState, --button-color-twoState, --button-borderColor-twoState and --button-shadow-twoState. Without it the input stays visible and nothing changes when it is checked.
 - `btnForNavSmart`: sizes the button as an item of the floating navSmart bar: icon above the label, no background, pill-shaped, and the current look for the page you are on (aria-current) or the panel that is open (aria-expanded). Next to btnIconOnly it drops the label's minimum width and becomes a square as wide as the bar is tall.
@@ -27,7 +27,7 @@ Button and action-link variants with sizes, emphasis, and icon-text composition 
 - `btnSecondary`: replaces the primary button accent with the secondary color palette.
 - `btnTertiary`: replaces the primary button accent with the tertiary color palette.
 - `btnQuaternary`: replaces the primary button accent with the quaternary color palette.
-- `btnPaddingEqual`: sets the same padding on every side instead of the wider left/right default.
+- `btnPaddingEqual`: sets the same padding on every side instead of the wider left/right default: the sides take --button-size, the room a button of that size leaves above and below its text, so the label keeps the same distance from every edge.
 
 ## Related elements
 
@@ -66,6 +66,7 @@ Button and action-link variants with sizes, emphasis, and icon-text composition 
 - `--button-fontSize`
 - `--button-gap`
 - `--button-height`
+- `--button-minHeight`
 - `--button-paddingBlock`
 - `--button-paddingInline`
 - `--button-paddingInline-short`

@@ -890,7 +890,10 @@
     "input": {
         "pgs": [],
         "pgs-generated": [],
-        "pgs-options": [],
+        "pgs-options": [
+            "inputForButtonGroup",
+            "inputMini"
+        ],
         "pgs-data": []
     },
     "inputColor": {

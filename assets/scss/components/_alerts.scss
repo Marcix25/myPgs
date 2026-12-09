@@ -121,6 +121,8 @@
         grid-area: dismiss;
         z-index: 1;
         --button-size: .7rem;
+        // two thirds of a control: a small square in the corner
+        --button-minHeight: calc(var(--control-height) * 2 / 3);
         align-self: start;
     }
 
@@ -139,6 +141,8 @@
 
         :where(a, button, input) {
             --button-size: .7rem;
+            // two thirds of a control, as the dismiss button
+            --button-minHeight: calc(var(--control-height) * 2 / 3);
             flex: 1;
             justify-content: center;
             font-size: small;

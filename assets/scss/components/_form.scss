@@ -3,9 +3,19 @@
 //= FORM
 [pgs~="textarea"] { @include textarea(); }
 
-[pgs~="input"] {
+:is([pgs~="input"], [pgs*="input\5B"]) {
     @include input();
     @include inputPicker();
+
+    //+ inputMini
+    // a small control, as tall as a btnMini (--control-height-mini), with the sides of a btnMini
+    &:where([pgs*="'inputMini'"]) {
+        --input-padding: .9rem;
+        --input-minHeight: var(--control-height-mini);
+    }
+
+    //+ inputForButtonGroup
+    &:where([pgs*="'inputForButtonGroup'"]) { @include inputForButtonGroup(); }
 }
 
 // legend is the label of a fieldset: the same rules and options, under its own token

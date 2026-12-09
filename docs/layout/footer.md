@@ -8,7 +8,7 @@ Complete footer with theme control, brand area, navigation, informational conten
 
 - `footer`: identifies the main footer container.
 - `footer-top`: the upper section, with the brand and the columns: --footer-paddingBlock above and below, its h2 at --footer-title-fontSize and its h3 at the size of the text.
-- `footer-legal`: the lower section, the legal one: its text, links and buttons at --footer-legal-fontSize, the links not bold.
+- `footer-legal`: the lower section, the legal one: its text, links and buttons at --footer-legal-fontSize, the links not bold, the buttons as tall as a btnMini.
 - `footer-legal-content`: identifies the content of the legal section: one centered row of small links, text and buttons at --footer-legal-fontSize, the links not bold, wrapping on a narrow screen, with a line above it. A logo sits in the row with the rest and takes a row of its own once the section is narrower than a tablet.
 
 ## Related elements

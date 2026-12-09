@@ -197,6 +197,7 @@
         position: absolute;
         width: 1px;
         height: 1px;
+        min-block-size: 0;
         padding: 0;
         margin: -1px;
         overflow: hidden;
@@ -216,7 +217,7 @@
             @include input();
             display: block;
             width: 100%;
-            height: calc(1lh + var(--input-padding) * 2 + var(--border-width) * 2);
+            height: max(var(--input-minHeight), calc(1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2));
             overflow: hidden;
             scrollbar-width: none;
             color: transparent;
@@ -310,16 +311,18 @@
         // the search field looks like the field of a search (pgs="search"): a pill on --color-box with the
         // magnifying glass before the input, which draws no box of its own
         >:where([pgs~="_selectBox-panel-search"]) {
-            --selectBox-panel-search-height: var(--font-size-text);
-            --selectBox-panel-search-paddingBlock: var(--borderRadius-paragraphs);
+            // as tall as the controls (--control-height), as a search; the block padding of the input is only the
+            // least room round its text
+            --selectBox-panel-search-paddingBlock: calc(var(--SIZE-paragraphs) / 2);
             --selectBox-panel-search-background: var(--color-box);
             --selectBox-panel-search-color: var(--color-black);
             display: flex;
             align-items: center;
             gap: var(--gap-details);
-            padding-inline: var(--selectBox-panel-search-paddingBlock);
+            padding-inline: var(--SIZE-paragraphs);
+            min-block-size: var(--control-height);
             border: var(--border-width) var(--border-color) var(--border-style);
-            border-radius: calc(var(--borderRadius-paragraphs) + (var(--selectBox-panel-search-height) / 2));
+            border-radius: calc(var(--control-height) / 2);
             background-color: var(--selectBox-panel-search-background);
             color: var(--selectBox-panel-search-color);
             @include icon(var(--icon-glyph-magnifyingGlass), "::before");
@@ -327,17 +330,18 @@
             &::before { flex-shrink: 0; }
             &:has(> input:focus-visible) { @include focusRing(); }
 
+            // the input is an input (pgs="input", given by the JavaScript): it drops its own box, the field is the
+            // box, and fills the field inside its border
             >:where(input) {
+                --input-border: 0;
+                --input-background: transparent;
+                --input-borderRadius: 0px;
+                --input-minHeight: calc(var(--control-height) - var(--border-width) * 2);
+                --input-paddingBlock: var(--selectBox-panel-search-paddingBlock);
+                --input-padding: 0px;
                 flex: 1;
                 min-width: 0;
-                height: var(--selectBox-panel-search-height);
-                box-sizing: content-box;
-                padding: var(--selectBox-panel-search-paddingBlock) 0;
-                border: 0;
-                background-color: transparent;
                 color: inherit;
-                font-family: var(--font);
-                font-size: var(--font-size-text);
                 font-weight: var(--font-weight-bold);
 
                 &::placeholder {
@@ -370,6 +374,7 @@
         >:where([pgs~="_selectBox-button"]) {
             flex: 1 1 8ch;
             min-width: 8ch;
+            min-block-size: 0;
             padding: 0;
             border: 0;
             background: transparent;
@@ -457,6 +462,8 @@
 @mixin chip() {
     //## label
     --button-size: 1rem;
+    // a small control, as btnMini
+    --button-minHeight: var(--control-height-mini);
     position: relative;
     isolation: isolate;
     flex-wrap: wrap;
@@ -554,7 +561,7 @@
         pointer-events: none;
 
         //## NOT focus
-        &:where(:has(+ [pgs~="input"]:not(:focus, :not(:placeholder-shown)))) { padding-top: var(--field-label-paddingTop); }
+        &:where(:has(+ :is([pgs~="input"], [pgs*="input\5B"]):not(:focus, :not(:placeholder-shown)))) { padding-top: var(--field-label-paddingTop); }
     }
 
     //## checkbox radio
@@ -571,8 +578,9 @@
     //## INPUT SELECT
     // the button of a select box stands in for its select, so it takes the same room for the label. The control
     // fills the field, so it takes the radius of the field too: its corners would otherwise cover the field's
-    :where([pgs~="input"], [pgs~="select"], [pgs~="_selectBox-button"]) {
+    :where([pgs~="input"], [pgs*="input\5B"], [pgs~="select"], [pgs*="select\5B"], [pgs~="_selectBox-button"]) {
         --input-padding: var(--field-padding);
+        --input-paddingBlock: var(--field-padding);
         --input-borderRadius: var(--field-borderRadius);
         padding-top: var(--field-paddingTop);
     }

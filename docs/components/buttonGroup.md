@@ -18,6 +18,7 @@ A set of buttons on a background of its own, with padding, rounded corners and a
 ### PGS
 
 - `button`: draws each button of the group.
+- `input`: an input of the form, as an item of the group in the example with an input; see Form.
 - `menu`: the navigation whose ul can be a button group; see Menu.
 - `darkmodeButtons`: the separate buttons of the theme, which the group can hold; see Darkmode.
 - `darkmodeButtons-system`: the button that follows the theme of the operating system; see Darkmode.
@@ -27,8 +28,11 @@ A set of buttons on a background of its own, with padding, rounded corners and a
 
 ### PGS Options (component brackets)
 
+- `inputForButtonGroup`: an input flag: drops the box of the input and fits its height to the group; see Form.
 - `btnForButtonGroup`: a button flag for the items of a group: transparent, and as much shorter as the group is padded, so the group is as tall as a button; see Button.
 - `btnIconOnly`: shapes a button as an icon-only square; see Button.
+- `icon-minus`: a quantity glyph, from the myIcons pack the demo loads.
+- `icon-plus`: a quantity glyph, from the myIcons pack the demo loads.
 - `icon-alignLeft`: a toolbar glyph, from the myIcons pack the demo loads.
 - `icon-alignCenter`: a toolbar glyph, from the myIcons pack the demo loads.
 - `icon-alignRight`: a toolbar glyph, from the myIcons pack the demo loads.
@@ -76,6 +80,18 @@ Icon-only buttons make a toolbar. Each one needs its own aria-label.
     <button pgs="button['btnIconOnly' 'btnForButtonGroup']" type="button" aria-label="Align left"><i pgs="icon['icon-alignLeft']" aria-hidden="true"></i></button>
     <button pgs="button['btnIconOnly' 'btnForButtonGroup']" type="button" aria-label="Align center"><i pgs="icon['icon-alignCenter']" aria-hidden="true"></i></button>
     <button pgs="button['btnIconOnly' 'btnForButtonGroup']" type="button" aria-label="Align right"><i pgs="icon['icon-alignRight']" aria-hidden="true"></i></button>
+</div>
+```
+
+### With an input
+
+An input can be an item of the group too: inputForButtonGroup drops its box and its height fits the group, as btnForButtonGroup does for a button. An input draws no ::before, so it sits in an element of its own, which draws the line before it.
+
+```html
+<div pgs="buttonGroup" role="group" aria-label="Quantity">
+    <button pgs="button['btnForButtonGroup' 'btnIconOnly']" type="button" aria-label="Less"><i pgs="icon['icon-minus']" aria-hidden="true"></i></button>
+    <div><input pgs="input['inputForButtonGroup']" type="number" name="quantity" value="1" aria-label="Quantity"></div>
+    <button pgs="button['btnForButtonGroup' 'btnIconOnly']" type="button" aria-label="More"><i pgs="icon['icon-plus']" aria-hidden="true"></i></button>
 </div>
 ```
 

@@ -1,9 +1,10 @@
 @use "../mixin/mixin" as *;
 
 :is([pgs~="search"], [pgs*="search\5B"]) {
-    --search-height: var(--font-size-text);
-    --search-paddingBlock: var(--borderRadius-paragraphs);
-    --search-borderRadius: calc(var(--borderRadius-paragraphs) + (var(--search-height) /2));
+    // as tall as the other controls (--control-height), as a button: the block padding of the input is only the
+    // least room round its text, a larger one makes the search taller
+    --search-paddingBlock: calc(var(--SIZE-paragraphs) / 2);
+    --search-borderRadius: calc(var(--control-height) / 2);
     --search-background: var(--color-box);
     --search-color: var(--color-black);
     --search-borderWidth: var(--border-width);
@@ -18,6 +19,9 @@
     border-radius: var(--search-borderRadius);
     border: var(--search-borderWidth) var(--border-style) var(--search-borderColor);
     padding: 0;
+    min-block-size: var(--control-height);
+    // a button in the middle of a taller bar; the input still fills it (align-self)
+    align-items: center;
     background-color: var(--search-background);
     color: var(--search-color);
 
@@ -47,19 +51,20 @@
         &[pgs-state~="openUp"] :where([pgs~="search-suggestions"]) { clip-path: inset(-10px -10px 0); }
     }
 
+    // the input is an input (pgs="input"), as tall as the controls: here it drops its own box, the bar is the
+    // box, and fills the bar inside its border; --search-paddingBlock is only the least room round the text, a
+    // larger one makes the bar taller
     >:where(input) {
-        border: 0;
-        background-color: transparent;
+        --input-border: 0;
+        --input-background: transparent;
+        --input-borderRadius: 0px;
+        --input-minHeight: calc(var(--control-height) - var(--search-borderWidth) * 2);
+        --input-paddingBlock: var(--search-paddingBlock);
+        --input-padding: 0px;
         width: 100%;
-        height: var(--search-height);
         min-width: auto;
-        box-sizing: content-box;
-        padding-block: var(--search-paddingBlock);
         color: var(--search-color);
-        font-family: var(--font);
-        font-size: var(--font-size-text);
         font-weight: var(--font-weight-bold);
-        margin-block: auto;
         cursor: text !important;
 
         &::placeholder {
@@ -81,7 +86,10 @@
 
     // no submit button (a button with no type submits too): the text would touch the edges of the
     // form, so the input takes the same space on its sides as above and below
-    &:not(:has(> :is(button:not([type]), button[type="submit"], input[type="submit"]))) >:where(input) { padding-inline: var(--search-paddingBlock); }
+    &:not(:has(> :is(button:not([type]), button[type="submit"], input[type="submit"]))) >:where(input) { --input-padding: max(var(--search-paddingBlock), var(--SIZE-paragraphs)); }
+
+    // a button in the form (the submit one) fills its height inside the border, not a control and a half
+    >:where(button, [pgs~="button"], [pgs*="button\5B"]) { --button-minHeight: calc(var(--control-height) - var(--search-borderWidth) * 2); }
 
     // the box of the suggestions, written by the author: the JavaScript gives it listbox, which draws it whole
     // with the list it builds inside it (see Listbox): here it is only placed and shown while open. It is joined to the form: the form squares its corners on the side of

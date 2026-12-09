@@ -22,6 +22,8 @@
   --gap-elements: var(--SIZE);
   --gap-groups: var(--SIZE-groups);
   --gap-sections: var(--SIZE-sections);
+  --control-height: calc(var(--SIZE-paragraphs) * 2 + var(--font-size-text) + (var(--border-width) * 2));
+  --control-height-mini: calc(var(--control-height) * .75);
   --borderRadius-details: var(--SIZE-details);
   --borderRadius-paragraphs: var(--SIZE-paragraphs);
   --borderRadius-elements: var(--SIZE);
@@ -715,6 +717,8 @@
   resize: vertical;
   overflow-x: hidden;
   --input-padding: var(--padding-paragraphs);
+  --input-paddingBlock: calc(var(--input-padding) / 2);
+  --input-minHeight: var(--control-height);
   --input-border: var(--border-width) var(--border-color) var(--border-style);
   --input-borderRadius: var(--borderRadius-paragraphs);
   --input-background: var(--color-white);
@@ -748,14 +752,24 @@
   border: var(--input-border);
   background-color: var(--input-background);
   border-radius: var(--input-borderRadius);
-  padding: var(--input-padding);
+  padding: var(--input-paddingBlock) var(--input-padding);
+  min-block-size: var(--input-minHeight);
+}
+
+[pgs~=textarea]:where(textarea, select[multiple]) {
+  --input-paddingBlock: var(--input-padding);
+}
+
+[pgs~=textarea] {
   height: 120px;
   min-height: 100px;
   appearance: none;
 }
 
-[pgs~=input] {
+:is([pgs~=input], [pgs*="input["]) {
   --input-padding: var(--padding-paragraphs);
+  --input-paddingBlock: calc(var(--input-padding) / 2);
+  --input-minHeight: var(--control-height);
   --input-border: var(--border-width) var(--border-color) var(--border-style);
   --input-borderRadius: var(--borderRadius-paragraphs);
   --input-background: var(--color-white);
@@ -769,43 +783,63 @@
   color: var(--color-black);
 }
 
-[pgs~=input]::placeholder {
+:is([pgs~=input], [pgs*="input["])::placeholder {
   color: var(--color-black);
   opacity: 60%;
   font-weight: var(--font-weight-text);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  [pgs~=input]:hover:where(:not(:disabled, [disabled])) {
+  :is([pgs~=input], [pgs*="input["]):hover:where(:not(:disabled, [disabled])) {
     border-color: var(--hover-borderColor);
   }
 }
-[pgs~=input][disabled] {
+:is([pgs~=input], [pgs*="input["])[disabled] {
   opacity: 0.5;
   cursor: not-allowed !important;
 }
 
-[pgs~=input] {
+:is([pgs~=input], [pgs*="input["]) {
   border: var(--input-border);
   background-color: var(--input-background);
   border-radius: var(--input-borderRadius);
-  padding: var(--input-padding);
+  padding: var(--input-paddingBlock) var(--input-padding);
+  min-block-size: var(--input-minHeight);
 }
 
-[pgs~=input]:where([type=password]) {
+:is([pgs~=input], [pgs*="input["]):where(textarea, select[multiple]) {
+  --input-paddingBlock: var(--input-padding);
+}
+
+:is([pgs~=input], [pgs*="input["]):where([type=password]) {
   font-family: initial;
 }
 
-[pgs~=input]:where([type=search], [type=number], [type=datetime-local], [type=date], [type=month], [type=week], [type=time]) {
+:is([pgs~=input], [pgs*="input["]):where([type=search], [type=number], [type=datetime-local], [type=date], [type=month], [type=week], [type=time]) {
   display: flex;
 }
 
-[pgs~=input]:where([type=search], [type=number], [type=datetime-local], [type=date], [type=month], [type=week], [type=time])::-webkit-calendar-picker-indicator {
+:is([pgs~=input], [pgs*="input["]):where([type=search], [type=number], [type=datetime-local], [type=date], [type=month], [type=week], [type=time])::-webkit-calendar-picker-indicator {
   order: -1;
   font-size: 1.3em;
   cursor: pointer;
   margin: 0px;
   margin-right: var(--gap-details);
+}
+
+:is([pgs~=input], [pgs*="input["]):where([pgs*="'inputMini'"]) {
+  --input-padding: .9rem;
+  --input-minHeight: var(--control-height-mini);
+}
+
+:is([pgs~=input], [pgs*="input["]):where([pgs*="'inputForButtonGroup'"]) {
+  --input-border: var(--border-width) var(--border-style) transparent;
+  --input-background: transparent;
+  --input-borderRadius: var(--buttonGroup-borderRadius-inner, var(--borderRadius-paragraphs));
+  --_buttonGroup-inset: calc(var(--buttonGroup-padding, 0px) + var(--buttonGroup-borderWidth, 0px));
+  min-block-size: max(0px, var(--input-minHeight) - var(--_buttonGroup-inset) * 2);
+  padding-block: max(0px, var(--input-paddingBlock) - var(--_buttonGroup-inset));
+  width: auto;
 }
 
 :where([pgs~=label], [pgs*="label["], [pgs~=legend], [pgs*="legend["]) {
@@ -1406,6 +1440,8 @@
 }
 [pgs~=file] {
   --input-padding: var(--padding-paragraphs);
+  --input-paddingBlock: calc(var(--input-padding) / 2);
+  --input-minHeight: var(--control-height);
   --input-border: var(--border-width) var(--border-color) var(--border-style);
   --input-borderRadius: var(--borderRadius-paragraphs);
   --input-background: var(--color-white);
@@ -1439,7 +1475,15 @@
   border: var(--input-border);
   background-color: var(--input-background);
   border-radius: var(--input-borderRadius);
-  padding: var(--input-padding);
+  padding: var(--input-paddingBlock) var(--input-padding);
+  min-block-size: var(--input-minHeight);
+}
+
+[pgs~=file]:where(textarea, select[multiple]) {
+  --input-paddingBlock: var(--input-padding);
+}
+
+[pgs~=file] {
   display: flex;
   align-items: center;
   cursor: pointer;
@@ -1494,6 +1538,8 @@
 :is([pgs~=select], [pgs*="select["]) {
   --select-padding: calc(var(--field-padding, var(--input-padding)) / 2);
   --input-padding: var(--padding-paragraphs);
+  --input-paddingBlock: calc(var(--input-padding) / 2);
+  --input-minHeight: var(--control-height);
   --input-border: var(--border-width) var(--border-color) var(--border-style);
   --input-borderRadius: var(--borderRadius-paragraphs);
   --input-background: var(--color-white);
@@ -1527,7 +1573,15 @@
   border: var(--input-border);
   background-color: var(--input-background);
   border-radius: var(--input-borderRadius);
-  padding: var(--input-padding);
+  padding: var(--input-paddingBlock) var(--input-padding);
+  min-block-size: var(--input-minHeight);
+}
+
+:is([pgs~=select], [pgs*="select["]):where(textarea, select[multiple]) {
+  --input-paddingBlock: var(--input-padding);
+}
+
+:is([pgs~=select], [pgs*="select["]) {
   overflow: auto;
   appearance: none;
   cursor: pointer;
@@ -1772,7 +1826,8 @@
   --button-size: var(--SIZE-paragraphs);
   --button-gap: calc(var(--button-size) / 2);
   --button-fontSize: var(--font-size-text);
-  --button-paddingBlock: var(--button-size);
+  --button-minHeight: var(--control-height);
+  --button-paddingBlock: calc(var(--button-size) / 2);
   --button-paddingInline: calc(var(--button-size) * 2);
   --button-paddingInline-short: calc(var(--button-size) * 1.5);
   --button-height: max-content;
@@ -1799,6 +1854,7 @@
   justify-content: center;
   padding: var(--button-paddingBlock) var(--button-paddingInline);
   height: var(--button-height);
+  min-block-size: var(--button-minHeight);
   width: fit-content;
 }
 
@@ -1863,7 +1919,7 @@
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnIconOnly'"]) {
   padding: var(--button-paddingBlock);
   flex: 0 0;
-  min-height: 0;
+  min-inline-size: max(var(--button-minHeight), var(--icon-size, 1em) + var(--button-paddingBlock) * 2);
   aspect-ratio: 1;
   justify-content: center;
   align-items: center;
@@ -1880,6 +1936,7 @@
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnMini'"]) {
   --button-size: 0.9rem;
+  --button-minHeight: var(--control-height-mini);
   display: inline-flex;
 }
 
@@ -1917,14 +1974,20 @@
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnPaddingEqual'"]) {
-  padding: var(--button-paddingBlock);
+  padding-block: var(--button-paddingBlock);
+  padding-inline: var(--button-size);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForButtonGroup'"]) {
   --button-borderColor: transparent;
   --button-background: transparent;
   --button-color: var(--clickable-onlyText-color);
-  --button-paddingBlock: max(0px, calc(var(--button-size) - var(--buttonGroup-padding, 0px) - var(--buttonGroup-borderWidth, 0px)));
+  --_buttonGroup-inset: calc(var(--buttonGroup-padding, 0px) + var(--buttonGroup-borderWidth, 0px));
+  min-block-size: max(0px, var(--button-minHeight) - var(--_buttonGroup-inset) * 2);
+}
+
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForButtonGroup'"]):where([pgs*="'btnIconOnly'"]) {
+  min-inline-size: max(0px, var(--button-minHeight) - var(--_buttonGroup-inset) * 2);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForHeader'"]) {
@@ -1946,7 +2009,9 @@
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForNavSmart'"]) {
   --button-size: .35rem;
+  --button-paddingBlock: var(--button-size);
   --button-height: auto;
+  --button-minHeight: 0px;
   --button-fontSize: 1.1rem;
   --button-borderRadius: 999px;
   --button-gap: calc(var(--gap-details) / 2);
@@ -2452,6 +2517,7 @@
   position: absolute;
   width: 1px;
   height: 1px;
+  min-block-size: 0;
   padding: 0;
   margin: -1px;
   overflow: hidden;
@@ -2465,6 +2531,8 @@
 @media (scripting: enabled) {
   :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(select[multiple]) {
     --input-padding: var(--padding-paragraphs);
+    --input-paddingBlock: calc(var(--input-padding) / 2);
+    --input-minHeight: var(--control-height);
     --input-border: var(--border-width) var(--border-color) var(--border-style);
     --input-borderRadius: var(--borderRadius-paragraphs);
     --input-background: var(--color-white);
@@ -2486,10 +2554,11 @@
     border: var(--input-border);
     background-color: var(--input-background);
     border-radius: var(--input-borderRadius);
-    padding: var(--input-padding);
+    padding: var(--input-paddingBlock) var(--input-padding);
+    min-block-size: var(--input-minHeight);
     display: block;
     width: 100%;
-    height: calc(1lh + var(--input-padding) * 2 + var(--border-width) * 2);
+    height: max(var(--input-minHeight), 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
     overflow: hidden;
     scrollbar-width: none;
     color: transparent;
@@ -2506,12 +2575,17 @@
     opacity: 0.5;
     cursor: not-allowed !important;
   }
+  :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(select[multiple]):where(textarea, select[multiple]) {
+    --input-paddingBlock: var(--input-padding);
+  }
   :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(select[multiple]) > :where(option, optgroup) {
     visibility: hidden;
   }
 }
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button]) {
   --input-padding: var(--padding-paragraphs);
+  --input-paddingBlock: calc(var(--input-padding) / 2);
+  --input-minHeight: var(--control-height);
   --input-border: var(--border-width) var(--border-color) var(--border-style);
   --input-borderRadius: var(--borderRadius-paragraphs);
   --input-background: var(--color-white);
@@ -2545,7 +2619,15 @@
   border: var(--input-border);
   background-color: var(--input-background);
   border-radius: var(--input-borderRadius);
-  padding: var(--input-padding);
+  padding: var(--input-paddingBlock) var(--input-padding);
+  min-block-size: var(--input-minHeight);
+}
+
+:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button]):where(textarea, select[multiple]) {
+  --input-paddingBlock: var(--input-padding);
+}
+
+:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button]) {
   display: flex;
   align-items: center;
   gap: var(--gap-details);
@@ -2651,16 +2733,16 @@
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) {
-  --selectBox-panel-search-height: var(--font-size-text);
-  --selectBox-panel-search-paddingBlock: var(--borderRadius-paragraphs);
+  --selectBox-panel-search-paddingBlock: calc(var(--SIZE-paragraphs) / 2);
   --selectBox-panel-search-background: var(--color-box);
   --selectBox-panel-search-color: var(--color-black);
   display: flex;
   align-items: center;
   gap: var(--gap-details);
-  padding-inline: var(--selectBox-panel-search-paddingBlock);
+  padding-inline: var(--SIZE-paragraphs);
+  min-block-size: var(--control-height);
   border: var(--border-width) var(--border-color) var(--border-style);
-  border-radius: calc(var(--borderRadius-paragraphs) + var(--selectBox-panel-search-height) / 2);
+  border-radius: calc(var(--control-height) / 2);
   background-color: var(--selectBox-panel-search-background);
   color: var(--selectBox-panel-search-color);
   --icon: var(--icon-glyph-magnifyingGlass);
@@ -2702,16 +2784,15 @@
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where(input) {
+  --input-border: 0;
+  --input-background: transparent;
+  --input-borderRadius: 0px;
+  --input-minHeight: calc(var(--control-height) - var(--border-width) * 2);
+  --input-paddingBlock: var(--selectBox-panel-search-paddingBlock);
+  --input-padding: 0px;
   flex: 1;
   min-width: 0;
-  height: var(--selectBox-panel-search-height);
-  box-sizing: content-box;
-  padding: var(--selectBox-panel-search-paddingBlock) 0;
-  border: 0;
-  background-color: transparent;
   color: inherit;
-  font-family: var(--font);
-  font-size: var(--font-size-text);
   font-weight: var(--font-weight-bold);
 }
 
@@ -2731,6 +2812,8 @@
 
 :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> [pgs~=_selectBox-chips]) {
   --input-padding: var(--padding-paragraphs);
+  --input-paddingBlock: calc(var(--input-padding) / 2);
+  --input-minHeight: var(--control-height);
   --input-border: var(--border-width) var(--border-color) var(--border-style);
   --input-borderRadius: var(--borderRadius-paragraphs);
   --input-background: var(--color-white);
@@ -2764,7 +2847,15 @@
   border: var(--input-border);
   background-color: var(--input-background);
   border-radius: var(--input-borderRadius);
-  padding: var(--input-padding);
+  padding: var(--input-paddingBlock) var(--input-padding);
+  min-block-size: var(--input-minHeight);
+}
+
+:is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> [pgs~=_selectBox-chips]):where(textarea, select[multiple]) {
+  --input-paddingBlock: var(--input-padding);
+}
+
+:is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> [pgs~=_selectBox-chips]) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2774,6 +2865,7 @@
 :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> [pgs~=_selectBox-chips]) > :where([pgs~=_selectBox-button]) {
   flex: 1 1 8ch;
   min-width: 8ch;
+  min-block-size: 0;
   padding: 0;
   border: 0;
   background: transparent;
@@ -2902,6 +2994,7 @@
 
 [pgs~=chips] label {
   --button-size: 1rem;
+  --button-minHeight: var(--control-height-mini);
   position: relative;
   isolation: isolate;
   flex-wrap: wrap;
@@ -3003,6 +3096,7 @@
 
 [pgs~=chip] {
   --button-size: 1rem;
+  --button-minHeight: var(--control-height-mini);
   position: relative;
   isolation: isolate;
   flex-wrap: wrap;
@@ -3137,7 +3231,7 @@
   pointer-events: none;
 }
 
-:is([pgs~=field], [pgs*="field["]) :where([pgs~=label], [pgs*="label["], [pgs~=legend], [pgs*="legend["]):where(:has(+ [pgs~=input]:not(:focus, :not(:placeholder-shown)))) {
+:is([pgs~=field], [pgs*="field["]) :where([pgs~=label], [pgs*="label["], [pgs~=legend], [pgs*="legend["]):where(:has(+ :is([pgs~=input], [pgs*="input["]):not(:focus, :not(:placeholder-shown)))) {
   padding-top: var(--field-label-paddingTop);
 }
 
@@ -3146,8 +3240,9 @@
   content: none;
 }
 
-:is([pgs~=field], [pgs*="field["]) :where([pgs~=input], [pgs~=select], [pgs~=_selectBox-button]) {
+:is([pgs~=field], [pgs*="field["]) :where([pgs~=input], [pgs*="input["], [pgs~=select], [pgs*="select["], [pgs~=_selectBox-button]) {
   --input-padding: var(--field-padding);
+  --input-paddingBlock: var(--field-padding);
   --input-borderRadius: var(--field-borderRadius);
   padding-top: var(--field-paddingTop);
 }
@@ -3222,6 +3317,8 @@
 :is([pgs~=menu], [pgs*="menu["]) :where([pgs~=menu-submenuButton]),
 :is([pgs~=menu], [pgs*="menu["]) :where([pgs~=_menu-submenuButton]) {
   --button-size: 0.4rem;
+  --button-minHeight: 0px;
+  --button-paddingBlock: var(--button-size);
   --button-borderWidth: 0px;
   --icon-size: 0.7em;
   translate: var(--menu-submenuButton-translateX);
@@ -5009,6 +5106,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   grid-area: dismiss;
   z-index: 1;
   --button-size: .7rem;
+  --button-minHeight: calc(var(--control-height) * 2 / 3);
   align-self: start;
 }
 
@@ -5025,6 +5123,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=_alert-buttons]) :where(a, button, input) {
   --button-size: .7rem;
+  --button-minHeight: calc(var(--control-height) * 2 / 3);
   flex: 1;
   justify-content: center;
   font-size: small;
@@ -5153,9 +5252,8 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 }
 
 :is([pgs~=search], [pgs*="search["]) {
-  --search-height: var(--font-size-text);
-  --search-paddingBlock: var(--borderRadius-paragraphs);
-  --search-borderRadius: calc(var(--borderRadius-paragraphs) + (var(--search-height) /2));
+  --search-paddingBlock: calc(var(--SIZE-paragraphs) / 2);
+  --search-borderRadius: calc(var(--control-height) / 2);
   --search-background: var(--color-box);
   --search-color: var(--color-black);
   --search-borderWidth: var(--border-width);
@@ -5170,6 +5268,8 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   border-radius: var(--search-borderRadius);
   border: var(--search-borderWidth) var(--border-style) var(--search-borderColor);
   padding: 0;
+  min-block-size: var(--control-height);
+  align-items: center;
   background-color: var(--search-background);
   color: var(--search-color);
 }
@@ -5197,18 +5297,16 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 }
 
 :is([pgs~=search], [pgs*="search["]) > :where(input) {
-  border: 0;
-  background-color: transparent;
+  --input-border: 0;
+  --input-background: transparent;
+  --input-borderRadius: 0px;
+  --input-minHeight: calc(var(--control-height) - var(--search-borderWidth) * 2);
+  --input-paddingBlock: var(--search-paddingBlock);
+  --input-padding: 0px;
   width: 100%;
-  height: var(--search-height);
   min-width: auto;
-  box-sizing: content-box;
-  padding-block: var(--search-paddingBlock);
   color: var(--search-color);
-  font-family: var(--font);
-  font-size: var(--font-size-text);
   font-weight: var(--font-weight-bold);
-  margin-block: auto;
   cursor: text !important;
 }
 
@@ -5227,7 +5325,11 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 }
 
 :is([pgs~=search], [pgs*="search["]):not(:has(> :is(button:not([type]), button[type=submit], input[type=submit]))) > :where(input) {
-  padding-inline: var(--search-paddingBlock);
+  --input-padding: max(var(--search-paddingBlock), var(--SIZE-paragraphs));
+}
+
+:is([pgs~=search], [pgs*="search["]) > :where(button, [pgs~=button], [pgs*="button["]) {
+  --button-minHeight: calc(var(--control-height) - var(--search-borderWidth) * 2);
 }
 
 :is([pgs~=search], [pgs*="search["]) :where([pgs~=search-suggestions]) {
@@ -8124,6 +8226,9 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 }
 
 [pgs~=footer] :where([pgs~=footer-legal]) button {
+  --button-size: 0.9rem;
+  --button-minHeight: var(--control-height-mini);
+  display: inline-flex;
   --button-size: var(--footer-legal-fontSize);
   font-size: inherit;
 }

@@ -145,6 +145,8 @@ token string too, as `roots` does.
 
 ### New (opt-in)
 
+- `--control-height` (`--SIZE-paragraphs` × 2 + `--font-size-text` + the border, 48px): the one height of the controls. Buttons, inputs, selects, the select box and the search take it: changing it resizes them all.
+- `--control-height-mini` (three quarters of `--control-height`, 36px): the height of `btnMini`, `inputMini` and the chips.
 - The `details` step, 0.75rem: `gapDetails`, `mgDetails`, `pdDetails`, `radDetails`, `--gap-details`,
   `--padding-details`, `--margin-details`, `--borderRadius-details`, `--SIZE-details`; for the space between small
   pieces of text in a row, such as an icon and its label. Also `radSections` / `--borderRadius-sections`.
@@ -206,6 +208,8 @@ token string too, as `roots` does.
 | --- | --- | --- |
 | `btnVertical` icon | 1.2em (drawn at about 1.44em) | 1.45em, the same size on screen |
 | `--button-gap` | a third of `--button-size` | half of `--button-size` |
+| button height | the block padding (`--button-size`) round its label: `--button-size` × 2 + the size of its own text + the border, so a bigger label made a taller button (49px with an icon) | `--button-minHeight`: `--control-height` (48px, `btnMini` and the chips `--control-height-mini`, 36px), whatever its own text and its `--button-size`; `--button-paddingBlock` is half of `--button-size`, only the least room round a label that wraps. A rule that read `--button-paddingBlock` as the padding of a button reads `--button-minHeight` now |
+| `btnPaddingEqual` | `padding: var(--button-paddingBlock)` on every side | the block padding is the least one, the sides `--button-size` (1.5rem by default, as before), the room left above and below the text at the height of the button |
 | `btnText` side padding | `padding-inline: var(--button-paddingBlock)`, written as a property, so a `--button-paddingInline` of the project did nothing | `--button-paddingInline: 0px`: the label and its bottom edge are as wide as the text; set `--button-paddingInline` to give it room again |
 | `btnForHeader` border | no border style (`--button-borderStyle: unset`) | keeps the border of the button: add `btnTransparent` or `btnText` to a header button that should have none |
 | `btnForNavSmart` with `aria-expanded="true"` | documented as current, drawn as a plain item | the current look, as for `aria-current="page"`: the item whose panel is open is highlighted |
@@ -225,6 +229,7 @@ token string too, as `roots` does.
 
 | what | 5.0.8 | now |
 | --- | --- | --- |
+| input, select, select box height | `--input-padding` on every side round a line of 1.2 × the text: 51.2px | `--input-minHeight` (`--control-height`, 48px, as a button) with `--input-paddingBlock` (half of `--input-padding`) above and below; a textarea, a select with `multiple` and a control in a `field` keep the whole padding |
 | input, select and select box button in a `field` | their own `--input-borderRadius`: a `--field-borderRadius` of the project was covered by the corners of the control and showed nothing | `--input-borderRadius: var(--field-borderRadius)`: the control takes the radius of the field (by default the same, 1.5rem) |
 | options of a `select` with `multiple` | radius `--borderRadius-paragraphs` less half the padding, written as a fixed value | `--input-borderRadius` less half the padding: a project that changes the radius of the inputs rounds the options with it (by default the same) |
 | `label` | white box with a border, rounded on every corner | plain text in `--label-color`, `--label-fontSize` 1.1em, `--label-weight` bold. The box is `label['labelBox']` (on one line with an ellipsis) |
@@ -239,6 +244,8 @@ token string too, as `roots` does.
 
 ### New (opt-in)
 
+- `input['inputForButtonGroup']`: an input as an item of a `buttonGroup`, as `btnForButtonGroup`: no box of its own, the radius of the buttons of the group, its height fitted to the group.
+- `input['inputMini']`: a small input, as tall as a `btnMini` (`--control-height-mini`), with `--input-padding` .9rem.
 - `selectBox`: a `<select>` wrapped in `pgs="selectBox"` gets a button and a list of its own, the same in every
   browser (combobox / listbox, keyboard of a native select, typeahead, optgroups, `multiple`); the select stays in
   the form with its value. API `pgs.selectBox.init/api`, `open()`, `close()`, `toggle()`, `isOpen()`, `update()`,
@@ -269,7 +276,17 @@ Silent changes and new features of `search`:
 
 - The bar has a border by default: `--search-borderWidth` (`--border-width`) and `--search-borderColor`; the
   suggestions take the same border on the sides and at the bottom. Set `--search-borderWidth: 0` for none.
-- A search without a submit button pads its input inline (`--search-paddingBlock`).
+- A search without a submit button pads its input inline (`--SIZE-paragraphs`, or `--search-paddingBlock` when larger).
+- The input of the search carries the token `input` (`<input pgs="input" type="search">`): it takes the look and
+  the height of an input, and the search only drops its box (border, background) and fits it inside the bar.
+  Without the token the browser draws its own box inside the bar. Add `pgs="input"` to every search input.
+- The search field of a `selectBoxSearch` panel works the same: its input gets the token `input` from the
+  JavaScript, the field is `--control-height` tall; `--selectBox-panel-search-height` is gone and
+  `--selectBox-panel-search-paddingBlock` (half of `--SIZE-paragraphs`) is only the least room round the text.
+- The bar is `--control-height` tall (48px), its input filling it, as the other controls: `--search-height` is gone
+  (set `--control-height` on the search for another height), `--search-paddingBlock` (was 1.5rem) is half of
+  `--SIZE-paragraphs`, only the least room round the text (a larger one still makes the bar taller), and a submit
+  button inside fills the height within the border (with one, the bar was 50px).
 - An object item can carry its own icon as markup (`icon`), shown before its label in place of
   `searchIconSuggestion`.
 - The keys are those of every listbox: the arrows and Page Up / Page Down stop at the first and the last suggestion

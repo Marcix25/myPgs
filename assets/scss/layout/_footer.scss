@@ -68,7 +68,12 @@
             font-weight: inherit;
         }
 
-        button { --button-size: var(--footer-legal-fontSize); font-size: inherit; }
+        // as tall as a btnMini, with the padding of the size of the legal text
+        button {
+            @include buttonMini();
+            --button-size: var(--footer-legal-fontSize);
+            font-size: inherit;
+        }
 
         :where([pgs~="footer-legal-content"]) {
             @include center();

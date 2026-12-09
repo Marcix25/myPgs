@@ -41,7 +41,11 @@
     --button-size: var(--SIZE-paragraphs);
     --button-gap: calc(var(--button-size) / 2);
     --button-fontSize: var(--font-size-text);
-    --button-paddingBlock: var(--button-size);
+    // the height is --button-minHeight: --control-height, the height of every control, whatever its
+    // its --button-size; a smaller button (btnMini, the chips, the buttons of an alert) sets its own share of it.
+    // The block padding is only the least room round a label that wraps
+    --button-minHeight: var(--control-height);
+    --button-paddingBlock: calc(var(--button-size) / 2);
     --button-paddingInline: calc(var(--button-size) * 2);
     --button-paddingInline-short: calc(var(--button-size) * 1.5);
     --button-height: max-content;
@@ -66,6 +70,7 @@
     justify-content: center;
     padding: var(--button-paddingBlock) var(--button-paddingInline);
     height: var(--button-height);
+    min-block-size: var(--button-minHeight);
     width: fit-content;
 
     &:disabled {
@@ -144,10 +149,12 @@
 }
 
 //## BUTTON ICON ONLY
+// a square as tall as a button: the padding is only the least room round the icon
 @mixin buttonIconOnly() {
     padding: var(--button-paddingBlock);
     flex: 0 0;
-    min-height: 0;
+    // as wide as the height of the button, or as the icon and its padding when the button has no height of its own
+    min-inline-size: max(var(--button-minHeight), calc(var(--icon-size, 1em) + var(--button-paddingBlock) * 2));
     aspect-ratio: 1;
     justify-content: center;
     align-items: center;
@@ -165,6 +172,7 @@
 //## BUTTON MINI
 @mixin buttonMini() {
     --button-size: 0.9rem;
+    --button-minHeight: var(--control-height-mini);
     display: inline-flex;
 }
 
@@ -205,7 +213,12 @@
 }
 
 //## BUTTON PADDING EQUAL
-@mixin buttonPaddingEqual() { padding: var(--button-paddingBlock); }
+// the sides take --button-size, the room a button of that size leaves above and below its text: the label
+// keeps the same distance from every edge
+@mixin buttonPaddingEqual() {
+    padding-block: var(--button-paddingBlock);
+    padding-inline: var(--button-size);
+}
 
 //# BUTTON GROUP
 // an item of a buttonGroup: transparent, so the background of the group shows through, and as much shorter as
@@ -214,7 +227,10 @@
 // only the transparency is left
 @mixin buttonForButtonGroup() {
     @include buttonTransparent();
-    --button-paddingBlock: max(0px, calc(var(--button-size) - var(--buttonGroup-padding, 0px) - var(--buttonGroup-borderWidth, 0px)));
+    --_buttonGroup-inset: calc(var(--buttonGroup-padding, 0px) + var(--buttonGroup-borderWidth, 0px));
+    min-block-size: max(0px, calc(var(--button-minHeight) - var(--_buttonGroup-inset) * 2));
+
+    &:where([pgs*="'btnIconOnly'"]) { min-inline-size: max(0px, calc(var(--button-minHeight) - var(--_buttonGroup-inset) * 2)); }
 }
 
 //# HEADER & NAVSMART
@@ -238,7 +254,10 @@
     }
 
     --button-size: .35rem;
+    --button-paddingBlock: var(--button-size);
     --button-height: auto;
+    // the bar sizes its items: no height of the controls
+    --button-minHeight: 0px;
     --button-fontSize: 1.1rem;
     --button-borderRadius: 999px;
     --button-gap: calc(var(--gap-details) / 2);

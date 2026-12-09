@@ -4190,6 +4190,8 @@ function PGS_selectBox_build(root) {
 
         search = document.createElement("input");
         search.type = "search";
+        // an input of the form (pgs="input"), as the input of a search: the field around it is the box
+        (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(search).add("input");
         (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(search).add("_selectBox-panel-search-input");
         searchField.append(search);
         search.placeholder = searchPlaceholder;
