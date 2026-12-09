@@ -10,6 +10,7 @@ Button and action-link variants with sizes, emphasis, and icon-text composition 
 
 ## PGS Options (component brackets)
 
+- `btnForButtonGroup`: for a button inside a buttonGroup: transparent like btnTransparent, so the background of the group shows through, and its block padding less the padding and the border of the group (--buttonGroup-padding, --buttonGroup-borderWidth; never below 0), so the group with its buttons is as tall as a button outside it. With btnIconOnly or btnPaddingEqual, which pad every side by the block padding, the button shrinks on every side. Outside a group only the transparency is left.
 - `btnForHeader`: for a button in a header: a long label breaks instead of overflowing. It keeps the border of the button: add btnTransparent or btnText for a button with none.
 - `btnReverse`: for a button whose icon is written after the label: moves the short padding to the right side, next to the icon. It does not reorder anything, so the icon has to be written last in the markup.
 - `btnIconBoth`: for an icon on each side of the label, a glyph before it and a chevron after it for example: the short padding on both sides, instead of on the side of the one icon.

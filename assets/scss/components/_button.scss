@@ -19,7 +19,8 @@
     &:where([pgs*="'btnTransparent'"]) { @include buttonTransparent(); }
     &:where([pgs*="'btnText'"]) { @include buttonText(); }
     &:where([pgs*="'btnPaddingEqual'"]) { @include buttonPaddingEqual(); }
-    //## header & navSmart
+    //## buttonGroup, header & navSmart
+    &:where([pgs*="'btnForButtonGroup'"]) { @include buttonForButtonGroup(); }
     &:where([pgs*="'btnForHeader'"]) { @include buttonForHeader(); }
     &:where([pgs*="'btnForNavSmart'"]) { @include buttonForNavSmart(); }
 

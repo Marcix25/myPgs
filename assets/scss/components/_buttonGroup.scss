@@ -6,11 +6,15 @@
 // with btgVertical. It loads after menu, so on the ul of a menu its own gap and alignment win over the menu's
 :is([pgs~="buttonGroup"], [pgs*="buttonGroup\5B"]) {
     --buttonGroup-background: var(--color-box);
-    --buttonGroup-padding: var(--padding-details);
-    --buttonGroup-gap: var(--gap-details);
+    --buttonGroup-padding: calc(var(--padding-details) / 2);
+    --buttonGroup-gap: calc(var(--gap-details) / 2);
+    // no border by default; btnForButtonGroup takes its width off the buttons too, so a group with a border is
+    // still as tall as a button
+    --buttonGroup-borderWidth: 0px;
+    --buttonGroup-borderColor: var(--border-color);
     // the radius of the buttons inside, the same default as --button-borderRadius: set it when they have another
     --buttonGroup-borderRadius-inner: var(--borderRadius-elements);
-    --buttonGroup-borderRadius: calc(var(--buttonGroup-borderRadius-inner) + var(--buttonGroup-padding));
+    --buttonGroup-borderRadius: calc(var(--buttonGroup-borderRadius-inner) + var(--buttonGroup-padding) + var(--buttonGroup-borderWidth));
     --buttonGroup-timing: 400ms ease-out;
 
     display: flex;
@@ -20,6 +24,7 @@
     max-width: 100%;
     gap: var(--buttonGroup-gap);
     padding: var(--buttonGroup-padding);
+    border: var(--buttonGroup-borderWidth) var(--border-style) var(--buttonGroup-borderColor);
     border-radius: var(--buttonGroup-borderRadius);
     background: var(--buttonGroup-background);
 

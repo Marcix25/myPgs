@@ -35,7 +35,7 @@
  * - wrap: lets the example controls wrap.
  * - gapDetails: spaces the separate buttons.
  * - buttonGroup: puts the separate buttons on a background of their own with a hairline between them; see Button group.
- * - btnTransparent: lets the background of the group show through the buttons that are not chosen; see Button.
+ * - btnForButtonGroup: a button flag for the items of a group: transparent, and as much shorter as the group is padded, so the group is as tall as a button; see Button.
  * - lightmode: pins a subtree to the light scheme, ignoring this switch; see General.
  * - darkmode: pins a subtree to the dark scheme, ignoring this switch; see General.
  * - icon: draws the glyph of each theme's icon here, when it comes from the built-in set; an icon from another set is written with its own markup.
@@ -112,9 +112,9 @@
     </div>
 
     <div pgs="darkmodeButtons buttonGroup" role="group" aria-label="Theme">
-        <button pgs="button['btnTransparent'] darkmodeButtons-system" type="button"><i pgs="icon['icon-monitor']" aria-hidden="true"></i>System</button>
-        <button pgs="button['btnTransparent'] darkmodeButtons-light" type="button"><i pgs="icon['icon-sun']" aria-hidden="true"></i>Light</button>
-        <button pgs="button['btnTransparent'] darkmodeButtons-dark" type="button"><i pgs="icon['icon-moon']" aria-hidden="true"></i>Dark</button>
+        <button pgs="button['btnForButtonGroup'] darkmodeButtons-system" type="button"><i pgs="icon['icon-monitor']" aria-hidden="true"></i>System</button>
+        <button pgs="button['btnForButtonGroup'] darkmodeButtons-light" type="button"><i pgs="icon['icon-sun']" aria-hidden="true"></i>Light</button>
+        <button pgs="button['btnForButtonGroup'] darkmodeButtons-dark" type="button"><i pgs="icon['icon-moon']" aria-hidden="true"></i>Dark</button>
     </div>
 
     <div pgs="darkmodeButtons flex['gapDetails']" role="group" aria-label="Theme">

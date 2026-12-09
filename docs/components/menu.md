@@ -44,6 +44,7 @@ Menu markup with horizontal, vertical and recursively nested navigation examples
 
 - `btnMini`: the compact size of the toggle button; see Button.
 - `btnIconOnly`: shapes the toggle as an icon-only button; see Button.
+- `btnForButtonGroup`: a button flag for the items of a group: transparent, and as much shorter as the group is padded, so the group is as tall as a button; see Button.
 - `btnTransparent`: the appearance a navigation link takes, whatever the menu's direction; see Button for the whole set of variants.
 - `row`: lays the top-level list out as a row, so a long menu can be measured against the space it has.
 - `wrap`: lets that row break onto a second line instead of overflowing.
@@ -225,19 +226,19 @@ buttonGroup on the ul puts the list on a background of its own with a hairline b
 <nav pgs="menu" aria-label="Grouped vertical menu">
     <ul pgs="buttonGroup['btgVertical' 'btgFill']">
         <li>
-            <a pgs="button['btnTransparent']" href="/" aria-current="page">
+            <a pgs="button['btnForButtonGroup']" href="/" aria-current="page">
                 <i pgs="icon['icon-circle']" aria-hidden="true"></i>
                 <span>Home</span>
             </a>
         </li>
         <li>
-            <a pgs="button['btnTransparent']" href="/services">
+            <a pgs="button['btnForButtonGroup']" href="/services">
                 <i pgs="icon['icon-sliders']" aria-hidden="true"></i>
                 <span>Services</span>
             </a>
         </li>
         <li>
-            <a pgs="button['btnTransparent']" href="/about">
+            <a pgs="button['btnForButtonGroup']" href="/about">
                 <i pgs="icon['icon-circleInfo']" aria-hidden="true"></i>
                 <span>About</span>
             </a>
@@ -254,19 +255,19 @@ In a menuHorizontal the list is a row, the default of buttonGroup, with vertical
 <nav pgs="menu['menuHorizontal']" aria-label="Grouped horizontal menu">
     <ul pgs="buttonGroup">
         <li>
-            <a pgs="button['btnTransparent']" href="/" aria-current="page">
+            <a pgs="button['btnForButtonGroup']" href="/" aria-current="page">
                 <i pgs="icon['icon-circle']" aria-hidden="true"></i>
                 <span>Home</span>
             </a>
         </li>
         <li>
-            <a pgs="button['btnTransparent']" href="/services">
+            <a pgs="button['btnForButtonGroup']" href="/services">
                 <i pgs="icon['icon-sliders']" aria-hidden="true"></i>
                 <span>Services</span>
             </a>
         </li>
         <li>
-            <a pgs="button['btnTransparent']" href="/about">
+            <a pgs="button['btnForButtonGroup']" href="/about">
                 <i pgs="icon['icon-circleInfo']" aria-hidden="true"></i>
                 <span>About</span>
             </a>

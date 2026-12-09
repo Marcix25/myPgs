@@ -1920,6 +1920,13 @@
   padding: var(--button-paddingBlock);
 }
 
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForButtonGroup'"]) {
+  --button-borderColor: transparent;
+  --button-background: transparent;
+  --button-color: var(--clickable-onlyText-color);
+  --button-paddingBlock: max(0px, calc(var(--button-size) - var(--buttonGroup-padding, 0px) - var(--buttonGroup-borderWidth, 0px)));
+}
+
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForHeader'"]) {
   overflow-wrap: break-word;
 }
@@ -3304,10 +3311,12 @@
 }
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) {
   --buttonGroup-background: var(--color-box);
-  --buttonGroup-padding: var(--padding-details);
-  --buttonGroup-gap: var(--gap-details);
+  --buttonGroup-padding: calc(var(--padding-details) / 2);
+  --buttonGroup-gap: calc(var(--gap-details) / 2);
+  --buttonGroup-borderWidth: 0px;
+  --buttonGroup-borderColor: var(--border-color);
   --buttonGroup-borderRadius-inner: var(--borderRadius-elements);
-  --buttonGroup-borderRadius: calc(var(--buttonGroup-borderRadius-inner) + var(--buttonGroup-padding));
+  --buttonGroup-borderRadius: calc(var(--buttonGroup-borderRadius-inner) + var(--buttonGroup-padding) + var(--buttonGroup-borderWidth));
   --buttonGroup-timing: 400ms ease-out;
   display: flex;
   flex-wrap: nowrap;
@@ -3316,6 +3325,7 @@
   max-width: 100%;
   gap: var(--buttonGroup-gap);
   padding: var(--buttonGroup-padding);
+  border: var(--buttonGroup-borderWidth) var(--border-style) var(--buttonGroup-borderColor);
   border-radius: var(--buttonGroup-borderRadius);
   background: var(--buttonGroup-background);
 }

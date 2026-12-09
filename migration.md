@@ -213,8 +213,11 @@ token string too, as `roots` does.
 ### New (opt-in)
 
 - `button['btnIconBoth']`, for an icon on each side of the label: the short padding (`--button-paddingInline-short`) on both sides.
+- `button['btnForButtonGroup']`, for the items of a `buttonGroup`: transparent, and its block padding less `--buttonGroup-padding` and `--buttonGroup-borderWidth`, so the group with its buttons is as tall as a button outside it. Use it where the items had `btnTransparent`.
 - `--buttonGroup-borderRadius-inner` (`--borderRadius-elements`, the radius of its buttons): `--buttonGroup-borderRadius`
-  is that plus the padding. Set it when the buttons of the group have another radius; the group looks as before.
+  is that plus the padding and the border. Set it when the buttons of the group have another radius.
+- `--buttonGroup-borderWidth` (`0px`) and `--buttonGroup-borderColor` (`--border-color`): a border round the group;
+  `btnForButtonGroup` takes its width off the buttons too.
 
 ## Forms
 

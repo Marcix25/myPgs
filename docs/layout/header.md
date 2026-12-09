@@ -63,6 +63,7 @@ Responsive header that measures available space, switches between its full and c
 
 ### PGS Options (component brackets)
 
+- `btnForButtonGroup`: a button flag for the items of a group: transparent, and as much shorter as the group is padded, so the group is as tall as a button; see Button.
 - `btnTransparent`: the appearance of the navigation links, in the full-layout row and once they stack in the compact panel alike.
 - `btnForHeader`: for a link or button of the header: a long label breaks instead of overflowing; the border is the button's own (btnTransparent or btnText for none); belongs to the button component.
 - `btnPaddingEqual`: sets the same padding on every side of a navigation link instead of the wider left/right default; belongs to the button component.
@@ -160,10 +161,10 @@ Full navigation on the left, always-visible controls on the right, and the same 
                             <div pgs="modal-dialog-content-scroll flex['column']">
                                 <nav pgs="menu['menuVertical']" aria-label="Compact menu">
                                     <ul pgs="buttonGroup['btgVertical' 'btgFill']">
-                                        <li><a pgs="button['btnTransparent' 'btnPaddingEqual']" href="/">Home</a></li>
-                                        <li><a pgs="button['btnTransparent' 'btnPaddingEqual']" href="/services">Services</a></li>
-                                        <li><a pgs="button['btnTransparent' 'btnPaddingEqual']" href="/about">About</a></li>
-                                        <li><a pgs="button['btnTransparent' 'btnPaddingEqual']" href="/contact">Contact</a></li>
+                                        <li><a pgs="button['btnForButtonGroup' 'btnPaddingEqual']" href="/">Home</a></li>
+                                        <li><a pgs="button['btnForButtonGroup' 'btnPaddingEqual']" href="/services">Services</a></li>
+                                        <li><a pgs="button['btnForButtonGroup' 'btnPaddingEqual']" href="/about">About</a></li>
+                                        <li><a pgs="button['btnForButtonGroup' 'btnPaddingEqual']" href="/contact">Contact</a></li>
                                     </ul>
                                 </nav>
                             </div>
@@ -209,8 +210,8 @@ Code only, since a header is fixed to the viewport: headerCompactTablet turns th
                         <div pgs="modal-dialog-content-scroll flex['column']">
                             <nav pgs="menu" aria-label="Compact menu">
                                 <ul pgs="buttonGroup['btgVertical' 'btgFill']">
-                                    <li><a pgs="button['btnTransparent']" href="/">Home</a></li>
-                                    <li><a pgs="button['btnTransparent']" href="/about">About</a></li>
+                                    <li><a pgs="button['btnForButtonGroup']" href="/">Home</a></li>
+                                    <li><a pgs="button['btnForButtonGroup']" href="/about">About</a></li>
                                 </ul>
                             </nav>
                         </div>
@@ -255,8 +256,8 @@ Code only: headerBottom pins the header to the bottom of the viewport, at the pa
                         <div pgs="modal-dialog-content-scroll flex['column']">
                             <nav pgs="menu" aria-label="Compact menu">
                                 <ul pgs="buttonGroup['btgVertical' 'btgFill']">
-                                    <li><a pgs="button['btnTransparent']" href="/">Home</a></li>
-                                    <li><a pgs="button['btnTransparent']" href="/about">About</a></li>
+                                    <li><a pgs="button['btnForButtonGroup']" href="/">Home</a></li>
+                                    <li><a pgs="button['btnForButtonGroup']" href="/about">About</a></li>
                                 </ul>
                             </nav>
                         </div>
@@ -301,8 +302,8 @@ Code only: headerScroll hides the header while the page scrolls down and shows i
                         <div pgs="modal-dialog-content-scroll flex['column']">
                             <nav pgs="menu" aria-label="Compact menu">
                                 <ul pgs="buttonGroup['btgVertical' 'btgFill']">
-                                    <li><a pgs="button['btnTransparent']" href="/">Home</a></li>
-                                    <li><a pgs="button['btnTransparent']" href="/about">About</a></li>
+                                    <li><a pgs="button['btnForButtonGroup']" href="/">Home</a></li>
+                                    <li><a pgs="button['btnForButtonGroup']" href="/about">About</a></li>
                                 </ul>
                             </nav>
                         </div>

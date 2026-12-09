@@ -207,6 +207,16 @@
 //## BUTTON PADDING EQUAL
 @mixin buttonPaddingEqual() { padding: var(--button-paddingBlock); }
 
+//# BUTTON GROUP
+// an item of a buttonGroup: transparent, so the background of the group shows through, and as much shorter as
+// the group is padded and bordered, so the group with its buttons is as tall as a button outside it. It reads
+// what the group passes down (--buttonGroup-padding, --buttonGroup-borderWidth): outside a group both are 0 and
+// only the transparency is left
+@mixin buttonForButtonGroup() {
+    @include buttonTransparent();
+    --button-paddingBlock: max(0px, calc(var(--button-size) - var(--buttonGroup-padding, 0px) - var(--buttonGroup-borderWidth, 0px)));
+}
+
 //# HEADER & NAVSMART
 //## HEADER
 @mixin buttonForHeader() { overflow-wrap: break-word; }
@@ -223,7 +233,9 @@
 
     // aria-current and aria-selected already draw every button as current; aria-expanded only here, not in
     // buttonCurrent(): an open dropdown or accordion button is not "current"
-    &:where([aria-expanded=true]) { @include _buttonColor("-current"); }
+    &:where([aria-expanded=true]) {
+        @include _buttonColor("-current");
+    }
 
     --button-size: .35rem;
     --button-height: auto;

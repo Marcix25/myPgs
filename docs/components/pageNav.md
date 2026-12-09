@@ -56,6 +56,7 @@ Full-page panels switched by the URL hash instead of an index, so the current on
 - `shellAsideScroll`: keeps the sidebar of the shell beside the panels while they scroll, from the notebook breakpoint up.
 - `btgVertical`: the horizontal hairlines of a list stacked in a column; see Button group.
 - `btgFill`: makes the list as wide as the sidebar; see Button group.
+- `btnForButtonGroup`: a button flag for the items of a group: transparent, and as much shorter as the group is padded, so the group is as tall as a button; see Button.
 - `btnTransparent`: keeps the links and the back button flat.
 - `hideMediaUpNotebook`: inside hide's own bracket, hides the element above 900px.
 - `column`: sets the vertical direction inside the flex bracket.
@@ -118,14 +119,14 @@ In a pageShell: while the shell stacks its sidebar above the content, the list i
                 <nav pgs="menu pageNav-list" aria-label="Settings">
                     <ul pgs="buttonGroup['btgVertical' 'btgFill']">
                         <li>
-                            <a pgs="pageNav-list-item button['btnTransparent']" href="#drill-general">
+                            <a pgs="pageNav-list-item button['btnForButtonGroup']" href="#drill-general">
                                 <i pgs="icon['icon-star']" aria-hidden="true"></i>
                                 <span>General</span>
                                 <i pgs="icon['icon-chevronRight'] hide['hideMediaUpNotebook']" aria-hidden="true"></i>
                             </a>
                         </li>
                         <li>
-                            <a pgs="pageNav-list-item button['btnTransparent']" href="#drill-privacy">
+                            <a pgs="pageNav-list-item button['btnForButtonGroup']" href="#drill-privacy">
                                 <i pgs="icon['icon-star']" aria-hidden="true"></i>
                                 <span>Privacy</span>
                                 <i pgs="icon['icon-chevronRight'] hide['hideMediaUpNotebook']" aria-hidden="true"></i>

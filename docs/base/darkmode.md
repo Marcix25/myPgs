@@ -48,7 +48,7 @@ Global light and dark theme switch. The choice is persisted in localStorage unde
 - `gapParagraphs`: spaces the example content.
 - `wrap`: lets the example controls wrap.
 - `gapDetails`: spaces the separate buttons.
-- `btnTransparent`: lets the background of the group show through the buttons that are not chosen; see Button.
+- `btnForButtonGroup`: a button flag for the items of a group: transparent, and as much shorter as the group is padded, so the group is as tall as a button; see Button.
 - `icon-sun`: the glyph of the dark theme in the examples.
 - `icon-moon`: the glyph of the light theme in the examples.
 - `icon-monitor`: the glyph of the system theme in the examples, from the myIcons pack the demo loads; any icon works.
@@ -142,9 +142,9 @@ darkmodeButtons puts the states on separate buttons, one each, instead of one sw
 </div>
 
 <div pgs="darkmodeButtons buttonGroup" role="group" aria-label="Theme">
-    <button pgs="button['btnTransparent'] darkmodeButtons-system" type="button"><i pgs="icon['icon-monitor']" aria-hidden="true"></i>System</button>
-    <button pgs="button['btnTransparent'] darkmodeButtons-light" type="button"><i pgs="icon['icon-sun']" aria-hidden="true"></i>Light</button>
-    <button pgs="button['btnTransparent'] darkmodeButtons-dark" type="button"><i pgs="icon['icon-moon']" aria-hidden="true"></i>Dark</button>
+    <button pgs="button['btnForButtonGroup'] darkmodeButtons-system" type="button"><i pgs="icon['icon-monitor']" aria-hidden="true"></i>System</button>
+    <button pgs="button['btnForButtonGroup'] darkmodeButtons-light" type="button"><i pgs="icon['icon-sun']" aria-hidden="true"></i>Light</button>
+    <button pgs="button['btnForButtonGroup'] darkmodeButtons-dark" type="button"><i pgs="icon['icon-moon']" aria-hidden="true"></i>Dark</button>
 </div>
 
 <div pgs="darkmodeButtons flex['gapDetails']" role="group" aria-label="Theme">

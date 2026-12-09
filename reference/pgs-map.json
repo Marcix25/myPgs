@@ -353,6 +353,7 @@
         "pgs": [],
         "pgs-generated": [],
         "pgs-options": [
+            "btnForButtonGroup",
             "btnForHeader",
             "btnForNavSmart",
             "btnIconBoth",

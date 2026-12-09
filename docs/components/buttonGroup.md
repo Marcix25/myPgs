@@ -2,7 +2,7 @@
 
 # Button group
 
-A set of buttons on a background of its own, with padding, rounded corners and a hairline between them: a toolbar, a segmented choice, the separate buttons of darkmodeButtons, the list of a menu. It is only a look, with no JavaScript: the meaning comes from the markup, so give the group role="group" and an aria-label, and mark the chosen button with aria-pressed="true": it takes the checked colors of a two-state button (--button-*-twoState). Switching aria-pressed is up to your script; darkmodeButtons does it for the theme. The two lines that touch a button that is pressed, current, hovered or focused with the keyboard fade out, so its background is not cut by a hairline. On the ul of a menu its items are the li, each holding its link: write btgVertical on the list of a vertical menu, whose items the menu already stacks, so the lines are horizontal, and btgFill to make the list as wide as the menu. Tune it with --buttonGroup-background (--color-box), --buttonGroup-padding (--padding-details, also how far the lines stop from the edges), --buttonGroup-gap (--gap-details, with the line in its middle), --buttonGroup-borderRadius-inner (--borderRadius-elements, the radius of its buttons: set it when they have another, as pills or btnText), --buttonGroup-borderRadius (that radius plus the padding, so the corners stay concentric) and --buttonGroup-timing (400ms ease-out, how long a line takes to fade).
+A set of buttons on a background of its own, with padding, rounded corners and a hairline between them: a toolbar, a segmented choice, the separate buttons of darkmodeButtons, the list of a menu. It is only a look, with no JavaScript: the meaning comes from the markup, so give the group role="group" and an aria-label, and mark the chosen button with aria-pressed="true": it takes the checked colors of a two-state button (--button-*-twoState). Switching aria-pressed is up to your script; darkmodeButtons does it for the theme. The two lines that touch a button that is pressed, current, hovered or focused with the keyboard fade out, so its background is not cut by a hairline. On the ul of a menu its items are the li, each holding its link: write btgVertical on the list of a vertical menu, whose items the menu already stacks, so the lines are horizontal, and btgFill to make the list as wide as the menu. Tune it with --buttonGroup-background (--color-box), --buttonGroup-padding (half of --padding-details, also how far the lines stop from the edges), --buttonGroup-gap (half of --gap-details, with the line in its middle), --buttonGroup-borderWidth (0px, no border) and --buttonGroup-borderColor (--border-color) for a border round the group, --buttonGroup-borderRadius-inner (--borderRadius-elements, the radius of its buttons: set it when they have another, as pills or btnText), --buttonGroup-borderRadius (that radius plus the padding and the border, so the corners stay concentric) and --buttonGroup-timing (400ms ease-out, how long a line takes to fade).
 
 ## PGS
 
@@ -27,7 +27,7 @@ A set of buttons on a background of its own, with padding, rounded corners and a
 
 ### PGS Options (component brackets)
 
-- `btnTransparent`: lets the background of the group show through the buttons that are not chosen; see Button.
+- `btnForButtonGroup`: a button flag for the items of a group: transparent, and as much shorter as the group is padded, so the group is as tall as a button; see Button.
 - `btnIconOnly`: shapes a button as an icon-only square; see Button.
 - `icon-alignLeft`: a toolbar glyph, from the myIcons pack the demo loads.
 - `icon-alignCenter`: a toolbar glyph, from the myIcons pack the demo loads.
@@ -41,8 +41,10 @@ A set of buttons on a background of its own, with padding, rounded corners and a
 ## CSS Variables
 
 - `--buttonGroup-background`
+- `--buttonGroup-borderColor`
 - `--buttonGroup-borderRadius`
 - `--buttonGroup-borderRadius-inner`
+- `--buttonGroup-borderWidth`
 - `--buttonGroup-gap`
 - `--buttonGroup-padding`
 - `--buttonGroup-timing`
@@ -54,14 +56,14 @@ HTML examples of button groups.
 
 ### Base
 
-A row of buttons on the background of the group. btnTransparent lets that background show through; the button marked aria-pressed=&quot;true&quot; is the chosen one: it takes the checked colors, and the lines next to it fade out. Switching aria-pressed on click is up to your script.
+A row of buttons on the background of the group. btnForButtonGroup on each button lets that background show through and takes the padding of the group off the button, so the group is as tall as a button next to it; the button marked aria-pressed=&quot;true&quot; is the chosen one: it takes the checked colors, and the lines next to it fade out. Switching aria-pressed on click is up to your script.
 
 ```html
 <div pgs="buttonGroup" role="group" aria-label="Period">
-    <button pgs="button['btnTransparent']" type="button" aria-pressed="false">Day</button>
-    <button pgs="button['btnTransparent']" type="button" aria-pressed="true">Week</button>
-    <button pgs="button['btnTransparent']" type="button" aria-pressed="false">Month</button>
-    <button pgs="button['btnTransparent']" type="button" aria-pressed="false">Year</button>
+    <button pgs="button['btnForButtonGroup']" type="button" aria-pressed="false">Day</button>
+    <button pgs="button['btnForButtonGroup']" type="button" aria-pressed="true">Week</button>
+    <button pgs="button['btnForButtonGroup']" type="button" aria-pressed="false">Month</button>
+    <button pgs="button['btnForButtonGroup']" type="button" aria-pressed="false">Year</button>
 </div>
 ```
 
@@ -71,9 +73,9 @@ Icon-only buttons make a toolbar. Each one needs its own aria-label.
 
 ```html
 <div pgs="buttonGroup" role="group" aria-label="Text alignment">
-    <button pgs="button['btnIconOnly' 'btnTransparent']" type="button" aria-label="Align left"><i pgs="icon['icon-alignLeft']" aria-hidden="true"></i></button>
-    <button pgs="button['btnIconOnly' 'btnTransparent']" type="button" aria-label="Align center"><i pgs="icon['icon-alignCenter']" aria-hidden="true"></i></button>
-    <button pgs="button['btnIconOnly' 'btnTransparent']" type="button" aria-label="Align right"><i pgs="icon['icon-alignRight']" aria-hidden="true"></i></button>
+    <button pgs="button['btnIconOnly' 'btnForButtonGroup']" type="button" aria-label="Align left"><i pgs="icon['icon-alignLeft']" aria-hidden="true"></i></button>
+    <button pgs="button['btnIconOnly' 'btnForButtonGroup']" type="button" aria-label="Align center"><i pgs="icon['icon-alignCenter']" aria-hidden="true"></i></button>
+    <button pgs="button['btnIconOnly' 'btnForButtonGroup']" type="button" aria-label="Align right"><i pgs="icon['icon-alignRight']" aria-hidden="true"></i></button>
 </div>
 ```
 
@@ -83,8 +85,8 @@ btgVertical stacks the buttons in a column, all as wide as the widest, with hori
 
 ```html
 <div pgs="buttonGroup['btgVertical']" role="group" aria-label="View">
-    <button pgs="button['btnTransparent']" type="button"><i pgs="icon['icon-list']" aria-hidden="true"></i>List</button>
-    <button pgs="button['btnTransparent']" type="button"><i pgs="icon['icon-grid']" aria-hidden="true"></i>Grid</button>
+    <button pgs="button['btnForButtonGroup']" type="button"><i pgs="icon['icon-list']" aria-hidden="true"></i>List</button>
+    <button pgs="button['btnForButtonGroup']" type="button"><i pgs="icon['icon-grid']" aria-hidden="true"></i>Grid</button>
 </div>
 ```
 
@@ -94,8 +96,8 @@ btgFill makes the group as wide as its container, and the buttons share that wid
 
 ```html
 <div pgs="buttonGroup['btgFill']" role="group" aria-label="View">
-    <button pgs="button['btnTransparent']" type="button"><i pgs="icon['icon-list']" aria-hidden="true"></i>List</button>
-    <button pgs="button['btnTransparent']" type="button"><i pgs="icon['icon-grid']" aria-hidden="true"></i>Grid</button>
+    <button pgs="button['btnForButtonGroup']" type="button"><i pgs="icon['icon-list']" aria-hidden="true"></i>List</button>
+    <button pgs="button['btnForButtonGroup']" type="button"><i pgs="icon['icon-grid']" aria-hidden="true"></i>Grid</button>
 </div>
 ```
 
@@ -106,9 +108,9 @@ buttonGroup on the ul of a menu: the items are the li, each with its link. The m
 ```html
 <nav pgs="menu" aria-label="Account">
     <ul pgs="buttonGroup['btgVertical' 'btgFill']">
-        <li><a pgs="button['btnTransparent']" href="#" aria-current="page"><i pgs="icon['icon-list']" aria-hidden="true"></i><span>Orders</span></a></li>
-        <li><a pgs="button['btnTransparent']" href="#"><i pgs="icon['icon-grid']" aria-hidden="true"></i><span>Downloads</span></a></li>
-        <li><a pgs="button['btnTransparent']" href="#"><i pgs="icon['icon-monitor']" aria-hidden="true"></i><span>Account details</span></a></li>
+        <li><a pgs="button['btnForButtonGroup']" href="#" aria-current="page"><i pgs="icon['icon-list']" aria-hidden="true"></i><span>Orders</span></a></li>
+        <li><a pgs="button['btnForButtonGroup']" href="#"><i pgs="icon['icon-grid']" aria-hidden="true"></i><span>Downloads</span></a></li>
+        <li><a pgs="button['btnForButtonGroup']" href="#"><i pgs="icon['icon-monitor']" aria-hidden="true"></i><span>Account details</span></a></li>
     </ul>
 </nav>
 ```
@@ -119,8 +121,8 @@ The separate buttons of darkmodeButtons in a group: the script marks the button 
 
 ```html
 <div pgs="darkmodeButtons buttonGroup" role="group" aria-label="Theme">
-    <button pgs="button['btnTransparent'] darkmodeButtons-system" type="button"><i pgs="icon['icon-monitor']" aria-hidden="true"></i>System</button>
-    <button pgs="button['btnTransparent'] darkmodeButtons-light" type="button"><i pgs="icon['icon-sun']" aria-hidden="true"></i>Light</button>
-    <button pgs="button['btnTransparent'] darkmodeButtons-dark" type="button"><i pgs="icon['icon-moon']" aria-hidden="true"></i>Dark</button>
+    <button pgs="button['btnForButtonGroup'] darkmodeButtons-system" type="button"><i pgs="icon['icon-monitor']" aria-hidden="true"></i>System</button>
+    <button pgs="button['btnForButtonGroup'] darkmodeButtons-light" type="button"><i pgs="icon['icon-sun']" aria-hidden="true"></i>Light</button>
+    <button pgs="button['btnForButtonGroup'] darkmodeButtons-dark" type="button"><i pgs="icon['icon-moon']" aria-hidden="true"></i>Dark</button>
 </div>
 ```
