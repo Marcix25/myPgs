@@ -717,7 +717,7 @@
   resize: vertical;
   overflow-x: hidden;
   --input-padding: var(--padding-paragraphs);
-  --input-paddingBlock: 0px;
+  --input-paddingBlock: calc(var(--input-padding) / 2);
   --input-minHeight: var(--control-height);
   --input-border: var(--border-width) var(--border-color) var(--border-style);
   --input-borderRadius: var(--borderRadius-paragraphs);
@@ -768,7 +768,7 @@
 
 :is([pgs~=input], [pgs*="input["]) {
   --input-padding: var(--padding-paragraphs);
-  --input-paddingBlock: 0px;
+  --input-paddingBlock: calc(var(--input-padding) / 2);
   --input-minHeight: var(--control-height);
   --input-border: var(--border-width) var(--border-color) var(--border-style);
   --input-borderRadius: var(--borderRadius-paragraphs);
@@ -836,6 +836,7 @@
   --input-border: var(--border-width) var(--border-style) transparent;
   --input-background: transparent;
   --input-borderRadius: var(--buttonGroup-borderRadius-inner, var(--borderRadius-paragraphs));
+  --input-paddingBlock: max(0px, calc(var(--input-padding) / 2 - var(--_buttonGroup-inset, 0px)));
   min-block-size: max(0px, var(--input-minHeight) - var(--_buttonGroup-inset, 0px) * 2);
   width: auto;
 }
@@ -1438,7 +1439,7 @@
 }
 [pgs~=file] {
   --input-padding: var(--padding-paragraphs);
-  --input-paddingBlock: 0px;
+  --input-paddingBlock: calc(var(--input-padding) / 2);
   --input-minHeight: var(--control-height);
   --input-border: var(--border-width) var(--border-color) var(--border-style);
   --input-borderRadius: var(--borderRadius-paragraphs);
@@ -1536,7 +1537,7 @@
 :is([pgs~=select], [pgs*="select["]) {
   --select-padding: calc(var(--field-padding, var(--input-padding)) / 2);
   --input-padding: var(--padding-paragraphs);
-  --input-paddingBlock: 0px;
+  --input-paddingBlock: calc(var(--input-padding) / 2);
   --input-minHeight: var(--control-height);
   --input-border: var(--border-width) var(--border-color) var(--border-style);
   --input-borderRadius: var(--borderRadius-paragraphs);
@@ -1839,7 +1840,7 @@
   font-family: var(--font);
   font-size: var(--button-fontSize);
   font-weight: var(--font-weight-bold);
-  line-height: 1;
+  line-height: 1.2;
   text-decoration: none;
   user-select: none;
   border-style: var(--button-borderStyle);
@@ -1980,6 +1981,7 @@
   --button-borderColor: transparent;
   --button-background: transparent;
   --button-color: var(--clickable-onlyText-color);
+  --button-paddingBlock: max(0px, calc(var(--button-padding) / 2 - var(--_buttonGroup-inset, 0px)));
   min-block-size: max(0px, var(--button-minHeight) - var(--_buttonGroup-inset, 0px) * 2);
 }
 
@@ -2528,7 +2530,7 @@
 @media (scripting: enabled) {
   :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(select[multiple]) {
     --input-padding: var(--padding-paragraphs);
-    --input-paddingBlock: 0px;
+    --input-paddingBlock: calc(var(--input-padding) / 2);
     --input-minHeight: var(--control-height);
     --input-border: var(--border-width) var(--border-color) var(--border-style);
     --input-borderRadius: var(--borderRadius-paragraphs);
@@ -2582,7 +2584,7 @@
 }
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button]) {
   --input-padding: var(--padding-paragraphs);
-  --input-paddingBlock: 0px;
+  --input-paddingBlock: calc(var(--input-padding) / 2);
   --input-minHeight: var(--control-height);
   --input-border: var(--border-width) var(--border-color) var(--border-style);
   --input-borderRadius: var(--borderRadius-paragraphs);
@@ -2808,7 +2810,7 @@
 
 :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> [pgs~=_selectBox-chips]) {
   --input-padding: var(--padding-paragraphs);
-  --input-paddingBlock: 0px;
+  --input-paddingBlock: calc(var(--input-padding) / 2);
   --input-minHeight: var(--control-height);
   --input-border: var(--border-width) var(--border-color) var(--border-style);
   --input-borderRadius: var(--borderRadius-paragraphs);

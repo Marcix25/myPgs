@@ -212,12 +212,12 @@
 
 //## INPUT
 // two settings, as a button: the height is --input-minHeight (--control-height), the sides --input-padding.
-// A control of one line has no block padding (--input-paddingBlock 0): its text cannot wrap and the browser
-// centres it, so the height alone decides and a context (a group, a search, a small input) only changes the
-// height. A text on several lines, or a list, has no line to centre: it takes the side padding above and below
+// The block padding, half of the sides as on a button, is only the least room round the text: the height
+// decides, the browser centres the text in it. A text on several lines, or a list, has no line to centre: it
+// takes the side padding above and below
 @mixin input() {
     --input-padding: var(--padding-paragraphs);
-    --input-paddingBlock: 0px;
+    --input-paddingBlock: calc(var(--input-padding) / 2);
     --input-minHeight: var(--control-height);
     --input-border: var(--border-width) var(--border-color) var(--border-style);
     --input-borderRadius: var(--borderRadius-paragraphs);
@@ -241,7 +241,10 @@
     --input-border: var(--border-width) var(--border-style) transparent;
     --input-background: transparent;
     --input-borderRadius: var(--buttonGroup-borderRadius-inner, var(--borderRadius-paragraphs));
-    // .--_buttonGroup-inset comes from the group (padding + border), 0 outside one
+    // --_buttonGroup-inset comes from the group (padding + border), 0 outside one. The height and the least room
+    // round the text both lose it, as on btnForButtonGroup: the room alone would push a small group past a small
+    // control (a btnMini group with a border of 1px, say)
+    --input-paddingBlock: max(0px, calc(var(--input-padding) / 2 - var(--_buttonGroup-inset, 0px)));
     min-block-size: max(0px, calc(var(--input-minHeight) - var(--_buttonGroup-inset, 0px) * 2));
     width: auto;
 }
