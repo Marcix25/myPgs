@@ -218,7 +218,9 @@
             @include input();
             display: block;
             width: 100%;
-            height: max(var(--input-minHeight), calc(1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2));
+            // one line, as the button: no block padding, the height of the controls
+            --input-paddingBlock: 0px;
+            height: var(--input-minHeight);
             overflow: hidden;
             scrollbar-width: none;
             color: transparent;
@@ -312,9 +314,7 @@
         // the search field looks like the field of a search (pgs="search"): a pill on --color-box with the
         // magnifying glass before the input, which draws no box of its own
         >:where([pgs~="_selectBox-panel-search"]) {
-            // as tall as the controls (--control-height), as a search; the block padding of the input is only the
-            // least room round its text
-            --selectBox-panel-search-paddingBlock: calc(var(--SIZE-paragraphs) / 2);
+            // as tall as the controls (--control-height), as a search: the input fills it
             --selectBox-panel-search-background: var(--color-box);
             --selectBox-panel-search-color: var(--color-black);
             display: flex;
@@ -338,7 +338,6 @@
                 --input-background: transparent;
                 --input-borderRadius: 0px;
                 --input-minHeight: calc(var(--control-height) - var(--border-width) * 2);
-                --input-paddingBlock: var(--selectBox-panel-search-paddingBlock);
                 --input-padding: 0px;
                 flex: 1;
                 min-width: 0;
@@ -367,6 +366,9 @@
     // own box and keeps the chevron at the end
     &:where([pgs*="'selectBoxChips'"]):has(> [pgs~="_selectBox-chips"]) {
         @include input();
+        // the one control of one line that wraps, as a button: rows of chips keep the gap between them above and
+        // below too, or they would touch the border (one row is still --control-height tall)
+        --input-paddingBlock: var(--gap-details);
         display: flex;
         flex-wrap: wrap;
         align-items: center;

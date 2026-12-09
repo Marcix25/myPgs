@@ -211,11 +211,13 @@
 }
 
 //## INPUT
-// as tall as a button (--control-height) whatever the size of its text: the block padding is only the least
-// room round it, the side padding --input-padding
+// two settings, as a button: the height is --input-minHeight (--control-height), the sides --input-padding.
+// A control of one line has no block padding (--input-paddingBlock 0): its text cannot wrap and the browser
+// centres it, so the height alone decides and a context (a group, a search, a small input) only changes the
+// height. A text on several lines, or a list, has no line to centre: it takes the side padding above and below
 @mixin input() {
     --input-padding: var(--padding-paragraphs);
-    --input-paddingBlock: calc(var(--input-padding) / 2);
+    --input-paddingBlock: 0px;
     --input-minHeight: var(--control-height);
     --input-border: var(--border-width) var(--border-color) var(--border-style);
     --input-borderRadius: var(--borderRadius-paragraphs);
@@ -227,7 +229,7 @@
     padding: var(--input-paddingBlock) var(--input-padding);
     min-block-size: var(--input-minHeight);
 
-    // a text on several lines, or a list, keeps the side padding above and below as well
+    // the one exception: a text on several lines, or a list, takes the side padding above and below as well
     &:where(textarea, select[multiple]) { --input-paddingBlock: var(--input-padding); }
 }
 
@@ -239,11 +241,8 @@
     --input-border: var(--border-width) var(--border-style) transparent;
     --input-background: transparent;
     --input-borderRadius: var(--buttonGroup-borderRadius-inner, var(--borderRadius-paragraphs));
-    // --_buttonGroup-inset comes from the group (padding + border), 0 outside one
+    // .--_buttonGroup-inset comes from the group (padding + border), 0 outside one
     min-block-size: max(0px, calc(var(--input-minHeight) - var(--_buttonGroup-inset, 0px) * 2));
-    // the least room round the text less the inset too, or the line of an input (taller than the one of a
-    // button) would push a small group past a small control
-    padding-block: max(0px, calc(var(--input-paddingBlock) - var(--_buttonGroup-inset, 0px)));
     width: auto;
 }
 

@@ -231,7 +231,7 @@ token string too, as `roots` does.
 
 | what | 5.0.8 | now |
 | --- | --- | --- |
-| input, select, select box height | `--input-padding` on every side round a line of 1.2 × the text: 51.2px | `--input-minHeight` (`--control-height`, 48px, as a button) with `--input-paddingBlock` (half of `--input-padding`) above and below; a textarea, a select with `multiple` and a control in a `field` keep the whole padding |
+| input, select, select box height | `--input-padding` on every side round a line of 1.2 × the text: 51.2px | `--input-minHeight` (`--control-height`, 48px, as a button) and no block padding (`--input-paddingBlock` 0): a line of text cannot wrap and the browser centres it, so only the height decides. A textarea and a select with `multiple` take `--input-padding` above and below, a control in a `field` the padding of the field |
 | input, select and select box button in a `field` | their own `--input-borderRadius`: a `--field-borderRadius` of the project was covered by the corners of the control and showed nothing | `--input-borderRadius: var(--field-borderRadius)`: the control takes the radius of the field (by default the same, 1.5rem) |
 | options of a `select` with `multiple` | radius `--borderRadius-paragraphs` less half the padding, written as a fixed value | `--input-borderRadius` less half the padding: a project that changes the radius of the inputs rounds the options with it (by default the same) |
 | `label` | white box with a border, rounded on every corner | plain text in `--label-color`, `--label-fontSize` 1.1em, `--label-weight` bold. The box is `label['labelBox']` (on one line with an ellipsis) |
@@ -278,16 +278,16 @@ Silent changes and new features of `search`:
 
 - The bar has a border by default: `--search-borderWidth` (`--border-width`) and `--search-borderColor`; the
   suggestions take the same border on the sides and at the bottom. Set `--search-borderWidth: 0` for none.
-- A search without a submit button pads its input inline (`--SIZE-paragraphs`, or `--search-paddingBlock` when larger).
+- A search without a submit button pads its input inline (`--SIZE-paragraphs`).
 - The input of the search carries the token `input` (`<input pgs="input" type="search">`): it takes the look and
   the height of an input, and the search only drops its box (border, background) and fits it inside the bar.
   Without the token the browser draws its own box inside the bar. Add `pgs="input"` to every search input.
 - The search field of a `selectBoxSearch` panel works the same: its input gets the token `input` from the
-  JavaScript, the field is `--control-height` tall; `--selectBox-panel-search-height` is gone and
-  `--selectBox-panel-search-paddingBlock` (half of `--SIZE-paragraphs`) is only the least room round the text.
+  JavaScript, the field is `--control-height` tall; `--selectBox-panel-search-height` is gone, the input
+  fills the field with its text centred.
 - The bar is `--control-height` tall (48px), its input filling it, as the other controls: `--search-height` is gone
-  (set `--control-height` on the search for another height), `--search-paddingBlock` (was 1.5rem) is half of
-  `--SIZE-paragraphs`, only the least room round the text (a larger one still makes the bar taller), and a submit
+  (set `--control-height` on the search for another height), `--search-paddingBlock` is gone too (the input
+  fills the bar with its text centred), and a submit
   button inside fills the height within the border (with one, the bar was 50px).
 - An object item can carry its own icon as markup (`icon`), shown before its label in place of
   `searchIconSuggestion`.

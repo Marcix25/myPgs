@@ -1,9 +1,7 @@
 @use "../mixin/mixin" as *;
 
 :is([pgs~="search"], [pgs*="search\5B"]) {
-    // as tall as the other controls (--control-height), as a button: the block padding of the input is only the
-    // least room round its text, a larger one makes the search taller
-    --search-paddingBlock: calc(var(--SIZE-paragraphs) / 2);
+    // as tall as the other controls (--control-height): the input fills it
     --search-borderRadius: calc(var(--control-height) / 2);
     --search-background: var(--color-box);
     --search-color: var(--color-black);
@@ -52,14 +50,12 @@
     }
 
     // the input is an input (pgs="input"), as tall as the controls: here it drops its own box, the bar is the
-    // box, and fills the bar inside its border; --search-paddingBlock is only the least room round the text, a
-    // larger one makes the bar taller
+    // box, and fills the bar inside its border
     >:where(input) {
         --input-border: 0;
         --input-background: transparent;
         --input-borderRadius: 0px;
         --input-minHeight: calc(var(--control-height) - var(--search-borderWidth) * 2);
-        --input-paddingBlock: var(--search-paddingBlock);
         --input-padding: 0px;
         width: 100%;
         min-width: auto;
@@ -85,8 +81,8 @@
     }
 
     // no submit button (a button with no type submits too): the text would touch the edges of the
-    // form, so the input takes the same space on its sides as above and below
-    &:not(:has(> :is(button:not([type]), button[type="submit"], input[type="submit"]))) >:where(input) { --input-padding: max(var(--search-paddingBlock), var(--SIZE-paragraphs)); }
+    // form, so the input takes room on its sides
+    &:not(:has(> :is(button:not([type]), button[type="submit"], input[type="submit"]))) >:where(input) { --input-padding: var(--SIZE-paragraphs); }
 
     // a button in the form (the submit one) fills its height inside the border, not a control and a half
     >:where(button, [pgs~="button"], [pgs*="button\5B"]) { --button-minHeight: calc(var(--control-height) - var(--search-borderWidth) * 2); }
