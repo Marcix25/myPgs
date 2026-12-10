@@ -129,6 +129,8 @@ token string too, as `roots` does.
 | what | 5.0.8 | now |
 | --- | --- | --- |
 | headings | weight 900 (`--heading-weight`) | `--heading-weight` = `--font-weight-title`, 700 |
+| textarea | 120px tall, at least 100px (`height`, `min-height`) | counted in lines: `--textarea-lines` (5) to start, `--textarea-lines-min` (3) at least, plus padding and border: 128px and 89.6px with the defaults; in a field it keeps the 3 lines too (it was 48px) |
+| inputColor | 10rem × 5rem (100 × 50px) | `--inputColor-height` = `--control-height` (48px), `--inputColor-width` twice it (96px): as tall as the other controls |
 | `--page-padding` | `min(3vw, --SIZE)`: from about 10px on a phone to 30px from 1000px of screen | `--SIZE-paragraphs` (15px) on every screen, one value that does not follow the viewport: wider on a phone, narrower above 500px of screen (sections, header, footer, modal, toast, navSmart) |
 | `--font-weight-title` | 800 | 700 (also the `heading()` mixin default `$weight`) |
 | `bodyText` list items | `line-height: normal` | `line-height: var(--text-lineHeight)` (1.5), so a menu or a nav built on `<ul>` may grow a little |

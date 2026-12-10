@@ -232,6 +232,17 @@
 
     // the one exception: a text on several lines, or a list, takes the side padding above and below as well
     &:where(textarea, select[multiple]) { --input-paddingBlock: var(--input-padding); }
+
+    // a textarea is measured in lines of its own text, plus its padding and border, so it follows the font and
+    // the padding as an input does: --textarea-lines (5) to start, --textarea-lines-min (3) at least when it is
+    // resized. Here and not in textarea(), so a textarea that also takes the token input (in a field) keeps it.
+    // The rows attribute does not decide the height (a form plugin writes rows="10" on every textarea)
+    &:where(textarea) {
+        --textarea-lines: 5;
+        --textarea-lines-min: 3;
+        --input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+        block-size: calc(var(--textarea-lines) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+    }
 }
 
 //## INPUT FOR BUTTON GROUP
@@ -255,8 +266,6 @@
     resize: vertical;
     overflow-x: hidden; // the text wraps, so a horizontal scrollbar never has anything to scroll (Safari draws one)
     @include input();
-    height: 120px;
-    min-height: 100px;
     appearance: none;
 }
 

@@ -760,9 +760,14 @@
   --input-paddingBlock: var(--input-padding);
 }
 
+[pgs~=textarea]:where(textarea) {
+  --textarea-lines: 5;
+  --textarea-lines-min: 3;
+  --input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+  block-size: calc(var(--textarea-lines) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+}
+
 [pgs~=textarea] {
-  height: 120px;
-  min-height: 100px;
   appearance: none;
 }
 
@@ -809,6 +814,13 @@
 
 :is([pgs~=input], [pgs*="input["]):where(textarea, select[multiple]) {
   --input-paddingBlock: var(--input-padding);
+}
+
+:is([pgs~=input], [pgs*="input["]):where(textarea) {
+  --textarea-lines: 5;
+  --textarea-lines-min: 3;
+  --input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+  block-size: calc(var(--textarea-lines) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
 }
 
 :is([pgs~=input], [pgs*="input["]):where([type=password]) {
@@ -1482,6 +1494,13 @@
   --input-paddingBlock: var(--input-padding);
 }
 
+[pgs~=file]:where(textarea) {
+  --textarea-lines: 5;
+  --textarea-lines-min: 3;
+  --input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+  block-size: calc(var(--textarea-lines) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+}
+
 [pgs~=file] {
   display: flex;
   align-items: center;
@@ -1528,8 +1547,8 @@
 }
 
 [pgs~=inputColor] {
-  --inputColor-width: 10rem;
-  --inputColor-height: 5rem;
+  --inputColor-height: var(--control-height);
+  --inputColor-width: calc(var(--inputColor-height) * 2);
   margin-right: auto;
   display: flex;
   width: var(--inputColor-width);
@@ -1591,6 +1610,13 @@
 
 :is([pgs~=select], [pgs*="select["]):where(textarea, select[multiple]) {
   --input-paddingBlock: var(--input-padding);
+}
+
+:is([pgs~=select], [pgs*="select["]):where(textarea) {
+  --textarea-lines: 5;
+  --textarea-lines-min: 3;
+  --input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+  block-size: calc(var(--textarea-lines) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
 }
 
 :is([pgs~=select], [pgs*="select["]) {
@@ -2591,6 +2617,12 @@
   :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(select[multiple]):where(textarea, select[multiple]) {
     --input-paddingBlock: var(--input-padding);
   }
+  :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(select[multiple]):where(textarea) {
+    --textarea-lines: 5;
+    --textarea-lines-min: 3;
+    --input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+    block-size: calc(var(--textarea-lines) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+  }
   :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(select[multiple]) > :where(option, optgroup) {
     visibility: hidden;
   }
@@ -2638,6 +2670,13 @@
 
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button]):where(textarea, select[multiple]) {
   --input-paddingBlock: var(--input-padding);
+}
+
+:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button]):where(textarea) {
+  --textarea-lines: 5;
+  --textarea-lines-min: 3;
+  --input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+  block-size: calc(var(--textarea-lines) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button]) {
@@ -2864,6 +2903,13 @@
 
 :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> [pgs~=_selectBox-chips]):where(textarea, select[multiple]) {
   --input-paddingBlock: var(--input-padding);
+}
+
+:is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> [pgs~=_selectBox-chips]):where(textarea) {
+  --textarea-lines: 5;
+  --textarea-lines-min: 3;
+  --input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+  block-size: calc(var(--textarea-lines) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> [pgs~=_selectBox-chips]) {

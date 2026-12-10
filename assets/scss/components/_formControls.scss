@@ -217,8 +217,9 @@
 
 //# COLOR
 [pgs~="inputColor"] {
-    --inputColor-width: 10rem;
-    --inputColor-height: 5rem;
+    // as tall as the other controls (--control-height), and twice as wide, so the knob of the height moves it too
+    --inputColor-height: var(--control-height);
+    --inputColor-width: calc(var(--inputColor-height) * 2);
     margin-right: auto;
     display: flex;
     width: var(--inputColor-width);
