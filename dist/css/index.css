@@ -3454,15 +3454,37 @@
     transition: opacity var(--buttonGroup-timing);
   }
 }
-:is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], :focus-visible)::before, :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], :focus-visible) + *::before,
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(*):has(+ [pgs*="'inputForButtonGroup'"]) {
+  position: relative;
+}
+
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(*):has(+ [pgs*="'inputForButtonGroup'"])::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border: 0;
+  border-inline-start: var(--border-complete);
+  inset-block: var(--buttonGroup-padding);
+  inset-inline: auto;
+  inset-inline-end: calc(var(--buttonGroup-gap) / -2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(*):has(+ [pgs*="'inputForButtonGroup'"])::after {
+    transition: opacity var(--buttonGroup-timing);
+  }
+}
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], :focus-visible)::before, :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], :focus-visible)::after, :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], :focus-visible) + *::before,
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :has(> :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], :focus-visible))::before,
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :has(> :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], :focus-visible))::after,
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :has(> :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], :focus-visible)) + *::before {
   opacity: 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(a, button, [pgs~=button], [pgs*="button["]):hover::before, :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(a, button, [pgs~=button], [pgs*="button["]):hover + *::before,
+  :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(a, button, [pgs~=button], [pgs*="button["]):hover::before, :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(a, button, [pgs~=button], [pgs*="button["]):hover::after, :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(a, button, [pgs~=button], [pgs*="button["]):hover + *::before,
   :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :has(> :where(a, button, [pgs~=button], [pgs*="button["]):hover)::before,
+  :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :has(> :where(a, button, [pgs~=button], [pgs*="button["]):hover)::after,
   :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :has(> :where(a, button, [pgs~=button], [pgs*="button["]):hover) + *::before {
     opacity: 0;
   }
@@ -3478,11 +3500,23 @@
   flex-direction: column;
 }
 
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgVertical'"]) > :where(*) {
+  width: auto;
+}
+
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgVertical'"]) > :where(*) + :where(*)::before {
   border: 0;
   border-block-start: var(--border-complete);
   inset-block: auto;
   inset-block-start: calc(var(--buttonGroup-gap) / -2);
+  inset-inline: var(--buttonGroup-padding);
+}
+
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgVertical'"]) > :where(*):has(+ [pgs*="'inputForButtonGroup'"])::after {
+  border: 0;
+  border-block-end: var(--border-complete);
+  inset-block: auto;
+  inset-block-end: calc(var(--buttonGroup-gap) / -2);
   inset-inline: var(--buttonGroup-padding);
 }
 

@@ -6,7 +6,7 @@ A set of buttons on a background of its own, with padding, rounded corners and a
 
 ## PGS
 
-- `buttonGroup`: the group. Its children are the items: buttons, or elements that hold one as a direct child. A row by default, as wide as its buttons and never wider than its container; keep it on one row. A child with aria-pressed="true" takes the checked colors of a two-state button.
+- `buttonGroup`: the group. Its children are the items: buttons, elements that hold one as a direct child, or inputs with inputForButtonGroup. A row by default, as wide as its buttons and never wider than its container; keep it on one row. A child with aria-pressed="true" takes the checked colors of a two-state button.
 
 ## PGS Options (component brackets)
 
@@ -85,12 +85,12 @@ Icon-only buttons make a toolbar. Each one needs its own aria-label.
 
 ### With an input
 
-An input can be an item of the group too: inputForButtonGroup drops its box and its height fits the group, as btnForButtonGroup does for a button. An input draws no ::before, so it sits in an element of its own, which draws the line before it.
+An input can be an item of the group too: inputForButtonGroup drops its box and its height fits the group, as btnForButtonGroup does for a button. An input has no pseudo-elements, so the item before it draws the line between them; write the input as it is, with no wrapper.
 
 ```html
 <div pgs="buttonGroup" role="group" aria-label="Quantity">
     <button pgs="button['btnForButtonGroup' 'btnIconOnly']" type="button" aria-label="Less"><i pgs="icon['icon-minus']" aria-hidden="true"></i></button>
-    <div><input pgs="input['inputForButtonGroup']" type="number" name="quantity" value="1" aria-label="Quantity"></div>
+    <input pgs="input['inputForButtonGroup']" type="number" name="quantity" value="1" aria-label="Quantity">
     <button pgs="button['btnForButtonGroup' 'btnIconOnly']" type="button" aria-label="More"><i pgs="icon['icon-plus']" aria-hidden="true"></i></button>
 </div>
 ```

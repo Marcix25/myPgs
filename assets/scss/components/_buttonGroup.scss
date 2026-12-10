@@ -53,17 +53,40 @@
         }
     }
 
+    // an inputForButtonGroup draws no ::before (an input has no pseudo-elements): the item before it draws that
+    // line after itself, in the same place, so the input needs no wrapper
+    >:where(*):has(+ [pgs*="'inputForButtonGroup'"]) {
+        position: relative;
+
+        &::after {
+            content: "";
+            position: absolute;
+            pointer-events: none;
+            border: 0;
+            border-inline-start: var(--border-complete);
+            inset-block: var(--buttonGroup-padding);
+            inset-inline: auto;
+            inset-inline-end: calc(var(--buttonGroup-gap) / -2);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            &::after { transition: opacity var(--buttonGroup-timing); }
+        }
+    }
+
     //## fade
     // no line on either side of the item that is the current page (aria-current, aria-selected), pressed
     // (aria-pressed), hovered or focused: the background its button draws takes the place of the hairlines that
     // would touch it. The item is that button, or holds it as a direct child (hovering the rest of a li, such as
-    // its submenu toggle, does not count). The line above is the item's own, the line below is the next item's
+    // its submenu toggle, does not count). The line above is the item's own, the line below is the next item's,
+    // or the item's own ::after before an inputForButtonGroup
     $active: '[aria-current=page], [aria-selected=true], [aria-pressed=true], :focus-visible';
     $button: 'a, button, [pgs~="button"], [pgs*="button\\5B"]';
 
     >:where(#{$button}):is(#{$active}),
     >:has(> :where(#{$button}):is(#{$active})) {
         &::before,
+        &::after,
         &+*::before { opacity: 0; }
     }
 
@@ -71,6 +94,7 @@
         >:where(#{$button}):hover,
         >:has(> :where(#{$button}):hover) {
             &::before,
+            &::after,
             &+*::before { opacity: 0; }
         }
     }
@@ -92,11 +116,22 @@
     &:where([pgs*="'btgVertical'"]) {
         flex-direction: column;
 
+        // the items stretch to the widest: a button is fit-content on its own, which would keep each as wide as its label
+        >:where(*) { width: auto; }
+
         >:where(*)+:where(*)::before {
             border: 0;
             border-block-start: var(--border-complete);
             inset-block: auto;
             inset-block-start: calc(var(--buttonGroup-gap) / -2);
+            inset-inline: var(--buttonGroup-padding);
+        }
+
+        >:where(*):has(+ [pgs*="'inputForButtonGroup'"])::after {
+            border: 0;
+            border-block-end: var(--border-complete);
+            inset-block: auto;
+            inset-block-end: calc(var(--buttonGroup-gap) / -2);
             inset-inline: var(--buttonGroup-padding);
         }
     }

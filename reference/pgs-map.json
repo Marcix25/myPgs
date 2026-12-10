@@ -379,7 +379,8 @@
         "pgs-generated": [],
         "pgs-options": [
             "btgFill",
-            "btgVertical"
+            "btgVertical",
+            "inputForButtonGroup"
         ],
         "pgs-data": []
     },

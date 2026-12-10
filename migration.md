@@ -248,7 +248,7 @@ token string too, as `roots` does.
 
 ### New (opt-in)
 
-- `input['inputForButtonGroup']`: an input as an item of a `buttonGroup`, as `btnForButtonGroup`: no box of its own, the radius of the buttons of the group, its height fitted to the group.
+- `input['inputForButtonGroup']`: an input as an item of a `buttonGroup`, as `btnForButtonGroup`: no box of its own, the radius of the buttons of the group, its height fitted to the group. Written straight in the group, with no wrapper: the item before it draws the line between them.
 - `input['inputMini']`: a small input, as tall as a `btnMini` (`--control-height-details`), with `--input-padding` .9rem.
 - `selectBox`: a `<select>` wrapped in `pgs="selectBox"` gets a button and a list of its own, the same in every
   browser (combobox / listbox, keyboard of a native select, typeahead, optgroups, `multiple`); the select stays in
