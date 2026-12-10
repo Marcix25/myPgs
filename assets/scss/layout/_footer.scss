@@ -68,9 +68,8 @@
             font-weight: inherit;
         }
 
-        // a btnMini, in the size of the legal text
+        // in the size of the legal text; the size of the control is the button's, button['btnMini'] for a small one
         button {
-            @include buttonMini();
             font-size: inherit;
         }
 

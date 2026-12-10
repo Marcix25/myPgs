@@ -3052,9 +3052,6 @@
 }
 
 [pgs~=chips] label {
-  --button-padding: 0.9rem;
-  --button-minHeight: var(--control-height-details);
-  display: inline-flex;
   position: relative;
   isolation: isolate;
   flex-wrap: wrap;
@@ -3155,9 +3152,6 @@
 }
 
 [pgs~=chip] {
-  --button-padding: 0.9rem;
-  --button-minHeight: var(--control-height-details);
-  display: inline-flex;
   position: relative;
   isolation: isolate;
   flex-wrap: wrap;
@@ -5198,9 +5192,6 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=_alert-dismiss]) {
   grid-area: dismiss;
   z-index: 1;
-  --button-padding: 0.9rem;
-  --button-minHeight: var(--control-height-details);
-  display: inline-flex;
   align-self: start;
 }
 
@@ -5216,9 +5207,6 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 }
 
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=_alert-buttons]) :where(a, button, input) {
-  --button-padding: 0.9rem;
-  --button-minHeight: var(--control-height-details);
-  display: inline-flex;
   flex: 1;
   justify-content: center;
   font-size: small;
@@ -8314,9 +8302,6 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 }
 
 [pgs~=footer] :where([pgs~=footer-legal]) button {
-  --button-padding: 0.9rem;
-  --button-minHeight: var(--control-height-details);
-  display: inline-flex;
   font-size: inherit;
 }
 

@@ -216,7 +216,7 @@ const fn_alert = {
         // own author wrote), never from text a visitor typed. title and description, which can be,
         // go through formatText and are escaped
         const iconHtml = config.icon ? `<div pgs="_alert-icon" aria-hidden="true">${config.icon}</div>` : "";
-        const dismissHtml = config.dismissible ? `<button type="button" pgs="button['btnIconOnly'] _alert-dismiss">${config.dismissIcon}</button>` : "";
+        const dismissHtml = config.dismissible ? `<button type="button" pgs="button['btnIconOnly' 'btnMini'] _alert-dismiss">${config.dismissIcon}</button>` : "";
 
         // generated from scratch, so every child token here gets the underscore; the same
         // markup written by hand in the page instead keeps the bare names (see alerts.html)
@@ -291,7 +291,7 @@ const fn_alert = {
             if (link) buttonElement.href = link;
             else buttonElement.type = "button";
 
-            pgs(buttonElement).add("button").option("button").add("btnTransparent");
+            pgs(buttonElement).add("button").option("button").add("btnTransparent", "btnMini");
             if (optionButton) pgs(buttonElement).option("button").add(optionButton);
 
             buttonElement.addEventListener("click", (e) => {

@@ -2,7 +2,6 @@
 @use "mx-form" as *;
 @use "mx-responsive" as *;
 @use "mx-elements" as *;
-@use "mx-button" as *;
 
 //# checkboxBackground
 @mixin checkboxBackground() {
@@ -464,8 +463,8 @@
 //# CHIP
 @mixin chip() {
     //## label
-    // a small control, as btnMini: its height and its sides
-    @include buttonMini();
+    // the look and the size are the button's: the label carries button too, button['btnMini' 'btnTwoState'] for a
+    // small chip
     position: relative;
     isolation: isolate;
     flex-wrap: wrap;

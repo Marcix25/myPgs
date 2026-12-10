@@ -37,6 +37,7 @@
  * - button: the trigger of every live example, and the look of the buttons the JavaScript builds.
  * - btnIconOnly: shapes the generated close button as an icon-only button; see Button.
  * - btnTransparent: the look the JavaScript gives the buttons passed in buttons; see Button.
+ * - btnMini: the size the JavaScript gives the close button and the buttons passed in buttons, small controls; see Button.
  * - notification: a persistent, manually-dismissed panel of alerts, always dismissible, never timed by default.
  * - toast: a single floating alert, always dismissible and timed.
  * - icon: draws the glyph that marks the alert type; see Icon for the whole set.
@@ -211,7 +212,7 @@ pgs.alert.info({
             title: "",          // label of the button
             link: null,         // makes it a link and navigates there; omit it to only raise the event
             close: true,        // closes the alert after the click; false keeps it
-            optionButton: null  // option added to the button, e.g. btnMini; see Button
+            optionButton: null  // option added to the button, e.g. btnText; see Button
         }
     ],
     root: undefined,            // element holding the alertContainer to fill; without root and container the alert is only returned

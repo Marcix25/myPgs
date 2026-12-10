@@ -120,8 +120,7 @@
     :where([pgs~="_alert-dismiss"]) {
         grid-area: dismiss;
         z-index: 1;
-        // a small control, a btnMini: a small square in the corner
-        @include buttonMini();
+        // a small square in the corner: the JavaScript writes it as button['btnIconOnly' 'btnMini']
         align-self: start;
     }
 
@@ -138,9 +137,8 @@
         padding: calc(var(--alert-padding) / 2) var(--alert-padding);
         background: color-mix(in srgb, var(--alert-background) 50%, var(--color-white) 50%);
 
+        // the JavaScript writes each one as button['btnTransparent' 'btnMini'], a small control as the dismiss button
         :where(a, button, input) {
-            // a small control, a btnMini, as the dismiss button
-            @include buttonMini();
             flex: 1;
             justify-content: center;
             font-size: small;
