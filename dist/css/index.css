@@ -255,11 +255,11 @@
   font-size: var(--text-size);
 }
 
-:where([pgs*="body["]):where([pgs*="'bodyText'"]) span {
+:where([pgs*="body["]):where([pgs*="'bodyText'"]) :where(span) {
   overflow-wrap: var(--text-overflowWrap);
 }
 
-:where([pgs*="body["]):where([pgs*="'bodyText'"]) p {
+:where([pgs*="body["]):where([pgs*="'bodyText'"]) :where(p) {
   color: var(--text-color);
   font-family: var(--text-family);
   font-size: var(--text-size);
@@ -267,22 +267,22 @@
   overflow-wrap: var(--text-overflowWrap);
 }
 
-:where([pgs*="body["]):where([pgs*="'bodyText'"]) p a {
+:where([pgs*="body["]):where([pgs*="'bodyText'"]) :where(p) a {
   text-decoration: none;
   overflow-wrap: var(--text-overflowWrap);
   color: var(--color-link);
 }
 
-:where([pgs*="body["]):where([pgs*="'bodyText'"]) p a:where(:not([pgs])) {
+:where([pgs*="body["]):where([pgs*="'bodyText'"]) :where(p) a:where(:not([pgs])) {
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
 
-:where([pgs*="body["]):where([pgs*="'bodyText'"]) li {
+:where([pgs*="body["]):where([pgs*="'bodyText'"]) :where(li) {
   line-height: var(--text-lineHeight);
 }
 
-:where([pgs*="body["]):where([pgs*="'bodyText'"]) a {
+:where([pgs*="body["]):where([pgs*="'bodyText'"]) :where(a) {
   text-decoration: none;
 }
 

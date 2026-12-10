@@ -97,11 +97,12 @@
         font-weight: var(--font-weight-text);
         font-size: var(--text-size);
 
-        span { overflow-wrap: var(--text-overflowWrap); }
-        p { @include text(); }
+        // defaults of the text, in :where: any rule of a project or a component wins over them, whatever the order
+        :where(span) { overflow-wrap: var(--text-overflowWrap); }
+        :where(p) { @include text(); }
         // a list item reads like a paragraph: the same line spacing, the rest stays inherited
-        li { line-height: var(--text-lineHeight); }
-        a { text-decoration: none; }
+        :where(li) { line-height: var(--text-lineHeight); }
+        :where(a) { text-decoration: none; }
     }
 
     //## HEADING
