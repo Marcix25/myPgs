@@ -311,6 +311,7 @@ Silent changes and new features of `search`:
 
 | what | 5.0.8 | now |
 | --- | --- | --- |
+| `menu` submenu toggle | a small round button, 19px, the menu shrinking its btnMini (`--button-padding` .4rem, no height, icon .7em) | `button['btnMini' 'btnIconOnly' 'btnText']`: a square as tall as a btnMini (36px) with the icon alone at the size of an icon-only button, no background; the menu no longer sizes it. A `menu-submenuButton` written by hand takes the same options |
 | `stepTabs-next` | the primary colors of its own (`--button-background` `--color-primary`) | the look of the button: write `button['btnPrimary']` on it to keep the primary look |
 | `dropdown` | an arrow by default | no arrow; `drpArrow` (breaking change 4) |
 | `menu` floating submenu | a dropdown with no arrow | `dropdown['drpArrow']`: the arrow points back at the toggle of the item |

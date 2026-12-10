@@ -3265,11 +3265,6 @@
 
 :is([pgs~=menu], [pgs*="menu["]) :where([pgs~=menu-submenuButton]),
 :is([pgs~=menu], [pgs*="menu["]) :where([pgs~=_menu-submenuButton]) {
-  --button-padding: 0.4rem;
-  --button-minHeight: 0px;
-  --button-paddingBlock: var(--button-padding);
-  --button-borderWidth: 0px;
-  --icon-size: 0.7em;
   translate: var(--menu-submenuButton-translateX);
   margin-block: auto;
 }

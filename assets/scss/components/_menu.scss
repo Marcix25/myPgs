@@ -46,15 +46,10 @@
     }
 
     //## submenuButton
-    // the generated toggle and the one written by hand look and sit the same
+    // the generated toggle and the one written by hand sit the same; their look and size are the button's,
+    // button['btnMini' 'btnIconOnly' 'btnText']: a small square with the icon alone
     :where([pgs~="menu-submenuButton"]),
     :where([pgs~="_menu-submenuButton"]) {
-        --button-padding: 0.4rem;
-        // as big as its small icon and its padding, not as tall as a button
-        --button-minHeight: 0px;
-        --button-paddingBlock: var(--button-padding);
-        --button-borderWidth: 0px;
-        --icon-size: 0.7em;
         translate: var(--menu-submenuButton-translateX);
         margin-block: auto;
 

@@ -13,7 +13,7 @@ function createToggle(link) {
     const text = link.textContent.trim();
     button.setAttribute("aria-label", text ? `Show the submenu of ${text}` : "Show the submenu");
 
-    pgs(button).add("_menu-submenuButton", "button").option("button").add("btnMini", "btnIconOnly");
+    pgs(button).add("_menu-submenuButton", "button").option("button").add("btnMini", "btnIconOnly", "btnText");
     link.insertAdjacentElement("afterend", button);
 
     return button;

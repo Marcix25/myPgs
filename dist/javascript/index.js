@@ -2223,7 +2223,7 @@ function createToggle(link) {
     const text = link.textContent.trim();
     button.setAttribute("aria-label", text ? `Show the submenu of ${text}` : "Show the submenu");
 
-    (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(button).add("_menu-submenuButton", "button").option("button").add("btnMini", "btnIconOnly");
+    (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(button).add("_menu-submenuButton", "button").option("button").add("btnMini", "btnIconOnly", "btnText");
     link.insertAdjacentElement("afterend", button);
 
     return button;

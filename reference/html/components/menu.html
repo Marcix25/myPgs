@@ -5,10 +5,10 @@
  *
  * @pgs
  * - menu: the root the module initializes, usually a <nav> with an aria-label, and the element the instance is stored against; it holds the ul list of the menu (a menu without one is skipped).
- * - menu-submenuButton: write it yourself, bare like this, as the toggle of an item with a submenu, right after its link, to draw the icon of your own choice (any set: a glyph, an svg, an image); the module uses it as it is, wires it like the generated one and never builds a second. Write the button around it yourself, as pgs="menu-submenuButton button['btnMini' 'btnIconOnly']".
+ * - menu-submenuButton: write it yourself, bare like this, as the toggle of an item with a submenu, right after its link, to draw the icon of your own choice (any set: a glyph, an svg, an image); the module uses it as it is, wires it like the generated one and never builds a second. Write the button around it yourself, as pgs="menu-submenuButton button['btnMini' 'btnIconOnly' 'btnText']", the look of the generated one.
  *
  * @pgs-generated
- * - _menu-submenuButton: the toggle inserted after the link of every item that has a submenu and no menu-submenuButton of its own, drawing icon-chevronDown; it looks and sits the same whichever behavior it drives, and whichever of the two it is.
+ * - _menu-submenuButton: the toggle inserted after the link of every item that has a submenu and no menu-submenuButton of its own, drawing icon-chevronDown, written button['btnMini' 'btnIconOnly' 'btnText']: a square as tall as a btnMini with the icon alone; it looks and sits the same whichever behavior it drives, and whichever of the two it is.
  *
  * @pgs-options
  * - menuHorizontal: lays the first level out as a row, each link as wide as its text, and floats the submenus of that level as dropdowns, with the arrow of the dropdown pointing back at the toggle; every deeper level opens in place, stacked in a column.
@@ -31,6 +31,7 @@
  * - button: styles a menu link, now that the menu no longer does it itself.
  * - btnMini: the compact size of the toggle button; see Button.
  * - btnIconOnly: shapes the toggle as an icon-only button; see Button.
+ * - btnText: leaves only the icon of the toggle, with no background or border; see Button.
  * - btnForButtonGroup: a button flag for the items of a group: transparent, and as much shorter as the group is padded, so the group is as tall as a button; see Button.
  * - btnTransparent: the appearance a navigation link takes, whatever the menu's direction; see Button for the whole set of variants.
  * - row: lays the top-level list out as a row, so a long menu can be measured against the space it has.
@@ -244,7 +245,7 @@
         <ul>
             <li>
                 <a pgs="button['btnTransparent']" href="/services">Services</a>
-                <button pgs="menu-submenuButton button['btnMini' 'btnIconOnly']" type="button" aria-label="Show the submenu">
+                <button pgs="menu-submenuButton button['btnMini' 'btnIconOnly' 'btnText']" type="button" aria-label="Show the submenu">
                     <i pgs="icon['icon-plus']" aria-hidden="true"></i>
                 </button>
                 <ul>
