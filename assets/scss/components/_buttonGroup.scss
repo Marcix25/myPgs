@@ -99,16 +99,6 @@
         }
     }
 
-    //## pressed
-    // the chosen button of a segmented choice, marked aria-pressed="true", takes the checked colors of a two-state
-    // button, the same look the pressed button of darkmodeButtons has
-    >:where([aria-pressed="true"]) {
-        --button-color: var(--button-color-twoState);
-        --button-background: var(--button-background-twoState);
-        --button-borderColor: var(--button-borderColor-twoState);
-        --button-shadow: var(--button-shadow-twoState);
-    }
-
     //+ OPTION
     //## vertical
     // the buttons stacked in a column, all as wide as the widest, with horizontal lines between them. Write it on

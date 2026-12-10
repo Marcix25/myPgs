@@ -6,7 +6,7 @@ Button and action-link variants with sizes, emphasis, and icon-text composition 
 
 ## PGS
 
-- `button`: identifies the standard button, which can also be used on anchor elements, and on a `<label>` wrapping its own checkbox or radio to make a two-state control. A button with aria-current="page" or aria-selected="true" takes the current look (--button-*-current) with no option: the attribute that marks it for assistive technology draws it too.
+- `button`: identifies the standard button, which can also be used on anchor elements, and on a `<label>` wrapping its own checkbox or radio to make a two-state control. A button reads its state from its ARIA, with no option: any aria-current but false (page, step, location, true...) or aria-selected="true" takes the current look (--button-*-current), and aria-pressed="true", a toggle button that is on, the checked colors of a two-state button (--button-*-twoState). The attribute that marks it for assistive technology draws it too.
 
 ## PGS Options (component brackets)
 

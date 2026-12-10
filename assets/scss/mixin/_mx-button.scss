@@ -104,12 +104,21 @@
 
 //## BUTTON CURRENT
 // part of every button: aria-current="page" or aria-selected="true" is what marks it, with no option
+// the button reads the state from its ARIA, so no component has to recolor it: any aria-current but false (page,
+// step, location, true...: an empty one is false too) and aria-selected="true"
 @mixin buttonCurrent() {
 
-    &:where([aria-current=page]),
+    &:where([aria-current]:not([aria-current="false"], [aria-current=""])),
     &:where([aria-selected=true]) {
         @include _buttonColor("-current");
     }
+}
+
+//## BUTTON PRESSED
+// a toggle button, aria-pressed="true", takes the checked colors of a two-state button: the chosen one of a
+// segmented choice in a buttonGroup, the button of the current theme in darkmodeButtons
+@mixin buttonPressed() {
+    &:where([aria-pressed=true]) { @include _buttonColor("-twoState"); }
 }
 
 //## BUTTON TWO-STATE

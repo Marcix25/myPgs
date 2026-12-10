@@ -213,6 +213,7 @@ token string too, as `roots` does.
 
 | what | 5.0.8 | now |
 | --- | --- | --- |
+| button states from ARIA | the current look with `btnCurrent` and `aria-current="page"` or `aria-selected="true"` (breaking change 18); no button read `aria-pressed` | any `aria-current` but `false` (`step`, `location`, `true`...) takes the current look, and `aria-pressed="true"` the checked colors of a two-state button, on every button: a button with `aria-current="true"` or a pressed one outside a group now shows it |
 | `btnVertical` icon | 1.2em (drawn at about 1.44em) | 1.45em, the same size on screen |
 | `--button-size` | the size of a button: its padding on every side, so its height too | renamed `--button-padding`: only the room on the sides (twice it, one and a half beside an icon) and the gap (half of it); the height is `--button-minHeight`. Rename `--button-size` in the project |
 | `--button-gap` | a third of `--button-size` | half of `--button-padding` |

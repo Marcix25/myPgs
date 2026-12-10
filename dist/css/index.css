@@ -485,13 +485,6 @@
   content: var(--darkmode-label-toLight);
 }
 
-:is([pgs~=darkmodeButtons-light], [pgs~=darkmodeButtons-dark], [pgs~=darkmodeButtons-system])[pgs-state~=active] {
-  --button-color: var(--button-color-twoState);
-  --button-background: var(--button-background-twoState);
-  --button-borderColor: var(--button-borderColor-twoState);
-  --button-shadow: var(--button-shadow-twoState);
-}
-
 :is([pgs~=card], [pgs*="card["]) {
   --card-padding: calc(var(--padding-paragraphs) + var(--padding-details));
   --card-borderRadius-inner: var(--borderRadius-paragraphs);
@@ -1915,11 +1908,18 @@
     box-shadow: var(--button-shadow-hover);
   }
 }
-:is([pgs~=button], [pgs*="button["]):where([aria-current=page]), :is([pgs~=button], [pgs*="button["]):where([aria-selected=true]) {
+:is([pgs~=button], [pgs*="button["]):where([aria-current]:not([aria-current=false], [aria-current=""])), :is([pgs~=button], [pgs*="button["]):where([aria-selected=true]) {
   color: var(--button-color-current);
   background: var(--button-background-current);
   border-color: var(--button-borderColor-current);
   box-shadow: var(--button-shadow-current);
+}
+
+:is([pgs~=button], [pgs*="button["]):where([aria-pressed=true]) {
+  color: var(--button-color-twoState);
+  background: var(--button-background-twoState);
+  border-color: var(--button-borderColor-twoState);
+  box-shadow: var(--button-shadow-twoState);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnTwoState'"]) {
@@ -3432,13 +3432,6 @@
     opacity: 0;
   }
 }
-:is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where([aria-pressed=true]) {
-  --button-color: var(--button-color-twoState);
-  --button-background: var(--button-background-twoState);
-  --button-borderColor: var(--button-borderColor-twoState);
-  --button-shadow: var(--button-shadow-twoState);
-}
-
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgVertical'"]) {
   flex-direction: column;
 }
@@ -4831,9 +4824,6 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 }
 
 [pgs~=stepTabs] :where([pgs~=stepTabs-dots]) :where([pgs~=_stepTabs-dots-dot])[pgs-state~=active] {
-  --button-background: var(--button-background-current);
-  --button-color: var(--button-color-current);
-  --button-borderColor: var(--button-borderColor-current);
   scale: 1.2;
 }
 

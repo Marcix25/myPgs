@@ -432,24 +432,6 @@
         "pgs-options": [],
         "pgs-data": []
     },
-    "darkmodeButtons-dark": {
-        "pgs": [],
-        "pgs-generated": [],
-        "pgs-options": [],
-        "pgs-data": []
-    },
-    "darkmodeButtons-light": {
-        "pgs": [],
-        "pgs-generated": [],
-        "pgs-options": [],
-        "pgs-data": []
-    },
-    "darkmodeButtons-system": {
-        "pgs": [],
-        "pgs-generated": [],
-        "pgs-options": [],
-        "pgs-data": []
-    },
     "darkmodeToggle": {
         "pgs": [
             "darkmodeToggle-dark",

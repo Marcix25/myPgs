@@ -6,7 +6,7 @@ A set of buttons on a background of its own, with padding, rounded corners and a
 
 ## PGS
 
-- `buttonGroup`: the group. Its children are the items: buttons, elements that hold one as a direct child, or inputs with inputForButtonGroup. A row by default, as wide as its buttons and never wider than its container; keep it on one row. A child with aria-pressed="true" takes the checked colors of a two-state button.
+- `buttonGroup`: the group. Its children are the items: buttons, elements that hold one as a direct child, or inputs with inputForButtonGroup. A row by default, as wide as its buttons and never wider than its container; keep it on one row. A button with aria-pressed="true" takes the checked colors of a two-state button by itself, in a group or not (see Button).
 
 ## PGS Options (component brackets)
 

@@ -9,6 +9,7 @@
     // the current look follows the markup: a button that is the page you are on or the selected one says so
     // with aria-current="page" or aria-selected="true", and that alone draws it
     @include buttonCurrent();
+    @include buttonPressed();
     &:where([pgs*="'btnTwoState'"]) { @include buttonTwoState(); }
     &:where([pgs*="'btnChip'"]) { @include buttonChip(); }
     //## type

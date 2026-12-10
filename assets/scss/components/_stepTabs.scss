@@ -54,13 +54,8 @@
                 --button-borderColor: var(--button-borderColor-twoState);
             }
 
-            // the current step
-            &[pgs-state~=active] {
-                --button-background: var(--button-background-current);
-                --button-color: var(--button-color-current);
-                --button-borderColor: var(--button-borderColor-current);
-                scale: 1.2;
-            }
+            // the current step: the script writes aria-current="step", which the button reads by itself
+            &[pgs-state~=active] { scale: 1.2; }
         }
     }
 }
