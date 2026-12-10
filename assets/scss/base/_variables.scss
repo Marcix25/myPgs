@@ -75,7 +75,7 @@ $_navSmart-standIn: 0px;
         --outline-style: solid;
         --outline-color: color-mix(in srgb, var(--color-black) 8%, transparent);
         // Page
-        --page-padding: min(3vw, #{$SIZE});
+        --page-padding: var(--SIZE-paragraphs);
         --page-top: calc(var(--_header-height) + 7lvh);
         --page-topScroll: calc(var(--_header-heightScroll) + var(--_header-height));
         --page-bottom: 7lvh; // the room --page-top adds under the header, at the bottom of the page (no header there)

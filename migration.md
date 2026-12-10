@@ -129,6 +129,7 @@ token string too, as `roots` does.
 | what | 5.0.8 | now |
 | --- | --- | --- |
 | headings | weight 900 (`--heading-weight`) | `--heading-weight` = `--font-weight-title`, 700 |
+| `--page-padding` | `min(3vw, --SIZE)`: from about 10px on a phone to 30px from 1000px of screen | `--SIZE-paragraphs` (15px) on every screen, one value that does not follow the viewport: wider on a phone, narrower above 500px of screen (sections, header, footer, modal, toast, navSmart) |
 | `--font-weight-title` | 800 | 700 (also the `heading()` mixin default `$weight`) |
 | `bodyText` list items | `line-height: normal` | `line-height: var(--text-lineHeight)` (1.5), so a menu or a nav built on `<ul>` may grow a little |
 | `textBlock` headings indent | 25px | `--margin-elements` (30px) |

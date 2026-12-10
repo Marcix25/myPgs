@@ -31,7 +31,8 @@
 
         ul {
             list-style: none;
-            color: var(--color-text);
+            // the color of the text, as p and li: a project that sets --text-color sets it for its lists too
+            color: var(--text-color);
         }
 
         hr {

@@ -42,7 +42,7 @@
   --outline-width: 0.1rem;
   --outline-style: solid;
   --outline-color: color-mix(in srgb, var(--color-black) 8%, transparent);
-  --page-padding: min(3vw, var(--SIZE));
+  --page-padding: var(--SIZE-paragraphs);
   --page-top: calc(var(--_header-height) + 7lvh);
   --page-topScroll: calc(var(--_header-heightScroll) + var(--_header-height));
   --page-bottom: 7lvh;
@@ -189,7 +189,7 @@
 
 :where([pgs*="body["]):where([pgs*="'bodyBase'"]) ul {
   list-style: none;
-  color: var(--color-text);
+  color: var(--text-color);
 }
 
 :where([pgs*="body["]):where([pgs*="'bodyBase'"]) hr {
