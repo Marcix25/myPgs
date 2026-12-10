@@ -169,7 +169,7 @@
 // the box is an input; its button is a band at its start, the whole height of the box, in the clickable colors and
 // parted from the name of the file by a line: one box, not a button inside a box
 [pgs~="file"] {
-    @include input();
+    @include controlBox();
     display: flex;
     align-items: center;
     padding-block: 0;
@@ -236,7 +236,7 @@
 // the select itself: the look of an input. In a field the field is the box, and the rules below add the chevron
 :is([pgs~="select"], [pgs*="select\5B"]) {
     --select-padding: calc(var(--field-padding, var(--input-padding)) / 2);
-    @include input();
+    @include controlBox();
     overflow: auto;
     appearance: none;
     cursor: pointer;

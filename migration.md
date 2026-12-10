@@ -40,6 +40,7 @@ Reading the tables: a flag is written inside the bracket of the component that o
 | 16 | the JavaScript API mixed components and options: `pgs(el).add("button['btnMini']")` added an option, `pgs(el).option.add/remove/toggle/contains("btnMini")` guessed the component from the start of the name (so `btnMini`, `drpArrow`, `accOpenBox` landed outside their bracket), `pgs(el).state("open")` added a state, and an array or a string with spaces was read in a different way by each method | components and options apart -> see [The pgs() API](#the-pgs-api) |
 | 17 | the old names kept alive: `label['labelTabNoGap']` (old name of `labelTab`), `heightMax['heightMaxAuto']` (same as `heightMaxNone`), and in the JSON of `toastLoad` / `notificationLoad` the keys `message`, `duration` and `title-close` | gone: write `labelTab`, `heightMaxNone`, and `description`, `timeout`, `closeTitle`. `base/_deprecated.scss` is gone too (the `texts` step, breaking change 2) |
 | 18 | `button['btnCurrent']`: the current look (`--button-*-current`) only on a button that had the option, and only while it carried `aria-current="page"` or `aria-selected="true"` | gone: every button with `aria-current="page"` or `aria-selected="true"` takes the current look by itself. Delete the option; a button that carries one of those attributes without the option before now looks current too |
+| 19 | `@include input()` | renamed `@include controlBox()`: the box every text-like control shares (input, textarea, select, file, select box), as `buttonBase` is for the buttons. Same rules and the same `--input-*` properties; only the name changed, so no component includes the mixin of another one |
 
 ## Renamed custom properties
 
@@ -480,6 +481,9 @@ grep -rnE "labelTabNoGap|heightMaxAuto|title-close|[\"']message[\"']|[\"']durati
 # 18 btnCurrent removed. Hit: delete it (aria-current="page" / aria-selected="true" draw the look). Also look for a
 # button with one of those attributes that should not look current
 grep -rn "btnCurrent" .
+
+# 19 input() mixin renamed. Hit: @include input() -> @include controlBox()
+grep -rn '@include input\b' .
 
 # steps. Hit: add steps['stepsLastHighlight'] to keep the highlighted last circle
 grep -rnE 'pgs(=\\?["'"'"']|\()[^"'"'"']*\bsteps\b' .

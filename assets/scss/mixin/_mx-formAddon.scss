@@ -214,7 +214,7 @@
     // options out of sight. Only where scripts run: without them the native list is the control
     @media (scripting: enabled) {
         &:not(:has(> [pgs~="_selectBox-button"]))> :where(select[multiple]) {
-            @include input();
+            @include controlBox();
             display: block;
             width: 100%;
             // one line, as the button: no block padding, the height of the controls
@@ -231,7 +231,7 @@
 
     //## BUTTON
     >:where([pgs~="_selectBox-button"]) {
-        @include input();
+        @include controlBox();
         display: flex;
         align-items: center;
         gap: var(--gap-details);
@@ -364,7 +364,7 @@
     // the box of the field holds the chosen options as chips, then the button, which drops its
     // own box and keeps the chevron at the end
     &:where([pgs*="'selectBoxChips'"]):has(> [pgs~="_selectBox-chips"]) {
-        @include input();
+        @include controlBox();
         // the one control of one line that wraps, as a button: rows of chips keep the gap between them above and
         // below too, or they would touch the border (one row is still --control-height tall)
         --input-paddingBlock: var(--gap-details);

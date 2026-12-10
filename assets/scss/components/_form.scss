@@ -4,7 +4,7 @@
 [pgs~="textarea"] { @include textarea(); }
 
 :is([pgs~="input"], [pgs*="input\5B"]) {
-    @include input();
+    @include controlBox();
     @include inputPicker();
 
     //+ inputMini

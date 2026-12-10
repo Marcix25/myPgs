@@ -211,12 +211,15 @@
     }
 }
 
-//## INPUT
-// two settings, as a button: the height is --input-minHeight (--control-height), the sides --input-padding.
+//## CONTROL BOX
+// the box every text-like control shares, as buttonBase is for the buttons: the input, the textarea, the select,
+// the file input and the button and the box of the select box include it, and none of them includes another
+// component. It reads the --input-* properties, the names it had as the box of the input.
+// Two settings, as a button: the height is --input-minHeight (--control-height), the sides --input-padding.
 // The block padding, half of the sides as on a button, is only the least room round the text: the height
 // decides, the browser centres the text in it. A text on several lines, or a list, has no line to centre: it
 // takes the side padding above and below
-@mixin input() {
+@mixin controlBox() {
     --input-padding: var(--padding-paragraphs);
     --input-paddingBlock: calc(var(--input-padding) / 2);
     --input-minHeight: var(--control-height);
@@ -265,7 +268,7 @@
 @mixin textarea() {
     resize: vertical;
     overflow-x: hidden; // the text wraps, so a horizontal scrollbar never has anything to scroll (Safari draws one)
-    @include input();
+    @include controlBox();
     appearance: none;
 }
 
