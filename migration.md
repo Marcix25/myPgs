@@ -232,7 +232,7 @@ token string too, as `roots` does.
 
 | what | 5.0.8 | now |
 | --- | --- | --- |
-| file input height | 50px, its button (48px) out of the box; in a field 103.5px | the box is `--input-minHeight` (48px), its button fits inside it (31px); in a field the button is `--control-height-details` (36px), the field 91.5px |
+| file input | a rounded button inside the box; 50px, its button (48px) out of the box; in a field 103.5px | the button is a band at the start of the box, its whole height, in the clickable colors, parted from the name of the file by a line; the box is `--input-minHeight` (48px), in a field the band fills the row under the label and the field is as tall as the others (74.7px) |
 | input, select, select box height | `--input-padding` on every side round a line of 1.2 × the text: 51.2px | `--input-minHeight` (`--control-height`, 48px, as a button) with `--input-paddingBlock` (half of `--input-padding`, as on a button) only the least room round the text: the height decides. A textarea and a select with `multiple` take `--input-padding` above and below, a control in a `field` the padding of the field |
 | input, select and select box button in a `field` | their own `--input-borderRadius`: a `--field-borderRadius` of the project was covered by the corners of the control and showed nothing | `--input-borderRadius: var(--field-borderRadius)`: the control takes the radius of the field (by default the same, 1.5rem) |
 | options of a `select` with `multiple` | radius `--borderRadius-paragraphs` less half the padding, written as a fixed value | `--input-borderRadius` less half the padding: a project that changes the radius of the inputs rounds the options with it (by default the same) |
