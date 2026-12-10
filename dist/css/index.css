@@ -727,7 +727,7 @@
   letter-spacing: 0.03em;
   font-family: var(--font);
   font-size: var(--font-size-text);
-  line-height: calc(var(--font-size-text) * 1.2);
+  line-height: 1.2;
   vertical-align: top;
   color: var(--color-black);
 }
@@ -778,7 +778,7 @@
   letter-spacing: 0.03em;
   font-family: var(--font);
   font-size: var(--font-size-text);
-  line-height: calc(var(--font-size-text) * 1.2);
+  line-height: 1.2;
   vertical-align: top;
   color: var(--color-black);
 }
@@ -1449,7 +1449,7 @@
   letter-spacing: 0.03em;
   font-family: var(--font);
   font-size: var(--font-size-text);
-  line-height: calc(var(--font-size-text) * 1.2);
+  line-height: 1.2;
   vertical-align: top;
   color: var(--color-black);
 }
@@ -1490,11 +1490,12 @@
 
 [pgs~=file]::file-selector-button {
   margin-right: var(--gap-paragraphs);
-  padding: var(--SIZE-paragraphs) calc(var(--SIZE-paragraphs) * 2);
+  padding: 0 calc(var(--SIZE-paragraphs) * 2);
+  block-size: max(0px, var(--input-minHeight) - (var(--input-paddingBlock) + var(--border-width)) * 2);
   font-family: var(--font);
   font-size: var(--font-size-text);
   font-weight: var(--font-weight-bold);
-  line-height: 1;
+  line-height: 1.2;
   color: var(--clickable-color);
   background: var(--clickable-background);
   border: var(--border-width) var(--border-style) var(--clickable-borderColor);
@@ -1510,6 +1511,10 @@
     border-color: var(--hover-borderColor);
   }
 }
+:where([pgs~=field], [pgs*="field["]) [pgs~=file]::file-selector-button {
+  block-size: var(--control-height-details);
+}
+
 [pgs~=file][disabled]::file-selector-button {
   cursor: not-allowed;
 }
@@ -1547,7 +1552,7 @@
   letter-spacing: 0.03em;
   font-family: var(--font);
   font-size: var(--font-size-text);
-  line-height: calc(var(--font-size-text) * 1.2);
+  line-height: 1.2;
   vertical-align: top;
   color: var(--color-black);
 }
@@ -2540,7 +2545,7 @@
     letter-spacing: 0.03em;
     font-family: var(--font);
     font-size: var(--font-size-text);
-    line-height: calc(var(--font-size-text) * 1.2);
+    line-height: 1.2;
     vertical-align: top;
     color: var(--color-black);
   }
@@ -2594,7 +2599,7 @@
   letter-spacing: 0.03em;
   font-family: var(--font);
   font-size: var(--font-size-text);
-  line-height: calc(var(--font-size-text) * 1.2);
+  line-height: 1.2;
   vertical-align: top;
   color: var(--color-black);
 }
@@ -2820,7 +2825,7 @@
   letter-spacing: 0.03em;
   font-family: var(--font);
   font-size: var(--font-size-text);
-  line-height: calc(var(--font-size-text) * 1.2);
+  line-height: 1.2;
   vertical-align: top;
   color: var(--color-black);
 }

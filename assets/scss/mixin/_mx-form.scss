@@ -175,7 +175,8 @@
     letter-spacing: 0.03em;
     font-family: var(--font);
     font-size: var(--font-size-text);
-    line-height: calc(var(--font-size-text) * 1.2);
+    // the line of every control (a button too): 1.2 of its own text
+    line-height: 1.2;
     vertical-align: top;
     color: var(--color-black);
 

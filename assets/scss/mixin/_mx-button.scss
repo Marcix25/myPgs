@@ -58,7 +58,7 @@
     font-family: var(--font);
     font-size: var(--button-fontSize);
     font-weight: var(--font-weight-bold);
-    // the line of an input (1.2): the same rule for every control; the height is --button-minHeight anyway, the
+    // the line of every control (an input too): 1.2 of its own text; the height is --button-minHeight anyway, the
     // line only counts for a label on more lines and a button with no height of its own
     line-height: 1.2;
     text-decoration: none;
