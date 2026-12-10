@@ -11,6 +11,12 @@
         ],
         "pgs-data": []
     },
+    "_dialog": {
+        "pgs": [],
+        "pgs-generated": [],
+        "pgs-options": [],
+        "pgs-data": []
+    },
     "_notification": {
         "pgs": [],
         "pgs-generated": [],
@@ -1081,14 +1087,14 @@
         "pgs": [
             "modal-button",
             "modal-close",
+            "modal-dialog",
             "modal-dialog-content",
             "modal-dialog-content-footer",
             "modal-dialog-content-header",
             "modal-dialog-content-scroll"
         ],
         "pgs-generated": [
-            "_modal-close",
-            "modal-dialog"
+            "_modal-close"
         ],
         "pgs-options": [
             "btnForNavSmart",

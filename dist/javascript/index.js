@@ -2368,17 +2368,33 @@ const OWNERS = new WeakMap();
 const STACK = [];
 const ANIMATIONS = ["dialogAnimationZoom", "dialogAnimationLeft", "dialogAnimationRight", "dialogAnimationTop", "dialogAnimationBottom"];
 
+// an element marked modal-dialog that is not a <dialog>: a <dialog> takes its place, with the same attributes and
+// the same children (moved, not copied, so what they hold and their listeners stay); the element itself is gone
+function toDialog(element) {
+    _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.warn("modal.init", `modal-dialog was a <${element.tagName.toLowerCase()}>: it is replaced with a <dialog>, write <dialog pgs="modal-dialog">`, element);
+    const dialog = document.createElement("dialog");
+    for (const { name, value } of element.attributes) dialog.setAttribute(name, value);
+    dialog.append(...element.childNodes);
+    element.replaceWith(dialog);
+    return dialog;
+}
+
 function initializeModal(MODAL) {
     if (API.has(MODAL)) return API.get(MODAL);
 
     // the button of this modal, never the one of a modal written inside its dialog: a modal with no button of
     // its own (opened through the API) would otherwise take the inner one's and open on its click
     const BUTTON_OPEN = [...(0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(MODAL).querySelectorAll("modal-button")].find(button => (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(button).closest("modal") === MODAL) || null;
-    const DIALOG = MODAL.querySelector("dialog") || DIALOGS.get(MODAL);
+    // the panel is found by its token, modal-dialog, never by its tag: the first one of this modal, not the one
+    // of a modal written inside it. It must be a <dialog> (showModal(), the top layer, Escape): any other element
+    // is turned into one, keeping its attributes and its children, with a warning
+    let DIALOG = DIALOGS.get(MODAL)
+        || [...(0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(MODAL).querySelectorAll("modal-dialog")].find(element => (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(element).closest("modal") === MODAL);
     if (!DIALOG) {
-        _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.warn("modal.init", "a modal needs a <dialog> inside its wrapper", MODAL);
+        _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.warn("modal.init", "a modal needs a modal-dialog inside its wrapper, <dialog pgs=\"modal-dialog\">", MODAL);
         return;
     }
+    if (DIALOG.tagName !== "DIALOG") DIALOG = toDialog(DIALOG);
     DIALOGS.set(MODAL, DIALOG);
     OWNERS.set(DIALOG, MODAL);
     const eventController = new AbortController();
@@ -2407,10 +2423,10 @@ function initializeModal(MODAL) {
     //## MERGE OPTIONS
     // Modal configuration may be authored on either wrapper or dialog. Copy only modal
     // options: other component brackets (for example flex on the wrapper) stay local.
-    // modal-dialog itself always stays bare, like every other generated child token — its own
-    // options land on _dialog instead, a second, pgs-generated-only token on the same <dialog>
-    // element that exists purely to carry them (see AGENTS-DEVELOPMENT.md).
-    (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(DIALOG).add("modal-dialog", "_dialog");
+    // modal-dialog itself, written by the author, always stays bare — its own options land on _dialog instead,
+    // a second, pgs-generated-only token on the same <dialog> element that exists purely to carry them
+    // (see AGENTS-DEVELOPMENT.md).
+    (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(DIALOG).add("_dialog");
     // modalSheet is a bottom sheet: at the bottom, entering from the bottom and pulled down to close, the width
     // of dialogSmall (centered; the whole screen where the screen is narrower), modal (showModal(): a backdrop,
     // the top layer, no clipping by a scroller around the button). It writes those options itself, so each one

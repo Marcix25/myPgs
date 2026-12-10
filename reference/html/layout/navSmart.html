@@ -22,6 +22,7 @@
  * - btnForNavSmart: sizes a button or a link as an item of the bar: icon above the label, no background, pill-shaped, with the current look for the page you are on or the panel that is open; belongs to the button component.
  * - modal: wraps a pill's button and the dialog it opens. The dialog is moved out of the pill when the modal initializes, because a pill blurs what is behind it and that would make it the box a fixed dialog is sized against.
  * - modal-button: the control of a pill that opens the dialog; it is highlighted while the dialog is open.
+ * - modal-dialog: the dialog a pill opens; see Modal.
  * - modal-dialog-content: the panel drawn inside the dialog.
  * - modal-dialog-content-header: the fixed heading area of that panel.
  * - modal-dialog-content-scroll: the part of the panel that scrolls.
@@ -58,7 +59,7 @@
                     Profile
                 </button>
 
-                <dialog>
+                <dialog pgs="modal-dialog">
                     <div pgs="modal-dialog-content">
                         <div pgs="modal-dialog-content-header">
                             <h3>Profile</h3>

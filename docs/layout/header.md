@@ -55,6 +55,7 @@ Responsive header that measures available space, switches between its full and c
 - `modal`: provides opening and closing behavior for the compact navigation.
 - `modal-button`: opens the compact panel.
 - `modal-close`: closes the compact panel and shares the hamburger control.
+- `modal-dialog`: identifies the compact navigation dialog.
 - `modal-dialog-content`: identifies the inner compact navigation panel; also identifies the JS-generated content area wrapping notifications inside the notification dialog.
 - `modal-dialog-content-scroll`: the part of the compact panel that scrolls, a flex column that holds the menu; see Modal.
 - `padding`: the root of pdDetails; see Spacing.
@@ -90,7 +91,6 @@ Responsive header that measures available space, switches between its full and c
 ### Other
 
 - `notificationBell-counter`: generated automatically inside notificationBell; not written by hand in this example.
-- `modal-dialog`: identifies the compact navigation dialog.
 - `icon-close`: drawn in place of icon-hamburgerTwo via CSS while the compact navigation is open; not written in this markup.
 
 ## CSS Variables
@@ -156,7 +156,7 @@ Full navigation on the left, always-visible controls on the right, and the same 
                         <i pgs="icon['icon-hamburgerTwo']" aria-hidden="true"></i>
                     </button>
 
-                    <dialog>
+                    <dialog pgs="modal-dialog">
                         <div pgs="modal-dialog-content padding['pdDetails']">
                             <div pgs="modal-dialog-content-scroll flex['column']">
                                 <nav pgs="menu['menuVertical']" aria-label="Compact menu">
@@ -205,7 +205,7 @@ Code only, since a header is fixed to the viewport: headerCompactTablet turns th
                     <i pgs="icon['icon-hamburgerTwo']" aria-hidden="true"></i>
                 </button>
 
-                <dialog>
+                <dialog pgs="modal-dialog">
                     <div pgs="modal-dialog-content padding['pdDetails']">
                         <div pgs="modal-dialog-content-scroll flex['column']">
                             <nav pgs="menu" aria-label="Compact menu">
@@ -251,7 +251,7 @@ Code only: headerBottom pins the header to the bottom of the viewport, at the pa
                     <i pgs="icon['icon-hamburgerTwo']" aria-hidden="true"></i>
                 </button>
 
-                <dialog>
+                <dialog pgs="modal-dialog">
                     <div pgs="modal-dialog-content padding['pdDetails']">
                         <div pgs="modal-dialog-content-scroll flex['column']">
                             <nav pgs="menu" aria-label="Compact menu">
@@ -297,7 +297,7 @@ Code only: headerScroll hides the header while the page scrolls down and shows i
                     <i pgs="icon['icon-hamburgerTwo']" aria-hidden="true"></i>
                 </button>
 
-                <dialog>
+                <dialog pgs="modal-dialog">
                     <div pgs="modal-dialog-content padding['pdDetails']">
                         <div pgs="modal-dialog-content-scroll flex['column']">
                             <nav pgs="menu" aria-label="Compact menu">

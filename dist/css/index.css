@@ -3905,6 +3905,10 @@
   padding-right: var(--_modal-scrollbarWidth, 0px);
 }
 
+[pgs~=modal-dialog]:not(dialog) {
+  display: none;
+}
+
 :is([pgs~=modal], [pgs*="modal["]) {
   display: flex;
 }

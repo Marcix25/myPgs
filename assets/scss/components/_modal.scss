@@ -19,6 +19,10 @@
     padding-right: var(--_modal-scrollbarWidth, 0px);
 }
 
+// a modal-dialog written on another element than a <dialog>: the script turns it into one, and until then it
+// stays out of sight, as a closed <dialog> does by itself
+[pgs~="modal-dialog"]:not(dialog) { display: none; }
+
 //# MODAL
 :is([pgs~="modal"], [pgs*="modal\5B"]) {
     display: flex;

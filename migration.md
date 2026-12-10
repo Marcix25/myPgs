@@ -42,6 +42,7 @@ Reading the tables: a flag is written inside the bracket of the component that o
 | 18 | `button['btnCurrent']`: the current look (`--button-*-current`) only on a button that had the option, and only while it carried `aria-current="page"` or `aria-selected="true"` | gone: every button with `aria-current="page"` or `aria-selected="true"` takes the current look by itself. Delete the option; a button that carries one of those attributes without the option before now looks current too |
 | 19 | `@include input()` | renamed `@include controlBox()`: the box every text-like control shares (input, textarea, select, file, select box), as `buttonBase` is for the buttons. Same rules and the same `--input-*` properties; only the name changed, so no component includes the mixin of another one |
 | 20 | `chip` and `chips`: `<fieldset pgs="chips">` around `<label pgs="button['btnMini' 'btnTwoState'] chip">`, and every label inside `chips` drawn as a chip even without the token | gone: the chip is an option of the button, `button['btnMini' 'btnChip']` (it includes `btnTwoState`), and the group is a row, `flex['row']`. Same look, sizes and marks; the content of a chip no longer wraps inside it, as on any button |
+| 21 | `modal`: the module took the first `<dialog>` inside the wrapper and added `modal-dialog` to it | the panel is found by its token: write `<dialog pgs="modal-dialog">`. A bare `<dialog>` is no longer picked up (the modal warns that it has no modal-dialog); `modal-dialog` on another element, a `div`, is turned into a `<dialog>` with a warning |
 
 ## Renamed custom properties
 
@@ -492,6 +493,9 @@ grep -rn '@include input\b' .
 # 20 chip and chips removed. Hit: pgs="chips" -> pgs="flex['row']"; on the labels 'btnTwoState' ... chip -> 'btnChip'
 # (and a selector on [pgs~="chips"] needs a class of its own)
 grep -rnE "pgs(=\\\\?[\"']|\\()[^\"']*\\bchips?\\b|\\] chips?\\b|pgs~=.?chips?\\b" .
+
+# 21 the dialog of a modal says modal-dialog. Hit: <dialog> -> <dialog pgs="modal-dialog">, or add modal-dialog to its pgs
+grep -rnE '<dialog\b' . | grep -v 'modal-dialog'
 
 # steps. Hit: add steps['stepsLastHighlight'] to keep the highlighted last circle
 grep -rnE 'pgs(=\\?["'"'"']|\()[^"'"'"']*\bsteps\b' .

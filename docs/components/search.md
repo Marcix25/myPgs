@@ -63,6 +63,7 @@ Search markup, configuration, behavior, and usage example. Two custom events bub
 - `input`: the field of the search, an input of the form with the height of the controls; see Form.
 - `modal`: holds the search of the mobile overlay example, opened from an icon button; see Modal.
 - `modal-button`: the icon button that opens that overlay.
+- `modal-dialog`: the dialog of that overlay; see Modal.
 - `modal-close`: the button inside the form that closes the overlay.
 - `modal-dialog-content`: the panel of the overlay, laid out as a row around the form.
 - `background`: applies a background color, one of the palette below picked in its bracket.
@@ -143,7 +144,7 @@ Search opened from an icon button inside a small modal, intended for the mobile 
         <i pgs="icon['icon-magnifyingGlass']"></i>
     </button>
 
-    <dialog pgs="blur">
+    <dialog pgs="modal-dialog blur">
         <div pgs="flex['row'] modal-dialog-content background['bgTransparent']">
 
             <form pgs="search" role="search" autocomplete="off" action="/" method="get">

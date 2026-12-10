@@ -25,6 +25,7 @@ A floating navigation bar pinned to the bottom of the screen, made of frosted pi
 - `button`: the component every item is: btnForNavSmart is its override for this bar, the way btnForHeader is for the header.
 - `modal`: wraps a pill's button and the dialog it opens. The dialog is moved out of the pill when the modal initializes, because a pill blurs what is behind it and that would make it the box a fixed dialog is sized against.
 - `modal-button`: the control of a pill that opens the dialog; it is highlighted while the dialog is open.
+- `modal-dialog`: the dialog a pill opens; see Modal.
 - `modal-dialog-content`: the panel drawn inside the dialog.
 - `modal-dialog-content-header`: the fixed heading area of that panel.
 - `modal-dialog-content-scroll`: the part of the panel that scrolls.
@@ -84,7 +85,7 @@ A pill of links and a pill with one button, side by side. aria-current=&quot;pag
                 Profile
             </button>
 
-            <dialog>
+            <dialog pgs="modal-dialog">
                 <div pgs="modal-dialog-content">
                     <div pgs="modal-dialog-content-header">
                         <h3>Profile</h3>

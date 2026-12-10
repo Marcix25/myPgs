@@ -5,6 +5,7 @@
  *
  * @pgs
  * - modal: identifies the wrapper the module initializes, and the element the instance is stored against; write every option here.
+ * - modal-dialog: the panel of the modal, written inside its wrapper as <dialog pgs="modal-dialog">: the module finds it by this token, never by its tag. It must be a <dialog> (showModal(), the top layer, Escape): written on another element, a div for example, it stays hidden until the module replaces it with a <dialog> carrying the same attributes and children, and warns in the console. Its radius is --modal-borderRadius-inner (the radius of what is inside, --borderRadius-details) plus --modal-dialog-content-padding: change either and the corners stay concentric.
  * - modal-button: the control that opens the dialog; without one the modal only opens through its API.
  * - modal-dialog-content: the panel drawn inside the dialog, and the element every position and width option sizes.
  * - modal-dialog-content-header: the fixed heading area at the top of the panel; it is also what takes focus when the dialog opens.
@@ -13,7 +14,6 @@
  * - modal-close: write one yourself, bare like this, anywhere inside the wrapper or the dialog to place the close button yourself; the module leaves it alone and never generates a second one. Every modal-close of the modal closes it, so there can be more than one: a cross in the header and a Cancel in the footer. One written in the modal-dialog-content-footer does not count as the close button, and the cross is still generated; a modal-close of another modal written inside the dialog closes only that one. Written on the modal-button itself, it makes that button a toggle: it opens the dialog when closed and closes it when open, the way a hamburger that turns into a cross does, and no close button is generated in the dialog.
  *
  * @pgs-generated
- * - modal-dialog: added to the dialog element on initialization, which is why the example writes a bare dialog tag. Its radius is --modal-borderRadius-inner (the radius of what is inside, --borderRadius-details) plus --modal-dialog-content-padding: change either and the corners stay concentric.
  * - _dialog: added alongside modal-dialog to carry whichever options were authored on the wrapper; never write it by hand.
  * - _modal-close: appended to the content header, or to the dialog itself when there is no header, when no modal-close was written by hand outside the footer.
  *
@@ -76,7 +76,7 @@
             Open modal
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Example modal</h3>
@@ -97,7 +97,7 @@
             Header, scroll and footer
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Terms of service</h3>
@@ -129,7 +129,7 @@
             Open modal right
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Side modal</h3>
@@ -150,7 +150,7 @@
             Open modal left
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Left-side modal</h3>
@@ -171,7 +171,7 @@
             Open modal top
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Top modal</h3>
@@ -192,7 +192,7 @@
             Open modal bottom
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Bottom modal</h3>
@@ -213,7 +213,7 @@
             Open modal centered
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Centered modal</h3>
@@ -235,7 +235,7 @@
             Open small modal
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Small modal</h3>
@@ -256,7 +256,7 @@
             Open medium modal
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Medium modal</h3>
@@ -277,7 +277,7 @@
             Open full-width modal
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Full-width modal</h3>
@@ -300,7 +300,7 @@
             Open zoom modal
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Zoom modal</h3>
@@ -321,7 +321,7 @@
             Open modal from left
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Modal from left</h3>
@@ -342,7 +342,7 @@
             Open modal from right
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Modal from right</h3>
@@ -363,7 +363,7 @@
             Open modal from top
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Modal from top</h3>
@@ -384,7 +384,7 @@
             Open modal from bottom
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Modal from bottom</h3>
@@ -406,7 +406,7 @@
             Open drag-to-close modal
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Drag me down</h3>
@@ -428,7 +428,7 @@
             Open sheet
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Sheet</h3>
@@ -449,7 +449,7 @@
             Open full-width sheet
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Full-width sheet</h3>
@@ -471,7 +471,7 @@
             Open container ID
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Moved by id</h3>
@@ -493,7 +493,7 @@
             Open modal moved by token
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Moved modal</h3>
@@ -515,7 +515,7 @@
             Open modal with history
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Modal with history</h3>
@@ -536,7 +536,7 @@
             Confirmation
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Save changes?</h3>
@@ -562,7 +562,7 @@
             Open modal
         </button>
 
-        <dialog>
+        <dialog pgs="modal-dialog">
             <div pgs="modal-dialog-content">
                 <div pgs="modal-dialog-content-header">
                     <h3>Only the close button</h3>
