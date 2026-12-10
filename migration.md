@@ -72,7 +72,7 @@ property for the text of a checkbox, a radio and a toggle, is now one per compon
 | `--menu-gap-column` | `--menu-columnGap` |
 | `--slides-sizeMaskImage` | `--slides-maskSize` |
 | `--pageShell-asideShadow-sizeMaskImage` | `--pageShell-asideShadow-maskSize` |
-| `--slides-arrowSize` | `--slides-arrows-size` |
+| `--slides-arrowSize` | gone: the generated arrows are `btnMini`, their size is the one of the button (`--control-height-details`); set it on the button |
 | `--slides-arrowsSpace` | `--slides-arrows-space` |
 | `--selectBox-chips-item-removeIcon` | `--selectBox-chips-item-remove-icon` |
 | `--pagination-justify` | `--pagination-justifyContent` |
@@ -151,6 +151,7 @@ token string too, as `roots` does.
 
 - `--control-height` (`--SIZE-paragraphs` × 2 + `--font-size-text` + the border, 48px): the one height of the controls. Buttons, inputs, selects, the select box and the search take it: changing it resizes them all.
 - `--control-height-details` (three quarters of `--control-height`, 36px): the small step of the controls, named as the steps of the other scales: the height of `btnMini`, `inputMini`, the chips and the buttons of an alert (dismiss and actions). Set `--control-height` on `:root` and the step follows; for a single control pick the step instead of writing another `--control-height`.
+- `--control-mark-size` (2rem): the one size of the mark of a checkbox, a radio, a toggle and the thumb of a range; `--checkbox-size`, `--radio-size`, `--toggle-size` and `--range-size` read it and can still be set one by one. It is not a share of `--control-height`, so a taller control does not bring a bigger mark.
 - The `details` step, 0.75rem: `gapDetails`, `mgDetails`, `pdDetails`, `radDetails`, `--gap-details`,
   `--padding-details`, `--margin-details`, `--borderRadius-details`, `--SIZE-details`; for the space between small
   pieces of text in a row, such as an icon and its label. Also `radSections` / `--borderRadius-sections`.
@@ -189,7 +190,7 @@ token string too, as `roots` does.
 | logo of `footer-brand` | resized by the footer (`aspect-ratio: 1; height: 200px`) | not resized: write `logo['logoFooter']` for the big footer logo |
 | links of `footer` | in `footer-top` `--color-primary-strong`, bold, underlined on hover; in `footer-legal` `--footer-color`, underlined on hover | `--footer-color`, always underlined (the underline the link color at half strength), `--footer-color-hover` (default `--color-link`) on hover and keyboard focus, anywhere in the footer; bold in `footer-top`, not in `footer-legal`; a link drawn as a `button` or a `logo` keeps its own look |
 | `footer-brand` and the menu of `footer-content` | the brand a column; menu links 5px apart, an icon 18px wide before the text | no layout from the footer, and no token (breaking change 11): `flex['column']` on the brand column, `flex['column' 'gapDetails']` on the `ul` of the menu; an icon keeps its own size and color |
-| `footer-legal` | padding 60px; a logo on the left, full width below 800px of screen; text, links and buttons 1.3rem | padding `--padding-groups`, wrapping; a logo centered with the rest, full width below 800px of the legal section (container query); text, links and buttons (`--button-padding`) at `--footer-legal-fontSize` (1.3rem) |
+| `footer-legal` | padding 60px; a logo on the left, full width below 800px of screen; text, links and buttons 1.3rem | padding `--padding-groups`, wrapping; a logo centered with the rest, full width below 800px of the legal section (container query); text, links and buttons at `--footer-legal-fontSize` (1.3rem), the buttons a plain `btnMini` |
 | `header['headerBottom']` compact | the box of each `header-element` 0.75rem (`--padding-details`) on the sides, 1.5rem above and below | 1.5rem on every side, as in the full layout: the option sets `--header-paddingBlock`, which compact uses for the sides |
 
 ### New (opt-in)

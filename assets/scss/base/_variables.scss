@@ -52,6 +52,9 @@ $_navSmart-standIn: 0px;
         --control-height: calc(#{$SIZE-paragraphs} * 2 + var(--font-size-text) + (var(--border-width) * 2));
         // the small step (btnMini, inputMini, the chips, the buttons of an alert): three quarters of a control
         --control-height-details: calc(var(--control-height) * .75);
+        // the mark of a checkbox, a radio, a toggle and the thumb of a range: one size for the four, set on its
+        // own and not a share of --control-height, so a taller control does not bring a bigger mark
+        --control-mark-size: 2rem;
         // Border radius
         --borderRadius-details: #{$SIZE-details};
         --borderRadius-paragraphs: #{$SIZE-paragraphs};

@@ -61,7 +61,7 @@
 
 //# TOGGLE
 @mixin toggle() {
-    --toggle-size: 2.0rem;
+    --toggle-size: var(--control-mark-size);
     --toggle-border: var(--border-style) var(--border-width);
     // the rail
     --toggle-rail-background: var(--clickable-background);

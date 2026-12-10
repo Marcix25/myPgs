@@ -9,7 +9,7 @@
 // the track pseudo-elements: the input itself is only the box, as tall as the thumb
 :is([pgs~="range"], [pgs*="range\5B"]) {
     $space: 2px;
-    --range-size: 2.0rem;
+    --range-size: var(--control-mark-size);
     // the whole size of the thumb, its border included (formThumb draws the border outside its size)
     --range-thumb-width: calc(var(--range-size) + #{$space} + var(--border-width) * 2);
     --range-thumb-height: calc(var(--range-size) - #{$space} * 2 + var(--border-width) * 2);

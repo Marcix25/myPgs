@@ -24,6 +24,7 @@
   --gap-sections: var(--SIZE-sections);
   --control-height: calc(var(--SIZE-paragraphs) * 2 + var(--font-size-text) + (var(--border-width) * 2));
   --control-height-details: calc(var(--control-height) * .75);
+  --control-mark-size: 2rem;
   --borderRadius-details: var(--SIZE-details);
   --borderRadius-paragraphs: var(--SIZE-paragraphs);
   --borderRadius-elements: var(--SIZE);
@@ -938,7 +939,7 @@
 }
 
 [pgs~=radio] {
-  --radio-size: 2.0rem;
+  --radio-size: var(--control-mark-size);
   --radio-isChecked: 0;
   --radio-dot-size: calc(var(--radio-size) / 1.5);
   --radio-gap: calc(var(--gap-paragraphs) /2);
@@ -1073,7 +1074,7 @@
 }
 
 [pgs~=checkbox] {
-  --checkbox-size: 2.0rem;
+  --checkbox-size: var(--control-mark-size);
   --checkbox-isChecked: 0;
   --checkbox-icon: var(--icon-glyph-check);
   --checkbox-icon-size: calc(var(--checkbox-size) * 1.6);
@@ -1286,7 +1287,7 @@
 }
 
 :is([pgs~=range], [pgs*="range["]) {
-  --range-size: 2.0rem;
+  --range-size: var(--control-mark-size);
   --range-thumb-width: calc(var(--range-size) + 2px + var(--border-width) * 2);
   --range-thumb-height: calc(var(--range-size) - 2px * 2 + var(--border-width) * 2);
   --range-track-height: calc(var(--range-thumb-height) / 2);
@@ -2384,7 +2385,7 @@
 }
 
 [pgs~=toggle] {
-  --toggle-size: 2.0rem;
+  --toggle-size: var(--control-mark-size);
   --toggle-border: var(--border-style) var(--border-width);
   --toggle-rail-background: var(--clickable-background);
   --toggle-rail-background-hover: var(--hover-background);
@@ -4482,8 +4483,7 @@
   --slides-width: calc(var(--page-width) /2.3);
   --slides-width-tablet: 100%;
   --slides-width-mobile: 100%;
-  --slides-arrows-size: 3.6rem;
-  --slides-arrows-space: calc(var(--slides-arrows-size) + var(--gap-paragraphs));
+  --slides-arrows-space: calc(var(--control-height-details) + var(--gap-paragraphs));
   --slides-dots-dot-background-active: var(--current-color);
 }
 
@@ -4569,8 +4569,6 @@
 :is([pgs~=slides], [pgs*="slides["]):not(:has([pgs~=slides-prev], [pgs~=slides-next])):not([pgs*="'slidesArrowsCenter'"]) :where([pgs~=_slides-arrows-prev]),
 :is([pgs~=slides], [pgs*="slides["]):not(:has([pgs~=slides-prev], [pgs~=slides-next])):not([pgs*="'slidesArrowsCenter'"]) :where([pgs~=_slides-arrows-next]) {
   margin: unset;
-  inline-size: var(--slides-arrows-size);
-  block-size: var(--slides-arrows-size);
 }
 
 :is([pgs~=slides], [pgs*="slides["]):not([pgs*="'slidesNotDots'"], :has([pgs~=slides-dots])) {
@@ -5445,11 +5443,6 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 :where(dialog) :is([pgs~=search], [pgs*="search["]) {
   height: max-content;
   margin-inline: auto;
-}
-
-:where(dialog) :is([pgs~=search], [pgs*="search["]) :where([pgs~=modal-close]),
-:where(dialog) :is([pgs~=search], [pgs*="search["]) :where([pgs~=_modal-close]) {
-  padding: var(--button-padding);
 }
 
 @media (min-width: 430px) {
@@ -8324,7 +8317,6 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   --button-padding: 0.9rem;
   --button-minHeight: var(--control-height-details);
   display: inline-flex;
-  --button-padding: var(--footer-legal-fontSize);
   font-size: inherit;
 }
 

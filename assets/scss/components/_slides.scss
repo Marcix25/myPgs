@@ -27,9 +27,9 @@
     --slides-width: calc(var(--page-width) /2.3);
     --slides-width-tablet: 100%;
     --slides-width-mobile: 100%;
-    // the generated arrows are 36px at the usual root size, and the track keeps that much room above it (plus the paragraph gap)
-    --slides-arrows-size: 3.6rem;
-    --slides-arrows-space: calc(var(--slides-arrows-size) + var(--gap-paragraphs));
+    // the generated arrows are btnMini, so the track keeps the height of a btnMini above it (plus the paragraph
+    // gap). Their size is the one of the button: change it on the button, not here
+    --slides-arrows-space: calc(var(--control-height-details) + var(--gap-paragraphs));
     // a dot holds no text, so the current state shows through its ink color (--current-color), the strong one:
     // --current-background, the pale one, would hardly stand out from a resting dot
     --slides-dots-dot-background-active: var(--current-color);
@@ -114,8 +114,6 @@
         :where([pgs~="_slides-arrows-prev"]),
         :where([pgs~="_slides-arrows-next"]) {
             margin: unset;
-            inline-size: var(--slides-arrows-size);
-            block-size: var(--slides-arrows-size);
         }
     }
 

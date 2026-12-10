@@ -68,10 +68,9 @@
             font-weight: inherit;
         }
 
-        // as tall as a btnMini, with the padding of the size of the legal text
+        // a btnMini, in the size of the legal text
         button {
             @include buttonMini();
-            --button-padding: var(--footer-legal-fontSize);
             font-size: inherit;
         }
 

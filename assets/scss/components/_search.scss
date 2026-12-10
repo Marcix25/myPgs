@@ -109,11 +109,6 @@
     @at-root :where(dialog) #{&} {
         height: max-content;
         margin-inline: auto;
-
-        :where([pgs~="modal-close"]),
-        :where([pgs~="_modal-close"]) {
-            padding: var(--button-padding);
-        }
     }
 
     //+ searchMinWidth

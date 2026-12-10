@@ -291,7 +291,7 @@
 //# CHECKBOX & RADIO
 //## CHECKBOX
 @mixin checkbox() {
-    --checkbox-size: 2.0rem;
+    --checkbox-size: var(--control-mark-size);
     --checkbox-isChecked: 0;
     --checkbox-icon: var(--icon-glyph-check);
     --checkbox-icon-size: calc(var(--checkbox-size) * 1.6);
@@ -391,7 +391,7 @@
 
 //## RADIO
 @mixin radio() {
-    --radio-size: 2.0rem;
+    --radio-size: var(--control-mark-size);
     --radio-isChecked: 0;
     --radio-dot-size: calc(var(--radio-size) / 1.5);
     --radio-gap: calc(var(--gap-paragraphs) /2);
