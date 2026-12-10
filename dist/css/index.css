@@ -1946,6 +1946,109 @@
   outline: var(--focus-visible);
 }
 
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]) {
+  position: relative;
+  isolation: isolate;
+  cursor: pointer;
+}
+
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]) :where(input:is([type=checkbox], [type=radio])) {
+  opacity: 0;
+  z-index: -1;
+  position: absolute;
+  appearance: none;
+}
+
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked) {
+  color: var(--button-color-twoState);
+  background: var(--button-background-twoState);
+  border-color: var(--button-borderColor-twoState);
+  box-shadow: var(--button-shadow-twoState);
+}
+
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:focus-visible) {
+  outline: var(--focus-visible);
+}
+
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]) :where([pgs~=icon], [pgs*="icon["], i) {
+  opacity: 0.4;
+}
+
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):hover :where([pgs~=icon], [pgs*="icon["], i) {
+  opacity: 1;
+}
+
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked) :where([pgs~=icon], [pgs*="icon["], i) {
+  opacity: 1;
+}
+
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i)) {
+  padding-right: var(--button-padding);
+}
+
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
+  color: inherit;
+  --icon: var(--icon-glyph-circleXmark);
+  line-height: 1;
+  font-size: var(--icon-size, 1em);
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-color: var(--icon-color, currentColor);
+  vertical-align: -0.125em;
+  content: "";
+}
+
+@media (forced-colors: active) {
+  :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
+    background-color: CanvasText;
+  }
+  :where(a) :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
+    background-color: LinkText;
+  }
+  :where(button) :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
+    background-color: ButtonText;
+  }
+}
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
+  -webkit-mask: var(--icon) center/contain no-repeat;
+  mask: var(--icon) center/contain no-repeat;
+}
+
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i)) {
+  padding-left: var(--button-padding);
+}
+
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
+  order: -1;
+  color: inherit;
+  --icon: var(--icon-glyph-circle);
+  line-height: 1;
+  font-size: var(--icon-size, 1em);
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-color: var(--icon-color, currentColor);
+  vertical-align: -0.125em;
+  content: "";
+}
+
+@media (forced-colors: active) {
+  :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
+    background-color: CanvasText;
+  }
+  :where(a) :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
+    background-color: LinkText;
+  }
+  :where(button) :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
+    background-color: ButtonText;
+  }
+}
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
+  -webkit-mask: var(--icon) center/contain no-repeat;
+  mask: var(--icon) center/contain no-repeat;
+}
+
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnReverse'"]):where(:has([pgs~=icon], [pgs*="icon["], i)) {
   padding-left: var(--button-paddingInline);
   padding-right: var(--button-paddingInline-short);
@@ -3040,215 +3143,6 @@
 :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> select[pgs-state~=errorField]) > :where([pgs~=_selectBox-button]) {
   outline: 0;
   background: transparent;
-}
-
-[pgs~=chips] {
-  border: unset;
-  display: flex;
-  --gap: var(--gap-paragraphs);
-  gap: var(--gap);
-  flex-direction: row;
-  flex-wrap: wrap;
-}
-
-[pgs~=chips] label {
-  position: relative;
-  isolation: isolate;
-  flex-wrap: wrap;
-  display: flex;
-  cursor: pointer;
-}
-
-[pgs~=chips] label :where(input) {
-  opacity: 0;
-  z-index: -1;
-  position: absolute;
-  appearance: none;
-}
-
-[pgs~=chips] label :where([pgs~=icon], [pgs*="icon["], i) {
-  opacity: 0.4;
-}
-
-[pgs~=chips] label:hover :where([pgs~=icon], [pgs*="icon["], i) {
-  opacity: 1;
-}
-
-[pgs~=chips] label:has(input:focus-visible) {
-  outline: var(--focus-visible);
-}
-
-[pgs~=chips] label:has(input:checked) :where([pgs~=icon], [pgs*="icon["], i) {
-  opacity: 1;
-}
-
-[pgs~=chips] label:has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i)) {
-  padding-right: var(--button-padding);
-}
-
-[pgs~=chips] label:has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-  color: inherit;
-  cursor: pointer;
-  --icon: var(--icon-glyph-circleXmark);
-  line-height: 1;
-  font-size: var(--icon-size, 1em);
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background-color: var(--icon-color, currentColor);
-  vertical-align: -0.125em;
-  content: "";
-}
-
-@media (forced-colors: active) {
-  [pgs~=chips] label:has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-    background-color: CanvasText;
-  }
-  :where(a) [pgs~=chips] label:has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-    background-color: LinkText;
-  }
-  :where(button) [pgs~=chips] label:has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-    background-color: ButtonText;
-  }
-}
-[pgs~=chips] label:has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
-}
-
-[pgs~=chips] label:has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i)) {
-  padding-left: var(--button-padding);
-}
-
-[pgs~=chips] label:has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-  order: -1;
-  color: inherit;
-  cursor: pointer;
-  --icon: var(--icon-glyph-circle);
-  line-height: 1;
-  font-size: var(--icon-size, 1em);
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background-color: var(--icon-color, currentColor);
-  vertical-align: -0.125em;
-  content: "";
-}
-
-@media (forced-colors: active) {
-  [pgs~=chips] label:has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-    background-color: CanvasText;
-  }
-  :where(a) [pgs~=chips] label:has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-    background-color: LinkText;
-  }
-  :where(button) [pgs~=chips] label:has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-    background-color: ButtonText;
-  }
-}
-[pgs~=chips] label:has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
-}
-
-[pgs~=chip] {
-  position: relative;
-  isolation: isolate;
-  flex-wrap: wrap;
-  display: flex;
-  cursor: pointer;
-}
-
-[pgs~=chip] :where(input) {
-  opacity: 0;
-  z-index: -1;
-  position: absolute;
-  appearance: none;
-}
-
-[pgs~=chip] :where([pgs~=icon], [pgs*="icon["], i) {
-  opacity: 0.4;
-}
-
-[pgs~=chip]:hover :where([pgs~=icon], [pgs*="icon["], i) {
-  opacity: 1;
-}
-
-[pgs~=chip]:has(input:focus-visible) {
-  outline: var(--focus-visible);
-}
-
-[pgs~=chip]:has(input:checked) :where([pgs~=icon], [pgs*="icon["], i) {
-  opacity: 1;
-}
-
-[pgs~=chip]:has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i)) {
-  padding-right: var(--button-padding);
-}
-
-[pgs~=chip]:has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-  color: inherit;
-  cursor: pointer;
-  --icon: var(--icon-glyph-circleXmark);
-  line-height: 1;
-  font-size: var(--icon-size, 1em);
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background-color: var(--icon-color, currentColor);
-  vertical-align: -0.125em;
-  content: "";
-}
-
-@media (forced-colors: active) {
-  [pgs~=chip]:has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-    background-color: CanvasText;
-  }
-  :where(a) [pgs~=chip]:has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-    background-color: LinkText;
-  }
-  :where(button) [pgs~=chip]:has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-    background-color: ButtonText;
-  }
-}
-[pgs~=chip]:has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
-}
-
-[pgs~=chip]:has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i)) {
-  padding-left: var(--button-padding);
-}
-
-[pgs~=chip]:has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-  order: -1;
-  color: inherit;
-  cursor: pointer;
-  --icon: var(--icon-glyph-circle);
-  line-height: 1;
-  font-size: var(--icon-size, 1em);
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background-color: var(--icon-color, currentColor);
-  vertical-align: -0.125em;
-  content: "";
-}
-
-@media (forced-colors: active) {
-  [pgs~=chip]:has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-    background-color: CanvasText;
-  }
-  :where(a) [pgs~=chip]:has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-    background-color: LinkText;
-  }
-  :where(button) [pgs~=chip]:has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-    background-color: ButtonText;
-  }
-}
-[pgs~=chip]:has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
 }
 
 :is([pgs~=field], [pgs*="field["]) {

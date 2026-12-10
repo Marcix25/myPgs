@@ -1,4 +1,5 @@
 @use "mx-elements" as *;
+@use "mx-icons" as *;
 
 //= BUTTON
 //# BUTTON
@@ -132,6 +133,44 @@
     //## FOCUS
     // the input is invisible: the ring is drawn on the button that holds it
     &:has(input:focus-visible) { @include focusRing(); }
+}
+
+//## BUTTON CHIP
+// a two-state button that shows its choice as a chip: its icon pale until the pointer is over it or it is
+// checked, and, with no icon of its own, a mark once it is checked (a crossed circle for a checkbox, which a
+// second click takes away, a dot for a radio). The size is the button's: btnMini for a small chip
+@mixin buttonChip() {
+    @include buttonTwoState();
+
+    //### icon
+    :where([pgs~="icon"], [pgs*="icon\5B"], i) { opacity: 0.4; }
+    &:hover :where([pgs~="icon"], [pgs*="icon\5B"], i) { opacity: 1; }
+
+    //### checked
+    &:has(input:checked) {
+        :where([pgs~="icon"], [pgs*="icon\5B"], i) { opacity: 1; }
+
+        //#### checkbox
+        &:has(input[type=checkbox]:checked):not(:has([pgs~="icon"], [pgs*="icon\5B"], i)) {
+            padding-right: var(--button-padding);
+
+            &::after {
+                color: inherit;
+                @include icon(var(--icon-glyph-circleXmark), "");
+            }
+        }
+
+        //#### radio
+        &:has(input[type=radio]:checked):not(:has([pgs~="icon"], [pgs*="icon\5B"], i)) {
+            padding-left: var(--button-padding);
+
+            &::after {
+                order: -1;
+                color: inherit;
+                @include icon(var(--icon-glyph-circle), "");
+            }
+        }
+    }
 }
 
 //# TYPE

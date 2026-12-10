@@ -353,6 +353,7 @@
         "pgs": [],
         "pgs-generated": [],
         "pgs-options": [
+            "btnChip",
             "btnForButtonGroup",
             "btnForHeader",
             "btnForNavSmart",
@@ -406,18 +407,6 @@
         "pgs-data": []
     },
     "checkboxBackground": {
-        "pgs": [],
-        "pgs-generated": [],
-        "pgs-options": [],
-        "pgs-data": []
-    },
-    "chip": {
-        "pgs": [],
-        "pgs-generated": [],
-        "pgs-options": [],
-        "pgs-data": []
-    },
-    "chips": {
         "pgs": [],
         "pgs-generated": [],
         "pgs-options": [],

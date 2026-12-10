@@ -10,6 +10,7 @@
     // with aria-current="page" or aria-selected="true", and that alone draws it
     @include buttonCurrent();
     &:where([pgs*="'btnTwoState'"]) { @include buttonTwoState(); }
+    &:where([pgs*="'btnChip'"]) { @include buttonChip(); }
     //## type
     &:where([pgs*="'btnReverse'"]) { @include buttonReverseIcon(); }
     &:where([pgs*="'btnIconBoth'"]) { @include buttonIconBoth(); }

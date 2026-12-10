@@ -16,9 +16,10 @@ Button and action-link variants with sizes, emphasis, and icon-text composition 
 - `btnIconBoth`: for an icon on each side of the label, a glyph before it and a chevron after it for example: the short padding on both sides, instead of on the side of the one icon.
 - `btnStrong`: applies the variant with stronger visual emphasis.
 - `btnIconOnly`: identifies a compact button composed primarily of an icon: a square as wide as the button is tall, or as the icon and its padding when the button has no height of its own (--button-minHeight: 0px).
-- `btnMini`: applies the smallest size variant: --control-height-details tall (3.6rem by default) with --button-padding 0.9rem; the chips and the buttons of an alert are the same size.
+- `btnMini`: applies the smallest size variant: --control-height-details tall (3.6rem by default) with --button-padding 0.9rem; the buttons of an alert are the same size, and btnMini with btnChip makes a small chip.
 - `btnVertical`: stacks the content vertically, the icon above the label, with the same padding on every side.
 - `btnTwoState`: for a label marked as a button that wraps its own checkbox or radio: hides the input, which still carries the semantics and the keyboard, and draws the checked state with --button-background-twoState, --button-color-twoState, --button-borderColor-twoState and --button-shadow-twoState. Without it the input stays visible and nothing changes when it is checked.
+- `btnChip`: a two-state button (it includes btnTwoState) that shows its choice as a chip: its icon pale until the pointer is over it or it is checked, and, with no icon of its own, a mark once it is checked, a crossed circle for a checkbox and a dot for a radio. The size is the button's: write btnMini for a small chip. A group of chips is a row, flex['row'] on the fieldset or the div that holds them.
 - `btnForNavSmart`: sizes the button as an item of the floating navSmart bar: icon above the label, no background, pill-shaped, and the current look for the page you are on (aria-current) or the panel that is open (aria-expanded). Next to btnIconOnly it drops the label's minimum width and becomes a square as wide as the bar is tall.
 - `btnTransparent`: drops the background and the border at rest, so only the label shows; on hover it fills like any other button. Unlike btnText it leaves the other states alone, so the same button still fills in when it carries btnStrong or aria-current.
 - `btnText`: text only: no border, no radius, no shadow and a transparent background in every state, so it never fills in on hover, aria-current or checked. Only the label color changes: --clickable-onlyText-color at rest, --hover-onlyText-color on hover, --current-onlyText-color when it is current (aria-current="page" or aria-selected="true") and --twoState-onlyText-color when checked (with btnTwoState). It has no padding on the sides (--button-paddingInline: 0px), so the button is exactly as wide as the label.
@@ -33,9 +34,10 @@ Button and action-link variants with sizes, emphasis, and icon-text composition 
 
 ### PGS
 
-- `flex`: provides the flex layout; direction and spacing are flags in its bracket.
-- `form`: wraps the checked example, so the control is shown where a form actually puts it.
+- `flex`: provides the flex layout; direction and spacing are flags in its bracket. It lays out a group of chips as a row.
+- `form`: wraps the checked example and the chips, so the control is shown where a form actually puts it.
 - `icon`: draws the glyphs this example shows; see Icon for the whole set.
+- `legend`: the heading of a group of chips; see Form.
 
 ### PGS Options (component brackets)
 
@@ -44,6 +46,8 @@ Button and action-link variants with sizes, emphasis, and icon-text composition 
 - `gapParagraphs`: spaces the three two-state buttons of the checked example.
 - `icon-arrowRight`: the glyph that points forward, from the myIcons pack the demo loads: it is not one of the glyphs mypgs carries.
 - `icon-chevronDown`: the glyph after the label of the button with an icon on each side.
+- `column`: stacks the examples of chips.
+- `gapElements`: spaces the examples of chips.
 - `icon-star`: the neutral stand-in glyph, used where the example needs an icon but not a particular one.
 
 ## CSS Variables
@@ -78,7 +82,7 @@ Button and action-link variants with sizes, emphasis, and icon-text composition 
 
 ## Output
 
-HTML collection of the main button variants, including the two-state control.
+HTML collection of the main button variants, including the two-state control and the chips.
 ## Examples
 
 ### Link button
@@ -273,4 +277,55 @@ A label marked as a button wrapping its own checkbox or radio: the input carries
     <input type="radio" name="plan" value="yearly">
     Yearly
 </label>
+```
+
+### Chips
+
+btnChip on a label that wraps its checkbox or radio: a two-state button whose icon stays pale until it is hovered or checked, and which shows a mark once it is checked when it has no icon of its own (a crossed circle for a checkbox, a dot for a radio). btnMini makes it small, flex['row'] lays a group out.
+
+```html
+<div pgs="flex['row']" role="group" aria-label="Chip actions">
+    <label pgs="button['btnMini' 'btnChip']">
+        <input type="checkbox" name="like" value="basic">
+        <i pgs="icon['icon-star']"></i>
+        Like
+    </label>
+    <label pgs="button['btnMini' 'btnChip']">
+        <input type="checkbox" name="share" value="basic">
+        <i pgs="icon['icon-star']"></i>
+        Share
+    </label>
+</div>
+
+<fieldset pgs="flex['row']">
+    <legend pgs="legend">Chips checkbox</legend>
+    <label pgs="button['btnMini' 'btnChip']">
+        <input type="checkbox" name="colors" value="red" checked>
+        Red
+    </label>
+    <label pgs="button['btnMini' 'btnChip']">
+        <input type="checkbox" name="colors" value="blue">
+        Blue
+    </label>
+    <label pgs="button['btnMini' 'btnChip']">
+        <input type="checkbox" name="colors" value="green">
+        Green
+    </label>
+</fieldset>
+
+<fieldset pgs="flex['row']">
+    <legend pgs="legend">Chips radio</legend>
+    <label pgs="button['btnMini' 'btnChip']">
+        <input type="radio" name="characters" value="Crow" checked>
+        Crow
+    </label>
+    <label pgs="button['btnMini' 'btnChip']">
+        <input type="radio" name="characters" value="Dove">
+        Dove
+    </label>
+    <label pgs="button['btnMini' 'btnChip']">
+        <input type="radio" name="characters" value="Dragon">
+        Dragon
+    </label>
+</fieldset>
 ```
