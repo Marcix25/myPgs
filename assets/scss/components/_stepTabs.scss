@@ -14,12 +14,9 @@
         }
     }
 
-    :where([pgs~="stepTabs-next"]) {
-        --button-background: var(--color-primary);
-        --button-color: var(--color-primary-text);
-    }
-
     // read by the JavaScript only, declared here so editors suggest them: their look comes from the button component
+    // (the next one is written button['btnPrimary'] to stand out)
+    :where([pgs~="stepTabs-next"]),
     :where([pgs~="stepTabs-prev"]),
     :where([pgs~="stepTabs-restart"]) {}
 

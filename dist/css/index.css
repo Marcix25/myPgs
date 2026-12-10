@@ -4784,11 +4784,6 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   display: none !important;
 }
 
-[pgs~=stepTabs] :where([pgs~=stepTabs-next]) {
-  --button-background: var(--color-primary);
-  --button-color: var(--color-primary-text);
-}
-
 [pgs~=stepTabs] :where([pgs~=stepTabs-dots]) {
   display: flex;
   --gap: var(--gap-details);

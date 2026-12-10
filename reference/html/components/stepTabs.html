@@ -10,7 +10,7 @@
  * - stepTabs-container-tab: one step, a direct child of stepTabs-container, shown when it is the current one. The module focuses it when the wizard moves to it, so it needs a tabindex: write tabindex="-1" (out of the Tab order), as the example does; a step written without one gets it from the module, and loses it again with destroy().
  * - stepTabs-prev: the control that goes back a step; the module disables it on the first one.
  * - stepTabs-restart: the control that returns to the first step and restores the locks the markup declared.
- * - stepTabs-next: the control that goes on a step; the module disables it on the last one, and on a step marked locked. It has the primary look of its own: --button-background is --color-primary and --button-color --color-primary-text, as btnPrimary does on a button.
+ * - stepTabs-next: the control that goes on a step; the module disables it on the last one, and on a step marked locked. Its look is the button's: write button['btnPrimary'] for the primary look that makes it stand out.
  *
  * @pgs-generated
  * - _stepTabs-dots-dot: one dot per tab, created inside stepTabs-dots, showing the icon declared by that tab's stepTabsIcon option. It is an icon-only button and its states take the button's own colors: the dot of the current step the current ones (--button-*-current, from --current-*), the dot of a step behind it the twoState ones (--button-*-twoState, from --twoState-*), the dots ahead the plain button; the icon takes the color of the dot.
@@ -43,6 +43,7 @@
  * - row: sets the horizontal direction inside the flex bracket.
  * - button: draws the previous, restart and next controls; the dots the module builds are buttons too. See Button.
  * - btnReverse: reverses text and icon on the example buttons and belongs to the button component.
+ * - btnPrimary: the primary look of the next control; belongs to the button component.
  * - icon: draws the glyph inside a dot when the tab does not name its own; see Icon for the whole set.
  * - icon-circle: the glyph a dot gets by default.
  * - icon-arrowLeft: the glyph that points back.
@@ -82,7 +83,7 @@
             Restart
         </button>
 
-        <button pgs="stepTabs-next button['btnReverse']" type="button">
+        <button pgs="stepTabs-next button['btnReverse' 'btnPrimary']" type="button">
             Next
             <i pgs="icon['icon-arrowRight']" aria-hidden="true"></i>
         </button>

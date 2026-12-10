@@ -311,6 +311,7 @@ Silent changes and new features of `search`:
 
 | what | 5.0.8 | now |
 | --- | --- | --- |
+| `stepTabs-next` | the primary colors of its own (`--button-background` `--color-primary`) | the look of the button: write `button['btnPrimary']` on it to keep the primary look |
 | `dropdown` | an arrow by default | no arrow; `drpArrow` (breaking change 4) |
 | `menu` floating submenu | a dropdown with no arrow | `dropdown['drpArrow']`: the arrow points back at the toggle of the item |
 | `dropdown` radius | `--dropdown-borderRadius` (`--borderRadius-paragraphs`, 1.5rem) | the inner radius plus the padding: `--dropdown-borderRadius-inner` (`--borderRadius-elements`, the buttons of a menu inside) + `--dropdown-padding`, 3.75rem by default, worked out on the panel. `--dropdown-borderRadius` has no default any more: set, it wins. For a panel of text write `drpTooltip` (1.5rem, as before) |
