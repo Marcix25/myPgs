@@ -12,12 +12,15 @@
     // still as tall as a button
     --buttonGroup-borderWidth: 0px;
     --buttonGroup-borderColor: var(--border-color);
-    // the radius of the buttons inside, the same default as --button-borderRadius: set it when they have another
-    --buttonGroup-borderRadius-inner: var(--borderRadius-elements);
-    --buttonGroup-borderRadius: calc(var(--buttonGroup-borderRadius-inner) + var(--buttonGroup-padding) + var(--buttonGroup-borderWidth));
     // how far the items sit from the outer edge, padding and border: btnForButtonGroup and inputForButtonGroup take
     // twice this off their height, so the group is as tall as a control. Worked out here once, the items inherit it
     --_buttonGroup-inset: calc(var(--buttonGroup-padding) + var(--buttonGroup-borderWidth));
+    // the radius the buttons inside really have: as --button-borderRadius, half their height but never more than
+    // --borderRadius-elements; their height is a control's less the inset above and below. In a row the group is
+    // a pill anyway; in a column (btgVertical) it is tall, and a radius worked out from the full value went
+    // rounder than its buttons
+    --buttonGroup-borderRadius-inner: min(var(--borderRadius-elements), calc(var(--control-height) / 2 - var(--_buttonGroup-inset)));
+    --buttonGroup-borderRadius: calc(var(--buttonGroup-borderRadius-inner) + var(--_buttonGroup-inset));
     --buttonGroup-timing: 400ms ease-out;
 
     display: flex;
@@ -123,6 +126,51 @@
             inset-block: auto;
             inset-block-end: calc(var(--buttonGroup-gap) / -2);
             inset-inline: var(--buttonGroup-padding);
+        }
+    }
+
+    //## joined
+    // the buttons side by side with no room between them and the group: no padding, no gap and no background of
+    // the group, each button keeps its own look, squared where it meets the next, with the line between them. For
+    // a button with two actions: a link and the arrow of its dropdown. The item is the button, or holds it as a
+    // direct child (the dropdown around the arrow)
+    &:where([pgs*="'btgJoined'"]) {
+        --buttonGroup-padding: 0px;
+        --buttonGroup-gap: 0px;
+        --buttonGroup-background: transparent;
+        --buttonGroup-borderRadius-inner: var(--borderRadius-elements);
+
+        $notFirst: ':where(:not(:first-child))';
+        $notLast: ':where(:not(:last-child))';
+
+        // in a row the start corners belong to the first item, the end corners to the last
+        &:where(:not([pgs*="'btgVertical'"])) {
+            >#{$notFirst}:where(a, button, [pgs~="button"], [pgs*="button\5B"]),
+            >#{$notFirst}>:where(a, button, [pgs~="button"], [pgs*="button\5B"]) {
+                border-start-start-radius: 0;
+                border-end-start-radius: 0;
+            }
+
+            >#{$notLast}:where(a, button, [pgs~="button"], [pgs*="button\5B"]),
+            >#{$notLast}>:where(a, button, [pgs~="button"], [pgs*="button\5B"]) {
+                border-start-end-radius: 0;
+                border-end-end-radius: 0;
+            }
+        }
+
+        // in a column the top corners belong to the first item, the bottom corners to the last
+        &:where([pgs*="'btgVertical'"]) {
+            >#{$notFirst}:where(a, button, [pgs~="button"], [pgs*="button\5B"]),
+            >#{$notFirst}>:where(a, button, [pgs~="button"], [pgs*="button\5B"]) {
+                border-start-start-radius: 0;
+                border-start-end-radius: 0;
+            }
+
+            >#{$notLast}:where(a, button, [pgs~="button"], [pgs*="button\5B"]),
+            >#{$notLast}>:where(a, button, [pgs~="button"], [pgs*="button\5B"]) {
+                border-end-start-radius: 0;
+                border-end-end-radius: 0;
+            }
         }
     }
 

@@ -384,6 +384,7 @@
         "pgs-generated": [],
         "pgs-options": [
             "btgFill",
+            "btgJoined",
             "btgVertical",
             "inputForButtonGroup"
         ],

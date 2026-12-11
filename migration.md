@@ -380,6 +380,8 @@ Silent changes and new features of `search`:
 - `steps['stepsLarge']`: a larger circle, `--heading-size-h2` instead of `--heading-size-h3`, with the number and the
   icon half the circle.
 - `dropdown` inside the content of another `dropdown`: it opens as a submenu, beside that panel, with no option: on the right, on the left when the right has no room, its first row level with its own, and in place under its trigger (state `inPlace`, no position of its own) when neither side has room. On hover (`drpHover`) it opens from its whole row, not from its trigger alone. A `drpTooltip` inside a panel still opens around its own trigger.
+- `buttonGroup['btgJoined']`: the buttons side by side with no room between them or around them, each with its own
+  look, squared where it meets the next: a button with two actions, a link and the arrow of its dropdown.
 - `buttonGroup`: a set of buttons on a background of its own with a hairline between them, for a toolbar, a
   segmented choice or the list of a menu (`<ul pgs="buttonGroup['btgVertical' 'btgFill']">` inside a vertical
   `menu`, plain `buttonGroup` in a `menuHorizontal`); `btgVertical`, `btgFill`, `--buttonGroup-*`; a child with

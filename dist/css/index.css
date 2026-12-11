@@ -1854,7 +1854,7 @@
   --button-borderColor-twoState: var(--twoState-borderColor);
   --button-borderWidth: var(--border-width);
   --button-borderStyle: var(--border-style);
-  --button-borderRadius: var(--borderRadius-elements);
+  --button-borderRadius: min(var(--borderRadius-elements), calc(var(--button-minHeight) / 2));
   --button-padding: var(--SIZE-paragraphs);
   --button-gap: calc(var(--button-padding) / 2);
   --button-fontSize: var(--font-size-text);
@@ -3303,9 +3303,9 @@
   --buttonGroup-gap: calc(var(--gap-details) / 2);
   --buttonGroup-borderWidth: 0px;
   --buttonGroup-borderColor: var(--border-color);
-  --buttonGroup-borderRadius-inner: var(--borderRadius-elements);
-  --buttonGroup-borderRadius: calc(var(--buttonGroup-borderRadius-inner) + var(--buttonGroup-padding) + var(--buttonGroup-borderWidth));
   --_buttonGroup-inset: calc(var(--buttonGroup-padding) + var(--buttonGroup-borderWidth));
+  --buttonGroup-borderRadius-inner: min(var(--borderRadius-elements), calc(var(--control-height) / 2 - var(--_buttonGroup-inset)));
+  --buttonGroup-borderRadius: calc(var(--buttonGroup-borderRadius-inner) + var(--_buttonGroup-inset));
   --buttonGroup-timing: 400ms ease-out;
   display: flex;
   flex-wrap: nowrap;
@@ -3396,6 +3396,37 @@
   inset-block: auto;
   inset-block-end: calc(var(--buttonGroup-gap) / -2);
   inset-inline: var(--buttonGroup-padding);
+}
+
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgJoined'"]) {
+  --buttonGroup-padding: 0px;
+  --buttonGroup-gap: 0px;
+  --buttonGroup-background: transparent;
+  --buttonGroup-borderRadius-inner: var(--borderRadius-elements);
+}
+
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgJoined'"]):where(:not([pgs*="'btgVertical'"])) > :where(:not(:first-child)):where(a, button, [pgs~=button], [pgs*="button["]),
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgJoined'"]):where(:not([pgs*="'btgVertical'"])) > :where(:not(:first-child)) > :where(a, button, [pgs~=button], [pgs*="button["]) {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgJoined'"]):where(:not([pgs*="'btgVertical'"])) > :where(:not(:last-child)):where(a, button, [pgs~=button], [pgs*="button["]),
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgJoined'"]):where(:not([pgs*="'btgVertical'"])) > :where(:not(:last-child)) > :where(a, button, [pgs~=button], [pgs*="button["]) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgJoined'"]):where([pgs*="'btgVertical'"]) > :where(:not(:first-child)):where(a, button, [pgs~=button], [pgs*="button["]),
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgJoined'"]):where([pgs*="'btgVertical'"]) > :where(:not(:first-child)) > :where(a, button, [pgs~=button], [pgs*="button["]) {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgJoined'"]):where([pgs*="'btgVertical'"]) > :where(:not(:last-child)):where(a, button, [pgs~=button], [pgs*="button["]),
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgJoined'"]):where([pgs*="'btgVertical'"]) > :where(:not(:last-child)) > :where(a, button, [pgs~=button], [pgs*="button["]) {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
 }
 
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgFill'"]) {

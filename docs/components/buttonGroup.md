@@ -12,6 +12,7 @@ A set of buttons on a background of its own, with padding, rounded corners and a
 
 - `btgVertical`: stacks the buttons in a column, all as wide as the widest, with horizontal lines between them.
 - `btgFill`: the group takes the whole width of its container and the buttons share it in equal parts.
+- `btgJoined`: the buttons side by side with no room between them or around them: no padding, no gap and no background of the group. Each button keeps its own look (write them without btnForButtonGroup), squared where it meets the next, with the line between them; in a column (btgVertical) the same from top to bottom. For a button with two actions, a link and the arrow of its dropdown: the item is the button, or holds it as a direct child, as the dropdown around the arrow does.
 
 ## Related elements
 
@@ -24,6 +25,9 @@ A set of buttons on a background of its own, with padding, rounded corners and a
 - `darkmodeButtons-system`: the button that follows the theme of the operating system; see Darkmode.
 - `darkmodeButtons-light`: the button of the light theme; see Darkmode.
 - `darkmodeButtons-dark`: the button of the dark theme; see Darkmode.
+- `dropdown`: the arrow of the joined example opens one; see Dropdown.
+- `dropdown-button`: the arrow that opens it.
+- `dropdown-content`: its panel, a vertical group itself.
 - `icon`: draws the glyphs this example shows; see Icon for the whole set.
 
 ### PGS Options (component brackets)
@@ -31,6 +35,8 @@ A set of buttons on a background of its own, with padding, rounded corners and a
 - `inputForButtonGroup`: an input flag: drops the box of the input and fits its height to the group; see Form.
 - `btnForButtonGroup`: a button flag for the items of a group: transparent, and as much shorter as the group is padded, so the group is as tall as a button; see Button.
 - `btnIconOnly`: shapes a button as an icon-only square; see Button.
+- `btnPrimary`: the look of the two buttons of the joined example; see Button.
+- `icon-chevronDown`: the glyph of that arrow.
 - `icon-minus`: a quantity glyph, from the myIcons pack the demo loads.
 - `icon-plus`: a quantity glyph, from the myIcons pack the demo loads.
 - `icon-alignLeft`: a toolbar glyph, from the myIcons pack the demo loads.
@@ -114,6 +120,25 @@ btgFill makes the group as wide as its container, and the buttons share that wid
 <div pgs="buttonGroup['btgFill']" role="group" aria-label="View">
     <button pgs="button['btnForButtonGroup']" type="button"><i pgs="icon['icon-list']" aria-hidden="true"></i>List</button>
     <button pgs="button['btnForButtonGroup']" type="button"><i pgs="icon['icon-grid']" aria-hidden="true"></i>Grid</button>
+</div>
+```
+
+### Joined (btgJoined)
+
+No room between the buttons or around them: each keeps its own look, squared where it meets the next, with the line between them. A button with two actions: the link on the left, the arrow of its dropdown on the right.
+
+```html
+<div pgs="buttonGroup['btgJoined']" role="group" aria-label="Save">
+    <a pgs="button['btnPrimary']" href="#">Save</a>
+    <span pgs="dropdown">
+        <button pgs="dropdown-button button['btnPrimary' 'btnIconOnly']" type="button" aria-label="More ways to save">
+            <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
+        </button>
+        <nav pgs="dropdown-content buttonGroup['btgVertical']" aria-label="Save as">
+            <a pgs="button['btnForButtonGroup']" href="#">Save as a copy</a>
+            <a pgs="button['btnForButtonGroup']" href="#">Save as a template</a>
+        </nav>
+    </span>
 </div>
 ```
 
