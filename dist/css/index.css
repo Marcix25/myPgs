@@ -2655,7 +2655,7 @@
   width: 100%;
 }
 
-:is([pgs~=selectBox], [pgs*="selectBox["]):has(> [pgs~=_selectBox-button]) > :where(select) {
+:is([pgs~=selectBox], [pgs*="selectBox["]):has(> [pgs~=_selectBox-button]) > :where([pgs~=select], [pgs*="select["]) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -2671,7 +2671,7 @@
 }
 
 @media (scripting: enabled) {
-  :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(select[multiple]) {
+  :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(:is([pgs~=select], [pgs*="select["])[multiple]) {
     --input-padding: var(--padding-paragraphs);
     --input-paddingBlock: calc(var(--input-padding) / 2);
     --input-minHeight: var(--control-height);
@@ -2687,12 +2687,12 @@
     vertical-align: top;
     color: var(--color-black);
   }
-  :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(select[multiple])::placeholder {
+  :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(:is([pgs~=select], [pgs*="select["])[multiple])::placeholder {
     color: var(--color-black);
     opacity: 60%;
     font-weight: var(--font-weight-text);
   }
-  :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(select[multiple]) {
+  :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(:is([pgs~=select], [pgs*="select["])[multiple]) {
     border: var(--input-border);
     background-color: var(--input-background);
     border-radius: var(--input-borderRadius);
@@ -2709,25 +2709,25 @@
   }
 }
 @media (scripting: enabled) and (hover: hover) and (pointer: fine) {
-  :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(select[multiple]):hover:where(:not(:disabled, [disabled])) {
+  :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(:is([pgs~=select], [pgs*="select["])[multiple]):hover:where(:not(:disabled, [disabled])) {
     border-color: var(--hover-borderColor);
   }
 }
 @media (scripting: enabled) {
-  :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(select[multiple])[disabled] {
+  :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(:is([pgs~=select], [pgs*="select["])[multiple])[disabled] {
     opacity: 0.5;
     cursor: not-allowed !important;
   }
-  :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(select[multiple]):where(textarea, select[multiple]) {
+  :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(:is([pgs~=select], [pgs*="select["])[multiple]):where(textarea, select[multiple]) {
     --input-paddingBlock: var(--input-padding);
   }
-  :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(select[multiple]):where(textarea) {
+  :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(:is([pgs~=select], [pgs*="select["])[multiple]):where(textarea) {
     --textarea-lines: 5;
     --textarea-lines-min: 3;
     --input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
     block-size: calc(var(--textarea-lines) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
   }
-  :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(select[multiple]) > :where(option, optgroup) {
+  :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(:is([pgs~=select], [pgs*="select["])[multiple]) > :where(option, optgroup) {
     visibility: hidden;
   }
 }
@@ -3133,14 +3133,14 @@
   cursor: not-allowed;
 }
 
-:is([pgs~=selectBox], [pgs*="selectBox["]):has(> select[pgs-state~=errorField]) > :where([pgs~=_selectBox-button]), :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> select[pgs-state~=errorField]):has(> [pgs~=_selectBox-chips]) {
+:is([pgs~=selectBox], [pgs*="selectBox["]):has(> :is([pgs~=select], [pgs*="select["])[pgs-state~=errorField]) > :where([pgs~=_selectBox-button]), :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> :is([pgs~=select], [pgs*="select["])[pgs-state~=errorField]):has(> [pgs~=_selectBox-chips]) {
   outline: var(--formValidate-outline, var(--border-width) var(--border-style));
   outline-color: var(--formValidate-outlineColor, var(--color-error));
   background-color: var(--color-error-soft);
   color: var(--color-error);
 }
 
-:is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> select[pgs-state~=errorField]) > :where([pgs~=_selectBox-button]) {
+:is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> :is([pgs~=select], [pgs*="select["])[pgs-state~=errorField]) > :where([pgs~=_selectBox-button]) {
   outline: 0;
   background: transparent;
 }

@@ -192,8 +192,9 @@
     width: 100%;
 
     //## SELECT
-    // still the control the form reads (value, required, reset), out of sight once the button stands in for it
-    &:has(> [pgs~="_selectBox-button"])> :where(select) {
+    // found by its token, select, never by its tag (the script checks it is a <select>).
+    // Still the control the form reads (value, required, reset), out of sight once the button stands in for it
+    &:has(> [pgs~="_selectBox-button"])> :where([pgs~="select"], [pgs*="select\5B"]) {
         position: absolute;
         width: 1px;
         height: 1px;
@@ -213,7 +214,7 @@
     // box of a native list and then shrink to the button: it already takes the closed field, one line high, its
     // options out of sight. Only where scripts run: without them the native list is the control
     @media (scripting: enabled) {
-        &:not(:has(> [pgs~="_selectBox-button"]))> :where(select[multiple]) {
+        &:not(:has(> [pgs~="_selectBox-button"]))> :where(:is([pgs~="select"], [pgs*="select\5B"])[multiple]) {
             @include controlBox();
             display: block;
             width: 100%;
@@ -446,15 +447,15 @@
 
     //## ERROR
     // the select failed formValidate: its button shows it, as an input would (the whole box with chips)
-    &:has(> select[pgs-state~=errorField])>:where([pgs~="_selectBox-button"]),
-    &:where([pgs*="'selectBoxChips'"]):has(> select[pgs-state~=errorField]):has(> [pgs~="_selectBox-chips"]) {
+    &:has(> :is([pgs~="select"], [pgs*="select\5B"])[pgs-state~=errorField])>:where([pgs~="_selectBox-button"]),
+    &:where([pgs*="'selectBoxChips'"]):has(> :is([pgs~="select"], [pgs*="select\5B"])[pgs-state~=errorField]):has(> [pgs~="_selectBox-chips"]) {
         outline: var(--formValidate-outline, var(--border-width) var(--border-style));
         outline-color: var(--formValidate-outlineColor, var(--color-error));
         background-color: var(--color-error-soft);
         color: var(--color-error);
     }
 
-    &:where([pgs*="'selectBoxChips'"]):has(> select[pgs-state~=errorField])>:where([pgs~="_selectBox-button"]) {
+    &:where([pgs*="'selectBoxChips'"]):has(> :is([pgs~="select"], [pgs*="select\5B"])[pgs-state~=errorField])>:where([pgs~="_selectBox-button"]) {
         outline: 0;
         background: transparent;
     }

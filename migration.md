@@ -43,6 +43,7 @@ Reading the tables: a flag is written inside the bracket of the component that o
 | 19 | `@include input()` | renamed `@include controlBox()`: the box every text-like control shares (input, textarea, select, file, select box), as `buttonBase` is for the buttons. Same rules and the same `--input-*` properties; only the name changed, so no component includes the mixin of another one |
 | 20 | `chip` and `chips`: `<fieldset pgs="chips">` around `<label pgs="button['btnMini' 'btnTwoState'] chip">`, and every label inside `chips` drawn as a chip even without the token | gone: the chip is an option of the button, `button['btnMini' 'btnChip']` (it includes `btnTwoState`), and the group is a row, `flex['row']`. Same look, sizes and marks; the content of a chip no longer wraps inside it, as on any button |
 | 21 | `modal`: the module took the first `<dialog>` inside the wrapper and added `modal-dialog` to it | the panel is found by its token: write `<dialog pgs="modal-dialog">`. A bare `<dialog>` is no longer picked up (the modal warns that it has no modal-dialog); `modal-dialog` on another element, a `div`, is turned into a `<dialog>` with a warning |
+| 22 | `selectBox`: the module and the stylesheet took the first `<select>` child, with or without a token | the select is found by its token: write `<select pgs="select">` as a direct child of the `selectBox` (the references always did). A bare `<select>` is no longer picked up, with a warning |
 
 ## Renamed custom properties
 
@@ -496,6 +497,9 @@ grep -rnE "pgs(=\\\\?[\"']|\\()[^\"']*\\bchips?\\b|\\] chips?\\b|pgs~=.?chips?\\
 
 # 21 the dialog of a modal says modal-dialog. Hit: <dialog> -> <dialog pgs="modal-dialog">, or add modal-dialog to its pgs
 grep -rnE '<dialog\b' . | grep -v 'modal-dialog'
+
+# 22 the select of a selectBox says select. Hit: a <select> without pgs="select" right inside a selectBox
+grep -rn -A3 'selectBox' . | grep '<select' | grep -v 'pgs="select'
 
 # steps. Hit: add steps['stepsLastHighlight'] to keep the highlighted last circle
 grep -rnE 'pgs(=\\?["'"'"']|\()[^"'"'"']*\bsteps\b' .

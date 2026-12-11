@@ -20,10 +20,16 @@ const TYPEAHEAD_RESET = 500;
 // - selectBoxCollapse: the optgroups open and close from their heading
 // - selectBoxMax[n] (pgs-data): on a multiple select, at most n options can be chosen
 function PGS_selectBox_build(root) {
-    const select = Array.from(root.children).find(child => child.tagName === "SELECT");
+    // the select is found by its token, never by its tag: a direct child marked select, which must be a
+    // <select> (its options, its value and the form are what the select box stands in for)
+    const select = Array.from(root.children).find(child => pgs(child).contains("select"));
 
     if (!select) {
-        pgs.helper.warn("selectBox.init", "the selectBox has no <select> as a direct child, so it was not initialized", root);
+        pgs.helper.warn("selectBox.init", "the selectBox has no select as a direct child, <select pgs=\"select\">, so it was not initialized", root);
+        return null;
+    }
+    if (select.tagName !== "SELECT") {
+        pgs.helper.warn("selectBox.init", `the select of the selectBox is a <${select.tagName.toLowerCase()}>, not a <select>, so it was not initialized`, root);
         return null;
     }
     const multiple = select.multiple;
