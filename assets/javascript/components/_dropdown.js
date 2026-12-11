@@ -6,19 +6,6 @@ const OPEN_DROPDOWNS = new Set();
 const VIEWPORT_GAP = 8;
 const SIDE_STATES = { top: "sideTop", right: "sideRight", bottom: "sideBottom", left: "sideLeft" };
 
-// the top layer: the content is a manual popover, drawn above everything on the page (the header, a modal) and
-// clipped by no overflow, whatever its ancestors are. Kept position: absolute there, its containing block is the
-// document, so it scrolls with the page with no script. A browser with no popover keeps it absolute inside the
-// dropdown
-const TOP_LAYER = typeof HTMLElement !== "undefined" && Object.prototype.hasOwnProperty.call(HTMLElement.prototype, "popover");
-
-function setTopLayer(content, on) {
-    if (!TOP_LAYER || !content.hasAttribute("popover") || !content.isConnected) return;
-    const isOn = content.matches(":popover-open");
-    if (on && !isOn) content.showPopover();
-    else if (!on && isOn) content.hidePopover();
-}
-
 function isDropdownContent(element) {
     return element instanceof Element && pgs(element).contains("dropdown-content");
 }
@@ -164,7 +151,6 @@ function updatePosition(dropdown) {
     // a cascade is taken out of the flow first, so the panel is measured at its own size
     const wasInPlace = pgs(content).state.contains("inPlace");
     if (wasInPlace) pgs(content).state.remove("inPlace");
-    setTopLayer(content, true);
 
     let placement;
     if (isCascade(dropdown)) {
@@ -174,7 +160,6 @@ function updatePosition(dropdown) {
         if (!placement) {
             pgs(content).state.remove(...Object.values(SIDE_STATES));
             pgs(content).state.add("inPlace");
-            setTopLayer(content, false);
             const parent = getParentDropdown(dropdown);
             if (parent) updatePosition(parent);
             return;
@@ -236,8 +221,7 @@ function pruneOpenDropdowns() {
     });
 }
 
-// one frame at most, however many resize and scroll events arrive. The scroll of the page needs nothing, the panel
-// moves with it: only a box that scrolls inside the page (overflow: auto) moves the trigger away from the panel
+// one frame at most, however many resize events arrive. The scroll needs nothing: the panel moves with the page
 const updateOpenDropdowns = pgs.helper.rafThrottle(() => {
     pruneOpenDropdowns();
     OPEN_DROPDOWNS.forEach(updatePosition);
@@ -254,7 +238,6 @@ function closeDropdown(dropdown) {
     pgs(dropdown).state.remove("open");
     data.trigger.setAttribute("aria-expanded", "false");
     OPEN_DROPDOWNS.delete(dropdown);
-    setTopLayer(data.content, false);
 
     // a cascade that was open in place leaves the panel around it shorter
     if (pgs(data.content).state.contains("inPlace")) {
@@ -306,10 +289,7 @@ if (typeof document !== "undefined") {
     });
 
     window.addEventListener("resize", updateOpenDropdowns);
-    window.addEventListener("scroll", (event) => {
-        if (event.target === document || event.target === document.documentElement) return;
-        updateOpenDropdowns();
-    }, true);
+
 }
 
 function initializeDropdown(DROPDOWN) {
@@ -326,7 +306,6 @@ function initializeDropdown(DROPDOWN) {
     const { signal } = controller;
     let hoverCloseTimeout = 0;
 
-    if (TOP_LAYER && !CONTENT.hasAttribute("popover")) CONTENT.setAttribute("popover", "manual");
     if (!TRIGGER.id) TRIGGER.id = pgs.helper.uniqueId("dropdown-btn");
     if (!CONTENT.id) CONTENT.id = pgs.helper.uniqueId("dropdown-panel");
 

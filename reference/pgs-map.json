@@ -457,7 +457,10 @@
         ],
         "pgs-generated": [],
         "pgs-options": [
+            "drpFull",
             "drpHover",
+            "drpMedium",
+            "drpSmall",
             "drpTooltip"
         ],
         "pgs-data": [

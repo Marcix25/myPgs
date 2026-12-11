@@ -151,9 +151,9 @@
 
 :where([pgs~=htmlBase]):root {
   --zIndex-skipLink: 9999;
-  --zIndex-dropdown: 1000;
   --zIndex-header: 100;
   --zIndex-navSmart: 100;
+  --zIndex-dropdown: 99;
   --zIndex-toast: 98;
   --zIndex-modal: 90;
 }
@@ -3745,12 +3745,27 @@
 
 :is([pgs~=dropdown], [pgs*="dropdown["]) {
   --dropdown-inlineSize: max-content;
-  --dropdown-maxInlineSize: min(400px, calc(100vw - 16px));
-  --dropdown-maxBlockSize: calc(100dvh - 2rem);
+  --dropdown-maxInlineSize: min(calc(var(--page-width) / 3), calc(100vw - 16px));
+  --dropdown-maxBlockSize: 75dvh;
   --dropdown-display: block;
   --_dropdown-left: 0px;
   --_dropdown-top: 0px;
   position: relative;
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpSmall'"]) {
+  --dropdown-inlineSize: calc(var(--page-width) / 3);
+  --dropdown-maxInlineSize: calc(100vw - 16px);
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpMedium'"]) {
+  --dropdown-inlineSize: calc(var(--page-width) / 2);
+  --dropdown-maxInlineSize: calc(100vw - 16px);
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpFull'"]) {
+  --dropdown-inlineSize: var(--page-width);
+  --dropdown-maxInlineSize: calc(100vw - 16px);
 }
 
 :is([pgs~=dropdown], [pgs*="dropdown["]):not([pgs-state~=open]) > :where([pgs~=dropdown-content]) {
@@ -3769,15 +3784,6 @@
   max-inline-size: var(--dropdown-maxInlineSize);
   max-block-size: var(--dropdown-maxBlockSize);
   overflow: auto;
-}
-
-:where(:is([pgs~=dropdown], [pgs*="dropdown["]) > [pgs~=dropdown-content]) {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  block-size: auto;
 }
 
 :is([pgs~=dropdown], [pgs*="dropdown["]) > :where([pgs~=dropdown-content][pgs-state~=inPlace]) {

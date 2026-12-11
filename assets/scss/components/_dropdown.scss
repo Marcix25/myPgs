@@ -3,10 +3,12 @@
 // look is what is written on the dropdown-content (box, card, buttonGroup, a class), or drpTooltip, the one
 // complete look the dropdown has: a small panel with a border, a background and an arrow pointing at the trigger
 :is([pgs~="dropdown"], [pgs*="dropdown\5B"]) {
+    // as wide as the content, up to a third of the page; drpSmall, drpMedium and drpFull give it a fixed width. On
+    // a screen narrower than that it takes the screen, 8px clear of each side
     --dropdown-inlineSize: max-content;
-    --dropdown-maxInlineSize: min(400px, calc(100vw - 16px));
+    --dropdown-maxInlineSize: min(calc(var(--page-width) / 3), calc(100vw - 16px));
     // taller than this, the content scrolls inside itself
-    --dropdown-maxBlockSize: calc(100dvh - 2rem);
+    --dropdown-maxBlockSize: 75dvh;
     --dropdown-display: block;
     --_dropdown-left: 0px;
     --_dropdown-top: 0px;
@@ -15,14 +17,32 @@
     // read by the JavaScript only: empty rules, never compiled, that scripts/generate-pgs-map.js
     // reads so the option and the data key are listed for the editor suggestions
     &:where([pgs*="'drpHover'"]) {}
+
+    //+ size
+    // a fixed width, on the page scale as the sizes of a modal: a third of the page (the most the default takes),
+    // half the page, the whole page
+    &:where([pgs*="'drpSmall'"]) {
+        --dropdown-inlineSize: calc(var(--page-width) / 3);
+        --dropdown-maxInlineSize: calc(100vw - 16px);
+    }
+
+    &:where([pgs*="'drpMedium'"]) {
+        --dropdown-inlineSize: calc(var(--page-width) / 2);
+        --dropdown-maxInlineSize: calc(100vw - 16px);
+    }
+
+    &:where([pgs*="'drpFull'"]) {
+        --dropdown-inlineSize: var(--page-width);
+        --dropdown-maxInlineSize: calc(100vw - 16px);
+    }
     &[pgs-data~="dropdownPosition[]"] {}
     &:not([pgs-state~="open"])>:where([pgs~="dropdown-content"]) { display: none; }
     &[pgs-state~="open"]>:where([pgs~="dropdown-content"]) { display: var(--dropdown-display); }
 
     >:where([pgs~="dropdown-content"]) {
-        // absolute, as the suggestions of a search: it scrolls with the page, with no script on the scroll. The
-        // JavaScript makes it a popover, in the top layer above everything (the header too) and clipped by no
-        // overflow, and works out where it goes when it opens and when the window is resized
+        // absolute, as the suggestions of a search: it scrolls with the page, with no script on the scroll, and
+        // goes under the header as the rest of the page does. The JavaScript works out where it goes when it opens
+        // and when the window is resized
         position: absolute;
         inset: var(--_dropdown-top) auto auto var(--_dropdown-left);
         z-index: var(--zIndex-dropdown);
@@ -30,17 +50,6 @@
         max-inline-size: var(--dropdown-maxInlineSize);
         max-block-size: var(--dropdown-maxBlockSize);
         overflow: auto;
-    }
-
-    // the look the browser gives a popover (a margin, a border, a padding, its colors) is dropped, with no weight:
-    // what is written on the content (box, buttonGroup, drpTooltip, a class) draws it
-    @at-root :where(:is([pgs~="dropdown"], [pgs*="dropdown\5B"])>[pgs~="dropdown-content"]) {
-        margin: 0;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: inherit;
-        block-size: auto;
     }
 
     //+ cascade in place

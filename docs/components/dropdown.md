@@ -2,7 +2,7 @@
 
 # Dropdown
 
-Popup component that connects a control to content positioned relative to its trigger and handles opening, closing, outside clicks, and Escape. The content is a popover in the top layer, drawn above everything on the page (a fixed header, a modal) and clipped by no overflow of its ancestors, and it scrolls with the page with no script, as the suggestions of a search do; taller than --dropdown-maxBlockSize (100dvh - 2rem) it scrolls inside itself. It is behaviour only: the dropdown-content is placed, shown and hidden, and draws nothing of its own. Its look is what is written on it, a box, a card or a buttonGroup on the same element, or drpTooltip, the one complete look of the dropdown: a small panel with a border, a background and an arrow pointing back at the trigger. A dropdown written inside the content of another opens as a submenu, with no option: beside that panel, on the side dropdownPosition asks for (right unless it asks for left) or on the other when that side has no room, its first row level with the row of the dropdown, moved up when it runs off the bottom of the screen; when neither side has room, as on a phone, it opens in place, in the flow under its trigger inside the panel around it (state inPlace), and that panel is placed again for its new size. A drpTooltip does not: it opens around its own trigger wherever it sits.
+Popup component that connects a control to content positioned relative to its trigger and handles opening, closing, outside clicks, and Escape. The content is position: absolute inside the dropdown, as the suggestions of a search: it scrolls with the page with no script and goes under a fixed header as the rest of the page does, and an ancestor with overflow hidden or auto clips it. Taller than --dropdown-maxBlockSize (75dvh) it scrolls inside itself. It is behaviour only: the dropdown-content is placed, shown and hidden, and draws nothing of its own. Its look is what is written on it, a box, a card or a buttonGroup on the same element, or drpTooltip, the one complete look of the dropdown: a small panel with a border, a background and an arrow pointing back at the trigger. A dropdown written inside the content of another opens as a submenu, with no option: beside that panel, on the side dropdownPosition asks for (right unless it asks for left) or on the other when that side has no room, its first row level with the row of the dropdown, moved up when it runs off the bottom of the screen; when neither side has room, as on a phone, it opens in place, in the flow under its trigger inside the panel around it (state inPlace), and that panel is placed again for its new size. A drpTooltip does not: it opens around its own trigger wherever it sits.
 
 ## PGS
 
@@ -13,6 +13,9 @@ Popup component that connects a control to content positioned relative to its tr
 ## PGS Options (component brackets)
 
 - `drpTooltip`: a small panel, complete, never capped in height (its arrow sticks out of it, so it does not scroll): the paragraph padding (--dropdown-padding, 1.5rem), a radius worked out as box does (--dropdown-borderRadius-inner, the radius of what is inside, plus the padding; --dropdown-borderRadius for a fixed one), a border (--dropdown-borderWidth, --dropdown-borderColor), a background and a text color (--dropdown-background, --dropdown-color), and an arrow (--dropdown-arrow-size) that points back at the trigger on whichever side the content was placed, following it even when the screen pushes the content off-center.
+- `drpSmall`: a fixed width of a third of the page (--page-width / 3), as dialogSmall on a modal: the most the default takes, which is as wide as the content up to that, kept whatever the content is; on a narrower screen it takes the screen, 8px clear of each side. For a short form or a filter, which should not change width with its text.
+- `drpMedium`: a fixed width of half the page (--page-width / 2), as dialogMedium on a modal; on a narrower screen it takes the screen, 8px clear of each side. For a panel with text or two columns.
+- `drpFull`: a fixed width of the whole page (--page-width), as dialogFull on a modal; on a narrower screen it takes the screen, 8px clear of each side. For a mega menu.
 - `drpHover`: opens the dropdown when the pointer enters its trigger (for a submenu inside another dropdown, its whole row: the dropdown itself) and closes it after the pointer leaves; a click of the pointer does nothing, so it does not close what the hover just opened, and keyboard activation (Enter, Space) still toggles it.
 
 ## PGS Data
@@ -46,6 +49,7 @@ Popup component that connects a control to content positioned relative to its tr
 
 - `button`: applies standard styling to dropdown controls.
 - `box`: written on the dropdown-content, draws the panel of the first example; see Card.
+- `background`: the background of that box, which is see-through on its own and floats over the page here.
 - `buttonGroup`: written on the dropdown-content, draws a panel of links; see Button group.
 - `icon`: draws the glyphs this example shows; see Icon for the whole set.
 
@@ -53,13 +57,9 @@ Popup component that connects a control to content positioned relative to its tr
 
 - `btnReverse`: a button flag: moves the short padding to the right, since the chevron of the example buttons is written after the label.
 - `btnForButtonGroup`: a button flag for the links of a panel drawn as a buttonGroup; see Button.
+- `bgBox`: the opaque box color, for that background.
 - `btgVertical`: stacks the links of that panel with horizontal hairlines; see Button group.
 - `icon-chevronDown`: the glyph that says this button opens something.
-
-### Other
-
-- `background`: the background of that box, which is see-through on its own and floats over the page here.
-- `bgBox`: the opaque box color, for that background.
 
 ## CSS Variables
 
@@ -141,6 +141,56 @@ The one complete look of the dropdown: a small panel with a border, a background
 
     <div pgs="dropdown-content">
         A short help text.
+    </div>
+</span>
+```
+
+### Small (drpSmall)
+
+A fixed width of a third of the page, the most the default takes, kept however short the content is; on a narrower screen the panel takes the screen.
+
+```html
+<span pgs="dropdown['drpSmall']">
+    <button pgs="dropdown-button button['btnReverse']" type="button">
+        Small
+        <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
+    </button>
+    <div pgs="dropdown-content box background['bgBox']">
+        Lorem ipsum dolor sit amet.
+    </div>
+</span>
+```
+
+### Medium (drpMedium)
+
+A fixed width of half the page; on a narrower screen the panel takes the screen.
+
+```html
+<span pgs="dropdown['drpMedium']">
+    <button pgs="dropdown-button button['btnReverse']" type="button">
+        Medium
+        <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
+    </button>
+
+    <div pgs="dropdown-content box background['bgBox']">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    </div>
+</span>
+```
+
+### Full (drpFull)
+
+A fixed width of the whole page, for a mega menu; on a narrower screen the panel takes the screen.
+
+```html
+<span pgs="dropdown['drpFull']">
+    <button pgs="dropdown-button button['btnReverse']" type="button">
+        Full
+        <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
+    </button>
+
+    <div pgs="dropdown-content box background['bgBox']">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
     </div>
 </span>
 ```

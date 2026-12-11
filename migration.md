@@ -25,7 +25,7 @@ Reading the tables: a flag is written inside the bracket of the component that o
 | 1 | `toggleDarkmode`, `toggleDarkmode-light`, `toggleDarkmode-dark` | `darkmodeToggle`, `darkmodeToggle-light`, `darkmodeToggle-dark`; the options keep their names (`darkmodeToggle['tglLabeled']`). The old name does nothing any more |
 | 2 | the `texts` step: `gapTexts`, `mgTexts`, `mgTpTexts`, `pdTexts`, `radTexts`, ..., `--gap-texts`, `--padding-texts`, `--margin-texts`, `--borderRadius-texts`, `--SIZE-texts` | the `paragraphs` step: `gapParagraphs`, `mgParagraphs`, `--gap-paragraphs`, ..., same value (1.5rem). No alias: an old name does nothing any more |
 | 3 | `label` and `pgs="legend"`: a white box with a border | plain text above the control. The box is `label['labelBox']` / `legend['labelBox']` -> see [Forms](#forms) |
-| 4 | every dropdown drew a panel (border, background, padding 1rem, radius) with an arrow; `dropdown['drpNotArrow']` removed the arrow | the dropdown is behaviour only and draws nothing: the look is what is written on the `dropdown-content` (`box`, `card`, `buttonGroup`, a class of your own), or `dropdown['drpTooltip']`, the panel with its arrow (padding 1.5rem). `drpNotArrow` is gone (just delete it). The content is a popover in the top layer, above the header and any modal, clipped by no `overflow`; it scrolls with the page. Taller than `--dropdown-maxBlockSize` (`100dvh - 2rem`) it scrolls inside itself, except a `drpTooltip`, which is not capped |
+| 4 | every dropdown drew a panel (border, background, padding 1rem, radius) with an arrow; `dropdown['drpNotArrow']` removed the arrow | the dropdown is behaviour only and draws nothing: the look is what is written on the `dropdown-content` (`box`, `card`, `buttonGroup`, a class of your own), or `dropdown['drpTooltip']`, the panel with its arrow (padding 1.5rem). `drpNotArrow` is gone (just delete it). The content is `position: absolute` inside the dropdown: it scrolls with the page and goes under a fixed header, and an ancestor with `overflow` hidden or auto clips it. Taller than `--dropdown-maxBlockSize` (`75dvh`) it scrolls inside itself, except a `drpTooltip`, which is not capped |
 | 5 | `table`: zebra rows and row hover by default | header background and a line under each row only; `table['tableStriped']`, `['tableHover']`, `['tableBordered']` add the rest |
 | 6 | `pageShell` with its own vertical room (`--pageShell-offsetTop`, `--pageShell-paddingBottom`), sticky sidebar at `--pageShell-asideScroll-top` | the shell has no room above or below of its own: write `pgs="main pageShell"` or put it in a `main`. Those three variables and `--pageShell-asideScroll-maxHeight` are gone -> see [Layout](#layout) |
 | 7 | `--search-suggestions-*` custom properties | the list of suggestions is a `listbox`: `--listbox-*` -> see [Search, selectBox and listbox](#search-selectbox-and-listbox) |
@@ -344,6 +344,7 @@ Silent changes and new features of `search`:
 | `dropdown-content` | a nested one was positioned by the JS but never shown by the CSS | only a direct child of `dropdown` is its content; a nested one is skipped with a warning |
 | `dropdown` left / right that flips for lack of room | the pgs-state kept the side asked for, the arrow pointed away | the state of the side it ended on (`sideLeft` / `sideRight`) |
 | `dropdown` above its trigger with no room above | it ran off the top of the page, out of reach | it goes below when below has more room |
+| `--zIndex-dropdown` | 1000, above the header: a dropdown, the list of a select box or the suggestions of a search covered a fixed header | 99, under the header and the navSmart bar (100): scrolled under the header they go under it, as the rest of the page; one inside the header is above the page with it |
 | `accordion` on a native `<button>` | `role="button"` and `tabindex="0"` added | added only to a trigger that is not a `<button>` |
 | alert close (`toast`, `notification`, `alertContainer`) | removed at once | fades out in 300ms (none under `prefers-reduced-motion`) |
 | `toast` container written by hand | no live region | `aria-live="polite"` and `aria-relevant="additions"` unless it has its own |
@@ -371,6 +372,8 @@ Silent changes and new features of `search`:
   `--box-borderRadius` or `--card-borderRadius` keeps its value.
 - `modal-dialog-content-footer`: the actions under the part that scrolls, always in view.
 - `accordion['accOpenBox']`, `steps['stepsLastHighlight']`, `table['tableStriped' 'tableHover' 'tableBordered']`.
+- `dropdown['drpSmall' 'drpMedium' 'drpFull']`: a fixed width of a third of the page, half the page or the whole
+  page, as the sizes of a modal; on a narrower screen the screen. The default is as wide as the content up to a third of the page (it was up to 400px).
 - `dropdown['drpTooltip']`: the one complete look of the dropdown, a small panel with a border, a background and an
   arrow pointing back at the trigger (breaking change 4).
 - `steps['stepsLarge']`: a larger circle, `--heading-size-h2` instead of `--heading-size-h3`, with the number and the
