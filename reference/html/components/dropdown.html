@@ -1,7 +1,7 @@
 <!--
 /**
  * @title Dropdown
- * @description Popup component that connects a control to content positioned relative to its trigger and handles opening, closing, outside clicks, and Escape. It is behaviour only: the dropdown-content is placed, shown and hidden, and draws nothing of its own. Its look is what is written on it, a box, a card or a buttonGroup on the same element, or drpTooltip, the one complete look of the dropdown: a small panel with a border, a background and an arrow pointing back at the trigger.
+ * @description Popup component that connects a control to content positioned relative to its trigger and handles opening, closing, outside clicks, and Escape. It is behaviour only: the dropdown-content is placed, shown and hidden, and draws nothing of its own. Its look is what is written on it, a box, a card or a buttonGroup on the same element, or drpTooltip, the one complete look of the dropdown: a small panel with a border, a background and an arrow pointing back at the trigger. A dropdown written inside the content of another opens as a submenu, with no option: beside that panel, on the side dropdownPosition asks for (right unless it asks for left) or on the other when that side has no room, its first row level with the row of the dropdown, moved up when it runs off the bottom of the screen; when neither side has room, as on a phone, it opens in place, in the flow under its trigger inside the panel around it (state inPlace), and that panel is placed again for its new size. A drpTooltip does not: it opens around its own trigger wherever it sits.
  *
  * @pgs
  * - dropdown: identifies the container initialized by the dropdown module.
@@ -10,8 +10,7 @@
  *
  * @pgs-options
  * - drpTooltip: a small panel, complete: the paragraph padding (--dropdown-padding, 1.5rem), a radius worked out as box does (--dropdown-borderRadius-inner, the radius of what is inside, plus the padding; --dropdown-borderRadius for a fixed one), a border (--dropdown-borderWidth, --dropdown-borderColor), a background and a text color (--dropdown-background, --dropdown-color), and an arrow (--dropdown-arrow-size) that points back at the trigger on whichever side the content was placed, following it even when the screen pushes the content off-center.
- * - drpCascade: for a dropdown inside the content of another, as the submenu of a menu: the content opens beside the panel the dropdown sits in (beside its own row when it sits in none), its first row level with the row of the dropdown. It goes on the side dropdownPosition asks for (right unless it asks for left), on the other when that side has no room, and it is moved up when it runs off the bottom of the screen. When neither side has room, as on a phone, it opens in place instead: in the flow under its trigger, inside the panel around it (state inPlace), with no position and no tooltip look of its own, and that panel is placed again for its new size.
- * - drpHover: opens the dropdown when the pointer enters its trigger (with drpCascade, its whole row: the dropdown itself) and closes it after the pointer leaves; a click of the pointer does nothing, so it does not close what the hover just opened, and keyboard activation (Enter, Space) still toggles it.
+ * - drpHover: opens the dropdown when the pointer enters its trigger (for a submenu inside another dropdown, its whole row: the dropdown itself) and closes it after the pointer leaves; a click of the pointer does nothing, so it does not close what the hover just opened, and keyboard activation (Enter, Space) still toggles it.
  *
  * @pgs-data
  * - dropdownPosition: configures the root as dropdownPosition[side alignment]; side accepts top, right, bottom, or left, while compatible alignment values are top, right, bottom, left, or center. The default is bottom center. Left or right, the content goes to the other side when it runs off the screen; above or below it stays where asked.
@@ -22,7 +21,7 @@
  * - sideRight: written on the dropdown-content in the same way, when the content is placed to the right of its trigger.
  * - sideBottom: written on the dropdown-content in the same way, when the content is placed below its trigger, which is also where every dropdown falls back to.
  * - sideLeft: written on the dropdown-content in the same way, when the content is placed to the left of its trigger.
- * - inPlace: written on the dropdown-content of a drpCascade dropdown that has no room on either side: it sits in the flow under its trigger, with no position and no tooltip look of its own, for what holds it to draw. Never write it yourself.
+ * - inPlace: written on the dropdown-content of a submenu, a dropdown inside the content of another, that has no room on either side: it sits in the flow under its trigger, with no position and no tooltip look of its own, for what holds it to draw. Never write it yourself.
  *
  * @api
  * - pgs.dropdown.init(root): initializes unregistered dropdowns within the specified Document or Element, including the element itself when it is a dropdown. A dropdown without a dropdown-content as a direct child is skipped, with a warning in the console.
@@ -47,7 +46,7 @@
  * - icon: draws the glyphs this example shows; see Icon for the whole set.
  * - icon-chevronDown: the glyph that says this button opens something.
  *
- * @return The dropdown drawn by a box written on its content, one example for each option, then every placement dropdownPosition supports.
+ * @return The dropdown drawn by a box written on its content, a submenu, one example for each option, then every placement dropdownPosition supports.
  */
 -->
 
@@ -65,6 +64,29 @@
         </span>
     </section>
 
+    <demo demo-h3="Submenu" demo-description="A dropdown written inside the panel of another opens beside that panel, as a submenu, with no option: on the right, on the left when the right has no room, in place inside the panel when neither side has. Both panels are a buttonGroup written on the dropdown-content."></demo>
+    <section demo="component">
+        <span pgs="dropdown">
+            <button pgs="dropdown-button button['btnReverse']" type="button">
+                Submenu
+                <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
+            </button>
+
+            <nav pgs="dropdown-content buttonGroup['btgVertical']" aria-label="Pages">
+                <a pgs="button['btnForButtonGroup']" href="#">About us</a>
+                <div pgs="dropdown">
+                    <button pgs="dropdown-button button['btnForButtonGroup']" type="button">Projects</button>
+
+                    <nav pgs="dropdown-content buttonGroup['btgVertical']" aria-label="Projects">
+                        <a pgs="button['btnForButtonGroup']" href="#">First project</a>
+                        <a pgs="button['btnForButtonGroup']" href="#">Second project</a>
+                    </nav>
+                </div>
+                <a pgs="button['btnForButtonGroup']" href="#">Contact</a>
+            </nav>
+        </span>
+    </section>
+
     <demo demo-h2="Options"></demo>
     <demo demo-h3="Tooltip (drpTooltip)" demo-description="The one complete look of the dropdown: a small panel with a border, a background and an arrow that points back at the trigger, on whichever side the panel is placed."></demo>
     <section demo="component">
@@ -77,29 +99,6 @@
             <div pgs="dropdown-content">
                 A short help text.
             </div>
-        </span>
-    </section>
-
-    <demo demo-h3="Cascade (drpCascade)" demo-description="A dropdown inside the panel of another opens beside that panel, as a submenu: on the right, on the left when the right has no room, in place inside the panel when neither side has. Both panels are a buttonGroup written on the dropdown-content."></demo>
-    <section demo="component">
-        <span pgs="dropdown">
-            <button pgs="dropdown-button button['btnReverse']" type="button">
-                Cascade
-                <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
-            </button>
-
-            <nav pgs="dropdown-content buttonGroup['btgVertical']" aria-label="Pages">
-                <a pgs="button['btnForButtonGroup']" href="#">About us</a>
-                <div pgs="dropdown['drpCascade']">
-                    <button pgs="dropdown-button button['btnForButtonGroup']" type="button">Projects</button>
-
-                    <nav pgs="dropdown-content buttonGroup['btgVertical']" aria-label="Projects">
-                        <a pgs="button['btnForButtonGroup']" href="#">First project</a>
-                        <a pgs="button['btnForButtonGroup']" href="#">Second project</a>
-                    </nav>
-                </div>
-                <a pgs="button['btnForButtonGroup']" href="#">Contact</a>
-            </nav>
         </span>
     </section>
 

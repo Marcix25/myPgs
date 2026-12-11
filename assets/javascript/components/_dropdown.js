@@ -40,6 +40,17 @@ function clamp(value, min, max) {
 // the room a panel keeps from the trigger, or from the panel it opens beside
 const CASCADE_GAP = VIEWPORT_GAP / 2;
 
+// the content of the dropdown this one sits in, if any
+function getParentContent(dropdown) {
+    return dropdown.parentElement ? pgs(dropdown.parentElement).closest("dropdown-content") : null;
+}
+
+// a dropdown inside the content of another opens as a submenu, beside that panel (a cascade), with no option to
+// write. A tooltip does not: it points at its own trigger wherever it sits
+function isCascade(dropdown) {
+    return !pgs(dropdown).option("dropdown").contains("drpTooltip") && Boolean(getParentContent(dropdown));
+}
+
 // the open dropdown this one sits in, if any: a cascade changes its size when it opens in place
 function getParentDropdown(dropdown) {
     const parent = dropdown.parentElement && pgs(dropdown.parentElement).closest("dropdown");
@@ -88,7 +99,7 @@ function placeAround(dropdown, trigger, content) {
     return { left, top, side };
 }
 
-// drpCascade: beside the panel the dropdown sits in (beside its own row when it sits in none), as a submenu
+// a cascade: beside the panel the dropdown sits in, as a submenu
 // opens: on the side dropdownPosition asks for (right by default), on the other when it has no room there, its
 // first row level with the row of the dropdown, and moved up when it runs off the bottom of the screen. When it
 // fits on neither side it returns null: the panel opens in place
@@ -96,8 +107,7 @@ function placeBeside(dropdown, content) {
     const viewportWidth = document.documentElement.clientWidth;
     const viewportHeight = document.documentElement.clientHeight;
     const row = dropdown.getBoundingClientRect();
-    const parentContent = dropdown.parentElement && pgs(dropdown.parentElement).closest("dropdown-content");
-    const beside = parentContent ? parentContent.getBoundingClientRect() : row;
+    const beside = getParentContent(dropdown).getBoundingClientRect();
     const contentRect = content.getBoundingClientRect();
     const style = getComputedStyle(content);
 
@@ -128,7 +138,7 @@ function updatePosition(dropdown) {
     if (wasInPlace) pgs(content).state.remove("inPlace");
 
     let placement;
-    if (pgs(dropdown).option("dropdown").contains("drpCascade")) {
+    if (isCascade(dropdown)) {
         placement = placeBeside(dropdown, content);
 
         // no room on either side: the panel opens in place, under its trigger, and the panel around it grows
@@ -340,7 +350,7 @@ function initializeDropdown(DROPDOWN) {
         };
 
         // a cascade opens from its whole row, as a submenu does, not from its trigger alone
-        const HOVER_AREA = pgs(DROPDOWN).option("dropdown").contains("drpCascade") ? DROPDOWN : TRIGGER;
+        const HOVER_AREA = isCascade(DROPDOWN) ? DROPDOWN : TRIGGER;
 
         HOVER_AREA.addEventListener("mouseenter", () => {
             clearHoverCloseTimeout();
