@@ -6,7 +6,7 @@ import { PGS_invalid } from "./_warn.js";
 // node that was just inserted behaves the same whichever component the node is. `token` takes the
 // same string or array that pgs().querySelectorAll does, a comma-separated string included, which is
 // split here too so the check on the root itself sees each token. `scope` names the call in the
-// error, so a module can pass its own ("menu.init")
+// error, so a module can pass its own ("modal.init")
 export function PGS_roots(root, token, scope = "helper.roots") {
     if (!(root instanceof Document || root instanceof Element)) {
         throw PGS_invalid(scope, "root must be a Document or an Element");

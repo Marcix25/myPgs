@@ -224,11 +224,6 @@ declare global {
     new (form: Element, options?: PgsFormValidateOptions): PgsFormValidateInstance;
   }
 
-  //== menu
-  interface PgsMenuInstance extends PgsInstance<PgsMenuInstance> {
-    type: "horizontal" | "vertical";
-  }
-
   //== modal
   interface PgsModalInstance extends PgsInstance<PgsModalInstance> {
     button?: Element | null;
@@ -563,7 +558,6 @@ declare global {
     accordion?: PgsModule<PgsAccordionInstance>;
     alert?: PgsAlertModule;
     dropdown?: PgsModule<PgsDropdownInstance>;
-    menu?: PgsModule<PgsMenuInstance>;
     modal?: PgsModule<PgsModalInstance>;
     pageNav?: PgsModule<PgsPageNavInstance>;
     header?: PgsModule<PgsHeaderInstance>;

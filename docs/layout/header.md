@@ -72,7 +72,6 @@ Responsive header that measures available space, switches between its full and c
 - `nowrap`: uses the related nowrap component or utility in this example.
 - `menuHorizontal`: arranges the full-layout menu horizontally.
 - `menuVertical`: arranges the compact-layout menu vertically.
-- `menuShort`: compacts adjacent full-layout menu links by overlapping their horizontal spacing.
 - `dialogRight`: presents the compact navigation dialog content from the right side.
 - `btnIconOnly`: presents theme and hamburger controls as icon buttons.
 - `pdDetails`: gives the compact panel a small padding around the button group; see Spacing.
@@ -122,7 +121,7 @@ Full navigation on the left, always-visible controls on the right, and the same 
         </div>
 
         <div pgs="header-element-onlyFull">
-            <nav pgs="menu['menuHorizontal' 'menuShort']" aria-label="Main menu">
+            <nav pgs="menu['menuHorizontal']" aria-label="Main menu">
                 <ul>
                     <li><a pgs="button['btnTransparent' 'btnForHeader' 'btnPaddingEqual']" href="/">Home</a></li>
                     <li><a pgs="button['btnTransparent' 'btnForHeader' 'btnPaddingEqual']" href="/services">Services</a></li>

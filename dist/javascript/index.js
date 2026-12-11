@@ -25,22 +25,21 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _modules_accordion_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./modules/accordion.js */ "./assets/javascript/modules/accordion.js");
 /* harmony import */ var _modules_alerts_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modules/alerts.js */ "./assets/javascript/modules/alerts.js");
 /* harmony import */ var _modules_dropdown_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./modules/dropdown.js */ "./assets/javascript/modules/dropdown.js");
-/* harmony import */ var _modules_menu_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./modules/menu.js */ "./assets/javascript/modules/menu.js");
-/* harmony import */ var _modules_modal_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./modules/modal.js */ "./assets/javascript/modules/modal.js");
-/* harmony import */ var _modules_pageNav_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./modules/pageNav.js */ "./assets/javascript/modules/pageNav.js");
-/* harmony import */ var _modules_header_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./modules/header.js */ "./assets/javascript/modules/header.js");
-/* harmony import */ var _modules_navSmart_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./modules/navSmart.js */ "./assets/javascript/modules/navSmart.js");
-/* harmony import */ var _modules_notification_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./modules/notification.js */ "./assets/javascript/modules/notification.js");
-/* harmony import */ var _modules_toast_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./modules/toast.js */ "./assets/javascript/modules/toast.js");
-/* harmony import */ var _modules_listbox_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./modules/listbox.js */ "./assets/javascript/modules/listbox.js");
-/* harmony import */ var _modules_search_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./modules/search.js */ "./assets/javascript/modules/search.js");
-/* harmony import */ var _modules_formControls_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./modules/formControls.js */ "./assets/javascript/modules/formControls.js");
-/* harmony import */ var _modules_formAddon_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./modules/formAddon.js */ "./assets/javascript/modules/formAddon.js");
-/* harmony import */ var _modules_slides_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./modules/slides.js */ "./assets/javascript/modules/slides.js");
-/* harmony import */ var _modules_stepTabs_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./modules/stepTabs.js */ "./assets/javascript/modules/stepTabs.js");
-/* harmony import */ var _modules_summary_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./modules/summary.js */ "./assets/javascript/modules/summary.js");
-/* harmony import */ var _modules_tabs_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./modules/tabs.js */ "./assets/javascript/modules/tabs.js");
-/* harmony import */ var _modules_formValidate_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./modules/formValidate.js */ "./assets/javascript/modules/formValidate.js");
+/* harmony import */ var _modules_modal_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./modules/modal.js */ "./assets/javascript/modules/modal.js");
+/* harmony import */ var _modules_pageNav_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./modules/pageNav.js */ "./assets/javascript/modules/pageNav.js");
+/* harmony import */ var _modules_header_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./modules/header.js */ "./assets/javascript/modules/header.js");
+/* harmony import */ var _modules_navSmart_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./modules/navSmart.js */ "./assets/javascript/modules/navSmart.js");
+/* harmony import */ var _modules_notification_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./modules/notification.js */ "./assets/javascript/modules/notification.js");
+/* harmony import */ var _modules_toast_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./modules/toast.js */ "./assets/javascript/modules/toast.js");
+/* harmony import */ var _modules_listbox_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./modules/listbox.js */ "./assets/javascript/modules/listbox.js");
+/* harmony import */ var _modules_search_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./modules/search.js */ "./assets/javascript/modules/search.js");
+/* harmony import */ var _modules_formControls_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./modules/formControls.js */ "./assets/javascript/modules/formControls.js");
+/* harmony import */ var _modules_formAddon_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./modules/formAddon.js */ "./assets/javascript/modules/formAddon.js");
+/* harmony import */ var _modules_slides_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./modules/slides.js */ "./assets/javascript/modules/slides.js");
+/* harmony import */ var _modules_stepTabs_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./modules/stepTabs.js */ "./assets/javascript/modules/stepTabs.js");
+/* harmony import */ var _modules_summary_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./modules/summary.js */ "./assets/javascript/modules/summary.js");
+/* harmony import */ var _modules_tabs_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./modules/tabs.js */ "./assets/javascript/modules/tabs.js");
+/* harmony import */ var _modules_formValidate_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./modules/formValidate.js */ "./assets/javascript/modules/formValidate.js");
 
 
 
@@ -50,7 +49,6 @@ __webpack_require__.r(__webpack_exports__);
 // pgs.helper. A project lists the ones it uses in mypgs.config.json: its build (mypgs/build) resolves
 // the others to an empty module. The order is the order the modules are published in, which
 // pgs.helper.init walks
-
 
 
 
@@ -2279,152 +2277,6 @@ function PGS_listbox_api(list) {
 const PGS_listbox = {
     attach: PGS_listbox_attach,
     api: PGS_listbox_api,
-};
-
-
-/***/ },
-
-/***/ "./assets/javascript/components/_menu.js"
-/*!***********************************************!*\
-  !*** ./assets/javascript/components/_menu.js ***!
-  \***********************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   PGS_menu: () => (/* binding */ PGS_menu)
-/* harmony export */ });
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _dropdown_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./_dropdown.js */ "./assets/javascript/components/_dropdown.js");
-
-
-
-const API = new WeakMap();
-
-// the toggle looks and sits the same whichever behavior it drives, so it is built once here. It is the
-// fallback: an item that holds its own menu-submenuButton never gets one
-function createToggle(link) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.innerHTML = `<i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>`;
-    // the button draws only an icon: its name comes from the link it opens the submenu of
-    const text = link.textContent.trim();
-    button.setAttribute("aria-label", text ? `Show the submenu of ${text}` : "Show the submenu");
-
-    (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(button).add("_menu-submenuButton", "button").option("button").add("btnMini", "btnIconOnly", "btnText");
-    link.insertAdjacentElement("afterend", button);
-
-    return button;
-}
-
-// opens the submenu in place instead of floating it: used everywhere a dropdown would either
-// overflow the viewport or hide the branch the reader is already inside
-function setupAccordion(li, button, ul, signal) {
-    if (!ul.id) ul.id = _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.uniqueId("menu-submenu");
-    button.setAttribute("aria-controls", ul.id);
-
-    // a submenu nested inside a first-level dropdown changes the size of the floating panel,
-    // whose position was computed for the size it had when it opened
-    const dropdown = (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(li).closest("dropdown");
-
-    const setOpen = (open) => {
-        (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(li).state.toggle("open", open);
-        button.setAttribute("aria-expanded", String(open));
-        if (dropdown) _dropdown_js__WEBPACK_IMPORTED_MODULE_1__.PGS_dropdown.api(dropdown)?.reposition();
-    };
-
-    setOpen((0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(li).state.contains("open"));
-    button.addEventListener("click", () => setOpen(!(0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(li).state.contains("open")), { signal });
-}
-
-// the floating submenu has the arrow of the dropdown, pointing back at its item
-function setupDropdown(li, button, ul) {
-    ;(0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(li).add("dropdown").option("dropdown").add("drpArrow");
-    (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(li).data.setValueBrackets("dropdownPosition", "bottom center");
-    (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(button).add("dropdown-button");
-    (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(ul).add("dropdown-content");
-}
-
-//# DROP DOWN MENU
-function initializeMenu(MENU) {
-    if (API.has(MENU)) return;
-
-    const topLevel = MENU.querySelector("ul");
-    if (!topLevel) {
-        _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.warn("menu.init", "a menu needs a ul list, skipped", MENU);
-        return;
-    }
-
-    const controller = new AbortController();
-    const { signal } = controller;
-    const isHorizontal = (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(MENU).option("menu").contains("menuHorizontal");
-    const floating = [];
-
-    MENU.querySelectorAll("li").forEach(li => {
-        const ul = li.querySelector("ul");
-        if (!ul) return;
-
-        // the toggle goes after the item's own link, never after one of a nested submenu
-        const link = li.querySelector(":scope > a");
-        if (!link) {
-            _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.warn("menu.init", "a menu item with a submenu needs a direct link of its own, skipped", li);
-            return;
-        }
-
-        // a toggle written by hand keeps the bare name and is used as it is, with the icon of the author's
-        // choice; a refresh finds the one the first pass generated and reuses it. Only when there is
-        // neither is one built
-        const button = _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.directChild(li, ["menu-submenuButton", "_menu-submenuButton"]) || createToggle(link);
-
-        // only the first level of a horizontal menu floats its submenu: deeper levels would
-        // stack dropdown over dropdown, and a vertical menu has the room to expand in place
-        const isFirstLevel = li.parentElement === topLevel;
-
-        if (isHorizontal && isFirstLevel) {
-            setupDropdown(li, button, ul);
-            floating.push(li);
-        } else setupAccordion(li, button, ul, signal);
-    });
-
-    function destroy() {
-        // a stale instance (already replaced by a refresh) must not tear down the live one
-        if (API.get(MENU) !== api) return;
-
-        controller.abort();
-        floating.forEach(li => _dropdown_js__WEBPACK_IMPORTED_MODULE_1__.PGS_dropdown.api(li)?.destroy());
-        API.delete(MENU);
-    }
-
-    const api = {
-        element: MENU,
-        type: isHorizontal ? "horizontal" : "vertical",
-        destroy,
-        refresh: () => {
-            const live = API.get(MENU);
-            if (live && live !== api) return live;
-            destroy();
-            initializeMenu(MENU);
-            return API.get(MENU);
-        },
-    };
-    API.set(MENU, api);
-    _dropdown_js__WEBPACK_IMPORTED_MODULE_1__.PGS_dropdown.init(MENU);
-}
-
-function PGS_menu_init(root = document) {
-    _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.roots(root, "menu").forEach(menu => initializeMenu(menu));
-}
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.onDocumentReady(PGS_menu_init);
-
-function PGS_menu_api(selector) {
-    return API.get(selector);
-}
-
-//# EXPORT
-const PGS_menu = {
-    init: PGS_menu_init,
-    api: PGS_menu_api
 };
 
 
@@ -5954,7 +5806,7 @@ __webpack_require__.r(__webpack_exports__);
 // node that was just inserted behaves the same whichever component the node is. `token` takes the
 // same string or array that pgs().querySelectorAll does, a comma-separated string included, which is
 // split here too so the check on the root itself sees each token. `scope` names the call in the
-// error, so a module can pass its own ("menu.init")
+// error, so a module can pass its own ("modal.init")
 function PGS_roots(root, token, scope = "helper.roots") {
     if (!(root instanceof Document || root instanceof Element)) {
         throw (0,_warn_js__WEBPACK_IMPORTED_MODULE_1__.PGS_invalid)(scope, "root must be a Document or an Element");
@@ -7365,25 +7217,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ listbox: _components_listbox_js__WEBPACK_IMPORTED_MODULE_1__.PGS_listbox });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/menu.js"
-/*!*******************************************!*\
-  !*** ./assets/javascript/modules/menu.js ***!
-  \*******************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _components_menu_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_menu.js */ "./assets/javascript/components/_menu.js");
-// menu: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ menu: _components_menu_js__WEBPACK_IMPORTED_MODULE_1__.PGS_menu });
 
 
 /***/ },

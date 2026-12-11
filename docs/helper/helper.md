@@ -6,7 +6,7 @@ pgs.helper gathers the small functions the library itself is built on, public so
 
 ## JavaScript API
 
-- `pgs.helper.roots(root, token, scope)`: the elements inside the given Document or Element that carry the token, the root itself first when it carries it too; token also accepts an array or a comma-separated string. Throws a TypeError when root is neither a Document nor an Element, whose message names scope, the call that was made ("menu.init"; "helper.roots" when it is left out).
+- `pgs.helper.roots(root, token, scope)`: the elements inside the given Document or Element that carry the token, the root itself first when it carries it too; token also accepts an array or a comma-separated string. Throws a TypeError when root is neither a Document nor an Element, whose message names scope, the call that was made ("modal.init"; "helper.roots" when it is left out).
 - `pgs.helper.directChildren(parent, token)`: the children of parent, not the deeper descendants, that carry the token or any of the tokens in an array.
 - `pgs.helper.directChild(parent, token)`: the first of them, or null.
 - `pgs.helper.uniqueId(prefix)`: "prefix-1", "prefix-2" and so on, one counter per prefix, for the ids a script generates.

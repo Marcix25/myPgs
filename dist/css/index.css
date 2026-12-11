@@ -1,6 +1,6 @@
-/*!*********************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ../../../../../../portainer/appdata/sites/marco/myProjectFolder/myPgs/node_modules/css-loader/dist/cjs.js!../../../../../../portainer/appdata/sites/marco/myProjectFolder/myPgs/node_modules/sass-loader/dist/cjs.js!./assets/scss/index.scss ***!
-  \*********************************************************************************************************************************************************************************************************************************************************/
+/*!*****************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs.js!./assets/scss/index.scss ***!
+  \*****************************************************************************************************************/
 :where([pgs~=htmlBase]):root {
   --SIZE: 3.0rem;
   --SIZE-details: calc(var(--SIZE) / 4);
@@ -3251,7 +3251,6 @@
 :is([pgs~=menu], [pgs*="menu["]) {
   --menu-columnGap: var(--gap-details);
   --menu-rowGap: var(--gap-paragraphs);
-  --menu-submenuButton-translateX: calc(var(--gap-paragraphs) * -1);
 }
 
 :is([pgs~=menu], [pgs*="menu["]) :where(ul) {
@@ -3279,32 +3278,26 @@
   width: stretch;
 }
 
-:is([pgs~=menu], [pgs*="menu["]) :where(ul) :where(li):not([pgs~=dropdown], [pgs*="dropdown["]):not([pgs-state~=open]) :where(ul) {
-  display: none;
+:is([pgs~=menu], [pgs*="menu["]) :where(ul) > :where(li):has(> ul:not([pgs~=dropdown-content])) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-paragraphs);
 }
 
-:is([pgs~=menu], [pgs*="menu["]) :where(ul) :where(ul) {
+:is([pgs~=menu], [pgs*="menu["]) :where(ul) > :where(li):has(> ul:not([pgs~=dropdown-content])) > :where(ul) {
   display: flex;
   --gap: var(--gap-paragraphs);
   gap: var(--gap);
   flex-direction: column;
+  padding-left: var(--padding-details);
+  margin-left: var(--margin-paragraphs);
+  border-left: var(--border-width) var(--border-color) var(--border-style);
 }
 
-:is([pgs~=menu], [pgs*="menu["]) :where([pgs~=menu-submenuButton]),
-:is([pgs~=menu], [pgs*="menu["]) :where([pgs~=_menu-submenuButton]) {
-  translate: var(--menu-submenuButton-translateX);
-  margin-block: auto;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :is([pgs~=menu], [pgs*="menu["]) :where([pgs~=menu-submenuButton]) :where(i, svg, [pgs~=icon], [pgs*="icon["]),
-  :is([pgs~=menu], [pgs*="menu["]) :where([pgs~=_menu-submenuButton]) :where(i, svg, [pgs~=icon], [pgs*="icon["]) {
-    transition: all 300ms;
-  }
-}
-:is([pgs~=menu], [pgs*="menu["]) :where([pgs~=menu-submenuButton])[aria-expanded=true] :where(i, svg, [pgs~=icon], [pgs*="icon["]),
-:is([pgs~=menu], [pgs*="menu["]) :where([pgs~=_menu-submenuButton])[aria-expanded=true] :where(i, svg, [pgs~=icon], [pgs*="icon["]) {
-  rotate: 180deg;
+:is([pgs~=menu], [pgs*="menu["]) :where(ul) > :where(li):has(> [pgs~=dropdown-content]) {
+  display: flex;
+  align-items: center;
+  column-gap: var(--menu-columnGap);
 }
 
 :is([pgs~=menu], [pgs*="menu["]):where([pgs*="'menuHorizontal'"]) > :where(ul) {
@@ -3315,10 +3308,12 @@
   width: max-content;
 }
 
-:is([pgs~=menu], [pgs*="menu["]):where([pgs*="'menuHorizontal'"]) > :where(ul) > :where(li):has(ul) {
-  display: flex;
-  gap: var(--gap-details);
-  flex-wrap: nowrap;
+:is([pgs~=menu], [pgs*="menu["]):where([pgs*="'menuHorizontal'"]) > :where(ul):has(> :where(li) > ul:not([pgs~=dropdown-content])) {
+  align-items: start;
+}
+
+:is([pgs~=menu], [pgs*="menu["]):where([pgs*="'menuHorizontal'"]) > :where(ul) > :where(li):has(> ul:not([pgs~=dropdown-content])) {
+  align-items: start;
 }
 
 :is([pgs~=menu], [pgs*="menu["]) :where(ul) :where(ul), :is([pgs~=menu], [pgs*="menu["]):where([pgs*="'menuVertical'"]) :where(ul), :is([pgs~=menu], [pgs*="menu["]):not([pgs*="'menuHorizontal'"]) :where(ul) {
@@ -3334,49 +3329,6 @@
   justify-content: start;
 }
 
-:is([pgs~=menu], [pgs*="menu["]) :where(ul) :where(ul) > :where(li):has(ul), :is([pgs~=menu], [pgs*="menu["]):where([pgs*="'menuVertical'"]) :where(ul) > :where(li):has(ul), :is([pgs~=menu], [pgs*="menu["]):not([pgs*="'menuHorizontal'"]) :where(ul) > :where(li):has(ul) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--gap-paragraphs);
-  --gap: var(--gap-paragraphs);
-  align-items: center;
-  position: relative;
-}
-
-:is([pgs~=menu], [pgs*="menu["]) :where(ul) :where(ul) > :where(li):has(ul) > :where(ul), :is([pgs~=menu], [pgs*="menu["]):where([pgs*="'menuVertical'"]) :where(ul) > :where(li):has(ul) > :where(ul), :is([pgs~=menu], [pgs*="menu["]):not([pgs*="'menuHorizontal'"]) :where(ul) > :where(li):has(ul) > :where(ul) {
-  grid-column: 1/-1;
-  padding-left: var(--padding-details);
-  margin-left: var(--margin-paragraphs);
-  border-left: var(--border-width) var(--border-color) var(--border-style);
-}
-
-:is([pgs~=menu], [pgs*="menu["]):where([pgs*="'menuIconOnlyCurrent'"]) :where(a):not([aria-current]:not([aria-current=false])) {
-  padding-left: var(--button-paddingInline);
-}
-
-:is([pgs~=menu], [pgs*="menu["]):where([pgs*="'menuIconOnlyCurrent'"]) :where(a):not([aria-current]:not([aria-current=false])) > :where(i, [pgs~=icon], [pgs*="icon["]) {
-  display: none;
-}
-
-:is([pgs~=menu], [pgs*="menu["]):where([pgs*="'menuShort'"]) > :where(ul) > :where(li):last-child :where(a) {
-  margin-right: 0px;
-}
-
-:is([pgs~=menu], [pgs*="menu["]):where([pgs*="'menuShort'"]) > :where(ul) > :where(li) :where(a) {
-  margin-right: calc(var(--button-paddingInline) / -2);
-}
-
-:is([pgs~=menu], [pgs*="menu["]):where([pgs*="'menuShort'"]) > :where(ul) > :where(li) :where(a)[aria-current=page] {
-  z-index: 1;
-  position: relative;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  :is([pgs~=menu], [pgs*="menu["]):where([pgs*="'menuShort'"]) > :where(ul) > :where(li) :where(a):hover {
-    z-index: 2;
-    position: relative;
-  }
-}
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) {
   --buttonGroup-background: var(--color-box);
   --buttonGroup-padding: calc(var(--padding-details) / 2);

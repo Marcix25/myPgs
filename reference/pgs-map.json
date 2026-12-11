@@ -453,7 +453,6 @@
     },
     "dropdown": {
         "pgs": [
-            "dropdown-button",
             "dropdown-content"
         ],
         "pgs-generated": [],
@@ -1065,16 +1064,10 @@
         "pgs-data": []
     },
     "menu": {
-        "pgs": [
-            "menu-submenuButton"
-        ],
-        "pgs-generated": [
-            "_menu-submenuButton"
-        ],
+        "pgs": [],
+        "pgs-generated": [],
         "pgs-options": [
             "menuHorizontal",
-            "menuIconOnlyCurrent",
-            "menuShort",
             "menuVertical"
         ],
         "pgs-data": []

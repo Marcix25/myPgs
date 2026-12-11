@@ -16,7 +16,7 @@
         "icon": { "scss": "components/icon" },
         "listbox": { "scss": "components/listbox", "js": "listbox" },
         "logo": { "scss": "components/logo" },
-        "menu": { "scss": "components/menu", "js": "menu", "requires": ["dropdown", "button", "icon"] },
+        "menu": { "scss": "components/menu" },
         "modal": { "scss": "components/modal", "js": "modal", "requires": ["button", "icon"] },
         "notification": { "scss": "components/notification", "js": "notification", "requires": ["alerts", "modal", "button"] },
         "pagination": { "scss": "components/pagination", "requires": ["button"] },

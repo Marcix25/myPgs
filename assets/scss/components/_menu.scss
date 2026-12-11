@@ -1,12 +1,14 @@
 @use "../mixin/mixin" as *;
 
 //= MENU
+// a list of links drawn by the stylesheet alone, with no JavaScript: a row (menuHorizontal) or a column
+// (menuVertical, the default). The menu is layout only: a submenu is always shown, under the link of its item,
+// set in with a line on its side. Opening and closing come from the components written in the markup: a dropdown
+// on the item for a panel (a mega menu is a dropdown holding a grid), an accordion for a list that unfolds
 :is([pgs~="menu"], [pgs*="menu\5B"]) {
-    // the gaps (--menu-rowGap, --menu-columnGap) and the shift of the submenu toggle (--menu-submenuButton-translateX) are menu's own;
-    // the colors come from the button tokens
+    // the gaps are menu's own; the colors come from the button tokens
     --menu-columnGap: var(--gap-details);
     --menu-rowGap: var(--gap-paragraphs);
-    --menu-submenuButton-translateX: calc(var(--gap-paragraphs) * -1);
 
     :where(ul) {
         display: flex;
@@ -37,29 +39,25 @@
         }
 
         //## submenu
-        // hidden from the first paint: until the module has made it a dropdown (the first level of
-        // a horizontal menu) or given its item a toggle, a submenu would show open in the page and
-        // make the menu as wide as all of it for a moment. Once the item is a dropdown, the dropdown
-        // shows it; an item that opens in place shows it while it is open
-        :where(li):not([pgs~="dropdown"], [pgs*="dropdown\5B"]):not([pgs-state~="open"]) :where(ul) { display: none; }
-        :where(ul) { @include column(); }
-    }
+        // the link on the first row, the submenu under it, set in with a line on its side. The panel of a
+        // dropdown is the dropdown's to draw: its item keeps the link and the toggle side by side
+        >:where(li):has(>ul:not([pgs~="dropdown-content"])) {
+            display: flex;
+            flex-direction: column;
+            gap: var(--gap-paragraphs);
 
-    //## submenuButton
-    // the generated toggle and the one written by hand sit the same; their look and size are the button's,
-    // button['btnMini' 'btnIconOnly' 'btnText']: a small square with the icon alone
-    :where([pgs~="menu-submenuButton"]),
-    :where([pgs~="_menu-submenuButton"]) {
-        translate: var(--menu-submenuButton-translateX);
-        margin-block: auto;
-
-        // the icon is whatever the toggle holds: an <i>, an svg, or any element marked as an icon
-        @media (prefers-reduced-motion: no-preference) {
-            :where(i, svg, [pgs~="icon"], [pgs*="icon\5B"]) { transition: all 300ms; }
+            >:where(ul) {
+                @include column();
+                padding-left: var(--padding-details);
+                margin-left: var(--margin-paragraphs);
+                border-left: var(--border-width) var(--border-color) var(--border-style);
+            }
         }
 
-        &[aria-expanded="true"] {
-            :where(i, svg, [pgs~="icon"], [pgs*="icon\5B"]) { rotate: 180deg; }
+        >:where(li):has(>[pgs~="dropdown-content"]) {
+            display: flex;
+            align-items: center;
+            column-gap: var(--menu-columnGap);
         }
     }
 
@@ -74,18 +72,17 @@
                 >:where(a) { width: max-content; }
             }
 
-            //### Sub menu
-            >:where(li):has(ul) {
-                display: flex;
-                gap: var(--gap-details);
-                flex-wrap: nowrap;
-            }
+            // an item with its submenu shown is taller than the others: the row keeps them all to the top
+            &:has(>:where(li)>ul:not([pgs~="dropdown-content"])) { align-items: start; }
+
+            >:where(li):has(>ul:not([pgs~="dropdown-content"])) { align-items: start; }
         }
     }
 
     //## vertical
-    // menuVertical is the documented flag; the vertical layout is also the default, through
-    // &:not(menuHorizontal), so the flag itself changes nothing today and is kept to say it out loud
+    // menuVertical is the counterpart of menuHorizontal, the two layouts on the same footing; the vertical one is
+    // also the default, through &:not(menuHorizontal), so a menu without either is vertical as well. Every list
+    // under the first is a column too, in either layout
     :where(ul),
     &:where([pgs*="'menuVertical'"]),
     &:not([pgs*="'menuHorizontal'"]) {
@@ -98,64 +95,6 @@
                 >:where(a) {
                     width: 100%;
                     justify-content: start;
-                }
-            }
-
-            //### Sub menu
-            //### link ------ |button|
-            //### list ---------------|
-            // the link and the toggle share the first row, the submenu takes the whole next one. A
-            // grid, not a wrapping flex row: the width a row asks for (max-content, the width of a
-            // dropdown) adds up every item as if nothing wrapped, so an open submenu widened the
-            // dropdown by its own width; a grid asks for its widest row only
-            >:where(li):has(ul) {
-                display: grid;
-                grid-template-columns: minmax(0, 1fr) auto;
-                gap: var(--gap-paragraphs);
-                --gap: var(--gap-paragraphs);
-                align-items: center;
-                position: relative;
-
-                >:where(ul) {
-                    grid-column: 1 / -1;
-                    padding-left: var(--padding-details);
-                    margin-left: var(--margin-paragraphs);
-                    border-left: var(--border-width) var(--border-color) var(--border-style);
-                }
-            }
-        }
-    }
-
-    //+ icon only current
-    &:where([pgs*="'menuIconOnlyCurrent'"]) {
-        :where(a):not([aria-current]:not([aria-current="false"])) {
-            padding-left: var(--button-paddingInline);
-
-            >:where(i, [pgs~="icon"], [pgs*="icon\5B"]) { display: none; }
-        }
-    }
-
-    //+ SHORT
-    &:where([pgs*="'menuShort'"]) {
-        >:where(ul)>:where(li) {
-            &:last-child {
-                :where(a) { margin-right: 0px; }
-            }
-
-            :where(a) {
-                // half the side padding of the link: the gap between two labels drops from twice it to one and a half
-                margin-right: calc(var(--button-paddingInline) / -2);
-
-                &[aria-current=page] {
-                    z-index: 1;
-                    position: relative;
-                }
-
-                @media (hover: hover) and (pointer: fine) {
-                    &:hover {
-                        z-index: 2;
-                        position: relative;
-                    }
                 }
             }
         }

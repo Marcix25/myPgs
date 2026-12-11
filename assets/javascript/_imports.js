@@ -11,7 +11,6 @@ import "./modules/core.js";
 import "./modules/accordion.js";
 import "./modules/alerts.js";
 import "./modules/dropdown.js";
-import "./modules/menu.js";
 import "./modules/modal.js";
 import "./modules/pageNav.js";
 import "./modules/header.js";

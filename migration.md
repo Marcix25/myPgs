@@ -46,6 +46,8 @@ Reading the tables: a flag is written inside the bracket of the component that o
 | 22 | `selectBox`: the module and the stylesheet took the first `<select>` child, with or without a token | the select is found by its token: write `<select pgs="select">` as a direct child of the `selectBox` (the references always did). A bare `<select>` is no longer picked up, with a warning |
 | 23 | `search`: the field was `<input pgs="input" type="search">`, a direct child found by its tag | the field is the child token `search-input`: write `<input pgs="search-input" type="search">` (a `<textarea pgs="search-input">` works too). It takes the look of a search field without `input`, so drop `input` from it. An `input` in a search is no longer picked up, with a warning |
 | 24 | `steps`: a JavaScript module (`pgs.steps`) that wrote the number in `_steps-step-circle` and added `_steps-step-line`; each step held `steps-step-circle` and `steps-step-content`, and an author could write `steps-step-line` | the stylesheet alone draws it, with no JavaScript: a counter numbers the steps and the line is drawn by the step. Write the title and the text right inside `steps-step` (the first child is the title, beside the circle), with no `steps-step-content` and no circle; `steps-step-circle` stays optional, for your own content in the circle (an icon). `pgs.steps`, `steps-step-content`, `steps-step-line` and the `_` forms are gone. The number follows the order of the steps (from 1) |
+| 25 | `menu['menuShort']` (the links overlapped by half their side padding) and `menu['menuIconOnlyCurrent']` (the icon of a link shown only on the current one) | gone, with no replacement: delete them. A menu without them keeps the full padding between its links and shows every icon; for an icon only on the current link, write the icon only in that link |
+| 26 | `menu`: a JavaScript module (`pgs.menu`) gave every item with a submenu a toggle (`_menu-submenuButton`, or a `menu-submenuButton` written by hand) that opened the submenu in place (state `open`); in a `menuHorizontal` the submenus of the first level floated as dropdowns (the module made the item a `dropdown`) | the stylesheet alone draws it, with no JavaScript: the menu is layout only: every submenu is always shown, under the link of its item, set in with a line on its side, in a horizontal menu as in a vertical one, and a horizontal row keeps its items to the top. Opening and closing are written in the markup with the components that do them: a `dropdown` on the item (toggle `dropdown-button`, submenu `dropdown-content`, `drpCascade` for a submenu beside the panel), a `dropdown` holding a `grid` for a mega menu, an `accordion` for a list that unfolds; the reference of menu shows the three. `pgs.menu`, `menu-submenuButton`, `_menu-submenuButton`, `--menu-submenuButton-translateX` and the state `open` of its items are gone, and no `dropdown` is added to them. Delete a `menu-submenuButton` written by hand. |
 
 ## Renamed custom properties
 
@@ -315,17 +317,13 @@ Silent changes and new features of `search`:
 
 | what | 5.0.8 | now |
 | --- | --- | --- |
-| `menu` submenu toggle | a small round button, 19px, the menu shrinking its btnMini (`--button-padding` .4rem, no height, icon .7em) | `button['btnMini' 'btnIconOnly' 'btnText']`: a square as tall as a btnMini (36px) with the icon alone at the size of an icon-only button, no background; the menu no longer sizes it. A `menu-submenuButton` written by hand takes the same options |
 | `stepTabs-next` | the primary colors of its own (`--button-background` `--color-primary`) | the look of the button: write `button['btnPrimary']` on it to keep the primary look |
 | `dropdown` | an arrow by default | no arrow; `drpArrow` (breaking change 4) |
-| `menu` floating submenu | a dropdown with no arrow | `dropdown['drpArrow']`: the arrow points back at the toggle of the item |
 | `dropdown` radius | `--dropdown-borderRadius` (`--borderRadius-paragraphs`, 1.5rem) | drawn as a box: `--dropdown-padding` is a paragraph and a detail (2.25rem, was `--padding-details`), the radius the inner one plus the padding: `--dropdown-borderRadius-inner` (`--borderRadius-paragraphs`) + `--dropdown-padding`, 3.75rem by default, worked out on the panel. `--dropdown-borderRadius` has no default any more: set, it wins. For a panel that holds a menu of buttons write `drpMenu` (the look of before: padding `--padding-details`, inner radius `--borderRadius-elements`), for a small panel `drpMini` (padding 1.5rem, radius 3rem) |
 | `card`, `box` padding | `--padding-elements` (3rem), radius 4.5rem | the paragraph padding plus the detail one (2.25rem), radius 3.75rem (the inner 1.5rem plus the padding). For the old room write `card['cardLarge']` / `box['boxLarge']` |
 | `card` corners of the image | always the top ones (`R R 0 0`), in a horizontal card the left ones, wherever the image was | the corners of the card it touches: an image at the bottom the bottom ones, on the right of a horizontal card the right ones, between two contents none, alone all four; a badge or a link written before it does not count. `card-content` the same, where it had the corners of the image. An image at the top, as before, does not change |
 | `box['boxMini']` radius | `--borderRadius-paragraphs` (1.5rem), as tight as the radius inside it | the inner radius plus its padding (3rem): the corners concentric, as on every other box and card |
 | `card` on an `<a>` | a `border` in `--clickable-borderColor` | an `outline` in the same color, as `box` on an `<a>`: it takes no room, so the card is a border wider inside; a project rule on its `border-color` does nothing any more, `outline-color` does |
-| `menu` item with a submenu that opens in place | a wrapping flex row (`row`): an open submenu widened a dropdown by its own width | a grid, the link and the toggle on the first row, the submenu across the next one: the item is as wide as its widest row |
-| `menu` submenus | shown open until the module ran, the menu as wide as all of them for a moment | hidden from the first paint while their item is neither a `dropdown` nor open; without JavaScript they stay hidden and the item's own link still leads to its page |
 | `table` | zebra and hover by default | plain base (breaking change 5); `tableBordered` draws a line round every cell and round the table, radius `--borderRadius-paragraphs` |
 | `steps` | the last circle highlighted | every circle the same; `steps['stepsLastHighlight']` for the old look |
 | `steps` circle | `--color-primary-soft` behind it, the number in the text color, the icon black; `--steps-circle-color` was the background | the current state: `--steps-step-circle-background` (`--current-background`) and `--steps-step-circle-color` (`--current-color`) for the number and the icon. A `--steps-circle-color` set by a project was the background: move it to `--steps-step-circle-background` (breaking change 14) |
@@ -339,7 +337,6 @@ Silent changes and new features of `search`:
 | `modal-close` | only the first one closed the modal | every `modal-close` of the modal closes it; a button that is both `modal-button` and `modal-close` toggles |
 | `slides` dots | (none) | spaced by `--gap-details`, pointer cursor |
 | `slides-dots` written by hand | its children took the layout of the row but no dot shape and no active color | every child of the row is drawn as the dots of the generated row |
-| `menu` generated toggle | an icon with no name | `aria-label` "Show the submenu of" + the text of its link; the icon is `aria-hidden` |
 | `stepTabs` `instance.next()` | went on past a step marked `locked` | stops on it, like the next button |
 | `toastLoad` / `notificationLoad` with no `title` | an empty title, the title of the type lost | the title of the type (Error, Success, ...) |
 | `summary-button` with no `type` in a form | submitted the form | `type="button"` is set |
@@ -403,7 +400,6 @@ Silent changes and new features of `search`:
 
 | what | 5.0.8 | now |
 | --- | --- | --- |
-| `_menu-accordion` on an item of the menu whose submenu opens in place | written by the JavaScript, read by nothing | not written; select the item by its open state (`pgs-state~="open"`) |
 | header compact breakpoint with no stylesheet loaded | 600px | none (only an overflowing content makes the header compact): the default (100px) and the named options live in the SCSS alone |
 | a `pgs(el)`, `state` or `option(...)` call that changes nothing (adding what is there, removing what is not) | wrote the attribute again, so a `MutationObserver` saw a change | writes nothing |
 | `pgs(el).value = null`, `pgs(el).state.value = null` | wrote the string `"null"` | remove the attribute, as `pgs(el).data.value = null` does |
@@ -517,6 +513,15 @@ grep -rnE -B1 -A1 'type="search"' . | grep -E 'pgs="input"'
 # 24 steps without JavaScript. Hit: markup of the old structure (a wrapper of the content, a numbered circle, a
 # line) or a call of the API: drop the wrapper and the number, keep steps-step-circle only for an icon
 grep -rnE 'steps-step-content|steps-step-line([^-]|$)|_steps-step|pgs\.steps|PGS_steps|steps-step-circle"?>[[:space:]]*([0-9]|<\?)' .
+
+# 25 menuShort and menuIconOnlyCurrent removed. Hit: delete the option
+grep -rnE 'menuShort|menuIconOnlyCurrent' .
+
+# 26 menu without JavaScript. Hit: a toggle written by hand or a call of the API: delete them. Then check every
+# menu whose items have submenus (a WordPress menu with children, a nested ul): they are always shown now; write a
+# dropdown or an accordion on the item where it should open and close
+grep -rnE 'menu-submenuButton|pgs\.menu|PGS_menu' .
+grep -rnE "menu(Horizontal|Vertical)|pgs=[^ ]?.menu[\"' ]" .
 
 # steps. Hit: add steps['stepsLastHighlight'] to keep the highlighted last circle
 grep -rnE 'pgs(=\\?["'"'"']|\()[^"'"'"']*\bsteps\b' .

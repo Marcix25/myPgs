@@ -47,7 +47,6 @@
  * - blur: applies a backdrop blur behind header-element for a frosted-glass effect.
  * - menuHorizontal: arranges the full-layout menu horizontally.
  * - menuVertical: arranges the compact-layout menu vertically.
- * - menuShort: compacts adjacent full-layout menu links by overlapping their horizontal spacing.
  * - modalContainerPGS: uses modalContainerPGS[header] on the modal wrapper to move the dialog into the header.
  * - dialogRight: presents the compact navigation dialog content from the right side.
  * - btnIconOnly: presents theme and hamburger controls as icon buttons.
@@ -91,7 +90,7 @@
             </div>
 
             <div pgs="header-element-onlyFull">
-                <nav pgs="menu['menuHorizontal' 'menuShort']" aria-label="Main menu">
+                <nav pgs="menu['menuHorizontal']" aria-label="Main menu">
                     <ul>
                         <li><a pgs="button['btnTransparent' 'btnForHeader' 'btnPaddingEqual']" href="/">Home</a></li>
                         <li><a pgs="button['btnTransparent' 'btnForHeader' 'btnPaddingEqual']" href="/services">Services</a></li>

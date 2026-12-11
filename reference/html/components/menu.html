@@ -1,37 +1,36 @@
 <!--
 /**
  * @title Menu
- * @description Menu markup with horizontal, vertical and recursively nested navigation examples. Every item that has a submenu gets a toggle button right after its own link, so the item needs a direct link of its own: one without is skipped, with a warning in the console. The first level of a horizontal menu floats its submenu as a dropdown, with the arrow of the dropdown (drpArrow) pointing back at the toggle, and every other submenu opens in place. A menu without a ul list is skipped as well. A submenu is hidden from the first paint, before the module runs, so it never shows open while the page loads: the dropdown shows it once its item is one, and an item that opens in place shows it while it carries the state open.
+ * @description A list of links drawn by the stylesheet alone, with no JavaScript: a row (menuHorizontal) or a column (menuVertical, the default), with recursively nested submenus. A submenu is a ul written in the item, after its link: the menu is layout only and always shows it, under the link, set in with a line on its side, in a horizontal menu as in a vertical one, so nothing is hidden without JavaScript or from a finger. Opening and closing come from the components written in the markup, as the examples show: a dropdown on the item for a panel (drpCascade for a submenu beside it), a dropdown holding a grid for a mega menu, an accordion for a list that unfolds.
  *
  * @pgs
- * - menu: the root the module initializes, usually a <nav> with an aria-label, and the element the instance is stored against; it holds the ul list of the menu (a menu without one is skipped).
- * - menu-submenuButton: write it yourself, bare like this, as the toggle of an item with a submenu, right after its link, to draw the icon of your own choice (any set: a glyph, an svg, an image); the module uses it as it is, wires it like the generated one and never builds a second. Write the button around it yourself, as pgs="menu-submenuButton button['btnMini' 'btnIconOnly' 'btnText']", the look of the generated one.
- *
- * @pgs-generated
- * - _menu-submenuButton: the toggle inserted after the link of every item that has a submenu and no menu-submenuButton of its own, drawing icon-chevronDown, written button['btnMini' 'btnIconOnly' 'btnText']: a square as tall as a btnMini with the icon alone; it looks and sits the same whichever behavior it drives, and whichever of the two it is.
+ * - menu: the root of the menu, usually a <nav> with an aria-label; it holds the ul list of the menu, each li a link and, if it has one, the ul of its submenu.
  *
  * @pgs-options
- * - menuHorizontal: lays the first level out as a row, each link as wide as its text, and floats the submenus of that level as dropdowns, with the arrow of the dropdown pointing back at the toggle; every deeper level opens in place, stacked in a column.
- * - menuVertical: the default layout, written only to say it out loud: every level stacked in a column, each link as wide as the menu, and every submenu opening in place under its item. A menu without menuHorizontal is already vertical.
- * - menuIconOnlyCurrent: displays link icons only when the link has an active aria-current value.
- * - menuShort: compacts adjacent menu links by overlapping their horizontal spacing.
- *
- * @pgs-state
- * - open: written on an item whose submenu is open: the module toggles it from the item's own toggle button, and for a floating submenu the dropdown writes it.
- *
- * @api
- * - pgs.menu.init(root): initializes menus within the specified Document or Element, including the element itself when it is a menu, and the dropdowns of its floating submenus.
- * - pgs.menu.api(element): returns the instance associated with the specified initialized element. Besides its methods, the instance carries element: the menu root; type: "horizontal" with menuHorizontal, "vertical" otherwise, as read when the instance was built.
- * - instance.refresh(): destroys the instance and initializes this menu again from its current markup, picking up the items added since, then returns the new instance. The toggles already generated are reused, never added twice.
- * - instance.destroy(): releases the listeners of this menu and destroys the dropdown instances it created. The generated toggles and tokens stay in the markup.
+ * - menuHorizontal: lays the first level out as a row, each link as wide as its text; the submenus under their item, in a column. An item with a submenu is taller than the others: the row keeps them all to the top.
+ * - menuVertical: the counterpart of menuHorizontal, on the same footing: every level stacked in a column, each link as wide as the menu, every submenu under its item. It is also the default: a menu without menuHorizontal is vertical.
  *
  * @related
- * - drpArrow: the arrow the module gives the dropdown of a floating submenu; see Dropdown.
+ * - dropdown: written on an item, opens its submenu in a panel; see Dropdown.
+ * - dropdown-button: the toggle of that item, after its link (or the whole item, a button with its label, when it has no page of its own).
+ * - dropdown-content: the submenu of that item, or the panel of a mega menu.
+ * - drpArrow: the arrow of the panel, pointing back at the toggle; see Dropdown.
+ * - drpFit: keeps the panel on the screen; see Dropdown.
+ * - drpMenu: the padding and the radius of a dropdown for a panel of buttons; see Dropdown.
+ * - drpCascade: a dropdown inside the panel of another opens beside it, as a submenu; see Dropdown.
+ * - grid: lays the columns of a mega menu out inside the panel; see Grid.
+ * - column-2: the two columns of the mega menu of the example.
+ * - accordion: written on an item, unfolds its submenu under it; see Accordion.
+ * - accordion-button: the label of that item, which unfolds it.
+ * - accordion-content: the submenu of that item.
+ * - accordionContainer: written on the list, keeps one item unfolded at a time.
+ * - btnMini: the compact size of the toggle of a dropdown item; see Button.
+ * - btnIconOnly: shapes that toggle as an icon-only button; see Button.
+ * - btnText: leaves only the icon of that toggle, with no background or border; see Button.
+ * - btnReverse: moves the short padding to the right, for the chevron written after the label of the mega menu toggle; see Button.
+ * - icon-chevronDown: the chevron of the toggles.
  * - flex: provides the flex layout; direction and spacing are flags in its bracket.
  * - button: styles a menu link, now that the menu no longer does it itself.
- * - btnMini: the compact size of the toggle button; see Button.
- * - btnIconOnly: shapes the toggle as an icon-only button; see Button.
- * - btnText: leaves only the icon of the toggle, with no background or border; see Button.
  * - btnForButtonGroup: a button flag for the items of a group: transparent, and as much shorter as the group is padded, so the group is as tall as a button; see Button.
  * - btnTransparent: the appearance a navigation link takes, whatever the menu's direction; see Button for the whole set of variants.
  * - row: lays the top-level list out as a row, so a long menu can be measured against the space it has.
@@ -39,13 +38,8 @@
  * - buttonGroup: written on the ul, puts the list on a background of its own with a hairline between the items; see Button group.
  * - btgVertical: the horizontal hairlines of the list of a vertical menu; see Button group.
  * - btgFill: makes the list as wide as the menu; see Button group.
- * - dropdown: added by Menu at runtime on the li of the first level of a menuHorizontal, which floats its submenu; see Dropdown.
- * - dropdown-button: added by Menu at runtime on the toggle of that li.
- * - dropdown-content: added by Menu at runtime on the submenu of that li, the panel that floats.
- * - dropdownPosition: set by Menu at runtime on the li it turns into a dropdown, to place the first-level floating submenu.
  * - icon: draws the glyphs this example shows; see Icon for the whole set.
  * - icon-circle: a plain disc, standing in for a section icon.
- * - icon-plus: the icon of the toggle written by hand in the example.
  * - icon-circleInfo: the information mark.
  * - icon-sliders: the sliders glyph, standing in for a section icon.
  *
@@ -54,7 +48,7 @@
 -->
 
 <demo demo-h2="Examples"></demo>
-<demo demo-h3="Menu" demo-description="The menu with no option: vertical, with recursively nested submenus, all of them opening in place. menuVertical writes the same layout explicitly."></demo>
+<demo demo-h3="Menu" demo-description="The menu with no option: vertical, with recursively nested submenus, shown under their item. menuVertical writes the same layout explicitly."></demo>
 <section demo="component">
     <nav pgs="menu" aria-label="Vertical menu">
         <ul>
@@ -94,7 +88,7 @@
     </nav>
 </section>
 
-<demo demo-h3="Horizontal menu" demo-description="Top-level navigation arranged horizontally: the submenus of the first level float as dropdowns, and a submenu nested inside one of them opens in place."></demo>
+<demo demo-h3="Horizontal menu" demo-description="Top-level navigation arranged horizontally. A submenu is shown under its item, in a column, and the row keeps its items to the top. To open it in a panel, see the dropdown below."></demo>
 <section demo="component">
     <nav pgs="menu['menuHorizontal']" aria-label="Horizontal menu">
         <ul pgs="flex['row' 'wrap']">
@@ -120,12 +114,20 @@
                     <span>about</span>
                 </a>
                 <ul>
-                    <li><a pgs="button['btnTransparent']" href="/services/one">First service</a></li>
+                    <li><a pgs="button['btnTransparent']" href="/about/team">Team</a></li>
                     <li>
-                        <a pgs="button['btnTransparent']" href="/services/two">Second service</a>
+                        <a pgs="button['btnTransparent']" href="/about/offices">Offices</a>
                         <ul>
-                            <li><a pgs="button['btnTransparent']" href="/services/one">First service</a></li>
-                            <li><a pgs="button['btnTransparent']" href="/services/two">Second service</a></li>
+                            <li><a pgs="button['btnTransparent']" href="/about/offices/rome">Rome</a></li>
+                            <li><a pgs="button['btnTransparent']" href="/about/offices/milan">Milan</a></li>
+                            <li><a pgs="button['btnTransparent']" href="/about/offices/turin">Turin</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a pgs="button['btnTransparent']" href="/about/history">History</a>
+                        <ul>
+                            <li><a pgs="button['btnTransparent']" href="/about/history/start">The beginning</a></li>
+                            <li><a pgs="button['btnTransparent']" href="/about/history/today">Today</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -135,53 +137,91 @@
 </section>
 
 
-<demo demo-h3="Icon only on the current link" demo-description="With menuIconOnlyCurrent only the link of the current page (aria-current) shows its icon."></demo>
+<demo demo-h3="With a dropdown" demo-description="The menu draws no panel: write a dropdown on the item, with its toggle (dropdown-button) after the link and the submenu as its dropdown-content. drpArrow, drpFit and drpMenu (the padding and the radius for a panel of buttons) are the dropdown's options. Inside the panel, drpCascade opens a submenu beside it: on the right, on the left when the right has no room, in place when neither side has."></demo>
 <section demo="component">
-    <nav pgs="menu['menuIconOnlyCurrent']" aria-label="Menu with the current icon only">
+    <nav pgs="menu['menuHorizontal']" aria-label="Menu with dropdowns">
         <ul>
-            <li>
-                <a pgs="button['btnTransparent']" href="/" aria-current="page">
-                    <i pgs="icon['icon-circle']" aria-hidden="true"></i>
-                    <span>Home</span>
-                </a>
+            <li><a pgs="button['btnTransparent']" href="/" aria-current="page">Home</a></li>
+            <li pgs="dropdown['drpArrow' 'drpFit' 'drpMenu']">
+                <a pgs="button['btnTransparent']" href="/services">Services</a>
+                <button pgs="dropdown-button button['btnMini' 'btnIconOnly' 'btnText']" type="button" aria-label="Show the submenu of Services">
+                    <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
+                </button>
+                <ul pgs="dropdown-content">
+                    <li><a pgs="button['btnTransparent']" href="/services/one">First service</a></li>
+                    <li pgs="dropdown['drpCascade' 'drpMenu']">
+                        <a pgs="button['btnTransparent']" href="/services/two">Second service</a>
+                        <button pgs="dropdown-button button['btnMini' 'btnIconOnly' 'btnText']" type="button" aria-label="Show the submenu of Second service">
+                            <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
+                        </button>
+                        <ul pgs="dropdown-content">
+                            <li><a pgs="button['btnTransparent']" href="/services/two/a">Part A</a></li>
+                            <li><a pgs="button['btnTransparent']" href="/services/two/b">Part B</a></li>
+                        </ul>
+                    </li>
+                </ul>
             </li>
-            <li>
-                <a pgs="button['btnTransparent']" href="/services">
-                    <i pgs="icon['icon-sliders']" aria-hidden="true"></i>
-                    <span>Services</span>
-                </a>
-            </li>
-            <li>
-                <a pgs="button['btnTransparent']" href="/about">
-                    <i pgs="icon['icon-circleInfo']" aria-hidden="true"></i>
-                    <span>about</span>
-                </a>
-            </li>
+            <li><a pgs="button['btnTransparent']" href="/about">About</a></li>
         </ul>
     </nav>
 </section>
 
-<demo demo-h3="Horizontal menu - short" demo-description="menuShort overlaps the horizontal spacing between adjacent links, so it is meant for a horizontal menu and is written next to menuHorizontal."></demo>
+<demo demo-h3="Mega menu" demo-description="A mega menu is a dropdown whose panel holds a grid: each column a title and a list of links. The item has no page of its own here, so the toggle is the whole item, a button with its label."></demo>
 <section demo="component">
-    <nav pgs="menu['menuHorizontal' 'menuShort']" aria-label="Horizontal menu">
-        <ul pgs="flex['row' 'wrap']">
-            <li>
-                <a pgs="button['btnTransparent']" href="/" aria-current="page">
-                    <i pgs="icon['icon-circle']" aria-hidden="true"></i>
-                    <span>Home</span>
-                </a>
+    <nav pgs="menu['menuHorizontal']" aria-label="Menu with a mega menu">
+        <ul>
+            <li><a pgs="button['btnTransparent']" href="/" aria-current="page">Home</a></li>
+            <li pgs="dropdown['drpArrow' 'drpFit']">
+                <button pgs="dropdown-button button['btnTransparent' 'btnReverse']" type="button">
+                    Products
+                    <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
+                </button>
+                <div pgs="dropdown-content">
+                    <div pgs="grid['column-2']">
+                        <div>
+                            <p>Software</p>
+                            <ul>
+                                <li><a pgs="button['btnTransparent']" href="/software/office">Office</a></li>
+                                <li><a pgs="button['btnTransparent']" href="/software/design">Design</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p>Hardware</p>
+                            <ul>
+                                <li><a pgs="button['btnTransparent']" href="/hardware/laptops">Laptops</a></li>
+                                <li><a pgs="button['btnTransparent']" href="/hardware/printers">Printers</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
             </li>
-            <li>
-                <a pgs="button['btnTransparent']" href="/services">
-                    <i pgs="icon['icon-sliders']" aria-hidden="true"></i>
+            <li><a pgs="button['btnTransparent']" href="/about">About</a></li>
+        </ul>
+    </nav>
+</section>
+
+<demo demo-h3="With an accordion" demo-description="For a list that unfolds, as on a phone: the item is an accordion, its accordion-button the label and the submenu its accordion-content; an accordionContainer on the list keeps one open at a time."></demo>
+<section demo="component">
+    <nav pgs="menu" aria-label="Menu with an accordion">
+        <ul pgs="accordionContainer">
+            <li><a pgs="button['btnTransparent']" href="/" aria-current="page">Home</a></li>
+            <li pgs="accordion">
+                <button pgs="accordion-button" type="button">
                     <span>Services</span>
-                </a>
+                </button>
+                <ul pgs="accordion-content" hidden>
+                    <li><a pgs="button['btnTransparent']" href="/services/one">First service</a></li>
+                    <li><a pgs="button['btnTransparent']" href="/services/two">Second service</a></li>
+                </ul>
             </li>
-            <li>
-                <a pgs="button['btnTransparent']" href="/about">
-                    <i pgs="icon['icon-circleInfo']" aria-hidden="true"></i>
-                    <span>about</span>
-                </a>
+            <li pgs="accordion">
+                <button pgs="accordion-button" type="button">
+                    <span>About</span>
+                </button>
+                <ul pgs="accordion-content" hidden>
+                    <li><a pgs="button['btnTransparent']" href="/about/team">Team</a></li>
+                    <li><a pgs="button['btnTransparent']" href="/about/history">History</a></li>
+                </ul>
             </li>
         </ul>
     </nav>
@@ -234,24 +274,6 @@
                     <i pgs="icon['icon-circleInfo']" aria-hidden="true"></i>
                     <span>About</span>
                 </a>
-            </li>
-        </ul>
-    </nav>
-</section>
-
-<demo demo-h3="Toggle with an icon of your own" demo-description="menu-submenuButton is the toggle written by hand: the item that holds it never gets the generated one, and what it draws is yours. Write the whole button, with the button's own look, and put the icon inside it; the module wires its click, its aria-expanded and its aria-controls like the generated one's, and turns the icon over while the submenu is open."></demo>
-<section demo="component">
-    <nav pgs="menu" aria-label="Menu with a toggle of its own">
-        <ul>
-            <li>
-                <a pgs="button['btnTransparent']" href="/services">Services</a>
-                <button pgs="menu-submenuButton button['btnMini' 'btnIconOnly' 'btnText']" type="button" aria-label="Show the submenu">
-                    <i pgs="icon['icon-plus']" aria-hidden="true"></i>
-                </button>
-                <ul>
-                    <li><a pgs="button['btnTransparent']" href="/services/one">First service</a></li>
-                    <li><a pgs="button['btnTransparent']" href="/services/two">Second service</a></li>
-                </ul>
             </li>
         </ul>
     </nav>
