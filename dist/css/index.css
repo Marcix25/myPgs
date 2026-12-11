@@ -1860,8 +1860,7 @@
   --button-fontSize: var(--font-size-text);
   --button-minHeight: var(--control-height);
   --button-paddingBlock: calc(var(--button-padding) / 2);
-  --button-paddingInline: calc(var(--button-padding) * 2);
-  --button-paddingInline-short: calc(var(--button-padding) * 1.5);
+  --button-paddingInline: calc(var(--button-padding) * 4 / 3);
   --button-height: max-content;
   color: var(--button-color);
   background: var(--button-background);
@@ -1893,11 +1892,6 @@
 :is([pgs~=button], [pgs*="button["]):disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-:is([pgs~=button], [pgs*="button["]):where(:has([pgs~=icon], [pgs*="icon["], i)) {
-  padding-left: var(--button-paddingInline-short);
-  padding-right: var(--button-paddingInline);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1983,7 +1977,7 @@
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i)) {
-  padding-right: var(--button-padding);
+  padding-right: var(--button-paddingInline);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
@@ -2016,7 +2010,7 @@
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i)) {
-  padding-left: var(--button-padding);
+  padding-left: var(--button-paddingInline);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
@@ -2047,15 +2041,6 @@
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
   -webkit-mask: var(--icon) center/contain no-repeat;
   mask: var(--icon) center/contain no-repeat;
-}
-
-:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnReverse'"]):where(:has([pgs~=icon], [pgs*="icon["], i)) {
-  padding-left: var(--button-paddingInline);
-  padding-right: var(--button-paddingInline-short);
-}
-
-:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnIconBoth'"]):where(:has([pgs~=icon], [pgs*="icon["], i)) {
-  padding-inline: var(--button-paddingInline-short);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnIconOnly'"]) {
@@ -2112,7 +2097,6 @@
   --button-color-current: var(--current-onlyText-color);
   --button-color-twoState: var(--twoState-onlyText-color);
   --button-paddingInline: 0px;
-  --button-paddingInline-short: 0px;
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnPaddingEqual'"]) {

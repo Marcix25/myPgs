@@ -39,7 +39,6 @@
  *
  * @related
  * - button: applies standard styling to dropdown controls.
- * - btnReverse: a button flag: moves the short padding to the right, since the chevron of the example buttons is written after the label.
  * - btnForButtonGroup: a button flag for the links of a panel drawn as a buttonGroup; see Button.
  * - box: written on the dropdown-content, draws the panel of the first example; see Card.
  * - background: the background of that box, which is see-through on its own and floats over the page here.
@@ -56,7 +55,7 @@
     <demo demo-h3="Dropdown" demo-description="The dropdown with no option: below its trigger and centered on it. It draws nothing of its own: the panel here is a box written on the dropdown-content, with the opaque box background, since it floats over the page."></demo>
     <section demo="component">
         <span pgs="dropdown">
-            <button pgs="dropdown-button button['btnReverse']" type="button">
+            <button pgs="dropdown-button button" type="button">
                 Dropdown
                 <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
             </button>
@@ -70,7 +69,7 @@
     <demo demo-h3="Submenu" demo-description="A dropdown written inside the panel of another opens beside that panel, as a submenu, with no option: on the right, on the left when the right has no room, in place inside the panel when neither side has. Both panels are a buttonGroup written on the dropdown-content."></demo>
     <section demo="component">
         <span pgs="dropdown">
-            <button pgs="dropdown-button button['btnReverse']" type="button">
+            <button pgs="dropdown-button button" type="button">
                 Submenu
                 <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
             </button>
@@ -94,7 +93,7 @@
     <demo demo-h3="Tooltip (drpTooltip)" demo-description="The one complete look of the dropdown: a small panel with a border, a background and an arrow that points back at the trigger, on whichever side the panel is placed."></demo>
     <section demo="component">
         <span pgs="dropdown['drpTooltip']">
-            <button pgs="dropdown-button button['btnReverse']" type="button">
+            <button pgs="dropdown-button button" type="button">
                 Tooltip
                 <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
             </button>
@@ -108,7 +107,7 @@
     <demo demo-h3="Small (drpSmall)" demo-description="A fixed width of a third of the page, the most the default takes, kept however short the content is; on a narrower screen the panel takes the screen."></demo>
     <section demo="component">
         <span pgs="dropdown['drpSmall']">
-            <button pgs="dropdown-button button['btnReverse']" type="button">
+            <button pgs="dropdown-button button" type="button">
                 Small
                 <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
             </button>
@@ -121,7 +120,7 @@
     <demo demo-h3="Medium (drpMedium)" demo-description="A fixed width of half the page; on a narrower screen the panel takes the screen."></demo>
     <section demo="component">
         <span pgs="dropdown['drpMedium']">
-            <button pgs="dropdown-button button['btnReverse']" type="button">
+            <button pgs="dropdown-button button" type="button">
                 Medium
                 <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
             </button>
@@ -135,7 +134,7 @@
     <demo demo-h3="Full (drpFull)" demo-description="A fixed width of the whole page, for a mega menu; on a narrower screen the panel takes the screen."></demo>
     <section demo="component">
         <span pgs="dropdown['drpFull']">
-            <button pgs="dropdown-button button['btnReverse']" type="button">
+            <button pgs="dropdown-button button" type="button">
                 Full
                 <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
             </button>
@@ -149,7 +148,7 @@
     <demo demo-h3="Hover (drpHover)" demo-description="Opens when the pointer enters the trigger and closes after it leaves; the keyboard still toggles it with Enter and Space. Here with drpTooltip."></demo>
     <section demo="component">
         <span pgs="dropdown['drpTooltip' 'drpHover']">
-            <button pgs="dropdown-button button['btnReverse']" type="button">
+            <button pgs="dropdown-button button" type="button">
                 Hover
                 <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
             </button>
@@ -164,7 +163,7 @@
     <demo demo-h3="Bottom center" demo-description="The default: below the trigger, centered on it. dropdownPosition sets the side and the alignment, as in the examples that follow, drawn with drpTooltip so the arrow shows the side."></demo>
     <section demo="component">
         <span pgs="dropdown['drpTooltip']" pgs-data="dropdownPosition[bottom center]">
-            <button pgs="dropdown-button button['btnReverse']" type="button">
+            <button pgs="dropdown-button button" type="button">
                 Bottom center
                 <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
             </button>
@@ -178,7 +177,7 @@
     <demo demo-h3="Top left" demo-description="Dropdown content positioned above the trigger, aligned to the left."></demo>
     <section demo="component">
         <span pgs="dropdown['drpTooltip']" pgs-data="dropdownPosition[top left]">
-            <button pgs="dropdown-button button['btnReverse']" type="button">
+            <button pgs="dropdown-button button" type="button">
                 Top left
                 <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
             </button>
@@ -192,7 +191,7 @@
     <demo demo-h3="Top center" demo-description="Dropdown content positioned above the trigger, centered."></demo>
     <section demo="component">
         <span pgs="dropdown['drpTooltip']" pgs-data="dropdownPosition[top center]">
-            <button pgs="dropdown-button button['btnReverse']" type="button">
+            <button pgs="dropdown-button button" type="button">
                 Top center
                 <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
             </button>
@@ -206,7 +205,7 @@
     <demo demo-h3="Top right" demo-description="Dropdown content positioned above the trigger, aligned to the right."></demo>
     <section demo="component">
         <span pgs="dropdown['drpTooltip']" pgs-data="dropdownPosition[top right]">
-            <button pgs="dropdown-button button['btnReverse']" type="button">
+            <button pgs="dropdown-button button" type="button">
                 Top right
                 <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
             </button>
@@ -220,7 +219,7 @@
     <demo demo-h3="Bottom left" demo-description="Dropdown content positioned below the trigger, aligned to the left."></demo>
     <section demo="component">
         <span pgs="dropdown['drpTooltip']" pgs-data="dropdownPosition[bottom left]">
-            <button pgs="dropdown-button button['btnReverse']" type="button">
+            <button pgs="dropdown-button button" type="button">
                 Bottom left
                 <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
             </button>
@@ -234,7 +233,7 @@
     <demo demo-h3="Bottom right" demo-description="Dropdown content positioned below the trigger, aligned to the right."></demo>
     <section demo="component">
         <span pgs="dropdown['drpTooltip']" pgs-data="dropdownPosition[bottom right]">
-            <button pgs="dropdown-button button['btnReverse']" type="button">
+            <button pgs="dropdown-button button" type="button">
                 Bottom right
                 <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
             </button>
@@ -248,7 +247,7 @@
     <demo demo-h3="Left center" demo-description="Dropdown content positioned to the left of the trigger, vertically centered."></demo>
     <section demo="component">
         <span pgs="dropdown['drpTooltip']" pgs-data="dropdownPosition[left center]">
-            <button pgs="dropdown-button button['btnReverse']" type="button">
+            <button pgs="dropdown-button button" type="button">
                 Left center
                 <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
             </button>
@@ -262,7 +261,7 @@
     <demo demo-h3="Right center" demo-description="Dropdown content positioned to the right of the trigger, vertically centered."></demo>
     <section demo="component">
         <span pgs="dropdown['drpTooltip']" pgs-data="dropdownPosition[right center]">
-            <button pgs="dropdown-button button['btnReverse']" type="button">
+            <button pgs="dropdown-button button" type="button">
                 Right center
                 <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
             </button>

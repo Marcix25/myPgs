@@ -39,7 +39,8 @@
     --button-borderStyle: var(--border-style);
     --button-borderRadius: var(--borderRadius-elements);
     // size: two settings, as every control. The height is --button-minHeight; --button-padding is the room on
-    // the sides (twice it, one and a half beside an icon) and the gap (half of it), and nothing of the height
+    // the sides (four thirds of it, the same beside an icon, the label and its icon centered as one, as the
+    // buttons of Apple: 20px on a button of 48px, 12px on btnMini) and the gap (half of it), and nothing of the height
     --button-padding: var(--SIZE-paragraphs);
     --button-gap: calc(var(--button-padding) / 2);
     --button-fontSize: var(--font-size-text);
@@ -48,8 +49,7 @@
     // The block padding is only the least room round a label that wraps
     --button-minHeight: var(--control-height);
     --button-paddingBlock: calc(var(--button-padding) / 2);
-    --button-paddingInline: calc(var(--button-padding) * 2);
-    --button-paddingInline-short: calc(var(--button-padding) * 1.5);
+    --button-paddingInline: calc(var(--button-padding) * 4 / 3);
     --button-height: max-content;
     // the colors of the resting state
     @include _buttonColor();
@@ -80,12 +80,6 @@
     &:disabled {
         opacity: 0.5;
         cursor: not-allowed;
-    }
-
-    //## BUTTON WITH ICON
-    &:where(:has([pgs~="icon"], [pgs*="icon\5B"], i)) {
-        padding-left: var(--button-paddingInline-short);
-        padding-right: var(--button-paddingInline);
     }
 }
 
@@ -161,7 +155,7 @@
 
         //#### checkbox
         &:has(input[type=checkbox]:checked):not(:has([pgs~="icon"], [pgs*="icon\5B"], i)) {
-            padding-right: var(--button-padding);
+            padding-right: var(--button-paddingInline);
 
             &::after {
                 color: inherit;
@@ -171,7 +165,7 @@
 
         //#### radio
         &:has(input[type=radio]:checked):not(:has([pgs~="icon"], [pgs*="icon\5B"], i)) {
-            padding-left: var(--button-padding);
+            padding-left: var(--button-paddingInline);
 
             &::after {
                 order: -1;
@@ -183,22 +177,6 @@
 }
 
 //# TYPE
-//## REVERSE BUTTON
-@mixin buttonReverseIcon() {
-    &:where(:has([pgs~="icon"], [pgs*="icon\5B"], i)) {
-        padding-left: var(--button-paddingInline);
-        padding-right: var(--button-paddingInline-short);
-    }
-}
-
-//## BUTTON ICON BOTH
-// an icon on each side of the label (a glyph before it, a chevron after it): the short padding on both sides.
-// Written as an option because CSS cannot tell where the icon sits: the label is a text node, and :first-child
-// and :last-child only see elements
-@mixin buttonIconBoth() {
-    &:where(:has([pgs~="icon"], [pgs*="icon\5B"], i)) { padding-inline: var(--button-paddingInline-short); }
-}
-
 //## BUTTON ICON ONLY
 // a square as tall as a button: the padding is only the least room round the icon
 @mixin buttonIconOnly() {
@@ -261,7 +239,6 @@
     --button-color-current: var(--current-onlyText-color);
     --button-color-twoState: var(--twoState-onlyText-color);
     --button-paddingInline: 0px;
-    --button-paddingInline-short: 0px;
 }
 
 //## BUTTON PADDING EQUAL

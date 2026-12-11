@@ -195,7 +195,7 @@ function optionsFromScss(files) {
             if (!dataKeys.size && !flags.length) continue;
 
             // the owners are the components of the innermost level that names any, before the flag
-            // and never after it (&[pgs*="'btnReverse'"] :where([pgs~="icon"]) is a button flag
+            // and never after it (&[pgs*="'btnStrong'"] :where([pgs~="icon"]) is a button flag
             // styling an icon), all of them when that level is a group (:is(alert, _alert))
             const ownersOf = cut => [...stack, cut]
                 .map(level => componentsIn(level).size ? ownersBefore(level) : [])

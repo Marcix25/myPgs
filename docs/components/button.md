@@ -2,7 +2,7 @@
 
 # Button
 
-Button and action-link variants with sizes, emphasis, and icon-text composition defined by the design system. Its size is two settings, as for every control: the height is --button-minHeight, --control-height by default (4.8rem), the height every control shares, so the size of its own label does not change it and changing --control-height resizes buttons and inputs together; --button-padding is the room on the sides (twice it, one and a half beside an icon) and the gap (half of it), and changes nothing of the height. A smaller button takes the small step, --control-height-details (btnMini, 3.6rem). The block padding (--button-paddingBlock, half of --button-padding) is only the least room round a label that wraps onto more lines.
+Button and action-link variants with sizes, emphasis, and icon-text composition defined by the design system. Its size is two settings, as for every control: the height is --button-minHeight, --control-height by default (4.8rem), the height every control shares, so the size of its own label does not change it and changing --control-height resizes buttons and inputs together; --button-padding is the room on the sides (four thirds of it, the same beside an icon, wherever the icon is written, the label and its icon centered as one, as the buttons of Apple: 2rem on a button of 4.8rem, 1.2rem on btnMini) and the gap (half of it), and changes nothing of the height. A smaller button takes the small step, --control-height-details (btnMini, 3.6rem). The block padding (--button-paddingBlock, half of --button-padding) is only the least room round a label that wraps onto more lines.
 
 ## PGS
 
@@ -12,8 +12,6 @@ Button and action-link variants with sizes, emphasis, and icon-text composition 
 
 - `btnForButtonGroup`: for a button inside a buttonGroup: transparent like btnTransparent, so the background of the group shows through, and its height less the padding and the border of the group on both sides (--buttonGroup-padding, --buttonGroup-borderWidth; never below 0), and its least block padding less the same, so the group with its buttons is as tall as a button outside it. An icon-only button stays square. Outside a group only the transparency is left.
 - `btnForHeader`: for a button in a header: a long label breaks instead of overflowing. It keeps the border of the button: add btnTransparent or btnText for a button with none.
-- `btnReverse`: for a button whose icon is written after the label: moves the short padding to the right side, next to the icon. It does not reorder anything, so the icon has to be written last in the markup.
-- `btnIconBoth`: for an icon on each side of the label, a glyph before it and a chevron after it for example: the short padding on both sides, instead of on the side of the one icon.
 - `btnStrong`: applies the variant with stronger visual emphasis.
 - `btnIconOnly`: identifies a compact button composed primarily of an icon: a square as wide as the button is tall, or as the icon and its padding when the button has no height of its own (--button-minHeight: 0px).
 - `btnMini`: applies the smallest size variant: --control-height-details tall (3.6rem by default) with --button-padding 0.9rem; the buttons of an alert are the same size, and btnMini with btnChip makes a small chip.
@@ -44,11 +42,13 @@ Button and action-link variants with sizes, emphasis, and icon-text composition 
 - `row`: lays the three two-state buttons of the checked example side by side.
 - `wrap`: lets that row break instead of overflowing.
 - `gapParagraphs`: spaces the three two-state buttons of the checked example.
-- `icon-arrowRight`: the glyph that points forward, from the myIcons pack the demo loads: it is not one of the glyphs mypgs carries.
-- `icon-chevronDown`: the glyph after the label of the button with an icon on each side.
 - `column`: stacks the examples of chips.
 - `gapElements`: spaces the examples of chips.
 - `icon-star`: the neutral stand-in glyph, used where the example needs an icon but not a particular one.
+
+### Other
+
+- `icon-chevronDown`: the glyph after the label of the button with an icon on each side.
 
 ## CSS Variables
 
@@ -74,7 +74,6 @@ Button and action-link variants with sizes, emphasis, and icon-text composition 
 - `--button-padding`
 - `--button-paddingBlock`
 - `--button-paddingInline`
-- `--button-paddingInline-short`
 - `--button-shadow`
 - `--button-shadow-current`
 - `--button-shadow-hover`
@@ -103,29 +102,6 @@ A disabled button is dimmed, shows the not-allowed cursor and does not react to 
 ```html
 <button pgs="button" type="button" disabled>
     Disabled
-</button>
-```
-
-### Reversed order
-
-The icon is written after the label, and btnReverse moves the short padding to that side.
-
-```html
-<button pgs="button['btnReverse']" type="button">
-    Next
-    <i pgs="icon['icon-arrowRight']" aria-hidden="true"></i>
-</button>
-```
-
-### Icon on each side
-
-A glyph before the label and a chevron after it, with the short padding on both sides using btnIconBoth.
-
-```html
-<button pgs="button['btnIconBoth']" type="button">
-    <i pgs="icon['icon-star']" aria-hidden="true"></i>
-    Change customer
-    <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
 </button>
 ```
 

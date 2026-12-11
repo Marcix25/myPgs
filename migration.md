@@ -48,6 +48,7 @@ Reading the tables: a flag is written inside the bracket of the component that o
 | 24 | `steps`: a JavaScript module (`pgs.steps`) that wrote the number in `_steps-step-circle` and added `_steps-step-line`; each step held `steps-step-circle` and `steps-step-content`, and an author could write `steps-step-line` | the stylesheet alone draws it, with no JavaScript: a counter numbers the steps and the line is drawn by the step. Write the title and the text right inside `steps-step` (the first child is the title, beside the circle), with no `steps-step-content` and no circle; `steps-step-circle` stays optional, for your own content in the circle (an icon). `pgs.steps`, `steps-step-content`, `steps-step-line` and the `_` forms are gone. The number follows the order of the steps (from 1) |
 | 25 | `menu['menuShort']` (the links overlapped by half their side padding) and `menu['menuIconOnlyCurrent']` (the icon of a link shown only on the current one) | gone, with no replacement: delete them. A menu without them keeps the full padding between its links and shows every icon; for an icon only on the current link, write the icon only in that link |
 | 26 | `menu`: a JavaScript module (`pgs.menu`) gave every item with a submenu a toggle (`_menu-submenuButton`, or a `menu-submenuButton` written by hand) that opened the submenu in place (state `open`); in a `menuHorizontal` the submenus of the first level floated as dropdowns (the module made the item a `dropdown`) | the stylesheet alone draws it, with no JavaScript: the menu is layout only, a row or a column, and a submenu written as a plain `ul` in an item is hidden. Opening and closing are written in the markup with the components that do them: a `dropdown` on the item (toggle `dropdown-button`, submenu `dropdown-content` with the look written on it, a `buttonGroup` for one; a dropdown inside its panel opens beside it as a submenu) or an `accordion` for a list that unfolds; the submenu, now their content, is shown by them. The reference of menu shows both, with the grouped menu of `buttonGroup`. `pgs.menu`, `menu-submenuButton`, `_menu-submenuButton`, `--menu-submenuButton-translateX` and the state `open` of its items are gone, and no `dropdown` is added to them. Delete a `menu-submenuButton` written by hand. |
+| 27 | `button['btnReverse']` moved the short side padding next to an icon written after the label; `--button-paddingInline-short` was the side next to an icon | the two sides of a button are the same, wherever the icon is written: `btnReverse` and `--button-paddingInline-short` are gone (just delete them) |
 
 ## Renamed custom properties
 
@@ -232,7 +233,6 @@ token string too, as `roots` does.
 
 ### New (opt-in)
 
-- `button['btnIconBoth']`, for an icon on each side of the label: the short padding (`--button-paddingInline-short`) on both sides.
 - `button['btnForButtonGroup']`, for the items of a `buttonGroup`: transparent, and its block padding less `--buttonGroup-padding` and `--buttonGroup-borderWidth`, so the group with its buttons is as tall as a button outside it. Use it where the items had `btnTransparent`.
 - `--buttonGroup-borderRadius-inner` (`--borderRadius-elements`, the radius of its buttons): `--buttonGroup-borderRadius`
   is that plus the padding and the border. Set it when the buttons of the group have another radius.
@@ -345,6 +345,7 @@ Silent changes and new features of `search`:
 | `dropdown` left / right that flips for lack of room | the pgs-state kept the side asked for, the arrow pointed away | the state of the side it ended on (`sideLeft` / `sideRight`) |
 | `dropdown` above its trigger with no room above | it ran off the top of the page, out of reach | it goes below when below has more room |
 | `--zIndex-dropdown` | 1000, above the header: a dropdown, the list of a select box or the suggestions of a search covered a fixed header | 99, under the header and the navSmart bar (100): scrolled under the header they go under it, as the rest of the page; one inside the header is above the page with it |
+| `button` sides | `--button-paddingInline` twice `--button-padding` (3rem), 2.25rem (`--button-paddingInline-short`) beside an icon | four thirds of `--button-padding`, the same beside an icon wherever it is written, as the buttons of Apple: 2rem on a button of 4.8rem, 1.2rem on `btnMini`. Buttons are narrower. `--button-paddingInline-short` is gone (breaking change 27) |
 | `accordion` on a native `<button>` | `role="button"` and `tabindex="0"` added | added only to a trigger that is not a `<button>` |
 | alert close (`toast`, `notification`, `alertContainer`) | removed at once | fades out in 300ms (none under `prefers-reduced-motion`) |
 | `toast` container written by hand | no live region | `aria-live="polite"` and `aria-relevant="additions"` unless it has its own |
@@ -522,6 +523,9 @@ grep -rnE 'menuShort|menuIconOnlyCurrent' .
 # dropdown or an accordion on the item where it should open and close
 grep -rnE 'menu-submenuButton|pgs\.menu|PGS_menu' .
 grep -rnE "menu(Horizontal|Vertical)|pgs=[^ ]?.menu[\"' ]" .
+
+# 27 btnReverse and --button-paddingInline-short removed. Hit: delete them
+grep -rnE "btnReverse|button-paddingInline-short" .
 
 # steps. Hit: add steps['stepsLastHighlight'] to keep the highlighted last circle
 grep -rnE 'pgs(=\\?["'"'"']|\()[^"'"'"']*\bsteps\b' .
