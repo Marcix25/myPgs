@@ -38,10 +38,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _modules_formAddon_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./modules/formAddon.js */ "./assets/javascript/modules/formAddon.js");
 /* harmony import */ var _modules_slides_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./modules/slides.js */ "./assets/javascript/modules/slides.js");
 /* harmony import */ var _modules_stepTabs_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./modules/stepTabs.js */ "./assets/javascript/modules/stepTabs.js");
-/* harmony import */ var _modules_steps_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./modules/steps.js */ "./assets/javascript/modules/steps.js");
-/* harmony import */ var _modules_summary_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./modules/summary.js */ "./assets/javascript/modules/summary.js");
-/* harmony import */ var _modules_tabs_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./modules/tabs.js */ "./assets/javascript/modules/tabs.js");
-/* harmony import */ var _modules_formValidate_js__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./modules/formValidate.js */ "./assets/javascript/modules/formValidate.js");
+/* harmony import */ var _modules_summary_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./modules/summary.js */ "./assets/javascript/modules/summary.js");
+/* harmony import */ var _modules_tabs_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./modules/tabs.js */ "./assets/javascript/modules/tabs.js");
+/* harmony import */ var _modules_formValidate_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./modules/formValidate.js */ "./assets/javascript/modules/formValidate.js");
 
 
 
@@ -51,7 +50,6 @@ __webpack_require__.r(__webpack_exports__);
 // pgs.helper. A project lists the ones it uses in mypgs.config.json: its build (mypgs/build) resolves
 // the others to an empty module. The order is the order the modules are published in, which
 // pgs.helper.init walks
-
 
 
 
@@ -5275,97 +5273,6 @@ const PGS_stepTabs = {
 
 /***/ },
 
-/***/ "./assets/javascript/components/_steps.js"
-/*!************************************************!*\
-  !*** ./assets/javascript/components/_steps.js ***!
-  \************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   PGS_steps: () => (/* binding */ PGS_steps)
-/* harmony export */ });
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-
-
-const API = new WeakMap();
-
-//# BUILD
-// completes every step of one list and returns its API
-function PGS_steps_build(steps) {
-    _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.directChildren(steps, "steps-step").forEach((li, index) => {
-
-        //# CIRCLE
-        // a hand-written circle keeps the bare name; a generated one gets the underscore,
-        // so the check below has to look for either
-        // a generated circle is numbered again on every build, so a step added or removed and a
-        // refresh() renumber the list; a hand-written one keeps its own content
-        const authoredCircle = _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.directChild(li, "steps-step-circle");
-        const generatedCircle = _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.directChild(li, "_steps-step-circle");
-        if (generatedCircle && !authoredCircle) generatedCircle.textContent = index + 1;
-        else if (!authoredCircle) {
-            const circle = document.createElement("span");
-            (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(circle).add("_steps-step-circle");
-            circle.textContent = index + 1;
-            li.insertAdjacentElement("afterbegin", circle);
-        }
-
-        //# LINE
-        // same dual form as the circle above
-        if (!_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.directChild(li, ["steps-step-line", "_steps-step-line"])) {
-            const line = document.createElement("span");
-            (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(line).add("_steps-step-line");
-            li.insertAdjacentElement("afterbegin", line);
-        }
-    });
-
-    // nothing here holds a listener or an observer, so destroy only forgets the instance
-    const destroy = () => {
-        if (API.get(steps) !== api) return;
-        API.delete(steps);
-    };
-
-    const api = {
-        element: steps,
-        steps: () => _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.directChildren(steps, "steps-step"),
-        getStep: (index) => _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.directChildren(steps, "steps-step")[index],
-        getTotal: () => _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.directChildren(steps, "steps-step").length,
-        destroy,
-        refresh: () => {
-            const live = API.get(steps);
-            if (live && live !== api) return live;
-            destroy();
-            return PGS_steps_build(steps);
-        },
-    };
-    API.set(steps, api);
-
-    return api;
-}
-
-function PGS_steps_init(root = document) {
-    _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.roots(root, "steps").forEach(steps => {
-        if (API.has(steps)) return;
-
-        PGS_steps_build(steps);
-    });
-}
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.onDocumentReady(PGS_steps_init);
-
-//# API
-function PGS_steps_api(selector) {
-    return API.get(selector);
-}
-
-const PGS_steps = {
-    init: PGS_steps_init,
-    api: PGS_steps_api
-};
-
-
-/***/ },
-
 /***/ "./assets/javascript/components/_summary.js"
 /*!**************************************************!*\
   !*** ./assets/javascript/components/_summary.js ***!
@@ -7520,25 +7427,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ stepTabs: _components_stepTabs_js__WEBPACK_IMPORTED_MODULE_1__.PGS_stepTabs });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/steps.js"
-/*!********************************************!*\
-  !*** ./assets/javascript/modules/steps.js ***!
-  \********************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _components_steps_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_steps.js */ "./assets/javascript/components/_steps.js");
-// steps: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ steps: _components_steps_js__WEBPACK_IMPORTED_MODULE_1__.PGS_steps });
 
 
 /***/ },

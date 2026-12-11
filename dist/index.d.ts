@@ -466,13 +466,6 @@ declare global {
     values: string[];
   }
 
-  //== steps
-  interface PgsStepsInstance extends PgsInstance<PgsStepsInstance> {
-    steps(): Element[];
-    getStep(index: number): Element | undefined;
-    getTotal(): number;
-  }
-
   //== summary
   interface PgsSummaryMessageOptions {
     showLess?: string;
@@ -583,7 +576,6 @@ declare global {
     stepTabs?: PgsModule<PgsStepTabsInstance>;
     range?: PgsModule<PgsRangeInstance>;
     selectBox?: PgsModule<PgsSelectBoxInstance>;
-    steps?: PgsModule<PgsStepsInstance>;
     summary?: PgsSummaryModule;
     tabs?: PgsModule<PgsTabsInstance>;
     [moduleName: string]: any;

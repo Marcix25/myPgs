@@ -1507,15 +1507,11 @@
     "steps": {
         "pgs": [
             "steps-step",
-            "steps-step-circle",
-            "steps-step-content",
-            "steps-step-line"
+            "steps-step-circle"
         ],
-        "pgs-generated": [
-            "_steps-step-circle",
-            "_steps-step-line"
-        ],
+        "pgs-generated": [],
         "pgs-options": [
+            "stepsLarge",
             "stepsLastHighlight"
         ],
         "pgs-data": []

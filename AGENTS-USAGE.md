@@ -8,7 +8,7 @@ This guide is for AI/Codex agents working in a project that consumes the `mypgs`
 
 - HTML `pgs` attributes shared by markup, SCSS, and JavaScript;
 - reusable layouts, components, CSS variables, and SCSS mixins;
-- JavaScript behaviors for accordions, alerts, dropdowns, menus, modals, notifications, toasts, page navigation (`pageNav`), search, a listbox (`pgs.listbox`), a select box (`pgs.selectBox`), slides, steps, step tabs, tabs, summaries, form validation, headers, the floating `navSmart` bar, range sliders (`pgs.range`), and dark mode;
+- JavaScript behaviors for accordions, alerts, dropdowns, menus, modals, notifications, toasts, page navigation (`pageNav`), search, a listbox (`pgs.listbox`), a select box (`pgs.selectBox`), slides, step tabs, tabs, summaries, form validation, headers, the floating `navSmart` bar, range sliders (`pgs.range`), and dark mode;
 - canonical HTML examples in the package `reference/` directory;
 - compiled CSS and JavaScript in `dist/`.
 

@@ -4604,7 +4604,7 @@
     --slides-maskEnd: var(--slides-maskSize);
   }
 }
-:where(ol:is([pgs~=steps], [pgs*="steps["])) {
+:where([pgs~=steps], [pgs*="steps["]) {
   --steps-step-circle-size: var(--heading-size-h3);
   --steps-step-circle-background: var(--current-background);
   --steps-step-circle-color: var(--current-color);
@@ -4612,78 +4612,100 @@
   --steps-step-line-color: var(--border-color);
 }
 
-ol:is([pgs~=steps], [pgs*="steps["]) {
+:is([pgs~=steps], [pgs*="steps["]) {
+  counter-reset: steps;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   color: var(--color-black);
   isolation: isolate;
 }
 
-ol:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]) {
-  display: flex;
-  align-items: start;
+:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]) {
+  counter-increment: steps;
   position: relative;
+  display: grid;
+  grid-template-columns: var(--steps-step-circle-size) minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--gap-paragraphs);
+  row-gap: var(--gap-paragraphs);
+  padding-bottom: var(--gap-elements);
 }
 
-ol:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]) :where([pgs~=steps-step-content]) {
-  display: flex;
-  --gap: var(--gap-paragraphs);
-  gap: var(--gap);
-  flex-direction: column;
-  margin-bottom: var(--margin-details);
-  padding-bottom: calc(var(--gap-elements) / 2);
-  min-height: calc(var(--steps-step-circle-size) + 5rem);
-  width: 100%;
+:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]) > :where(*) {
+  grid-column: 2;
+  margin: 0;
 }
 
-ol:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]) :where([pgs~=steps-step-circle]),
-ol:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]) :where([pgs~=_steps-step-circle]) {
-  min-width: var(--steps-step-circle-size);
+:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]) > :where(:first-child:not([pgs~=steps-step-circle])),
+:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]) > :where([pgs~=steps-step-circle] + *) {
+  margin-top: calc((var(--steps-step-circle-size) - 1lh) / 2);
+}
+
+:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step])::before,
+:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]) > :where([pgs~=steps-step-circle]) {
+  grid-column: 1;
+  grid-row: 1;
+  box-sizing: border-box;
+  inline-size: var(--steps-step-circle-size);
   aspect-ratio: 1;
-  background: var(--steps-step-circle-background);
-  color: var(--steps-step-circle-color);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: var(--gap-paragraphs);
+  margin: 0;
+  background: var(--steps-step-circle-background);
+  color: var(--steps-step-circle-color);
   border-radius: var(--borderRadius-elements);
   font-weight: var(--font-weight-bold);
+  line-height: 1;
   text-align: center;
 }
 
-ol:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]) :where([pgs~=steps-step-line]),
-ol:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]) :where([pgs~=_steps-step-line]) {
-  display: block;
+:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step])::before {
+  content: counter(steps);
+}
+
+:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]):has(> [pgs~=steps-step-circle])::before {
+  content: none;
+}
+
+:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step])::after {
+  content: "";
   position: absolute;
-  top: calc(var(--steps-step-circle-size) + 15px);
-  left: 0;
-  height: calc(100% - (var(--steps-step-circle-size) + 30px));
-  width: var(--steps-step-circle-size);
+  top: calc(var(--steps-step-circle-size) + var(--gap-details));
+  bottom: var(--gap-details);
+  left: calc((var(--steps-step-circle-size) - var(--steps-step-line-size)) / 2);
+  width: var(--steps-step-line-size);
+  border-radius: var(--steps-step-line-size);
+  background: var(--steps-step-line-color);
   z-index: -1;
 }
 
-ol:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]) :where([pgs~=steps-step-line])::before,
-ol:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]) :where([pgs~=_steps-step-line])::before {
-  content: "";
-  width: var(--steps-step-line-size);
-  background: var(--steps-step-line-color);
-  border-radius: var(--steps-step-line-size);
-  height: 100%;
-  position: absolute;
-  bottom: -3px;
-  left: 50%;
-  translate: -50%;
-}
-
-ol:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]):last-child :where([pgs~=steps-step-content]) {
+:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]):last-child {
   padding-bottom: 0;
-  margin-bottom: 0;
 }
 
-ol:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]):last-child :where([pgs~=steps-step-line]),
-ol:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]):last-child :where([pgs~=_steps-step-line]) {
-  opacity: 0;
+:is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]):last-child::after {
+  content: none;
 }
 
-ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where([pgs~=steps-step]):last-child {
+:is([pgs~=steps], [pgs*="steps["]):is(ul) > :where([pgs~=steps-step])::before {
+  content: "";
+  background-image: radial-gradient(circle, currentColor 0 calc(var(--steps-step-circle-size) / 6), transparent calc(var(--steps-step-circle-size) / 6 + 0.5px));
+}
+
+:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLarge'"]) {
+  --steps-step-circle-size: var(--heading-size-h2);
+}
+
+:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLarge'"]) :where([pgs~=steps-step])::before,
+:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLarge'"]) :where([pgs~=steps-step]) > :where([pgs~=steps-step-circle]) {
+  font-size: calc(var(--steps-step-circle-size) / 2);
+}
+
+:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where([pgs~=steps-step]):last-child {
   --steps-step-circle-background: var(--color-primary);
   --steps-step-circle-color: var(--color-primary-text);
 }
@@ -9213,11 +9235,11 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   display: none !important;
 }
 
-[pgs~=list] :where(:not(li)) > :where(*) + :is(ol, ul) {
+[pgs~=list] :where(:not(li)) > :where(*) + :is(ol, ul):where(:not([pgs], [pgs~=list] [pgs] *)) {
   margin-top: var(--gap-paragraphs);
 }
 
-[pgs~=list] :is(ol, ul), [pgs~=list]:is(ol, ul) {
+[pgs~=list] :is(ol, ul):where(:not([pgs], [pgs~=list] [pgs] *)), [pgs~=list]:is(ol, ul) {
   display: flex;
   --gap: var(--gap-details);
   gap: var(--gap);
@@ -9226,36 +9248,36 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   padding-left: 1.5em;
 }
 
-[pgs~=list] :is(ol, ul) li, [pgs~=list]:is(ol, ul) li {
+[pgs~=list] :is(ol, ul):where(:not([pgs], [pgs~=list] [pgs] *)) li, [pgs~=list]:is(ol, ul) li {
   display: list-item;
   color: var(--text-color);
 }
 
-[pgs~=list] :is(ol, ul) li > :is(ol, ul), [pgs~=list]:is(ol, ul) li > :is(ol, ul) {
+[pgs~=list] :is(ol, ul):where(:not([pgs], [pgs~=list] [pgs] *)) li > :is(ol, ul), [pgs~=list]:is(ol, ul) li > :is(ol, ul) {
   margin-top: var(--gap);
 }
 
-[pgs~=list] :is(ul), [pgs~=list]:is(ul) {
+[pgs~=list] :is(ul):where(:not([pgs], [pgs~=list] [pgs] *)), [pgs~=list]:is(ul) {
   list-style: disc;
 }
 
-[pgs~=list] :is(ul) > li, [pgs~=list]:is(ul) > li {
+[pgs~=list] :is(ul):where(:not([pgs], [pgs~=list] [pgs] *)) > li, [pgs~=list]:is(ul) > li {
   list-style-type: disc;
 }
 
-[pgs~=list] :is(ul) > li > ul > li, [pgs~=list]:is(ul) > li > ul > li {
+[pgs~=list] :is(ul):where(:not([pgs], [pgs~=list] [pgs] *)) > li > ul > li, [pgs~=list]:is(ul) > li > ul > li {
   list-style: circle;
 }
 
-[pgs~=list] :is(ul) > li > ul > li ul > li, [pgs~=list]:is(ul) > li > ul > li ul > li {
+[pgs~=list] :is(ul):where(:not([pgs], [pgs~=list] [pgs] *)) > li > ul > li ul > li, [pgs~=list]:is(ul) > li > ul > li ul > li {
   list-style: "-";
 }
 
-[pgs~=list] :is(ol), [pgs~=list]:is(ol) {
+[pgs~=list] :is(ol):where(:not([pgs], [pgs~=list] [pgs] *)), [pgs~=list]:is(ol) {
   list-style: decimal;
 }
 
-[pgs~=list] :is(ol) li, [pgs~=list]:is(ol) li {
+[pgs~=list] :is(ol):where(:not([pgs], [pgs~=list] [pgs] *)) li, [pgs~=list]:is(ol) li {
   list-style-type: decimal;
 }
 
@@ -9267,7 +9289,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   flex-direction: column;
 }
 
-[pgs~=textBlock] :is(ol, ul), [pgs~=textBlock]:is(ol, ul) {
+[pgs~=textBlock] :is(ol, ul):where(:not([pgs], [pgs~=textBlock] [pgs] *)), [pgs~=textBlock]:is(ol, ul) {
   display: flex;
   --gap: var(--gap-details);
   gap: var(--gap);
@@ -9276,44 +9298,44 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   padding-left: 1.5em;
 }
 
-[pgs~=textBlock] :is(ol, ul) li, [pgs~=textBlock]:is(ol, ul) li {
+[pgs~=textBlock] :is(ol, ul):where(:not([pgs], [pgs~=textBlock] [pgs] *)) li, [pgs~=textBlock]:is(ol, ul) li {
   display: list-item;
   color: var(--text-color);
 }
 
-[pgs~=textBlock] :is(ol, ul) li > :is(ol, ul), [pgs~=textBlock]:is(ol, ul) li > :is(ol, ul) {
+[pgs~=textBlock] :is(ol, ul):where(:not([pgs], [pgs~=textBlock] [pgs] *)) li > :is(ol, ul), [pgs~=textBlock]:is(ol, ul) li > :is(ol, ul) {
   margin-top: var(--gap);
 }
 
-[pgs~=textBlock] :is(ul), [pgs~=textBlock]:is(ul) {
+[pgs~=textBlock] :is(ul):where(:not([pgs], [pgs~=textBlock] [pgs] *)), [pgs~=textBlock]:is(ul) {
   list-style: disc;
 }
 
-[pgs~=textBlock] :is(ul) > li, [pgs~=textBlock]:is(ul) > li {
+[pgs~=textBlock] :is(ul):where(:not([pgs], [pgs~=textBlock] [pgs] *)) > li, [pgs~=textBlock]:is(ul) > li {
   list-style-type: disc;
 }
 
-[pgs~=textBlock] :is(ul) > li > ul > li, [pgs~=textBlock]:is(ul) > li > ul > li {
+[pgs~=textBlock] :is(ul):where(:not([pgs], [pgs~=textBlock] [pgs] *)) > li > ul > li, [pgs~=textBlock]:is(ul) > li > ul > li {
   list-style: circle;
 }
 
-[pgs~=textBlock] :is(ul) > li > ul > li ul > li, [pgs~=textBlock]:is(ul) > li > ul > li ul > li {
+[pgs~=textBlock] :is(ul):where(:not([pgs], [pgs~=textBlock] [pgs] *)) > li > ul > li ul > li, [pgs~=textBlock]:is(ul) > li > ul > li ul > li {
   list-style: "-";
 }
 
-[pgs~=textBlock] :is(ol), [pgs~=textBlock]:is(ol) {
+[pgs~=textBlock] :is(ol):where(:not([pgs], [pgs~=textBlock] [pgs] *)), [pgs~=textBlock]:is(ol) {
   list-style: decimal;
 }
 
-[pgs~=textBlock] :is(ol) li, [pgs~=textBlock]:is(ol) li {
+[pgs~=textBlock] :is(ol):where(:not([pgs], [pgs~=textBlock] [pgs] *)) li, [pgs~=textBlock]:is(ol) li {
   list-style-type: decimal;
 }
 
-[pgs~=textBlock] :where(hr) {
+[pgs~=textBlock] :where(hr):where(:not([pgs~=textBlock] [pgs] *)) {
   align-self: stretch;
 }
 
-[pgs~=textBlock] :where(h1, h2, h3) {
+[pgs~=textBlock] :where(h1, h2, h3):where(:not([pgs~=textBlock] [pgs] *)) {
   margin-top: var(--margin-elements);
 }
 

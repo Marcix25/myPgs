@@ -1360,25 +1360,16 @@
         <h2 pgs="textColor['txtBoxDark']">Add a glyph</h2>
         <ol pgs="steps">
             <li pgs="steps-step">
-                <span pgs="steps-step-circle">1</span>
-                <div pgs="steps-step-content">
-                    <h3>Add the file</h3>
-                    <p>Put <code>icon-name.svg</code> in <code>myIcons/svg/</code>, camelCase, one <code>viewBox</code> and no fixed colors: the shape is a mask and takes the text color.</p>
-                </div>
+                <h3>Add the file</h3>
+                <p>Put <code>icon-name.svg</code> in <code>myIcons/svg/</code>, camelCase, one <code>viewBox</code> and no fixed colors: the shape is a mask and takes the text color.</p>
             </li>
             <li pgs="steps-step">
-                <span pgs="steps-step-circle">2</span>
-                <div pgs="steps-step-content">
-                    <h3>Build the pack</h3>
-                    <p>Run <code>npm run build</code> in <code>myIcons</code> to rewrite <code>dist/icons.css</code>.</p>
-                </div>
+                <h3>Build the pack</h3>
+                <p>Run <code>npm run build</code> in <code>myIcons</code> to rewrite <code>dist/icons.css</code>.</p>
             </li>
             <li pgs="steps-step">
-                <span pgs="steps-step-circle">3</span>
-                <div pgs="steps-step-content">
-                    <h3>Carry it in mypgs, only if needed</h3>
-                    <p>If a component of mypgs starts to draw it on its own, add its name to <code>CORE_ICONS</code> in <code>scripts/sync-icons.js</code> and run <code>npm run icons:sync</code> in mypgs.</p>
-                </div>
+                <h3>Carry it in mypgs, only if needed</h3>
+                <p>If a component of mypgs starts to draw it on its own, add its name to <code>CORE_ICONS</code> in <code>scripts/sync-icons.js</code> and run <code>npm run icons:sync</code> in mypgs.</p>
             </li>
         </ol>
     </section>

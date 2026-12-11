@@ -24,7 +24,6 @@ import "./modules/formControls.js";
 import "./modules/formAddon.js";
 import "./modules/slides.js";
 import "./modules/stepTabs.js";
-import "./modules/steps.js";
 import "./modules/summary.js";
 import "./modules/tabs.js";
 import "./modules/formValidate.js";

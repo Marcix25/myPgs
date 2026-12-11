@@ -34,8 +34,10 @@
     // its gap already spaces a list from the paragraph before it
     @include list(false);
 
-    :where(hr) { align-self: stretch; }
-    :where(h1, h2, h3) { margin-top: var(--margin-elements); }
+    // the headings and the rules of the text: not those of a component written in the block (the title of a
+    // step), which lays them out itself
+    :where(hr):where(:not([pgs~="textBlock"] [pgs] *)) { align-self: stretch; }
+    :where(h1, h2, h3):where(:not([pgs~="textBlock"] [pgs] *)) { margin-top: var(--margin-elements); }
 }
 
 //# TEXT SHADOW & BOX SHADOW

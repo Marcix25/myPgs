@@ -45,6 +45,7 @@ Reading the tables: a flag is written inside the bracket of the component that o
 | 21 | `modal`: the module took the first `<dialog>` inside the wrapper and added `modal-dialog` to it | the panel is found by its token: write `<dialog pgs="modal-dialog">`. A bare `<dialog>` is no longer picked up (the modal warns that it has no modal-dialog); `modal-dialog` on another element, a `div`, is turned into a `<dialog>` with a warning |
 | 22 | `selectBox`: the module and the stylesheet took the first `<select>` child, with or without a token | the select is found by its token: write `<select pgs="select">` as a direct child of the `selectBox` (the references always did). A bare `<select>` is no longer picked up, with a warning |
 | 23 | `search`: the field was `<input pgs="input" type="search">`, a direct child found by its tag | the field is the child token `search-input`: write `<input pgs="search-input" type="search">` (a `<textarea pgs="search-input">` works too). It takes the look of a search field without `input`, so drop `input` from it. An `input` in a search is no longer picked up, with a warning |
+| 24 | `steps`: a JavaScript module (`pgs.steps`) that wrote the number in `_steps-step-circle` and added `_steps-step-line`; each step held `steps-step-circle` and `steps-step-content`, and an author could write `steps-step-line` | the stylesheet alone draws it, with no JavaScript: a counter numbers the steps and the line is drawn by the step. Write the title and the text right inside `steps-step` (the first child is the title, beside the circle), with no `steps-step-content` and no circle; `steps-step-circle` stays optional, for your own content in the circle (an icon). `pgs.steps`, `steps-step-content`, `steps-step-line` and the `_` forms are gone. The number follows the order of the steps (from 1) |
 
 ## Renamed custom properties
 
@@ -326,8 +327,10 @@ Silent changes and new features of `search`:
 | `menu` item with a submenu that opens in place | a wrapping flex row (`row`): an open submenu widened a dropdown by its own width | a grid, the link and the toggle on the first row, the submenu across the next one: the item is as wide as its widest row |
 | `menu` submenus | shown open until the module ran, the menu as wide as all of them for a moment | hidden from the first paint while their item is neither a `dropdown` nor open; without JavaScript they stay hidden and the item's own link still leads to its page |
 | `table` | zebra and hover by default | plain base (breaking change 5); `tableBordered` draws a line round every cell and round the table, radius `--borderRadius-paragraphs` |
-| `steps` | the last circle highlighted | every circle the same; `steps['stepsLastHighlight']` for the old look; the content is at least the circle plus `5rem` tall |
+| `steps` | the last circle highlighted | every circle the same; `steps['stepsLastHighlight']` for the old look |
 | `steps` circle | `--color-primary-soft` behind it, the number in the text color, the icon black; `--steps-circle-color` was the background | the current state: `--steps-step-circle-background` (`--current-background`) and `--steps-step-circle-color` (`--current-color`) for the number and the icon. A `--steps-circle-color` set by a project was the background: move it to `--steps-step-circle-background` (breaking change 14) |
+| `steps` on an element other than `<ol>` | the stylesheet drew only `ol[pgs~="steps"]`: on a `<ul>` or a `<div>` the module numbered the steps but nothing was laid out | the token draws it on any element; an `<ol>` stays the advised one and looks the same; on a `<ul>` every circle holds a dot in place of the number |
+| `textBlock` / `list` with a component inside (an `ol` of `steps`, a `menu`, a `card` with an `h3`) | the markers, the padding and the `list-item` of the text reached the lists of the component, and the margin of the headings its titles: steps fell apart, the menu took a bullet | only the text is drawn: a list with a token of its own, and every list, heading and rule inside a component written in the block, are left to that component |
 | `stepTabs` dots | completed: `--color-primary-soft` / `--color-primary-strong`; active: `--current-*`, the icon `--color-whiteFixed` | the button's own state colors: active `--button-*-current`, completed `--button-*-twoState`; the icon takes the color of the dot |
 | `accordion` open | a box with a background | keeps the divider lines, no background or radius; `accordion['accOpenBox']` (or on `accordionContainer`) for the box; the lines next to an open accordion fade out |
 | `badge` | weight `--font-weight-title` (800) | 600 |
@@ -374,6 +377,8 @@ Silent changes and new features of `search`:
 - `modal-dialog-content-footer`: the actions under the part that scrolls, always in view.
 - `accordion['accOpenBox']`, `steps['stepsLastHighlight']`, `table['tableStriped' 'tableHover' 'tableBordered']`,
   `dropdown['drpArrow']`.
+- `steps['stepsLarge']`: a larger circle, `--heading-size-h2` instead of `--heading-size-h3`, with the number and the
+  icon half the circle.
 - `dropdown['drpFit']`: keeps the content on the screen: below or above, it goes to the other side when it does not fit and that side has more room, and still taller it is capped to the room and scrolls (state `capped`, no arrow); on the left or the right it is also kept inside the screen from top to bottom.
 - `buttonGroup`: a set of buttons on a background of its own with a hairline between them, for a toolbar, a
   segmented choice or the list of a menu (`<ul pgs="buttonGroup['btgVertical' 'btgFill']">` inside a vertical
@@ -505,6 +510,10 @@ grep -rn -A3 'selectBox' . | grep '<select' | grep -v 'pgs="select'
 
 # 23 the field of a search says search-input. Hit: an input of type search that still says input
 grep -rnE -B1 -A1 'type="search"' . | grep -E 'pgs="input"'
+
+# 24 steps without JavaScript. Hit: markup of the old structure (a wrapper of the content, a numbered circle, a
+# line) or a call of the API: drop the wrapper and the number, keep steps-step-circle only for an icon
+grep -rnE 'steps-step-content|steps-step-line([^-]|$)|_steps-step|pgs\.steps|PGS_steps|steps-step-circle"?>[[:space:]]*([0-9]|<\?)' .
 
 # steps. Hit: add steps['stepsLastHighlight'] to keep the highlighted last circle
 grep -rnE 'pgs(=\\?["'"'"']|\()[^"'"'"']*\bsteps\b' .

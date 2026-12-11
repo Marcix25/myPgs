@@ -1,61 +1,43 @@
 <!--
 /**
  * @title Steps
- * @description Ordered list of steps showing a number, content, and connecting line, with missing structural elements added at runtime. The circle reads as the current state, as a current button does: --steps-step-circle-background (--current-background by default) behind it and --steps-step-circle-color (--current-color) on its number and its icon, which takes the color of the circle; set them on the list or on one step to change it.
+ * @description A sequence of numbered steps drawn by the stylesheet alone, with no JavaScript: a counter numbers the steps (in a <ul> a dot takes the place of the number), the number sits in a circle beside the first child of the step (its title), what follows the title goes under it, and a line runs under the circle down to the next step. --steps-step-circle-size decides the circle, the column it sits in and where the line runs; --steps-step-line-size and --steps-step-line-color draw the line. The circle reads as the current state, as a current button does: --steps-step-circle-background (--current-background by default) behind it and --steps-step-circle-color (--current-color) on its number and its icon, which takes the color of the circle; set them on the list or on one step to change it. The first line of the title is centred on the circle however many lines it takes.
  *
  * @pgs
- * - steps: identifies the ordered list initialized by the steps module.
- * - steps-step: identifies each step in the sequence, a direct child of the list.
- * - steps-step-circle: write one yourself, bare like this, to place the numeric indicator with your own markup inside; the module leaves it alone and never generates a second one.
- * - steps-step-line: the same, for the line joining one step to the next.
- * - steps-step-content: identifies the text content of the step.
- *
- * @pgs-generated
- * - _steps-step-circle: added at the start of the step when no steps-step-circle was written by hand.
- * - _steps-step-line: added at the start of the step when no steps-step-line was written by hand.
+ * - steps: the list of the steps, an <ol> (a sequence of steps is an ordered list) or any other element: the token draws it, not the tag. Its steps are numbered from 1 in their order; on a <ul>, whose items have no order, every circle holds a dot instead of the number.
+ * - steps-step: one step, a direct child of the list. Its first child is the title, beside the circle; every other child goes under the title. No wrapper is needed around them.
+ * - steps-step-circle: optional, written in the step to put your own content in the circle in place of the number (an icon, say); it takes the size and the colors of the circle.
  *
  * @pgs-options
+ * - stepsLarge: a larger circle, one step up the heading scale: --steps-step-circle-size is --heading-size-h2 instead of --heading-size-h3, and the number, the dot and the icon grow with it (the number and the icon are half the circle). The line and the title follow the circle as always.
  * - stepsLastHighlight: the circle of the last step in the primary color, for the goal the steps lead to: --steps-step-circle-background is --color-primary and --steps-step-circle-color --color-primary-text, as btnPrimary does on a button.
  *
- * @api
- * - pgs.steps.init(root): initializes unregistered step lists within the specified Document or Element.
- * - pgs.steps.api(element): returns the instance associated with an initialized steps root.
- * - instance.steps(): returns an array containing every steps-step element.
- * - instance.getStep(index): returns the step at the specified zero-based index, or undefined when there is none.
- * - instance.getTotal(): returns the total number of steps.
- * - instance.destroy(): forgets the instance; the circles and lines the module generated stay in the markup, and a later init finds and reuses them.
- * - instance.refresh(): destroys the instance and builds a new one on the same list, adding the circle and line a step is still missing, and returns it.
+ * @related
+ * - icon: draws the icon of a steps-step-circle written by hand.
+ * - icon-magnifyingGlass: the glyph of the first circle of the example.
+ * - icon-check: the glyph of the second one.
  *
- * @return Ordered HTML list of numbered steps completed by the JavaScript module, then the same list with stepsLastHighlight.
+ * @return Ordered HTML list of numbered steps, the same list with stepsLastHighlight, an unordered list whose circles hold a dot, a list with stepsLarge, then a list whose circles hold icons.
  */
 -->
 
 <demo demo-h2="Examples"></demo>
-<demo demo-h3="Steps" demo-description="Every circle the same, joined by a line."></demo>
+<demo demo-h3="Steps" demo-description="Every circle the same, joined by a line. The number comes from the stylesheet."></demo>
 <section demo="component">
     <ol pgs="steps">
         <li pgs="steps-step">
-            <span pgs="steps-step-circle">1</span>
-            <div pgs="steps-step-content">
-                <h3>Lorem ipsum dolor</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-            </div>
+            <h3>Lorem ipsum dolor</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
         </li>
 
         <li pgs="steps-step">
-            <span pgs="steps-step-circle">2</span>
-            <div pgs="steps-step-content">
-                <h3>Sit amet consectetur</h3>
-                <p>Sed do eiusmod tempor incididunt ut labore et dolore.</p>
-            </div>
+            <h3>Sit amet consectetur</h3>
+            <p>Sed do eiusmod tempor incididunt ut labore et dolore.</p>
         </li>
 
         <li pgs="steps-step">
-            <span pgs="steps-step-circle">3</span>
-            <div pgs="steps-step-content">
-                <h3>Adipiscing elit sed</h3>
-                <p>Ut enim ad minim veniam, quis nostrud exercitation.</p>
-            </div>
+            <h3>Adipiscing elit sed</h3>
+            <p>Ut enim ad minim veniam, quis nostrud exercitation.</p>
         </li>
     </ol>
 </section>
@@ -64,27 +46,75 @@
 <section demo="component">
     <ol pgs="steps['stepsLastHighlight']">
         <li pgs="steps-step">
-            <span pgs="steps-step-circle">1</span>
-            <div pgs="steps-step-content">
-                <h3>Lorem ipsum dolor</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-            </div>
+            <h3>Lorem ipsum dolor</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
         </li>
 
         <li pgs="steps-step">
-            <span pgs="steps-step-circle">2</span>
-            <div pgs="steps-step-content">
-                <h3>Sit amet consectetur</h3>
-                <p>Sed do eiusmod tempor incididunt ut labore et dolore.</p>
-            </div>
+            <h3>Sit amet consectetur</h3>
+            <p>Sed do eiusmod tempor incididunt ut labore et dolore.</p>
         </li>
 
         <li pgs="steps-step">
-            <span pgs="steps-step-circle">3</span>
-            <div pgs="steps-step-content">
-                <h3>Adipiscing elit sed</h3>
-                <p>Ut enim ad minim veniam, quis nostrud exercitation.</p>
-            </div>
+            <h3>Adipiscing elit sed</h3>
+            <p>Ut enim ad minim veniam, quis nostrud exercitation.</p>
+        </li>
+    </ol>
+</section>
+
+<demo demo-h3="Unordered steps (ul)" demo-description="On a ul the steps have no order: every circle holds a dot in place of the number."></demo>
+<section demo="component">
+    <ul pgs="steps">
+        <li pgs="steps-step">
+            <h3>Lorem ipsum dolor</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </li>
+
+        <li pgs="steps-step">
+            <h3>Sit amet consectetur</h3>
+            <p>Sed do eiusmod tempor incididunt ut labore et dolore.</p>
+        </li>
+
+        <li pgs="steps-step">
+            <h3>Adipiscing elit sed</h3>
+            <p>Ut enim ad minim veniam, quis nostrud exercitation.</p>
+        </li>
+    </ul>
+</section>
+
+<demo demo-h3="Larger circle (stepsLarge)" demo-description="stepsLarge takes the circle one step up the heading scale; the number grows with it."></demo>
+<section demo="component">
+    <ol pgs="steps['stepsLarge']">
+        <li pgs="steps-step">
+            <h3>Lorem ipsum dolor</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </li>
+
+        <li pgs="steps-step">
+            <h3>Sit amet consectetur</h3>
+            <p>Sed do eiusmod tempor incididunt ut labore et dolore.</p>
+        </li>
+
+        <li pgs="steps-step">
+            <h3>Adipiscing elit sed</h3>
+            <p>Ut enim ad minim veniam, quis nostrud exercitation.</p>
+        </li>
+    </ol>
+</section>
+
+<demo demo-h3="Your own circle (steps-step-circle)" demo-description="A steps-step-circle written in the step takes the place of the number: here an icon."></demo>
+<section demo="component">
+    <ol pgs="steps">
+        <li pgs="steps-step">
+            <span pgs="steps-step-circle"><i pgs="icon['icon-magnifyingGlass']" aria-hidden="true"></i></span>
+            <h3>Find it</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </li>
+
+        <li pgs="steps-step">
+            <span pgs="steps-step-circle"><i pgs="icon['icon-check']" aria-hidden="true"></i></span>
+            <h3>Done</h3>
+            <p>Sed do eiusmod tempor incididunt ut labore et dolore.</p>
         </li>
     </ol>
 </section>

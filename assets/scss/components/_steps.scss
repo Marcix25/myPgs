@@ -1,8 +1,13 @@
 @use "../mixin/mixin" as *;
 
+//= STEPS
+// a sequence of steps drawn by the stylesheet alone: every step is numbered by a counter (a dot in a <ul>), in a circle
+// beside its first child (the title), the rest of the step under the title, and a line under the circle down to
+// the next step. --steps-step-circle-size decides the circle, the column it sits in and where the line runs
+
 // the defaults sit on the list, so a value set there reaches every step and one set on a step changes that
 // step only; in a :where() of their own they weigh nothing, so the list takes a value from any selector
-:where(ol:is([pgs~="steps"], [pgs*="steps\5B"])) {
+:where([pgs~="steps"], [pgs*="steps\5B"]) {
     --steps-step-circle-size: var(--heading-size-h3);
     // the circle reads as the current state, as a current button does
     --steps-step-circle-background: var(--current-background);
@@ -11,88 +16,110 @@
     --steps-step-line-color: var(--border-color);
 }
 
-ol:is([pgs~="steps"], [pgs*="steps\5B"]) {
+:is([pgs~="steps"], [pgs*="steps\5B"]) {
+    counter-reset: steps;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
     color: var(--color-black);
-    // the connector line sits at z-index -1: its own stacking context keeps it from sliding behind the background of an ancestor
+    // the line sits at z-index -1: its own stacking context keeps it from sliding behind the background of an ancestor
     isolation: isolate;
 
-    //## step
+    //## STEP
+    // a grid of two columns: the circle, then everything the step holds. The first child shares the row of the
+    // circle, the others follow under it
     :where([pgs~="steps-step"]) {
-        display: flex;
-        align-items: start;
+        counter-increment: steps;
         position: relative;
+        display: grid;
+        grid-template-columns: var(--steps-step-circle-size) minmax(0, 1fr);
+        align-items: start;
+        column-gap: var(--gap-paragraphs);
+        row-gap: var(--gap-paragraphs);
+        padding-bottom: var(--gap-elements);
 
-        //## CONTENT
-        :where([pgs~="steps-step-content"]) {
-            @include column();
-            margin-bottom: var(--margin-details);
-            padding-bottom: calc(var(--gap-elements) / 2);
-            // only the room the line needs to show between this circle and the next one
-            min-height: calc(var(--steps-step-circle-size) + 5rem);
-            width: 100%;
+        > :where(*) {
+            grid-column: 2;
+            margin: 0;
         }
 
-        //## NUMBER
-        // a hand-written circle keeps the bare name; a generated one gets the underscore (see
-        // _steps.js), so every check here needs both
-        :where([pgs~="steps-step-circle"]),
-        :where([pgs~="_steps-step-circle"]) {
-            min-width: var(--steps-step-circle-size);
+        // the first line of the title centred on the circle, however many lines it takes: 1lh is its own line
+        > :where(:first-child:not([pgs~="steps-step-circle"])),
+        > :where([pgs~="steps-step-circle"] + *) {
+            margin-top: calc((var(--steps-step-circle-size) - 1lh) / 2);
+        }
+
+        //## CIRCLE
+        // the number of the step, written by the counter; a steps-step-circle written in the step (an icon, say)
+        // takes its place
+        &::before,
+        > :where([pgs~="steps-step-circle"]) {
+            grid-column: 1;
+            grid-row: 1;
+            box-sizing: border-box;
+            inline-size: var(--steps-step-circle-size);
             aspect-ratio: 1;
-            background: var(--steps-step-circle-background);
-            // the number and the icon take it alike: an icon draws itself in currentColor
-            color: var(--steps-step-circle-color);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-right: var(--gap-paragraphs);
+            margin: 0;
+            background: var(--steps-step-circle-background);
+            // the number and the icon take it alike: an icon draws itself in currentColor
+            color: var(--steps-step-circle-color);
             border-radius: var(--borderRadius-elements);
             font-weight: var(--font-weight-bold);
+            line-height: 1;
             text-align: center;
         }
 
-        //## LINE
-        // same dual form as the circle above
-        :where([pgs~="steps-step-line"]),
-        :where([pgs~="_steps-step-line"]) {
-            $space: 15px;
-            display: block;
-            position: absolute;
-            top: calc(var(--steps-step-circle-size) + $space );
-            left: 0;
-            height: calc(100% - (var(--steps-step-circle-size) + ($space * 2)));
-            width: var(--steps-step-circle-size);
-            z-index: -1;
+        &::before { content: counter(steps); }
+        &:has(> [pgs~="steps-step-circle"])::before { content: none; }
 
-            //### line
-            &::before {
-                content: "";
-                width: var(--steps-step-line-size);
-                background: var(--steps-step-line-color);
-                border-radius: var(--steps-step-line-size);
-                height: 100%;
-                position: absolute;
-                bottom: -3px;
-                left: 50%;
-                translate: -50%;
-            }
+        //## LINE
+        // from under the circle down to the step after it, in the middle of the circle, --gap-details away from
+        // both circles: short enough that a step with only its title still shows a line
+        &::after {
+            content: "";
+            position: absolute;
+            top: calc(var(--steps-step-circle-size) + var(--gap-details));
+            bottom: var(--gap-details);
+            left: calc((var(--steps-step-circle-size) - var(--steps-step-line-size)) / 2);
+            width: var(--steps-step-line-size);
+            border-radius: var(--steps-step-line-size);
+            background: var(--steps-step-line-color);
+            z-index: -1;
         }
 
         //## LAST
         &:last-child {
-            :where([pgs~="steps-step-content"]) {
-                padding-bottom: 0;
-                margin-bottom: 0;
-            }
+            padding-bottom: 0;
 
-            :where([pgs~="steps-step-line"]),
-            :where([pgs~="_steps-step-line"]) {
-                opacity: 0;
-            }
+            &::after { content: none; }
         }
     }
 
+    //## DOT
+    // a <ul> has no order: its steps take a dot in the circle in place of the number, a third of the circle wide
+    &:is(ul) > :where([pgs~="steps-step"])::before {
+        content: "";
+        background-image: radial-gradient(circle, currentColor 0 calc(var(--steps-step-circle-size) / 6), transparent calc(var(--steps-step-circle-size) / 6 + 0.5px));
+    }
+
     //+ OPTION
+    //+ stepsLarge
+    // the circle one step up the heading scale (h2 instead of h3), the number and the icon half the circle, so
+    // they grow with it
+    &:where([pgs*="'stepsLarge'"]) {
+        --steps-step-circle-size: var(--heading-size-h2);
+
+        :where([pgs~="steps-step"])::before,
+        :where([pgs~="steps-step"]) > :where([pgs~="steps-step-circle"]) {
+            font-size: calc(var(--steps-step-circle-size) / 2);
+        }
+    }
+
     //+ stepsLastHighlight
     // the circle of the last step in the primary color: the goal the steps lead to
     &:where([pgs*="'stepsLastHighlight'"]) {

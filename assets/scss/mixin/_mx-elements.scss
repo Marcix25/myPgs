@@ -7,14 +7,18 @@
 // the box (one with overflow hidden would cut it).
 // $flow: the text around the list is in the normal flow (a paragraph then a list, as an editor writes
 // it), so a list after another element takes the gap above it as a margin. false where the parent is a
-// column with its own gap (textBlock), which already spaces them
+// column with its own gap (textBlock), which already spaces them.
+// Only the lists of the text: a list with a token of its own (an ol of steps) and every list inside a component
+// written in the block (the ul of a menu) belong to that component, which draws them. In a :where(), so the
+// rules weigh what they did
 @mixin list($flow: true) {
+    $text: ":where(:not([pgs], #{&} [pgs] *))";
 
     @if $flow {
-        :where(:not(li)) > :where(*) + :is(ol, ul) { margin-top: var(--gap-paragraphs); }
+        :where(:not(li)) > :where(*) + :is(ol, ul)#{$text} { margin-top: var(--gap-paragraphs); }
     }
 
-    :is(ol, ul),
+    :is(ol, ul)#{$text},
     &:is(ol, ul) {
         @include column(var(--gap-details));
         margin-left: 0;
@@ -29,7 +33,7 @@
         }
     }
 
-    :is(ul),
+    :is(ul)#{$text},
     &:is(ul) {
         list-style: disc;
 
@@ -44,7 +48,7 @@
         }
     }
 
-    :is(ol),
+    :is(ol)#{$text},
     &:is(ol) {
         list-style: decimal;
 

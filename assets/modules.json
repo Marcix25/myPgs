@@ -24,7 +24,7 @@
         "rating": { "scss": "components/rating", "requires": ["icon"] },
         "search": { "scss": "components/search", "js": "search", "requires": ["icon", "listbox"] },
         "slides": { "scss": "components/slides", "js": "slides", "requires": ["button", "icon"] },
-        "steps": { "scss": "components/steps", "js": "steps" },
+        "steps": { "scss": "components/steps" },
         "stepTabs": { "scss": "components/stepTabs", "js": "stepTabs", "requires": ["button", "icon"] },
         "summary": { "scss": "components/summary", "js": "summary" },
         "table": { "scss": "components/table" },
