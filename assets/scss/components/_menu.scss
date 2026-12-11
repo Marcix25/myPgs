@@ -8,7 +8,7 @@
 :is([pgs~="menu"], [pgs*="menu\5B"]) {
     // the gaps are menu's own; the colors come from the button tokens
     --menu-columnGap: var(--gap-details);
-    --menu-rowGap: var(--gap-paragraphs);
+    --menu-rowGap: var(--gap-details);
 
     :where(ul) {
         display: flex;
@@ -50,7 +50,7 @@
             column-gap: var(--menu-columnGap);
         }
 
-        :where(ul) { @include column(); }
+        :where(ul) { flex-direction: column; }
     }
 
     //+ OPTION

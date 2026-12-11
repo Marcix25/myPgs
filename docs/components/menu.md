@@ -34,12 +34,12 @@ A list of links drawn by the stylesheet alone, with no JavaScript: a row (menuHo
 - `drpArrow`: the arrow of the panel, pointing back at the toggle; see Dropdown.
 - `drpFit`: keeps the panel on the screen; see Dropdown.
 - `drpMenu`: the padding and the radius of a dropdown for a panel of buttons; see Dropdown.
-- `drpCascade`: a dropdown inside the panel of another opens beside it, as a submenu; see Dropdown.
 - `btnMini`: the compact size of the toggle of a dropdown item; see Button.
 - `btnIconOnly`: shapes that toggle as an icon-only button; see Button.
-- `btnText`: leaves only the icon of that toggle, with no background or border; see Button.
+- `btnText`: text only, with no background, border or side padding in any state: the links of the accordion menu, and the toggle of a dropdown item; see Button.
 - `icon-chevronDown`: the chevron of the toggles.
 - `btnForButtonGroup`: a button flag for the items of a group: transparent, and as much shorter as the group is padded, so the group is as tall as a button; see Button.
+- `btnPaddingEqual`: the same padding on every side of the links of a dropdown panel, so a label set at the start of the row keeps the same distance from the edge as from the top; see Button.
 - `btnTransparent`: the appearance a navigation link takes, whatever the menu's direction; see Button for the whole set of variants.
 - `row`: lays the top-level list out as a row, so a long menu can be measured against the space it has.
 - `wrap`: lets that row break onto a second line instead of overflowing.
@@ -130,7 +130,7 @@ menuHorizontal lays the first level out as a row; flex['row' 'wrap'] on the list
 
 ### With a dropdown
 
-The menu draws no panel: write a dropdown on the item, with its toggle (dropdown-button) after the link and the submenu as its dropdown-content. drpArrow, drpFit and drpMenu (the padding and the radius for a panel of buttons) are the dropdown's options. Inside the panel, drpCascade opens a submenu beside it: on the right, on the left when the right has no room, in place when neither side has.
+The menu draws no panel: write a dropdown on the item, with its toggle (dropdown-button) after the link and the submenu as its dropdown-content. drpArrow, drpFit and drpMenu (the padding and the radius for a panel of buttons) are the dropdown's options.
 
 ```html
 <nav pgs="menu['menuHorizontal']" aria-label="Menu with dropdowns">
@@ -142,17 +142,8 @@ The menu draws no panel: write a dropdown on the item, with its toggle (dropdown
                 <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
             </button>
             <ul pgs="dropdown-content">
-                <li><a pgs="button['btnTransparent']" href="/services/one">First service</a></li>
-                <li pgs="dropdown['drpCascade' 'drpMenu']">
-                    <a pgs="button['btnTransparent']" href="/services/two">Second service</a>
-                    <button pgs="dropdown-button button['btnMini' 'btnIconOnly' 'btnText']" type="button" aria-label="Show the submenu of Second service">
-                        <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
-                    </button>
-                    <ul pgs="dropdown-content">
-                        <li><a pgs="button['btnTransparent']" href="/services/two/a">Part A</a></li>
-                        <li><a pgs="button['btnTransparent']" href="/services/two/b">Part B</a></li>
-                    </ul>
-                </li>
+                <li><a pgs="button['btnTransparent' 'btnPaddingEqual']" href="/services/one">First service</a></li>
+                <li><a pgs="button['btnTransparent' 'btnPaddingEqual']" href="/services/two">Second service</a></li>
             </ul>
         </li>
         <li><a pgs="button['btnTransparent']" href="/about">About</a></li>
@@ -220,29 +211,33 @@ In a menuHorizontal the list is a row, the default of buttonGroup, with vertical
 
 ### With an accordion
 
-For a list that unfolds, as on a phone: the item is an accordion, its accordion-button the label and the submenu its accordion-content; an accordionContainer on the list keeps one open at a time.
+For a list that unfolds, as on a phone: the item is an accordion, its accordion-button the label and its accordion-content a div holding the submenu, so the two stay apart: the accordion opens the div, the ul is the list; an accordionContainer on the list keeps one open at a time.
 
 ```html
 <nav pgs="menu" aria-label="Menu with an accordion">
     <ul pgs="accordionContainer">
-        <li><a pgs="button['btnTransparent']" href="/" aria-current="page">Home</a></li>
+        <li><a pgs="button['btnText']" href="/" aria-current="page">Home</a></li>
         <li pgs="accordion">
             <button pgs="accordion-button" type="button">
                 <span>Services</span>
             </button>
-            <ul pgs="accordion-content" hidden>
-                <li><a pgs="button['btnTransparent']" href="/services/one">First service</a></li>
-                <li><a pgs="button['btnTransparent']" href="/services/two">Second service</a></li>
-            </ul>
+            <div pgs="accordion-content" hidden>
+                <ul>
+                    <li><a pgs="button['btnText']" href="/services/one">First service</a></li>
+                    <li><a pgs="button['btnText']" href="/services/two">Second service</a></li>
+                </ul>
+            </div>
         </li>
         <li pgs="accordion">
             <button pgs="accordion-button" type="button">
                 <span>About</span>
             </button>
-            <ul pgs="accordion-content" hidden>
-                <li><a pgs="button['btnTransparent']" href="/about/team">Team</a></li>
-                <li><a pgs="button['btnTransparent']" href="/about/history">History</a></li>
-            </ul>
+            <div pgs="accordion-content" hidden>
+                <ul>
+                    <li><a pgs="button['btnText']" href="/about/team">Team</a></li>
+                    <li><a pgs="button['btnText']" href="/about/history">History</a></li>
+                </ul>
+            </div>
         </li>
     </ul>
 </nav>

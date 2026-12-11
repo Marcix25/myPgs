@@ -3250,7 +3250,7 @@
 
 :is([pgs~=menu], [pgs*="menu["]) {
   --menu-columnGap: var(--gap-details);
-  --menu-rowGap: var(--gap-paragraphs);
+  --menu-rowGap: var(--gap-details);
 }
 
 :is([pgs~=menu], [pgs*="menu["]) :where(ul) {
@@ -3289,9 +3289,6 @@
 }
 
 :is([pgs~=menu], [pgs*="menu["]) :where(ul) :where(ul) {
-  display: flex;
-  --gap: var(--gap-paragraphs);
-  gap: var(--gap);
   flex-direction: column;
 }
 
