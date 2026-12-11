@@ -14,6 +14,7 @@
  * - dropdown: uses the related dropdown component or utility in this example.
  * - dropdown-button: uses the related dropdown-button component or utility in this example.
  * - dropdown-content: uses the related dropdown-content component or utility in this example.
+ * - drpTooltip: draws the panel of the dropdown, which has no look of its own.
  *
  * @return A dropdown built and inserted after the page has already loaded, working only because pgs.helper.init(root) is called on it.
  */
@@ -31,7 +32,7 @@
         const target = document.getElementById("pgsInit-target");
 
         target.innerHTML = `
-            <span pgs="dropdown">
+            <span pgs="dropdown['drpTooltip']">
                 <button pgs="dropdown-button button" type="button">Added dynamically</button>
                 <div pgs="dropdown-content">This dropdown did not exist when the page loaded.</div>
             </span>

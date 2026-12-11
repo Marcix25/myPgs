@@ -1,20 +1,11 @@
 //= DROPDOWN
+// behaviour only: the panel is placed by the JavaScript, shown and hidden here, and draws nothing of its own. Its
+// look is what is written on the dropdown-content (box, card, buttonGroup, a class), or drpTooltip, the one
+// complete look the dropdown has: a small panel with a border, a background and an arrow pointing at the trigger
 :is([pgs~="dropdown"], [pgs*="dropdown\5B"]) {
-    --dropdown-background: var(--color-box);
-    --dropdown-color: var(--color-black);
-    --dropdown-borderWidth: var(--border-width);
-    --dropdown-borderColor: var(--border-color);
-    --dropdown-border: var(--dropdown-borderWidth) var(--dropdown-borderColor) var(--border-style);
-    // as box and card: a paragraph and a detail of padding (2.25rem), and the radius of what is inside: the corner
-    // of the panel goes round it at the distance of the padding, worked out on the panel so a padding written there
-    // counts too. --dropdown-borderRadius, when set, wins over the sum
-    --dropdown-borderRadius-inner: var(--borderRadius-paragraphs);
-    --dropdown-padding: calc(var(--padding-paragraphs) + var(--padding-details));
     --dropdown-inlineSize: max-content;
     --dropdown-maxInlineSize: min(400px, calc(100vw - 16px));
-    --dropdown-maxBlockSize: calc(100dvh - 2rem);
     --dropdown-display: block;
-    --dropdown-arrow-size: 7px;
     --_dropdown-left: 0px;
     --_dropdown-top: 0px;
     position: relative;
@@ -22,20 +13,7 @@
     // read by the JavaScript only: empty rules, never compiled, that scripts/generate-pgs-map.js
     // reads so the option and the data key are listed for the editor suggestions
     &:where([pgs*="'drpHover'"]) {}
-    &:where([pgs*="'drpFit'"]) {}
     &:where([pgs*="'drpCascade'"]) {}
-
-    //+ drpMenu
-    // for a panel that holds a menu of buttons: the detail padding (.75rem) and the radius of the buttons inside, so
-    // the corner of the panel goes round theirs at the distance of the padding
-    &:where([pgs*="'drpMenu'"]) {
-        --dropdown-padding: var(--padding-details);
-        --dropdown-borderRadius-inner: var(--borderRadius-elements);
-    }
-
-    //+ drpMini
-    // the paragraph padding (1.5rem), for a small panel, a tooltip; the radius follows it, as boxMini and cardMini
-    &:where([pgs*="'drpMini'"]) { --dropdown-padding: var(--padding-paragraphs); }
     &[pgs-data~="dropdownPosition[]"] {}
     &:not([pgs-state~="open"])>:where([pgs~="dropdown-content"]) { display: none; }
     &[pgs-state~="open"]>:where([pgs~="dropdown-content"]) { display: var(--dropdown-display); }
@@ -46,42 +24,47 @@
         z-index: var(--zIndex-dropdown);
         inline-size: var(--dropdown-inlineSize);
         max-inline-size: var(--dropdown-maxInlineSize);
-        // --_dropdown-maxBlockSize: the room on the side the JavaScript opened it on, when the panel is taller
-        max-block-size: var(--_dropdown-maxBlockSize, var(--dropdown-maxBlockSize));
-        overflow: auto;
-        --_dropdown-borderRadius: var(--dropdown-borderRadius, calc(var(--dropdown-borderRadius-inner) + var(--dropdown-padding)));
-        --_dropdown-arrow-inset: calc(var(--dropdown-arrow-size) + var(--_dropdown-borderRadius));
-        padding: var(--dropdown-padding);
-        border: var(--dropdown-border);
-        border-radius: var(--_dropdown-borderRadius);
-        background: var(--dropdown-background);
-        color: var(--dropdown-color);
     }
 
     //+ drpCascade in place
-    // a cascade with no room on either side opens in the flow, under its trigger, inside the panel it sits in:
-    // the panel look is dropped, the content draws the rest. In a :where() so whatever holds it (a menu) styles it
+    // a cascade with no room on either side opens in the flow, under its trigger, inside the panel it sits in
     >:where([pgs~="dropdown-content"][pgs-state~="inPlace"]) {
         position: static;
         inset: auto;
         z-index: auto;
         inline-size: auto;
         max-inline-size: none;
-        max-block-size: none;
-        overflow: visible;
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        background: none;
-        color: inherit;
     }
 
-    //+ drpArrow
-    // two stacked triangles pointing at the trigger: the outer one in the border color, the inner
-    // one in the background. The content is overflow: visible then, or the arrow would be cut
-    &:where([pgs*="'drpArrow'"])> :where([pgs~="dropdown-content"]:not([pgs-state~="capped"], [pgs-state~="inPlace"])) {
-        overflow: visible;
+    //+ drpTooltip
+    // a small panel, complete: the paragraph padding (1.5rem) and, as box, the radius of what is inside plus the
+    // padding, worked out on the panel so a padding written there counts too (--dropdown-borderRadius wins over
+    // the sum); a border, a background and an arrow pointing back at the trigger
+    &:where([pgs*="'drpTooltip'"]) {
+        --dropdown-background: var(--color-box);
+        --dropdown-color: var(--color-black);
+        --dropdown-borderWidth: var(--border-width);
+        --dropdown-borderColor: var(--border-color);
+        --dropdown-border: var(--dropdown-borderWidth) var(--dropdown-borderColor) var(--border-style);
+        --dropdown-borderRadius-inner: var(--borderRadius-paragraphs);
+        --dropdown-padding: var(--padding-paragraphs);
+        --dropdown-arrow-size: 7px;
 
+        >:where([pgs~="dropdown-content"]:not([pgs-state~="inPlace"])) {
+            --_dropdown-borderRadius: var(--dropdown-borderRadius, calc(var(--dropdown-borderRadius-inner) + var(--dropdown-padding)));
+            --_dropdown-arrow-inset: calc(var(--dropdown-arrow-size) + var(--_dropdown-borderRadius));
+            padding: var(--dropdown-padding);
+            border: var(--dropdown-border);
+            border-radius: var(--_dropdown-borderRadius);
+            background: var(--dropdown-background);
+            color: var(--dropdown-color);
+        }
+    }
+
+    //## drpTooltip arrow
+    // two stacked triangles pointing at the trigger: the outer one in the border color, the inner
+    // one in the background
+    &:where([pgs*="'drpTooltip'"])> :where([pgs~="dropdown-content"]:not([pgs-state~="inPlace"])) {
         &::before,
         &::after {
             content: "";

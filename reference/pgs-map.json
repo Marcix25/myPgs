@@ -457,12 +457,9 @@
         ],
         "pgs-generated": [],
         "pgs-options": [
-            "drpArrow",
             "drpCascade",
-            "drpFit",
             "drpHover",
-            "drpMenu",
-            "drpMini"
+            "drpTooltip"
         ],
         "pgs-data": [
             "dropdownPosition"

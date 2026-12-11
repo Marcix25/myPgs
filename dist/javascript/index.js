@@ -1579,7 +1579,8 @@ function getParentDropdown(dropdown) {
     return parent && API.get(parent)?.isOpen() ? parent : null;
 }
 
-// around the trigger: the side and the alignment dropdownPosition asks for, flipped and capped by drpFit
+// around the trigger: the side and the alignment dropdownPosition asks for; on the left or the right it goes to
+// the other side when it runs off the screen, above or below it stays where asked
 function placeAround(dropdown, trigger, content) {
     const { align } = getPosition(dropdown);
     // the side the content really ends up on, which the flips below may change from the requested one
@@ -1587,7 +1588,6 @@ function placeAround(dropdown, trigger, content) {
     const triggerRect = trigger.getBoundingClientRect();
     const contentRect = content.getBoundingClientRect();
     const viewportWidth = document.documentElement.clientWidth;
-    const viewportHeight = document.documentElement.clientHeight;
     let left = triggerRect.left + (triggerRect.width - contentRect.width) / 2;
     let top = triggerRect.bottom + VIEWPORT_GAP;
 
@@ -1618,49 +1618,13 @@ function placeAround(dropdown, trigger, content) {
         side = "left";
     }
 
-    // drpFit: above or below, the panel goes to the other side when it does not fit on its own and the other has
-    // more room. Still taller than the room on the side it ends on, it is capped to that room and scrolls (the
-    // state capped, which drops the arrow: an arrow needs a panel that does not clip). On the left or the right it
-    // is kept inside the screen instead, the arrow following the trigger. Without the option it stays where asked
-    const fit = (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(dropdown).option("dropdown").contains("drpFit");
-    const vertical = side === "top" || side === "bottom";
-    let capped = false;
-    if (fit && vertical) {
-        const below = viewportHeight - triggerRect.bottom - VIEWPORT_GAP * 2;
-        const above = triggerRect.top - VIEWPORT_GAP * 2;
-
-        if (side === "bottom" && contentRect.height > below && above > below) {
-            side = "top";
-            top = triggerRect.top - contentRect.height - VIEWPORT_GAP;
-        } else if (side === "top" && contentRect.height > above && below > above) {
-            side = "bottom";
-            top = triggerRect.bottom + VIEWPORT_GAP;
-        }
-
-        const room = Math.max(0, Math.floor(side === "bottom" ? below : above));
-        if (contentRect.height > room) {
-            capped = true;
-            content.style.setProperty("--_dropdown-maxBlockSize", `${room}px`);
-            if (side === "top") top = triggerRect.top - room - VIEWPORT_GAP;
-        }
-    } else if (fit) {
-        top = clamp(top, VIEWPORT_GAP, Math.max(VIEWPORT_GAP, viewportHeight - contentRect.height - VIEWPORT_GAP));
-    }
-    // a content longer than its own --dropdown-maxBlockSize scrolls too, the arrow given up: with the arrow the
-    // panel does not clip, so the text would run out of it instead. Only a panel that reached that height: one
-    // shorter than it is not clipped, and a child that only peeks out of it must not cost it its arrow
-    if (fit && !capped && content.scrollHeight > content.clientHeight + 1) {
-        const maxBlockSize = parseFloat(getComputedStyle(content).maxBlockSize);
-        if (Number.isFinite(maxBlockSize) && contentRect.height >= maxBlockSize - 1) capped = true;
-    }
-
-    return { left, top, side, capped };
+    return { left, top, side };
 }
 
 // drpCascade: beside the panel the dropdown sits in (beside its own row when it sits in none), as a submenu
 // opens: on the side dropdownPosition asks for (right by default), on the other when it has no room there, its
-// first row level with the row of the dropdown, and kept inside the screen from top to bottom. When it fits on
-// neither side it returns null: the panel opens in place
+// first row level with the row of the dropdown, and moved up when it runs off the bottom of the screen. When it
+// fits on neither side it returns null: the panel opens in place
 function placeBeside(dropdown, content) {
     const viewportWidth = document.documentElement.clientWidth;
     const viewportHeight = document.documentElement.clientHeight;
@@ -1678,16 +1642,13 @@ function placeBeside(dropdown, content) {
     const side = order.find(item => (item === "right" ? fitsRight : fitsLeft));
     if (!side) return null;
 
-    let top = row.top - parseFloat(style.paddingTop) - parseFloat(style.borderTopWidth);
-    let capped = false;
-    const room = Math.max(0, Math.floor(viewportHeight - VIEWPORT_GAP * 2));
-    if (contentRect.height > room) {
-        capped = true;
-        content.style.setProperty("--_dropdown-maxBlockSize", `${room}px`);
-        top = VIEWPORT_GAP;
-    } else top = clamp(top, VIEWPORT_GAP, viewportHeight - contentRect.height - VIEWPORT_GAP);
+    const top = clamp(
+        row.top - parseFloat(style.paddingTop) - parseFloat(style.borderTopWidth),
+        VIEWPORT_GAP,
+        Math.max(VIEWPORT_GAP, viewportHeight - contentRect.height - VIEWPORT_GAP)
+    );
 
-    return { left: side === "right" ? onRight : onLeft, top, side, capped };
+    return { left: side === "right" ? onRight : onLeft, top, side };
 }
 
 function updatePosition(dropdown) {
@@ -1695,9 +1656,7 @@ function updatePosition(dropdown) {
     if (!data || !data.isOpen()) return;
 
     const { trigger, content } = data;
-    // the cap of a previous pass is dropped first, and a cascade is taken out of the flow, so the panel is
-    // measured at its own size
-    content.style.removeProperty("--_dropdown-maxBlockSize");
+    // a cascade is taken out of the flow first, so the panel is measured at its own size
     const wasInPlace = (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(content).state.contains("inPlace");
     if (wasInPlace) (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(content).state.remove("inPlace");
 
@@ -1707,7 +1666,7 @@ function updatePosition(dropdown) {
 
         // no room on either side: the panel opens in place, under its trigger, and the panel around it grows
         if (!placement) {
-            (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(content).state.remove(...Object.values(SIDE_STATES), "capped");
+            (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(content).state.remove(...Object.values(SIDE_STATES));
             (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(content).state.add("inPlace");
             const parent = getParentDropdown(dropdown);
             if (parent) updatePosition(parent);
@@ -1720,9 +1679,8 @@ function updatePosition(dropdown) {
         }
     } else placement = placeAround(dropdown, trigger, content);
 
-    const { side, capped } = placement;
+    const { side } = placement;
     let { left, top } = placement;
-    (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(content).state.toggle("capped", capped);
 
     const triggerRect = trigger.getBoundingClientRect();
     const contentRect = content.getBoundingClientRect();

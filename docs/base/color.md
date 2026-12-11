@@ -149,6 +149,7 @@ Interactive palette of the current MyPGS background and text color utilities.
 - `boxMini`: applies the compact box presentation to each palette group.
 - `btnIconOnly`: makes each background color trigger a compact circular button.
 - `drpHover`: opens each background color's name while its circle is hovered.
+- `drpTooltip`: draws the panel holding each name, with an arrow pointing at its circle.
 - `gapElements`: spaces the background and text color groups.
 - `gapParagraphs`: spaces individual palette entries.
 - `wrap`: lets palette entries wrap on narrow viewports.

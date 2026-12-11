@@ -26,24 +26,21 @@ A list of links drawn by the stylesheet alone, with no JavaScript: a row (menuHo
 - `accordionContainer`: written on the list, keeps one item unfolded at a time.
 - `flex`: provides the flex layout; direction and spacing are flags in its bracket.
 - `button`: styles a menu link, now that the menu no longer does it itself.
-- `buttonGroup`: written on the ul, puts the list on a background of its own with a hairline between the items; see Button group.
+- `buttonGroup`: written on the ul, puts the list on a background of its own with a hairline between the items: the grouped menus, and the panel of the dropdown; see Button group.
 - `icon`: draws the glyphs this example shows; see Icon for the whole set.
 
 ### PGS Options (component brackets)
 
-- `drpArrow`: the arrow of the panel, pointing back at the toggle; see Dropdown.
-- `drpFit`: keeps the panel on the screen; see Dropdown.
-- `drpMenu`: the padding and the radius of a dropdown for a panel of buttons; see Dropdown.
 - `btnMini`: the compact size of the toggle of a dropdown item; see Button.
 - `btnIconOnly`: shapes that toggle as an icon-only button; see Button.
 - `btnText`: text only, with no background, border or side padding in any state: the links of the accordion menu, and the toggle of a dropdown item; see Button.
 - `icon-chevronDown`: the chevron of the toggles.
-- `btnForButtonGroup`: a button flag for the items of a group: transparent, and as much shorter as the group is padded, so the group is as tall as a button; see Button.
+- `btnForButtonGroup`: a button flag for the items of a group, in the grouped menus and in the panel of the dropdown: transparent, and as much shorter as the group is padded, so the group is as tall as a button; see Button.
 - `btnPaddingEqual`: the same padding on every side of the links of a dropdown panel, so a label set at the start of the row keeps the same distance from the edge as from the top; see Button.
 - `btnTransparent`: the appearance a navigation link takes, whatever the menu's direction; see Button for the whole set of variants.
 - `row`: lays the top-level list out as a row, so a long menu can be measured against the space it has.
 - `wrap`: lets that row break onto a second line instead of overflowing.
-- `btgVertical`: the horizontal hairlines of the list of a vertical menu; see Button group.
+- `btgVertical`: the horizontal hairlines of a list in a column: the grouped vertical menu and the panel of the dropdown; see Button group.
 - `btgFill`: makes the list as wide as the menu; see Button group.
 - `icon-circle`: a plain disc, standing in for a section icon.
 - `icon-circleInfo`: the information mark.
@@ -130,20 +127,20 @@ menuHorizontal lays the first level out as a row; flex['row' 'wrap'] on the list
 
 ### With a dropdown
 
-The menu draws no panel: write a dropdown on the item, with its toggle (dropdown-button) after the link and the submenu as its dropdown-content. drpArrow, drpFit and drpMenu (the padding and the radius for a panel of buttons) are the dropdown's options.
+The menu draws no panel, and neither does the dropdown: write a dropdown on the item, with its toggle (dropdown-button) after the link and the submenu as its dropdown-content, and draw the panel on that ul, here a buttonGroup with btgVertical, its links btnForButtonGroup.
 
 ```html
 <nav pgs="menu['menuHorizontal']" aria-label="Menu with dropdowns">
     <ul>
         <li><a pgs="button['btnTransparent']" href="/" aria-current="page">Home</a></li>
-        <li pgs="dropdown['drpArrow' 'drpFit' 'drpMenu']">
+        <li pgs="dropdown">
             <a pgs="button['btnTransparent']" href="/services">Services</a>
             <button pgs="dropdown-button button['btnMini' 'btnIconOnly' 'btnText']" type="button" aria-label="Show the submenu of Services">
                 <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
             </button>
-            <ul pgs="dropdown-content">
-                <li><a pgs="button['btnTransparent' 'btnPaddingEqual']" href="/services/one">First service</a></li>
-                <li><a pgs="button['btnTransparent' 'btnPaddingEqual']" href="/services/two">Second service</a></li>
+            <ul pgs="dropdown-content buttonGroup['btgVertical']">
+                <li><a pgs="button['btnForButtonGroup' 'btnPaddingEqual']" href="/services/one">First service</a></li>
+                <li><a pgs="button['btnForButtonGroup' 'btnPaddingEqual']" href="/services/two">Second service</a></li>
             </ul>
         </li>
         <li><a pgs="button['btnTransparent']" href="/about">About</a></li>

@@ -22,6 +22,7 @@ Every component initializes itself on page load. pgs.helper.init(root) re-runs t
 
 - `column`: stacks the trigger and the target vertically in this example.
 - `gapElements`: spaces them apart.
+- `drpTooltip`: draws the panel of the dropdown, which has no look of its own.
 
 ## Output
 
@@ -42,7 +43,7 @@ A dropdown built and inserted after the page has already loaded, working only be
         const target = document.getElementById("pgsInit-target");
 
         target.innerHTML = `
-            <span pgs="dropdown">
+            <span pgs="dropdown['drpTooltip']">
                 <button pgs="dropdown-button button" type="button">Added dynamically</button>
                 <div pgs="dropdown-content">This dropdown did not exist when the page loaded.</div>
             </span>

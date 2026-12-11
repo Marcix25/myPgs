@@ -265,7 +265,7 @@ function configureInitDemo() {
 
     button.addEventListener('click', () => {
         target.innerHTML = `
-            <span pgs="dropdown">
+            <span pgs="dropdown['drpTooltip']">
                 <button pgs="dropdown-button button" type="button">Added dynamically</button>
                 <div pgs="dropdown-content">This dropdown did not exist when the page loaded.</div>
             </span>
