@@ -1,6 +1,6 @@
-/*!*****************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs.js!./assets/scss/index.scss ***!
-  \*****************************************************************************************************************/
+/*!*********************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ../../../../../../portainer/appdata/sites/marco/myProjectFolder/myPgs/node_modules/css-loader/dist/cjs.js!../../../../../../portainer/appdata/sites/marco/myProjectFolder/myPgs/node_modules/sass-loader/dist/cjs.js!./assets/scss/index.scss ***!
+  \*********************************************************************************************************************************************************************************************************************************************************/
 :where([pgs~=htmlBase]):root {
   --SIZE: 3.0rem;
   --SIZE-details: calc(var(--SIZE) / 4);
@@ -3813,8 +3813,8 @@
   --dropdown-borderWidth: var(--border-width);
   --dropdown-borderColor: var(--border-color);
   --dropdown-border: var(--dropdown-borderWidth) var(--dropdown-borderColor) var(--border-style);
-  --dropdown-borderRadius-inner: var(--borderRadius-elements);
-  --dropdown-padding: var(--padding-details);
+  --dropdown-borderRadius-inner: var(--borderRadius-paragraphs);
+  --dropdown-padding: calc(var(--padding-paragraphs) + var(--padding-details));
   --dropdown-inlineSize: max-content;
   --dropdown-maxInlineSize: min(400px, calc(100vw - 16px));
   --dropdown-maxBlockSize: calc(100dvh - 2rem);
@@ -3825,8 +3825,13 @@
   position: relative;
 }
 
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) {
-  --dropdown-borderRadius-inner: var(--borderRadius-details);
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpMenu'"]) {
+  --dropdown-padding: var(--padding-details);
+  --dropdown-borderRadius-inner: var(--borderRadius-elements);
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpMini'"]) {
+  --dropdown-padding: var(--padding-paragraphs);
 }
 
 :is([pgs~=dropdown], [pgs*="dropdown["]):not([pgs-state~=open]) > :where([pgs~=dropdown-content]) {
@@ -3854,11 +3859,26 @@
   color: var(--dropdown-color);
 }
 
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped])) {
+:is([pgs~=dropdown], [pgs*="dropdown["]) > :where([pgs~=dropdown-content][pgs-state~=inPlace]) {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  inline-size: auto;
+  max-inline-size: none;
+  max-block-size: none;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped], [pgs-state~=inPlace])) {
   overflow: visible;
 }
 
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped]))::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped]))::after {
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped], [pgs-state~=inPlace]))::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped], [pgs-state~=inPlace]))::after {
   content: "";
   position: absolute;
   inline-size: 0;
@@ -3866,62 +3886,62 @@
   border: var(--dropdown-arrow-size) solid transparent;
 }
 
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped]))[pgs-state~=sideBottom]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped]))[pgs-state~=sideBottom]::after {
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped], [pgs-state~=inPlace]))[pgs-state~=sideBottom]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped], [pgs-state~=inPlace]))[pgs-state~=sideBottom]::after {
   bottom: 100%;
   left: clamp(var(--_dropdown-arrow-inset), var(--_dropdown-arrowLeft, 50%) - var(--dropdown-borderWidth), 100% - var(--_dropdown-arrow-inset));
   translate: -50% 0;
 }
 
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped]))[pgs-state~=sideBottom]::before {
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped], [pgs-state~=inPlace]))[pgs-state~=sideBottom]::before {
   border-bottom-color: var(--dropdown-borderColor);
 }
 
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped]))[pgs-state~=sideBottom]::after {
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped], [pgs-state~=inPlace]))[pgs-state~=sideBottom]::after {
   margin-bottom: calc(var(--dropdown-borderWidth) * -1);
   border-bottom-color: var(--dropdown-background);
 }
 
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped]))[pgs-state~=sideTop]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped]))[pgs-state~=sideTop]::after {
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped], [pgs-state~=inPlace]))[pgs-state~=sideTop]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped], [pgs-state~=inPlace]))[pgs-state~=sideTop]::after {
   top: 100%;
   left: clamp(var(--_dropdown-arrow-inset), var(--_dropdown-arrowLeft, 50%) - var(--dropdown-borderWidth), 100% - var(--_dropdown-arrow-inset));
   translate: -50% 0;
 }
 
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped]))[pgs-state~=sideTop]::before {
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped], [pgs-state~=inPlace]))[pgs-state~=sideTop]::before {
   border-top-color: var(--dropdown-borderColor);
 }
 
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped]))[pgs-state~=sideTop]::after {
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped], [pgs-state~=inPlace]))[pgs-state~=sideTop]::after {
   margin-top: calc(var(--dropdown-borderWidth) * -1);
   border-top-color: var(--dropdown-background);
 }
 
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped]))[pgs-state~=sideRight]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped]))[pgs-state~=sideRight]::after {
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped], [pgs-state~=inPlace]))[pgs-state~=sideRight]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped], [pgs-state~=inPlace]))[pgs-state~=sideRight]::after {
   right: 100%;
   top: clamp(var(--_dropdown-arrow-inset), var(--_dropdown-arrowTop, 50%) - var(--dropdown-borderWidth), 100% - var(--_dropdown-arrow-inset));
   translate: 0 -50%;
 }
 
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped]))[pgs-state~=sideRight]::before {
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped], [pgs-state~=inPlace]))[pgs-state~=sideRight]::before {
   border-right-color: var(--dropdown-borderColor);
 }
 
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped]))[pgs-state~=sideRight]::after {
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped], [pgs-state~=inPlace]))[pgs-state~=sideRight]::after {
   margin-right: calc(var(--dropdown-borderWidth) * -1);
   border-right-color: var(--dropdown-background);
 }
 
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped]))[pgs-state~=sideLeft]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped]))[pgs-state~=sideLeft]::after {
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped], [pgs-state~=inPlace]))[pgs-state~=sideLeft]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped], [pgs-state~=inPlace]))[pgs-state~=sideLeft]::after {
   left: 100%;
   top: clamp(var(--_dropdown-arrow-inset), var(--_dropdown-arrowTop, 50%) - var(--dropdown-borderWidth), 100% - var(--_dropdown-arrow-inset));
   translate: 0 -50%;
 }
 
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped]))[pgs-state~=sideLeft]::before {
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped], [pgs-state~=inPlace]))[pgs-state~=sideLeft]::before {
   border-left-color: var(--dropdown-borderColor);
 }
 
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped]))[pgs-state~=sideLeft]::after {
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpArrow'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=capped], [pgs-state~=inPlace]))[pgs-state~=sideLeft]::after {
   margin-left: calc(var(--dropdown-borderWidth) * -1);
   border-left-color: var(--dropdown-background);
 }

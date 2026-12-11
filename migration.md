@@ -319,7 +319,7 @@ Silent changes and new features of `search`:
 | `stepTabs-next` | the primary colors of its own (`--button-background` `--color-primary`) | the look of the button: write `button['btnPrimary']` on it to keep the primary look |
 | `dropdown` | an arrow by default | no arrow; `drpArrow` (breaking change 4) |
 | `menu` floating submenu | a dropdown with no arrow | `dropdown['drpArrow']`: the arrow points back at the toggle of the item |
-| `dropdown` radius | `--dropdown-borderRadius` (`--borderRadius-paragraphs`, 1.5rem) | the inner radius plus the padding: `--dropdown-borderRadius-inner` (`--borderRadius-elements`, the buttons of a menu inside) + `--dropdown-padding`, 3.75rem by default, worked out on the panel. `--dropdown-borderRadius` has no default any more: set, it wins. For a panel of text write `drpTooltip` (1.5rem, as before) |
+| `dropdown` radius | `--dropdown-borderRadius` (`--borderRadius-paragraphs`, 1.5rem) | drawn as a box: `--dropdown-padding` is a paragraph and a detail (2.25rem, was `--padding-details`), the radius the inner one plus the padding: `--dropdown-borderRadius-inner` (`--borderRadius-paragraphs`) + `--dropdown-padding`, 3.75rem by default, worked out on the panel. `--dropdown-borderRadius` has no default any more: set, it wins. For a panel that holds a menu of buttons write `drpMenu` (the look of before: padding `--padding-details`, inner radius `--borderRadius-elements`), for a small panel `drpMini` (padding 1.5rem, radius 3rem) |
 | `card`, `box` padding | `--padding-elements` (3rem), radius 4.5rem | the paragraph padding plus the detail one (2.25rem), radius 3.75rem (the inner 1.5rem plus the padding). For the old room write `card['cardLarge']` / `box['boxLarge']` |
 | `card` corners of the image | always the top ones (`R R 0 0`), in a horizontal card the left ones, wherever the image was | the corners of the card it touches: an image at the bottom the bottom ones, on the right of a horizontal card the right ones, between two contents none, alone all four; a badge or a link written before it does not count. `card-content` the same, where it had the corners of the image. An image at the top, as before, does not change |
 | `box['boxMini']` radius | `--borderRadius-paragraphs` (1.5rem), as tight as the radius inside it | the inner radius plus its padding (3rem): the corners concentric, as on every other box and card |
@@ -346,6 +346,7 @@ Silent changes and new features of `search`:
 | `card` written on an `<a>` | `display: block`, so `cardHorizontal` never laid out as a row | a flex column like any other card |
 | `card` written on an `<a>`, hover | the background and the text changed, the border did not | the border takes `--hover-borderColor` too, as a box on an `<a>` does |
 | `dropdown-content` | a nested one was positioned by the JS but never shown by the CSS | only a direct child of `dropdown` is its content; a nested one is skipped with a warning |
+| `dropdown['drpFit']` panel shorter than its `--dropdown-maxBlockSize` | a child peeking a pixel out of the panel set the state `capped`, and the arrow was gone | `capped` only when the panel is as tall as its maximum and its content longer |
 | `dropdown` left / right that flips for lack of room | the pgs-state kept the side asked for, the `drpArrow` pointed away | the state of the side it ended on (`sideLeft` / `sideRight`) |
 | `accordion` on a native `<button>` | `role="button"` and `tabindex="0"` added | added only to a trigger that is not a `<button>` |
 | alert close (`toast`, `notification`, `alertContainer`) | removed at once | fades out in 300ms (none under `prefers-reduced-motion`) |
@@ -365,8 +366,9 @@ Silent changes and new features of `search`:
 ### New (opt-in)
 
 - `--table-borderRadius` (`--borderRadius-paragraphs`): the corners of a `tableBordered` table, and of its corner cells minus the line; it was written five times as a fixed value.
-- `dropdown['drpTooltip']`: the inner radius of the details, for a panel of text (1.5rem with the default padding, the radius of 5.0.8).
-- `--dropdown-borderRadius-inner` (`--borderRadius-elements`): the panel is that plus `--dropdown-padding`.
+- `dropdown['drpMenu']`: for a panel that holds a menu of buttons, the detail padding and the radius of the buttons inside, concentric with them.
+- `dropdown['drpMini']`: the paragraph padding (1.5rem) for a small panel, a tooltip; the radius follows it, as `boxMini` and `cardMini`.
+- `--dropdown-borderRadius-inner` (`--borderRadius-paragraphs`): the panel is that plus `--dropdown-padding`, as box and card.
 - `card['cardLarge']`, `box['boxLarge']`: the padding of 5.0.8 (3rem, radius 4.5rem), more room than the new default.
 - `--modal-borderRadius-inner` (`--borderRadius-details`) and `--alert-borderRadius-inner` (`--borderRadius-paragraphs`), with
   `--alert-borderRadius` (it had none): the outer radius is the inner one plus the padding, as on box and card. Both look
@@ -379,6 +381,7 @@ Silent changes and new features of `search`:
   `dropdown['drpArrow']`.
 - `steps['stepsLarge']`: a larger circle, `--heading-size-h2` instead of `--heading-size-h3`, with the number and the
   icon half the circle.
+- `dropdown['drpCascade']`: a dropdown inside the content of another opens beside that panel, as a submenu: on the right, on the left when the right has no room, its first row level with its own, and in place under its trigger (state `inPlace`, no panel look) when neither side has room. With `drpHover` a cascade opens from its whole row, not from its trigger alone.
 - `dropdown['drpFit']`: keeps the content on the screen: below or above, it goes to the other side when it does not fit and that side has more room, and still taller it is capped to the room and scrolls (state `capped`, no arrow); on the left or the right it is also kept inside the screen from top to bottom.
 - `buttonGroup`: a set of buttons on a background of its own with a hairline between them, for a toolbar, a
   segmented choice or the list of a menu (`<ul pgs="buttonGroup['btgVertical' 'btgFill']">` inside a vertical

@@ -1572,21 +1572,24 @@ function clamp(value, min, max) {
     return Math.min(Math.max(value, min), max);
 }
 
-function updatePosition(dropdown) {
-    const data = API.get(dropdown);
-    if (!data || !data.isOpen()) return;
+// the room a panel keeps from the trigger, or from the panel it opens beside
+const CASCADE_GAP = VIEWPORT_GAP / 2;
 
-    const { trigger, content } = data;
+// the open dropdown this one sits in, if any: a cascade changes its size when it opens in place
+function getParentDropdown(dropdown) {
+    const parent = dropdown.parentElement && (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(dropdown.parentElement).closest("dropdown");
+    return parent && API.get(parent)?.isOpen() ? parent : null;
+}
+
+// around the trigger: the side and the alignment dropdownPosition asks for, flipped and capped by drpFit
+function placeAround(dropdown, trigger, content) {
     const { align } = getPosition(dropdown);
     // the side the content really ends up on, which the flips below may change from the requested one
     let { side } = getPosition(dropdown);
-    // the cap of a previous pass is dropped first, so the panel is measured at its own height
-    content.style.removeProperty("--_dropdown-maxBlockSize");
     const triggerRect = trigger.getBoundingClientRect();
     const contentRect = content.getBoundingClientRect();
     const viewportWidth = document.documentElement.clientWidth;
     const viewportHeight = document.documentElement.clientHeight;
-    const maxLeft = Math.max(VIEWPORT_GAP, viewportWidth - contentRect.width - VIEWPORT_GAP);
     let left = triggerRect.left + (triggerRect.width - contentRect.width) / 2;
     let top = triggerRect.bottom + VIEWPORT_GAP;
 
@@ -1646,10 +1649,87 @@ function updatePosition(dropdown) {
         top = clamp(top, VIEWPORT_GAP, Math.max(VIEWPORT_GAP, viewportHeight - contentRect.height - VIEWPORT_GAP));
     }
     // a content longer than its own --dropdown-maxBlockSize scrolls too, the arrow given up: with the arrow the
-    // panel does not clip, so the text would run out of it instead
-    if (fit && !capped && content.scrollHeight > content.clientHeight + 1) capped = true;
+    // panel does not clip, so the text would run out of it instead. Only a panel that reached that height: one
+    // shorter than it is not clipped, and a child that only peeks out of it must not cost it its arrow
+    if (fit && !capped && content.scrollHeight > content.clientHeight + 1) {
+        const maxBlockSize = parseFloat(getComputedStyle(content).maxBlockSize);
+        if (Number.isFinite(maxBlockSize) && contentRect.height >= maxBlockSize - 1) capped = true;
+    }
+
+    return { left, top, side, capped };
+}
+
+// drpCascade: beside the panel the dropdown sits in (beside its own row when it sits in none), as a submenu
+// opens: on the side dropdownPosition asks for (right by default), on the other when it has no room there, its
+// first row level with the row of the dropdown, and kept inside the screen from top to bottom. When it fits on
+// neither side it returns null: the panel opens in place
+function placeBeside(dropdown, content) {
+    const viewportWidth = document.documentElement.clientWidth;
+    const viewportHeight = document.documentElement.clientHeight;
+    const row = dropdown.getBoundingClientRect();
+    const parentContent = dropdown.parentElement && (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(dropdown.parentElement).closest("dropdown-content");
+    const beside = parentContent ? parentContent.getBoundingClientRect() : row;
+    const contentRect = content.getBoundingClientRect();
+    const style = getComputedStyle(content);
+
+    const onRight = beside.right + CASCADE_GAP;
+    const onLeft = beside.left - CASCADE_GAP - contentRect.width;
+    const fitsRight = onRight + contentRect.width <= viewportWidth - VIEWPORT_GAP;
+    const fitsLeft = onLeft >= VIEWPORT_GAP;
+    const order = getPosition(dropdown).side === "left" ? ["left", "right"] : ["right", "left"];
+    const side = order.find(item => (item === "right" ? fitsRight : fitsLeft));
+    if (!side) return null;
+
+    let top = row.top - parseFloat(style.paddingTop) - parseFloat(style.borderTopWidth);
+    let capped = false;
+    const room = Math.max(0, Math.floor(viewportHeight - VIEWPORT_GAP * 2));
+    if (contentRect.height > room) {
+        capped = true;
+        content.style.setProperty("--_dropdown-maxBlockSize", `${room}px`);
+        top = VIEWPORT_GAP;
+    } else top = clamp(top, VIEWPORT_GAP, viewportHeight - contentRect.height - VIEWPORT_GAP);
+
+    return { left: side === "right" ? onRight : onLeft, top, side, capped };
+}
+
+function updatePosition(dropdown) {
+    const data = API.get(dropdown);
+    if (!data || !data.isOpen()) return;
+
+    const { trigger, content } = data;
+    // the cap of a previous pass is dropped first, and a cascade is taken out of the flow, so the panel is
+    // measured at its own size
+    content.style.removeProperty("--_dropdown-maxBlockSize");
+    const wasInPlace = (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(content).state.contains("inPlace");
+    if (wasInPlace) (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(content).state.remove("inPlace");
+
+    let placement;
+    if ((0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(dropdown).option("dropdown").contains("drpCascade")) {
+        placement = placeBeside(dropdown, content);
+
+        // no room on either side: the panel opens in place, under its trigger, and the panel around it grows
+        if (!placement) {
+            (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(content).state.remove(...Object.values(SIDE_STATES), "capped");
+            (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(content).state.add("inPlace");
+            const parent = getParentDropdown(dropdown);
+            if (parent) updatePosition(parent);
+            return;
+        }
+
+        if (wasInPlace) {
+            const parent = getParentDropdown(dropdown);
+            if (parent) updatePosition(parent);
+        }
+    } else placement = placeAround(dropdown, trigger, content);
+
+    const { side, capped } = placement;
+    let { left, top } = placement;
     (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(content).state.toggle("capped", capped);
 
+    const triggerRect = trigger.getBoundingClientRect();
+    const contentRect = content.getBoundingClientRect();
+    const viewportWidth = document.documentElement.clientWidth;
+    const maxLeft = Math.max(VIEWPORT_GAP, viewportWidth - contentRect.width - VIEWPORT_GAP);
     left = clamp(left, VIEWPORT_GAP, maxLeft);
 
     // exposes the resolved side, as a pgs-state token on the content, so the arrow (or a
@@ -1711,6 +1791,13 @@ function closeDropdown(dropdown) {
     (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(dropdown).state.remove("open");
     data.trigger.setAttribute("aria-expanded", "false");
     OPEN_DROPDOWNS.delete(dropdown);
+
+    // a cascade that was open in place leaves the panel around it shorter
+    if ((0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(data.content).state.contains("inPlace")) {
+        (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(data.content).state.remove("inPlace");
+        const parent = getParentDropdown(dropdown);
+        if (parent) updatePosition(parent);
+    }
 }
 
 function openDropdown(dropdown) {
@@ -1831,7 +1918,10 @@ function initializeDropdown(DROPDOWN) {
             window.clearTimeout(hoverCloseTimeout);
         };
 
-        TRIGGER.addEventListener("mouseenter", () => {
+        // a cascade opens from its whole row, as a submenu does, not from its trigger alone
+        const HOVER_AREA = (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(DROPDOWN).option("dropdown").contains("drpCascade") ? DROPDOWN : TRIGGER;
+
+        HOVER_AREA.addEventListener("mouseenter", () => {
             clearHoverCloseTimeout();
             if (!API.get(DROPDOWN)?.isOpen()) openDropdown(DROPDOWN);
         }, { signal });
