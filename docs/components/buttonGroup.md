@@ -2,7 +2,7 @@
 
 # Button group
 
-A set of buttons on a background of its own, with padding, rounded corners and a hairline between them: a toolbar, a segmented choice, the separate buttons of darkmodeButtons, the list of a menu. It is only a look, with no JavaScript: the meaning comes from the markup, so give the group role="group" and an aria-label, and mark the chosen button with aria-pressed="true": it takes the checked colors of a two-state button (--button-*-twoState). Switching aria-pressed is up to your script; darkmodeButtons does it for the theme. The two lines that touch a button that is pressed, current, hovered or focused with the keyboard fade out, so its background is not cut by a hairline. On the ul of a menu its items are the li, each holding its link: write btgVertical on the list of a vertical menu, whose items the menu already stacks, so the lines are horizontal, and btgFill to make the list as wide as the menu. Tune it with --buttonGroup-background (--color-box), --buttonGroup-padding (half of --padding-details, also how far the lines stop from the edges), --buttonGroup-gap (half of --gap-details, with the line in its middle), --buttonGroup-borderWidth (0px, no border) and --buttonGroup-borderColor (--border-color) for a border round the group, --buttonGroup-borderRadius-inner (--borderRadius-elements, the radius of its buttons: set it when they have another, as pills or btnText), --buttonGroup-borderRadius (that radius plus the padding and the border, so the corners stay concentric) and --buttonGroup-timing (400ms ease-out, how long a line takes to fade).
+A set of buttons on a background of its own, with padding, rounded corners and a hairline between them: a toolbar, a segmented choice, the separate buttons of darkmodeButtons, the list of a menu. It is only a look, with no JavaScript: the meaning comes from the markup, so give the group role="group" and an aria-label, and mark the chosen button with aria-pressed="true": it takes the checked colors of a two-state button (--button-*-twoState). Switching aria-pressed is up to your script; darkmodeButtons does it for the theme. The two lines that touch a button that is pressed, current, hovered or focused with the keyboard fade out, so its background is not cut by a hairline. On the ul of a menu its items are the li, each holding its link: write btgVertical on the list of a vertical menu, whose items the menu already stacks, so the lines are horizontal, and btgFill to make the list as wide as the menu. Tune it with --buttonGroup-background (--color-box), --buttonGroup-padding (half of --padding-details, also how far the lines stop from the edges), --buttonGroup-gap (half of --gap-details, with the line in its middle), --buttonGroup-borderWidth (0px, no border) and --buttonGroup-borderColor (--border-color) for a border round the group, --buttonGroup-borderRadius-inner (the radius its buttons really have: half their height, never more than --borderRadius-elements; set it when they have another, as btnText), --buttonGroup-borderRadius (that radius plus the padding and the border, so the corners stay concentric) and --buttonGroup-timing (400ms ease-out, how long a line takes to fade).
 
 ## PGS
 
@@ -10,7 +10,7 @@ A set of buttons on a background of its own, with padding, rounded corners and a
 
 ## PGS Options (component brackets)
 
-- `btgVertical`: stacks the buttons in a column, all as wide as the widest, with horizontal lines between them.
+- `btgVertical`: stacks the buttons in a column, all as wide as the widest, their icon and label at the start as in a list, with horizontal lines between them.
 - `btgFill`: the group takes the whole width of its container and the buttons share it in equal parts.
 - `btgJoined`: the buttons side by side with no room between them or around them: no padding, no gap and no background of the group. Each button keeps its own look (write them without btnForButtonGroup), squared where it meets the next, with the line between them; in a column (btgVertical) the same from top to bottom. For a button with two actions, a link and the arrow of its dropdown: the item is the button, or holds it as a direct child, as the dropdown around the arrow does.
 
@@ -103,7 +103,7 @@ An input can be an item of the group too: inputForButtonGroup drops its box and 
 
 ### Vertical (btgVertical)
 
-btgVertical stacks the buttons in a column, all as wide as the widest, with horizontal lines between them.
+btgVertical stacks the buttons in a column, all as wide as the widest, their icon and label at the start as in a list, with horizontal lines between them.
 
 ```html
 <div pgs="buttonGroup['btgVertical']" role="group" aria-label="View">

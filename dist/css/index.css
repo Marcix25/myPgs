@@ -3382,6 +3382,11 @@
   width: auto;
 }
 
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgVertical'"]) > :where(a, button, [pgs~=button], [pgs*="button["]):where(:not([pgs*="'btnIconOnly'"])),
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgVertical'"]) > :where(*) > :where(a, button, [pgs~=button], [pgs*="button["]):where(:not([pgs*="'btnIconOnly'"])) {
+  justify-content: flex-start;
+}
+
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgVertical'"]) > :where(*) + :where(*)::before {
   border: 0;
   border-block-start: var(--border-complete);
