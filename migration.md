@@ -348,6 +348,7 @@ Silent changes and new features of `search`:
 | alert close (`toast`, `notification`, `alertContainer`) | removed at once | fades out in 300ms (none under `prefers-reduced-motion`) |
 | `toast` container written by hand | no live region | `aria-live="polite"` and `aria-relevant="additions"` unless it has its own |
 | `listbox` / `selectBox` `destroy()` | left `aria-hidden`, `aria-expanded` and the `tabindex` of the select behind | removes what it wrote and gives the select back its own `tabindex` |
+| `selectBox` search field (`selectBoxSearch`), its input | the JavaScript gave it the token `input` too, and the select box reshaped it through `--input-*` | only `_selectBox-panel-search-input`: the select box draws it (the text of the controls, no box of its own). Same look; a rule written for `[pgs~="input"]` no longer reaches it |
 | `--steps-*` | declared on every `steps-step`, so a value set on the list did nothing | declared on the `ol`: a value on the list reaches every step, one on a step changes that step |
 | `table['tableBordered']` | `border-collapse: collapse`, the radius never showed | `border-collapse: separate; border-spacing: 0`, each cell draws its right and bottom line, the corners round; CSS of a project that drew borders per cell needs a look |
 | `modal-dialog-content-header` followed by `modal-dialog-content-scroll` | a `margin-bottom` under the header | the room is the `padding-top` of the scroll, so the text scrolls up to the border of the header; the same spacing at rest |

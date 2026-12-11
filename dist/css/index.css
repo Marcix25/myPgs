@@ -2934,32 +2934,59 @@
   flex-shrink: 0;
 }
 
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]):has(> input:focus-visible) {
+:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]):has(> [pgs~=_selectBox-panel-search-input]:focus-visible) {
   outline: var(--focus-visible);
 }
 
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where(input) {
-  --input-border: 0;
-  --input-background: transparent;
-  --input-borderRadius: 0px;
-  --input-minHeight: calc(var(--control-height) - var(--border-width) * 2);
-  --input-padding: 0px;
+:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where([pgs~=_selectBox-panel-search-input]) {
+  appearance: none;
+  width: 100%;
+  letter-spacing: 0.03em;
+  font-family: var(--font);
+  font-size: var(--font-size-text);
+  line-height: 1.2;
+  vertical-align: top;
+  color: var(--color-black);
+}
+
+:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where([pgs~=_selectBox-panel-search-input])::placeholder {
+  color: var(--color-black);
+  opacity: 60%;
+  font-weight: var(--font-weight-text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where([pgs~=_selectBox-panel-search-input]):hover:where(:not(:disabled, [disabled])) {
+    border-color: var(--hover-borderColor);
+  }
+}
+:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where([pgs~=_selectBox-panel-search-input])[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed !important;
+}
+
+:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where([pgs~=_selectBox-panel-search-input]) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  min-block-size: calc(var(--control-height) - var(--border-width) * 2);
   flex: 1;
   min-width: 0;
   color: inherit;
   font-weight: var(--font-weight-bold);
 }
 
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where(input)::placeholder {
+:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where([pgs~=_selectBox-panel-search-input])::placeholder {
   color: color-mix(in srgb, var(--selectBox-panel-search-color) 60%, transparent);
   opacity: 1;
 }
 
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where(input):focus-visible {
+:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where([pgs~=_selectBox-panel-search-input]):focus-visible {
   outline: unset;
 }
 
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where(input)::-webkit-search-cancel-button, :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where(input)::-webkit-search-decoration {
+:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where([pgs~=_selectBox-panel-search-input])::-webkit-search-cancel-button, :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where([pgs~=_selectBox-panel-search-input])::-webkit-search-decoration {
   -webkit-appearance: none;
   appearance: none;
 }
