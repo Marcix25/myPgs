@@ -164,16 +164,15 @@ function updatePosition(dropdown) {
         pgs(content).state.add(sideState);
     }
 
-    // the viewport position the panel has to end up at
+    // the place on the screen the panel has to end up at. The panel is position: absolute inside the dropdown, so
+    // it scrolls with the page as the suggestions of a search do, with no script on the scroll: its coordinates
+    // are relative to the dropdown (or to whatever ancestor holds it). Written first as screen coordinates, one
+    // measured pass moves it by the difference, for any containing block
     const viewportLeft = Math.round(left);
     const viewportTop = Math.round(top);
     content.style.setProperty("--_dropdown-left", `${viewportLeft}px`);
     content.style.setProperty("--_dropdown-top", `${viewportTop}px`);
 
-    // the panel is position: fixed, but an ancestor that is a containing block for fixed
-    // descendants (container-type in WebKit, transform, filter, contain: paint) makes those
-    // coordinates relative to that ancestor instead of the viewport. One measured pass corrects
-    // it for any containing block: wherever the panel landed, move it by the difference
     const placed = content.getBoundingClientRect();
     const deltaLeft = placed.left - viewportLeft;
     const deltaTop = placed.top - viewportTop;
@@ -190,14 +189,14 @@ function updatePosition(dropdown) {
 }
 
 // a dropdown removed from the page while open never gets a close: drop it here instead of
-// repositioning it on every scroll
+// repositioning it on every resize
 function pruneOpenDropdowns() {
     OPEN_DROPDOWNS.forEach(dropdown => {
         if (!dropdown.isConnected) OPEN_DROPDOWNS.delete(dropdown);
     });
 }
 
-// one frame at most, however many scroll/resize events arrive
+// one frame at most, however many resize events arrive. The scroll needs nothing: the panel moves with the page
 const updateOpenDropdowns = pgs.helper.rafThrottle(() => {
     pruneOpenDropdowns();
     OPEN_DROPDOWNS.forEach(updatePosition);
@@ -265,7 +264,6 @@ if (typeof document !== "undefined") {
     });
 
     window.addEventListener("resize", updateOpenDropdowns);
-    window.addEventListener("scroll", updateOpenDropdowns, true);
 }
 
 function initializeDropdown(DROPDOWN) {

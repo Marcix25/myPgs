@@ -3761,7 +3761,7 @@
 }
 
 :is([pgs~=dropdown], [pgs*="dropdown["]) > :where([pgs~=dropdown-content]) {
-  position: fixed;
+  position: absolute;
   inset: var(--_dropdown-top) auto auto var(--_dropdown-left);
   z-index: var(--zIndex-dropdown);
   inline-size: var(--dropdown-inlineSize);

@@ -19,7 +19,9 @@
     &[pgs-state~="open"]>:where([pgs~="dropdown-content"]) { display: var(--dropdown-display); }
 
     >:where([pgs~="dropdown-content"]) {
-        position: fixed;
+        // absolute, as the suggestions of a search: it scrolls with the page, with no script on the scroll. The
+        // JavaScript works out where it goes when it opens and when the window is resized
+        position: absolute;
         inset: var(--_dropdown-top) auto auto var(--_dropdown-left);
         z-index: var(--zIndex-dropdown);
         inline-size: var(--dropdown-inlineSize);
