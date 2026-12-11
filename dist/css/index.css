@@ -3746,6 +3746,7 @@
 :is([pgs~=dropdown], [pgs*="dropdown["]) {
   --dropdown-inlineSize: max-content;
   --dropdown-maxInlineSize: min(400px, calc(100vw - 16px));
+  --dropdown-maxBlockSize: calc(100dvh - 2rem);
   --dropdown-display: block;
   --_dropdown-left: 0px;
   --_dropdown-top: 0px;
@@ -3766,6 +3767,17 @@
   z-index: var(--zIndex-dropdown);
   inline-size: var(--dropdown-inlineSize);
   max-inline-size: var(--dropdown-maxInlineSize);
+  max-block-size: var(--dropdown-maxBlockSize);
+  overflow: auto;
+}
+
+:where(:is([pgs~=dropdown], [pgs*="dropdown["]) > [pgs~=dropdown-content]) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  block-size: auto;
 }
 
 :is([pgs~=dropdown], [pgs*="dropdown["]) > :where([pgs~=dropdown-content][pgs-state~=inPlace]) {
@@ -3774,6 +3786,8 @@
   z-index: auto;
   inline-size: auto;
   max-inline-size: none;
+  max-block-size: none;
+  overflow: visible;
 }
 
 :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) {
@@ -3790,6 +3804,8 @@
 :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace])) {
   --_dropdown-borderRadius: var(--dropdown-borderRadius, calc(var(--dropdown-borderRadius-inner) + var(--dropdown-padding)));
   --_dropdown-arrow-inset: calc(var(--dropdown-arrow-size) + var(--_dropdown-borderRadius));
+  max-block-size: none;
+  overflow: visible;
   padding: var(--dropdown-padding);
   border: var(--dropdown-border);
   border-radius: var(--_dropdown-borderRadius);

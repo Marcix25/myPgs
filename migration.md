@@ -25,7 +25,7 @@ Reading the tables: a flag is written inside the bracket of the component that o
 | 1 | `toggleDarkmode`, `toggleDarkmode-light`, `toggleDarkmode-dark` | `darkmodeToggle`, `darkmodeToggle-light`, `darkmodeToggle-dark`; the options keep their names (`darkmodeToggle['tglLabeled']`). The old name does nothing any more |
 | 2 | the `texts` step: `gapTexts`, `mgTexts`, `mgTpTexts`, `pdTexts`, `radTexts`, ..., `--gap-texts`, `--padding-texts`, `--margin-texts`, `--borderRadius-texts`, `--SIZE-texts` | the `paragraphs` step: `gapParagraphs`, `mgParagraphs`, `--gap-paragraphs`, ..., same value (1.5rem). No alias: an old name does nothing any more |
 | 3 | `label` and `pgs="legend"`: a white box with a border | plain text above the control. The box is `label['labelBox']` / `legend['labelBox']` -> see [Forms](#forms) |
-| 4 | every dropdown drew a panel (border, background, padding 1rem, radius) with an arrow; `dropdown['drpNotArrow']` removed the arrow | the dropdown is behaviour only and draws nothing: the look is what is written on the `dropdown-content` (`box`, `card`, `buttonGroup`, a class of your own), or `dropdown['drpTooltip']`, the panel with its arrow (padding 1.5rem). `drpNotArrow` is gone (just delete it); `--dropdown-maxBlockSize` is gone with the scroll of the panel: write `max-block-size` and `overflow` on the content where a long one should scroll |
+| 4 | every dropdown drew a panel (border, background, padding 1rem, radius) with an arrow; `dropdown['drpNotArrow']` removed the arrow | the dropdown is behaviour only and draws nothing: the look is what is written on the `dropdown-content` (`box`, `card`, `buttonGroup`, a class of your own), or `dropdown['drpTooltip']`, the panel with its arrow (padding 1.5rem). `drpNotArrow` is gone (just delete it). The content is a popover in the top layer, above the header and any modal, clipped by no `overflow`; it scrolls with the page. Taller than `--dropdown-maxBlockSize` (`100dvh - 2rem`) it scrolls inside itself, except a `drpTooltip`, which is not capped |
 | 5 | `table`: zebra rows and row hover by default | header background and a line under each row only; `table['tableStriped']`, `['tableHover']`, `['tableBordered']` add the rest |
 | 6 | `pageShell` with its own vertical room (`--pageShell-offsetTop`, `--pageShell-paddingBottom`), sticky sidebar at `--pageShell-asideScroll-top` | the shell has no room above or below of its own: write `pgs="main pageShell"` or put it in a `main`. Those three variables and `--pageShell-asideScroll-maxHeight` are gone -> see [Layout](#layout) |
 | 7 | `--search-suggestions-*` custom properties | the list of suggestions is a `listbox`: `--listbox-*` -> see [Search, selectBox and listbox](#search-selectbox-and-listbox) |
@@ -436,8 +436,8 @@ grep -rnE "(gap|mg|pd|rad|mg(Tp|Rt|Bt|Lt|Bl|In)|pd(Tp|Rt|Bt|Lt|Bl|In))Texts|--(g
 grep -rnE 'pgs(=\\?["'"'"']|\()[^"'"'"']*\b(label|legend)\b' .
 
 # 4 dropdown draws nothing. Hit: delete drpNotArrow; write drpTooltip where the panel with its arrow is wanted, or a
-# box / card / buttonGroup on the dropdown-content; a --dropdown-maxBlockSize becomes max-block-size and overflow there
-grep -rn "drpNotArrow\|--dropdown-maxBlockSize\|pgs=\"[^\"]*dropdown" .
+# box / card / buttonGroup on the dropdown-content
+grep -rn "drpNotArrow\|pgs=\"[^\"]*dropdown" .
 
 # 5 tables. Hit: add table['tableStriped' 'tableHover'] where the zebra and the hover are wanted
 grep -rnE 'pgs(=\\?["'"'"']|\()[^"'"'"']*\btable\b' .

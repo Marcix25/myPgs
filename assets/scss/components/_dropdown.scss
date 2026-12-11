@@ -5,6 +5,8 @@
 :is([pgs~="dropdown"], [pgs*="dropdown\5B"]) {
     --dropdown-inlineSize: max-content;
     --dropdown-maxInlineSize: min(400px, calc(100vw - 16px));
+    // taller than this, the content scrolls inside itself
+    --dropdown-maxBlockSize: calc(100dvh - 2rem);
     --dropdown-display: block;
     --_dropdown-left: 0px;
     --_dropdown-top: 0px;
@@ -19,12 +21,26 @@
 
     >:where([pgs~="dropdown-content"]) {
         // absolute, as the suggestions of a search: it scrolls with the page, with no script on the scroll. The
-        // JavaScript works out where it goes when it opens and when the window is resized
+        // JavaScript makes it a popover, in the top layer above everything (the header too) and clipped by no
+        // overflow, and works out where it goes when it opens and when the window is resized
         position: absolute;
         inset: var(--_dropdown-top) auto auto var(--_dropdown-left);
         z-index: var(--zIndex-dropdown);
         inline-size: var(--dropdown-inlineSize);
         max-inline-size: var(--dropdown-maxInlineSize);
+        max-block-size: var(--dropdown-maxBlockSize);
+        overflow: auto;
+    }
+
+    // the look the browser gives a popover (a margin, a border, a padding, its colors) is dropped, with no weight:
+    // what is written on the content (box, buttonGroup, drpTooltip, a class) draws it
+    @at-root :where(:is([pgs~="dropdown"], [pgs*="dropdown\5B"])>[pgs~="dropdown-content"]) {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        block-size: auto;
     }
 
     //+ cascade in place
@@ -36,6 +52,8 @@
         z-index: auto;
         inline-size: auto;
         max-inline-size: none;
+        max-block-size: none;
+        overflow: visible;
     }
 
     //+ drpTooltip
@@ -55,6 +73,9 @@
         >:where([pgs~="dropdown-content"]:not([pgs-state~="inPlace"])) {
             --_dropdown-borderRadius: var(--dropdown-borderRadius, calc(var(--dropdown-borderRadius-inner) + var(--dropdown-padding)));
             --_dropdown-arrow-inset: calc(var(--dropdown-arrow-size) + var(--_dropdown-borderRadius));
+            // a tooltip is short and its arrow sticks out of it: it is not capped and does not scroll
+            max-block-size: none;
+            overflow: visible;
             padding: var(--dropdown-padding);
             border: var(--dropdown-border);
             border-radius: var(--_dropdown-borderRadius);
