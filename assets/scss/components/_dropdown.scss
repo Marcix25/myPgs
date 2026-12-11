@@ -81,6 +81,8 @@
 
         >:where([pgs~="dropdown-content"]:not([pgs-state~="inPlace"])) {
             --_dropdown-borderRadius: var(--dropdown-borderRadius, calc(var(--dropdown-borderRadius-inner) + var(--dropdown-padding)));
+            // the arrow keeps clear of the round corners, never past the middle of its side: on a panel shorter
+            // than two corners (a one-line tooltip beside its trigger) it stays in the middle
             --_dropdown-arrow-inset: calc(var(--dropdown-arrow-size) + var(--_dropdown-borderRadius));
             // a tooltip is short and its arrow sticks out of it: it is not capped and does not scroll
             max-block-size: none;
@@ -111,7 +113,7 @@
             &::before,
             &::after {
                 bottom: 100%;
-                left: clamp(var(--_dropdown-arrow-inset), calc(var(--_dropdown-arrowLeft, 50%) - var(--dropdown-borderWidth)), calc(100% - var(--_dropdown-arrow-inset)));
+                left: clamp(min(var(--_dropdown-arrow-inset), 50%), calc(var(--_dropdown-arrowLeft, 50%) - var(--dropdown-borderWidth)), max(calc(100% - var(--_dropdown-arrow-inset)), 50%));
                 translate: -50% 0;
             }
 
@@ -128,7 +130,7 @@
             &::before,
             &::after {
                 top: 100%;
-                left: clamp(var(--_dropdown-arrow-inset), calc(var(--_dropdown-arrowLeft, 50%) - var(--dropdown-borderWidth)), calc(100% - var(--_dropdown-arrow-inset)));
+                left: clamp(min(var(--_dropdown-arrow-inset), 50%), calc(var(--_dropdown-arrowLeft, 50%) - var(--dropdown-borderWidth)), max(calc(100% - var(--_dropdown-arrow-inset)), 50%));
                 translate: -50% 0;
             }
 
@@ -145,7 +147,7 @@
             &::before,
             &::after {
                 right: 100%;
-                top: clamp(var(--_dropdown-arrow-inset), calc(var(--_dropdown-arrowTop, 50%) - var(--dropdown-borderWidth)), calc(100% - var(--_dropdown-arrow-inset)));
+                top: clamp(min(var(--_dropdown-arrow-inset), 50%), calc(var(--_dropdown-arrowTop, 50%) - var(--dropdown-borderWidth)), max(calc(100% - var(--_dropdown-arrow-inset)), 50%));
                 translate: 0 -50%;
             }
 
@@ -162,7 +164,7 @@
             &::before,
             &::after {
                 left: 100%;
-                top: clamp(var(--_dropdown-arrow-inset), calc(var(--_dropdown-arrowTop, 50%) - var(--dropdown-borderWidth)), calc(100% - var(--_dropdown-arrow-inset)));
+                top: clamp(min(var(--_dropdown-arrow-inset), 50%), calc(var(--_dropdown-arrowTop, 50%) - var(--dropdown-borderWidth)), max(calc(100% - var(--_dropdown-arrow-inset)), 50%));
                 translate: 0 -50%;
             }
 

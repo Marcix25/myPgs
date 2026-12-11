@@ -3829,7 +3829,7 @@
 
 :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideBottom]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideBottom]::after {
   bottom: 100%;
-  left: clamp(var(--_dropdown-arrow-inset), var(--_dropdown-arrowLeft, 50%) - var(--dropdown-borderWidth), 100% - var(--_dropdown-arrow-inset));
+  left: clamp(min(var(--_dropdown-arrow-inset), 50%), var(--_dropdown-arrowLeft, 50%) - var(--dropdown-borderWidth), max(100% - var(--_dropdown-arrow-inset), 50%));
   translate: -50% 0;
 }
 
@@ -3844,7 +3844,7 @@
 
 :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideTop]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideTop]::after {
   top: 100%;
-  left: clamp(var(--_dropdown-arrow-inset), var(--_dropdown-arrowLeft, 50%) - var(--dropdown-borderWidth), 100% - var(--_dropdown-arrow-inset));
+  left: clamp(min(var(--_dropdown-arrow-inset), 50%), var(--_dropdown-arrowLeft, 50%) - var(--dropdown-borderWidth), max(100% - var(--_dropdown-arrow-inset), 50%));
   translate: -50% 0;
 }
 
@@ -3859,7 +3859,7 @@
 
 :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideRight]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideRight]::after {
   right: 100%;
-  top: clamp(var(--_dropdown-arrow-inset), var(--_dropdown-arrowTop, 50%) - var(--dropdown-borderWidth), 100% - var(--_dropdown-arrow-inset));
+  top: clamp(min(var(--_dropdown-arrow-inset), 50%), var(--_dropdown-arrowTop, 50%) - var(--dropdown-borderWidth), max(100% - var(--_dropdown-arrow-inset), 50%));
   translate: 0 -50%;
 }
 
@@ -3874,7 +3874,7 @@
 
 :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideLeft]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideLeft]::after {
   left: 100%;
-  top: clamp(var(--_dropdown-arrow-inset), var(--_dropdown-arrowTop, 50%) - var(--dropdown-borderWidth), 100% - var(--_dropdown-arrow-inset));
+  top: clamp(min(var(--_dropdown-arrow-inset), 50%), var(--_dropdown-arrowTop, 50%) - var(--dropdown-borderWidth), max(100% - var(--_dropdown-arrow-inset), 50%));
   translate: 0 -50%;
 }
 
