@@ -2,7 +2,7 @@
 
 # Menu
 
-A list of links drawn by the stylesheet alone, with no JavaScript: a row (menuHorizontal) or a column (menuVertical, the default), with recursively nested submenus. A submenu is a ul written in the item, after its link: the menu is layout only and always shows it, under the link, set in with a line on its side, in a horizontal menu as in a vertical one, so nothing is hidden without JavaScript or from a finger. Opening and closing come from the components written in the markup, as the examples show: a dropdown on the item for a panel (drpCascade for a submenu beside it), a dropdown holding a grid for a mega menu, an accordion for a list that unfolds.
+A list of links drawn by the stylesheet alone, with no JavaScript: a row (menuHorizontal) or a column (menuVertical, the default). The menu is layout only: a submenu, a plain ul written in the item after its link, is hidden. To show it, make the item a component that opens it, as the usage examples do: a dropdown for a panel, an accordion for a list that unfolds; its ul then becomes the content of that component, which shows and hides it. A buttonGroup on the list draws a grouped menu.
 
 ## PGS
 
@@ -10,17 +10,16 @@ A list of links drawn by the stylesheet alone, with no JavaScript: a row (menuHo
 
 ## PGS Options (component brackets)
 
-- `menuHorizontal`: lays the first level out as a row, each link as wide as its text; the submenus under their item, in a column. An item with a submenu is taller than the others: the row keeps them all to the top.
-- `menuVertical`: the counterpart of menuHorizontal, on the same footing: every level stacked in a column, each link as wide as the menu, every submenu under its item. It is also the default: a menu without menuHorizontal is vertical.
+- `menuHorizontal`: lays the first level out as a row, each link as wide as its text.
+- `menuVertical`: the counterpart of menuHorizontal, on the same footing: the list stacked in a column, each link as wide as the menu. It is also the default: a menu without menuHorizontal is vertical.
 
 ## Related elements
 
 ### PGS
 
 - `dropdown`: written on an item, opens its submenu in a panel; see Dropdown.
-- `dropdown-button`: the toggle of that item, after its link (or the whole item, a button with its label, when it has no page of its own).
-- `dropdown-content`: the submenu of that item, or the panel of a mega menu.
-- `grid`: lays the columns of a mega menu out inside the panel; see Grid.
+- `dropdown-button`: the toggle of that item, after its link.
+- `dropdown-content`: the submenu of that item.
 - `accordion`: written on an item, unfolds its submenu under it; see Accordion.
 - `accordion-button`: the label of that item, which unfolds it.
 - `accordion-content`: the submenu of that item.
@@ -36,11 +35,9 @@ A list of links drawn by the stylesheet alone, with no JavaScript: a row (menuHo
 - `drpFit`: keeps the panel on the screen; see Dropdown.
 - `drpMenu`: the padding and the radius of a dropdown for a panel of buttons; see Dropdown.
 - `drpCascade`: a dropdown inside the panel of another opens beside it, as a submenu; see Dropdown.
-- `column-2`: the two columns of the mega menu of the example.
 - `btnMini`: the compact size of the toggle of a dropdown item; see Button.
 - `btnIconOnly`: shapes that toggle as an icon-only button; see Button.
 - `btnText`: leaves only the icon of that toggle, with no background or border; see Button.
-- `btnReverse`: moves the short padding to the right, for the chevron written after the label of the mega menu toggle; see Button.
 - `icon-chevronDown`: the chevron of the toggles.
 - `btnForButtonGroup`: a button flag for the items of a group: transparent, and as much shorter as the group is padded, so the group is as tall as a button; see Button.
 - `btnTransparent`: the appearance a navigation link takes, whatever the menu's direction; see Button for the whole set of variants.
@@ -59,12 +56,13 @@ A list of links drawn by the stylesheet alone, with no JavaScript: a row (menuHo
 
 ## Output
 
-Horizontal and vertical menu examples, including recursively nested submenus.
-## Examples
+A vertical and a horizontal menu, then usage examples with a dropdown, a button group and an accordion.
+
+## Example
 
 ### Menu
 
-The menu with no option: vertical, with recursively nested submenus, shown under their item. menuVertical writes the same layout explicitly.
+The menu with no option: vertical, each link as wide as the menu. menuVertical writes the same layout explicitly. Services has a submenu, a plain ul, and it is hidden: the menu does not open it.
 
 ```html
 <nav pgs="menu" aria-label="Vertical menu">
@@ -81,25 +79,15 @@ The menu with no option: vertical, with recursively nested submenus, shown under
                 <span>Services</span>
             </a>
             <ul>
-                <li><a pgs="button['btnTransparent']" href="/services/one">First service</a></li>
-                <li><a pgs="button['btnTransparent']" href="/services/two">Second service</a></li>
+                <li><a pgs="button['btnTransparent']" href="/services/one">First page</a></li>
+                <li><a pgs="button['btnTransparent']" href="/services/two">Second page</a></li>
             </ul>
         </li>
         <li>
             <a pgs="button['btnTransparent']" href="/about">
                 <i pgs="icon['icon-circleInfo']" aria-hidden="true"></i>
-                <span>about</span>
+                <span>About</span>
             </a>
-            <ul>
-                <li><a pgs="button['btnTransparent']" href="/services/one">First service</a></li>
-                <li>
-                    <a pgs="button['btnTransparent']" href="/services/two">Second service</a>
-                    <ul>
-                        <li><a pgs="button['btnTransparent']" href="/services/one">First service</a></li>
-                        <li><a pgs="button['btnTransparent']" href="/services/two">Second service</a></li>
-                    </ul>
-                </li>
-            </ul>
         </li>
     </ul>
 </nav>
@@ -107,7 +95,7 @@ The menu with no option: vertical, with recursively nested submenus, shown under
 
 ### Horizontal menu
 
-Top-level navigation arranged horizontally. A submenu is shown under its item, in a column, and the row keeps its items to the top. To open it in a panel, see the dropdown below.
+menuHorizontal lays the first level out as a row; flex['row' 'wrap'] on the list lets it break onto a second line. The submenu of Services is hidden here too.
 
 ```html
 <nav pgs="menu['menuHorizontal']" aria-label="Horizontal menu">
@@ -124,37 +112,21 @@ Top-level navigation arranged horizontally. A submenu is shown under its item, i
                 <span>Services</span>
             </a>
             <ul>
-                <li><a pgs="button['btnTransparent']" href="/services/one">First service</a></li>
-                <li><a pgs="button['btnTransparent']" href="/services/two">Second service</a></li>
+                <li><a pgs="button['btnTransparent']" href="/services/one">First page</a></li>
+                <li><a pgs="button['btnTransparent']" href="/services/two">Second page</a></li>
             </ul>
         </li>
         <li>
             <a pgs="button['btnTransparent']" href="/about">
                 <i pgs="icon['icon-circleInfo']" aria-hidden="true"></i>
-                <span>about</span>
+                <span>About</span>
             </a>
-            <ul>
-                <li><a pgs="button['btnTransparent']" href="/about/team">Team</a></li>
-                <li>
-                    <a pgs="button['btnTransparent']" href="/about/offices">Offices</a>
-                    <ul>
-                        <li><a pgs="button['btnTransparent']" href="/about/offices/rome">Rome</a></li>
-                        <li><a pgs="button['btnTransparent']" href="/about/offices/milan">Milan</a></li>
-                        <li><a pgs="button['btnTransparent']" href="/about/offices/turin">Turin</a></li>
-                    </ul>
-                </li>
-                <li>
-                    <a pgs="button['btnTransparent']" href="/about/history">History</a>
-                    <ul>
-                        <li><a pgs="button['btnTransparent']" href="/about/history/start">The beginning</a></li>
-                        <li><a pgs="button['btnTransparent']" href="/about/history/today">Today</a></li>
-                    </ul>
-                </li>
-            </ul>
         </li>
     </ul>
 </nav>
 ```
+
+## Usage examples
 
 ### With a dropdown
 
@@ -184,73 +156,6 @@ The menu draws no panel: write a dropdown on the item, with its toggle (dropdown
             </ul>
         </li>
         <li><a pgs="button['btnTransparent']" href="/about">About</a></li>
-    </ul>
-</nav>
-```
-
-### Mega menu
-
-A mega menu is a dropdown whose panel holds a grid: each column a title and a list of links. The item has no page of its own here, so the toggle is the whole item, a button with its label.
-
-```html
-<nav pgs="menu['menuHorizontal']" aria-label="Menu with a mega menu">
-    <ul>
-        <li><a pgs="button['btnTransparent']" href="/" aria-current="page">Home</a></li>
-        <li pgs="dropdown['drpArrow' 'drpFit']">
-            <button pgs="dropdown-button button['btnTransparent' 'btnReverse']" type="button">
-                Products
-                <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
-            </button>
-            <div pgs="dropdown-content">
-                <div pgs="grid['column-2']">
-                    <div>
-                        <p>Software</p>
-                        <ul>
-                            <li><a pgs="button['btnTransparent']" href="/software/office">Office</a></li>
-                            <li><a pgs="button['btnTransparent']" href="/software/design">Design</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <p>Hardware</p>
-                        <ul>
-                            <li><a pgs="button['btnTransparent']" href="/hardware/laptops">Laptops</a></li>
-                            <li><a pgs="button['btnTransparent']" href="/hardware/printers">Printers</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </li>
-        <li><a pgs="button['btnTransparent']" href="/about">About</a></li>
-    </ul>
-</nav>
-```
-
-### With an accordion
-
-For a list that unfolds, as on a phone: the item is an accordion, its accordion-button the label and the submenu its accordion-content; an accordionContainer on the list keeps one open at a time.
-
-```html
-<nav pgs="menu" aria-label="Menu with an accordion">
-    <ul pgs="accordionContainer">
-        <li><a pgs="button['btnTransparent']" href="/" aria-current="page">Home</a></li>
-        <li pgs="accordion">
-            <button pgs="accordion-button" type="button">
-                <span>Services</span>
-            </button>
-            <ul pgs="accordion-content" hidden>
-                <li><a pgs="button['btnTransparent']" href="/services/one">First service</a></li>
-                <li><a pgs="button['btnTransparent']" href="/services/two">Second service</a></li>
-            </ul>
-        </li>
-        <li pgs="accordion">
-            <button pgs="accordion-button" type="button">
-                <span>About</span>
-            </button>
-            <ul pgs="accordion-content" hidden>
-                <li><a pgs="button['btnTransparent']" href="/about/team">Team</a></li>
-                <li><a pgs="button['btnTransparent']" href="/about/history">History</a></li>
-            </ul>
-        </li>
     </ul>
 </nav>
 ```
@@ -308,6 +213,36 @@ In a menuHorizontal the list is a row, the default of buttonGroup, with vertical
                 <i pgs="icon['icon-circleInfo']" aria-hidden="true"></i>
                 <span>About</span>
             </a>
+        </li>
+    </ul>
+</nav>
+```
+
+### With an accordion
+
+For a list that unfolds, as on a phone: the item is an accordion, its accordion-button the label and the submenu its accordion-content; an accordionContainer on the list keeps one open at a time.
+
+```html
+<nav pgs="menu" aria-label="Menu with an accordion">
+    <ul pgs="accordionContainer">
+        <li><a pgs="button['btnTransparent']" href="/" aria-current="page">Home</a></li>
+        <li pgs="accordion">
+            <button pgs="accordion-button" type="button">
+                <span>Services</span>
+            </button>
+            <ul pgs="accordion-content" hidden>
+                <li><a pgs="button['btnTransparent']" href="/services/one">First service</a></li>
+                <li><a pgs="button['btnTransparent']" href="/services/two">Second service</a></li>
+            </ul>
+        </li>
+        <li pgs="accordion">
+            <button pgs="accordion-button" type="button">
+                <span>About</span>
+            </button>
+            <ul pgs="accordion-content" hidden>
+                <li><a pgs="button['btnTransparent']" href="/about/team">Team</a></li>
+                <li><a pgs="button['btnTransparent']" href="/about/history">History</a></li>
+            </ul>
         </li>
     </ul>
 </nav>

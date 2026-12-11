@@ -2,9 +2,9 @@
 
 //= MENU
 // a list of links drawn by the stylesheet alone, with no JavaScript: a row (menuHorizontal) or a column
-// (menuVertical, the default). The menu is layout only: a submenu is always shown, under the link of its item,
-// set in with a line on its side. Opening and closing come from the components written in the markup: a dropdown
-// on the item for a panel (a mega menu is a dropdown holding a grid), an accordion for a list that unfolds
+// (menuVertical, the default). A submenu, a plain ul in an item, is hidden: the menu is the base, and what opens
+// a submenu is written in the markup with the component that does it, a dropdown or an accordion, whose content
+// that ul becomes
 :is([pgs~="menu"], [pgs*="menu\5B"]) {
     // the gaps are menu's own; the colors come from the button tokens
     --menu-columnGap: var(--gap-details);
@@ -36,29 +36,21 @@
                 width: -moz-available;
                 width: stretch;
             }
+
+            //## submenu
+            // a plain ul, with no token of its own, is hidden; one that is the content of another component (a
+            // dropdown, an accordion) is that component's to show
+            >:where(ul):not([pgs]) { display: none; }
         }
 
-        //## submenu
-        // the link on the first row, the submenu under it, set in with a line on its side. The panel of a
-        // dropdown is the dropdown's to draw: its item keeps the link and the toggle side by side
-        >:where(li):has(>ul:not([pgs~="dropdown-content"])) {
-            display: flex;
-            flex-direction: column;
-            gap: var(--gap-paragraphs);
-
-            >:where(ul) {
-                @include column();
-                padding-left: var(--padding-details);
-                margin-left: var(--margin-paragraphs);
-                border-left: var(--border-width) var(--border-color) var(--border-style);
-            }
-        }
-
+        // the item of a dropdown keeps its link and its toggle side by side
         >:where(li):has(>[pgs~="dropdown-content"]) {
             display: flex;
             align-items: center;
             column-gap: var(--menu-columnGap);
         }
+
+        :where(ul) { @include column(); }
     }
 
     //+ OPTION
@@ -71,11 +63,6 @@
             >:where(li) {
                 >:where(a) { width: max-content; }
             }
-
-            // an item with its submenu shown is taller than the others: the row keeps them all to the top
-            &:has(>:where(li)>ul:not([pgs~="dropdown-content"])) { align-items: start; }
-
-            >:where(li):has(>ul:not([pgs~="dropdown-content"])) { align-items: start; }
         }
     }
 

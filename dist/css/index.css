@@ -3278,20 +3278,8 @@
   width: stretch;
 }
 
-:is([pgs~=menu], [pgs*="menu["]) :where(ul) > :where(li):has(> ul:not([pgs~=dropdown-content])) {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-paragraphs);
-}
-
-:is([pgs~=menu], [pgs*="menu["]) :where(ul) > :where(li):has(> ul:not([pgs~=dropdown-content])) > :where(ul) {
-  display: flex;
-  --gap: var(--gap-paragraphs);
-  gap: var(--gap);
-  flex-direction: column;
-  padding-left: var(--padding-details);
-  margin-left: var(--margin-paragraphs);
-  border-left: var(--border-width) var(--border-color) var(--border-style);
+:is([pgs~=menu], [pgs*="menu["]) :where(ul) > :where(li) > :where(ul):not([pgs]) {
+  display: none;
 }
 
 :is([pgs~=menu], [pgs*="menu["]) :where(ul) > :where(li):has(> [pgs~=dropdown-content]) {
@@ -3300,20 +3288,19 @@
   column-gap: var(--menu-columnGap);
 }
 
+:is([pgs~=menu], [pgs*="menu["]) :where(ul) :where(ul) {
+  display: flex;
+  --gap: var(--gap-paragraphs);
+  gap: var(--gap);
+  flex-direction: column;
+}
+
 :is([pgs~=menu], [pgs*="menu["]):where([pgs*="'menuHorizontal'"]) > :where(ul) {
   flex-direction: row;
 }
 
 :is([pgs~=menu], [pgs*="menu["]):where([pgs*="'menuHorizontal'"]) > :where(ul) > :where(li) > :where(a) {
   width: max-content;
-}
-
-:is([pgs~=menu], [pgs*="menu["]):where([pgs*="'menuHorizontal'"]) > :where(ul):has(> :where(li) > ul:not([pgs~=dropdown-content])) {
-  align-items: start;
-}
-
-:is([pgs~=menu], [pgs*="menu["]):where([pgs*="'menuHorizontal'"]) > :where(ul) > :where(li):has(> ul:not([pgs~=dropdown-content])) {
-  align-items: start;
 }
 
 :is([pgs~=menu], [pgs*="menu["]) :where(ul) :where(ul), :is([pgs~=menu], [pgs*="menu["]):where([pgs*="'menuVertical'"]) :where(ul), :is([pgs~=menu], [pgs*="menu["]):not([pgs*="'menuHorizontal'"]) :where(ul) {
