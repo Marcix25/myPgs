@@ -71,7 +71,7 @@ function getParentDropdown(dropdown) {
 }
 
 // around the trigger: the side and the alignment dropdownPosition asks for; on the left or the right it goes to
-// the other side when it runs off the screen, above or below it stays where asked
+// the other side when it runs off the screen, above it goes below when it does not fit
 function placeAround(dropdown, trigger, content) {
     const { align } = getPosition(dropdown);
     // the side the content really ends up on, which the flips below may change from the requested one
@@ -99,6 +99,21 @@ function placeAround(dropdown, trigger, content) {
 
         if (align === "top") top = triggerRect.top;
         if (align === "bottom") top = triggerRect.bottom - contentRect.height;
+    }
+
+    // above, the content goes below when it does not fit on the screen and below has more room: past the top of the
+    // page it could not be reached, while below the page grows and scrolls. Left or right, it is kept from going
+    // past the top of the screen, the arrow still pointing at the trigger
+    if (side === "top") {
+        const viewportHeight = document.documentElement.clientHeight;
+        const above = triggerRect.top - VIEWPORT_GAP * 2;
+        const below = viewportHeight - triggerRect.bottom - VIEWPORT_GAP * 2;
+        if (contentRect.height > above && below > above) {
+            side = "bottom";
+            top = triggerRect.bottom + VIEWPORT_GAP;
+        }
+    } else if (side === "left" || side === "right") {
+        top = Math.max(top, VIEWPORT_GAP);
     }
 
     if (side === "left" && left < VIEWPORT_GAP) {

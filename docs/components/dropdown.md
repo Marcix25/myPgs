@@ -17,7 +17,7 @@ Popup component that connects a control to content positioned relative to its tr
 
 ## PGS Data
 
-- `dropdownPosition`: configures the root as dropdownPosition[side alignment]; side accepts top, right, bottom, or left, while compatible alignment values are top, right, bottom, left, or center. The default is bottom center. Left or right, the content goes to the other side when it runs off the screen; above or below it stays where asked.
+- `dropdownPosition`: configures the root as dropdownPosition[side alignment]; side accepts top, right, bottom, or left, while compatible alignment values are top, right, bottom, left, or center. The default is bottom center. Left or right, the content goes to the other side when it runs off the screen, and it is kept from going past the top of the screen. Above, it goes below when it does not fit on the screen and below has more room; below it stays where asked, the page growing to make room for it.
 
 ## PGS States
 
@@ -46,7 +46,6 @@ Popup component that connects a control to content positioned relative to its tr
 
 - `button`: applies standard styling to dropdown controls.
 - `box`: written on the dropdown-content, draws the panel of the first example; see Card.
-- `background`: the background of that box, which is see-through on its own and floats over the page here.
 - `buttonGroup`: written on the dropdown-content, draws a panel of links; see Button group.
 - `icon`: draws the glyphs this example shows; see Icon for the whole set.
 
@@ -54,9 +53,13 @@ Popup component that connects a control to content positioned relative to its tr
 
 - `btnReverse`: a button flag: moves the short padding to the right, since the chevron of the example buttons is written after the label.
 - `btnForButtonGroup`: a button flag for the links of a panel drawn as a buttonGroup; see Button.
-- `bgBox`: the opaque box color, for that background.
 - `btgVertical`: stacks the links of that panel with horizontal hairlines; see Button group.
 - `icon-chevronDown`: the glyph that says this button opens something.
+
+### Other
+
+- `background`: the background of that box, which is see-through on its own and floats over the page here.
+- `bgBox`: the opaque box color, for that background.
 
 ## CSS Variables
 
@@ -91,7 +94,7 @@ The dropdown with no option: below its trigger and centered on it. It draws noth
         <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
     </button>
 
-    <div pgs="dropdown-content box background['bgBox']">
+    <div pgs="dropdown-content box">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
     </div>
 </span>

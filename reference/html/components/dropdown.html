@@ -13,7 +13,7 @@
  * - drpHover: opens the dropdown when the pointer enters its trigger (for a submenu inside another dropdown, its whole row: the dropdown itself) and closes it after the pointer leaves; a click of the pointer does nothing, so it does not close what the hover just opened, and keyboard activation (Enter, Space) still toggles it.
  *
  * @pgs-data
- * - dropdownPosition: configures the root as dropdownPosition[side alignment]; side accepts top, right, bottom, or left, while compatible alignment values are top, right, bottom, left, or center. The default is bottom center. Left or right, the content goes to the other side when it runs off the screen; above or below it stays where asked.
+ * - dropdownPosition: configures the root as dropdownPosition[side alignment]; side accepts top, right, bottom, or left, while compatible alignment values are top, right, bottom, left, or center. The default is bottom center. Left or right, the content goes to the other side when it runs off the screen, and it is kept from going past the top of the screen. Above, it goes below when it does not fit on the screen and below has more room; below it stays where asked, the page growing to make room for it.
  *
  * @pgs-state
  * - open: indicates that the dropdown is open and its content is visible.
@@ -58,7 +58,7 @@
                 <i pgs="icon['icon-chevronDown']" aria-hidden="true"></i>
             </button>
 
-            <div pgs="dropdown-content box background['bgBox']">
+            <div pgs="dropdown-content box">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
             </div>
         </span>

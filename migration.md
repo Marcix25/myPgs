@@ -343,6 +343,7 @@ Silent changes and new features of `search`:
 | `card` written on an `<a>`, hover | the background and the text changed, the border did not | the border takes `--hover-borderColor` too, as a box on an `<a>` does |
 | `dropdown-content` | a nested one was positioned by the JS but never shown by the CSS | only a direct child of `dropdown` is its content; a nested one is skipped with a warning |
 | `dropdown` left / right that flips for lack of room | the pgs-state kept the side asked for, the arrow pointed away | the state of the side it ended on (`sideLeft` / `sideRight`) |
+| `dropdown` above its trigger with no room above | it ran off the top of the page, out of reach | it goes below when below has more room |
 | `accordion` on a native `<button>` | `role="button"` and `tabindex="0"` added | added only to a trigger that is not a `<button>` |
 | alert close (`toast`, `notification`, `alertContainer`) | removed at once | fades out in 300ms (none under `prefers-reduced-motion`) |
 | `toast` container written by hand | no live region | `aria-live="polite"` and `aria-relevant="additions"` unless it has its own |
