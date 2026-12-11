@@ -5213,6 +5213,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
 }
 
 :is([pgs~=search], [pgs*="search["]) {
+  --search-input-padding: 0px;
   --search-borderRadius: calc(var(--control-height) / 2);
   --search-background: var(--color-box);
   --search-color: var(--color-black);
@@ -5243,48 +5244,74 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   border-radius: 0 0 var(--search-borderRadius) var(--search-borderRadius);
 }
 
-:is([pgs~=search], [pgs*="search["]):has(> input:focus-visible) {
+:is([pgs~=search], [pgs*="search["]):has(> [pgs~=search-input]:focus-visible) {
   outline: var(--focus-visible);
 }
 
-:is([pgs~=search], [pgs*="search["]):has(> input:focus-visible) :where([pgs~=search-suggestions]) {
+:is([pgs~=search], [pgs*="search["]):has(> [pgs~=search-input]:focus-visible) :where([pgs~=search-suggestions]) {
   outline: var(--focus-visible);
   clip-path: inset(0 -10px -10px);
 }
 
-:is([pgs~=search], [pgs*="search["]):has(> input:focus-visible)[pgs-state~=openUp] :where([pgs~=search-suggestions]) {
+:is([pgs~=search], [pgs*="search["]):has(> [pgs~=search-input]:focus-visible)[pgs-state~=openUp] :where([pgs~=search-suggestions]) {
   clip-path: inset(-10px -10px 0);
 }
 
-:is([pgs~=search], [pgs*="search["]) > :where(input) {
-  --input-border: 0;
-  --input-background: transparent;
-  --input-borderRadius: 0px;
-  --input-minHeight: calc(var(--control-height) - var(--search-borderWidth) * 2);
-  --input-padding: 0px;
+:is([pgs~=search], [pgs*="search["]) > :where([pgs~=search-input]) {
+  appearance: none;
   width: 100%;
+  letter-spacing: 0.03em;
+  font-family: var(--font);
+  font-size: var(--font-size-text);
+  line-height: 1.2;
+  vertical-align: top;
+  color: var(--color-black);
+}
+
+:is([pgs~=search], [pgs*="search["]) > :where([pgs~=search-input])::placeholder {
+  color: var(--color-black);
+  opacity: 60%;
+  font-weight: var(--font-weight-text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is([pgs~=search], [pgs*="search["]) > :where([pgs~=search-input]):hover:where(:not(:disabled, [disabled])) {
+    border-color: var(--hover-borderColor);
+  }
+}
+:is([pgs~=search], [pgs*="search["]) > :where([pgs~=search-input])[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed !important;
+}
+
+:is([pgs~=search], [pgs*="search["]) > :where([pgs~=search-input]) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: calc(var(--search-input-padding) / 2) var(--search-input-padding);
+  min-block-size: calc(var(--control-height) - var(--search-borderWidth) * 2);
   min-width: auto;
   color: var(--search-color);
   font-weight: var(--font-weight-bold);
   cursor: text !important;
 }
 
-:is([pgs~=search], [pgs*="search["]) > :where(input)::placeholder {
+:is([pgs~=search], [pgs*="search["]) > :where([pgs~=search-input])::placeholder {
   color: color-mix(in srgb, var(--search-color) 60%, transparent);
   opacity: 1;
 }
 
-:is([pgs~=search], [pgs*="search["]) > :where(input):focus-visible {
+:is([pgs~=search], [pgs*="search["]) > :where([pgs~=search-input]):focus-visible {
   outline: unset;
 }
 
-:is([pgs~=search], [pgs*="search["]) > :where(input)::-webkit-search-cancel-button, :is([pgs~=search], [pgs*="search["]) > :where(input)::-webkit-search-decoration {
+:is([pgs~=search], [pgs*="search["]) > :where([pgs~=search-input])::-webkit-search-cancel-button, :is([pgs~=search], [pgs*="search["]) > :where([pgs~=search-input])::-webkit-search-decoration {
   -webkit-appearance: none;
   appearance: none;
 }
 
-:is([pgs~=search], [pgs*="search["]):not(:has(> :is(button:not([type]), button[type=submit], input[type=submit]))) > :where(input) {
-  --input-padding: var(--SIZE-paragraphs);
+:is([pgs~=search], [pgs*="search["]):not(:has(> :is(button:not([type]), button[type=submit], input[type=submit]))) {
+  --search-input-padding: var(--SIZE-paragraphs);
 }
 
 :is([pgs~=search], [pgs*="search["]) > :where(button, [pgs~=button], [pgs*="button["]) {
@@ -5306,7 +5333,7 @@ ol:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where
   inset: auto calc(var(--search-borderWidth) * -1) calc(100% + var(--listbox-offset));
 }
 
-:where(dialog) :is([pgs~=search], [pgs*="search["]) {
+:where([pgs~=modal-dialog]) :is([pgs~=search], [pgs*="search["]) {
   height: max-content;
   margin-inline: auto;
 }

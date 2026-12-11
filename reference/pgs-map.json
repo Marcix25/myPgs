@@ -1404,6 +1404,7 @@
     },
     "search": {
         "pgs": [
+            "search-input",
             "search-suggestions"
         ],
         "pgs-generated": [

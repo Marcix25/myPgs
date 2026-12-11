@@ -2,11 +2,12 @@
 
 # Search
 
-Search markup, configuration, behavior, and usage example. Two custom events bubble from the search root: pgs:search:select when a suggestion is chosen (detail: element, item, index, value, input) and pgs:search:error when the source rejects (detail: element, error, query), which also adds the error state. An aborted request is not an error and dispatches nothing. The label of a suggestion is escaped, so a source can return any text. An object item can carry its own icon, as icon: markup, shown before its label in place of searchIconSuggestion; that markup is inserted as HTML, so it must be written by the author, never taken from remote text. An object item can also carry a group, as group: text: the items that follow each other with the same group get one heading over them, which the keys and the pointer skip (a source that groups its items returns them already in order, group after group, and the items with no group first: one after a group would read as part of it); the limit counts the items, not the headings. Leaving the field with Tab, or pressing outside the search, closes the list and cancels the pending debounce and the request in flight, so the list cannot open again afterwards. A search with no input[type=search] or no search-suggestions box as a direct child, or with a search-suggestions written as a list (<ul>, <ol>), is left alone, with a warning in the console. The list behaves as every listbox does (it is attached with pgs.listbox, whose controller is instance.listbox): the arrows and Page Up and Page Down move the active suggestion, stopping at the first and the last and skipping the disabled ones, Home and End stay with the text of the field, Enter chooses, Escape closes and cancels a search on its way, a click chooses, and a pointer or the focus outside the form closes it.
+Search markup, configuration, behavior, and usage example. Two custom events bubble from the search root: pgs:search:select when a suggestion is chosen (detail: element, item, index, value, input) and pgs:search:error when the source rejects (detail: element, error, query), which also adds the error state. An aborted request is not an error and dispatches nothing. The label of a suggestion is escaped, so a source can return any text. An object item can carry its own icon, as icon: markup, shown before its label in place of searchIconSuggestion; that markup is inserted as HTML, so it must be written by the author, never taken from remote text. An object item can also carry a group, as group: text: the items that follow each other with the same group get one heading over them, which the keys and the pointer skip (a source that groups its items returns them already in order, group after group, and the items with no group first: one after a group would read as part of it); the limit counts the items, not the headings. Leaving the field with Tab, or pressing outside the search, closes the list and cancels the pending debounce and the request in flight, so the list cannot open again afterwards. A search with no search-input or no search-suggestions box as a direct child, or with a search-suggestions written as a list (<ul>, <ol>), is left alone, with a warning in the console. The list behaves as every listbox does (it is attached with pgs.listbox, whose controller is instance.listbox): the arrows and Page Up and Page Down move the active suggestion, stopping at the first and the last and skipping the disabled ones, Home and End stay with the text of the field, Enter chooses, Escape closes and cancels a search on its way, a click chooses, and a pointer or the focus outside the form closes it.
 
 ## PGS
 
-- `search`: the root the module initializes, a <form role="search"> holding an input[type=search] with the token input (pgs="input": it takes the height of the controls, the search drops its box) and the search-suggestions box as direct children, and the element the instance is stored against. Without a submit button (a button of type submit, or with no type) the input takes --SIZE-paragraphs on its sides, so the text does not touch the edges. It is as tall as the other controls (--control-height), its input filling it inside the border with its text centred, and a submit button inside fills the height within the border.
+- `search`: the root the module initializes, a <form role="search"> holding the search-input field and the search-suggestions box as direct children, and the element the instance is stored against. Without a submit button (a button of type submit, or with no type) the search-input takes --SIZE-paragraphs on its sides, so the text does not touch the edges. It is as tall as the other controls (--control-height), its input filling it inside the border with its text centred, and a submit button inside fills the height within the border.
+- `search-input`: the field of the search, an <input type="search"> (or a <textarea>) written as a direct child of the form, with no input token: the search draws it, a borderless field with the text style of the controls that fills the form inside its border. The module reads and writes the query in it.
 - `search-suggestions`: the box of the suggestions, written empty as a direct child of the form (a <div>, not a list: it holds the list), with no need to know listbox. The JavaScript gives it listbox, which alone draws it with the list and the message it builds inside (see Listbox): the search only places it and shows it while open. It is joined to the form: the form squares its corners on the side of the box, the box lies over the border of the form so the two borders are one line, it takes the state below or above, with which listbox squares its corners on that side, the focus ring of the form goes on round it, and it lies --listbox-offset under the form (over it with openUp). destroy() empties it again.
 
 ## PGS generated by JavaScript
@@ -38,7 +39,7 @@ Search markup, configuration, behavior, and usage example. Two custom events bub
 ## JavaScript API
 
 - `pgs.search.init(root)`: initializes matching elements within the specified root.
-- `pgs.search.api(element)`: returns the instance associated with the specified initialized element. Besides its methods, the instance carries element: the search root; input: the input[type=search] of the search; panel: the search-suggestions box, the element that opens; list: the list of the suggestions the module builds in the box (_search-suggestions-list); listbox: the listbox controller of the list, which opens and closes it, keeps the active option and reads the keys (see Listbox).
+- `pgs.search.api(element)`: returns the instance associated with the specified initialized element. Besides its methods, the instance carries element: the search root; input: the search-input field of the search; panel: the search-suggestions box, the element that opens; list: the list of the suggestions the module builds in the box (_search-suggestions-list); listbox: the listbox controller of the list, which opens and closes it, keeps the active option and reads the keys (see Listbox).
 - `instance.configure(options)`: merges the options into the ones the instance already has and returns the instance.
 - `instance.setSource(source)`: sets the source of the results, a shortcut for configure({ source }).
 - `instance.search(query)`: runs the search for the query, the current value of the input when omitted, and resolves with the items it rendered; it is what re-runs the current query.
@@ -60,7 +61,6 @@ Search markup, configuration, behavior, and usage example. Two custom events bub
 
 - `flex`: provides the flex layout; direction and spacing are flags in its bracket.
 - `button`: provides the base styling for search controls.
-- `input`: the field of the search, an input of the form with the height of the controls; see Form.
 - `modal`: holds the search of the mobile overlay example, opened from an icon button; see Modal.
 - `modal-button`: the icon button that opens that overlay.
 - `modal-dialog`: the dialog of that overlay; see Modal.
@@ -98,6 +98,7 @@ Search markup, configuration, behavior, and usage example. Two custom events bub
 - `--search-borderRadius`
 - `--search-borderWidth`
 - `--search-color`
+- `--search-input-padding`
 
 ## Output
 
@@ -113,7 +114,7 @@ Search field with live suggestions embedded directly in the page.
     <button pgs="button['btnIconOnly' 'btnTransparent']" type="submit" title="Search">
         <i pgs="icon['icon-magnifyingGlass']"></i>
     </button>
-    <input pgs="input" type="search" name="s" placeholder="Search" aria-label="Search" value="">
+    <input pgs="search-input" type="search" name="s" placeholder="Search" aria-label="Search" value="">
     <div pgs="search-suggestions"></div>
 </form>
 ```
@@ -127,7 +128,7 @@ From the mobile breakpoint up the field keeps a minimum width, using pgs=&quot;s
     <button pgs="button['btnIconOnly' 'btnTransparent']" type="submit" title="Search">
         <i pgs="icon['icon-magnifyingGlass']"></i>
     </button>
-    <input pgs="input" type="search" name="s" placeholder="Search" aria-label="Search" value="">
+    <input pgs="search-input" type="search" name="s" placeholder="Search" aria-label="Search" value="">
     <div pgs="search-suggestions"></div>
 </form>
 <button pgs="button" type="button">Filters</button>
@@ -152,7 +153,7 @@ Search opened from an icon button inside a small modal, intended for the mobile 
                     <i pgs="icon['icon-magnifyingGlass']"></i>
                 </button>
 
-                <input pgs="input" type="search" name="s" placeholder="Search" aria-label="Search" value="">
+                <input pgs="search-input" type="search" name="s" placeholder="Search" aria-label="Search" value="">
                 <div pgs="search-suggestions"></div>
 
                 <button type="button" pgs="modal-close button['btnIconOnly']" aria-label="Close search">

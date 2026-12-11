@@ -1,7 +1,8 @@
 @use "../mixin/mixin" as *;
 
 :is([pgs~="search"], [pgs*="search\5B"]) {
-    // as tall as the other controls (--control-height): the input fills it
+    // as tall as the other controls (--control-height): the field (search-input) fills it
+    --search-input-padding: 0px;
     --search-borderRadius: calc(var(--control-height) / 2);
     --search-background: var(--color-box);
     --search-color: var(--color-black);
@@ -34,8 +35,8 @@
         border-radius: 0 0 var(--search-borderRadius) var(--search-borderRadius);
     }
 
-    // the input draws no outline of its own (it would be cut by the rounded corners), the form carries the ring
-    &:has(> input:focus-visible) {
+    // the field draws no outline of its own (it would be cut by the rounded corners), the form carries the ring
+    &:has(> [pgs~="search-input"]:focus-visible) {
         @include focusRing();
 
         // the list lies out of the form, so the ring of the form stops at its bottom edge: the list takes
@@ -49,15 +50,17 @@
         &[pgs-state~="openUp"] :where([pgs~="search-suggestions"]) { clip-path: inset(-10px -10px 0); }
     }
 
-    // the input is an input (pgs="input"), as tall as the controls: here it drops its own box, the bar is the
-    // box, and fills the bar inside its border
-    >:where(input) {
-        --input-border: 0;
-        --input-background: transparent;
-        --input-borderRadius: 0px;
-        --input-minHeight: calc(var(--control-height) - var(--search-borderWidth) * 2);
-        --input-padding: 0px;
-        width: 100%;
+    //## INPUT
+    // the field, search-input: a part of the search, not an input with a box of its own (any text control, an
+    // input or a textarea). The bar is the box: the field takes the text of the controls (inputBase) and fills
+    // the bar inside its border, with no border, background or radius of its own
+    >:where([pgs~="search-input"]) {
+        @include inputBase(60%);
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        padding: calc(var(--search-input-padding) / 2) var(--search-input-padding);
+        min-block-size: calc(var(--control-height) - var(--search-borderWidth) * 2);
         min-width: auto;
         color: var(--search-color);
         font-weight: var(--font-weight-bold);
@@ -81,8 +84,8 @@
     }
 
     // no submit button (a button with no type submits too): the text would touch the edges of the
-    // form, so the input takes room on its sides
-    &:not(:has(> :is(button:not([type]), button[type="submit"], input[type="submit"]))) >:where(input) { --input-padding: var(--SIZE-paragraphs); }
+    // form, so the field takes room on its sides
+    &:not(:has(> :is(button:not([type]), button[type="submit"], input[type="submit"]))) { --search-input-padding: var(--SIZE-paragraphs); }
 
     // a button in the form (the submit one) fills its height inside the border, not a control and a half
     >:where(button, [pgs~="button"], [pgs*="button\5B"]) { --button-minHeight: calc(var(--control-height) - var(--search-borderWidth) * 2); }
@@ -106,7 +109,7 @@
         inset: auto calc(var(--search-borderWidth) * -1) calc(100% + var(--listbox-offset));
     }
 
-    @at-root :where(dialog) #{&} {
+    @at-root :where([pgs~="modal-dialog"]) #{&} {
         height: max-content;
         margin-inline: auto;
     }

@@ -3719,12 +3719,13 @@ const Search = {
 function initializeSearch(search, initialOptions = DEFAULT_OPTIONS) {
     if (API.has(search)) return API.get(search);
 
-    const input = search.querySelector('input[type="search"]');
+    // the field is found by its token, search-input, never by its tag (an input or a textarea)
+    const input = _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.directChild(search, "search-input");
     // the box of the suggestions, written empty as a direct child of the form: an element that can hold the list
     // (a <div>), not a list itself
     const panel = _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.directChild(search, "search-suggestions");
     if (!input || !panel) {
-        _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.warn("search.init", "a search needs an input[type=\"search\"] and a search-suggestions box as its direct child", search);
+        _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.warn("search.init", "a search needs a search-input and a search-suggestions box as its direct child", search);
         return;
     }
     if (panel.matches("ul, ol")) {
