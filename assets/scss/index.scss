@@ -24,6 +24,7 @@ $pgs-exclude: () !default;
 @if pgs-module("formAddon") { @include meta.load-css("components/formAddon"); }
 @if pgs-module("menu") { @include meta.load-css("components/menu"); }
 @if pgs-module("buttonGroup") { @include meta.load-css("components/buttonGroup"); }
+@if pgs-module("listGroup") { @include meta.load-css("components/listGroup"); }
 @if pgs-module("accordion") { @include meta.load-css("components/accordion"); }
 @if pgs-module("breadcrumb") { @include meta.load-css("components/breadcrumb"); }
 @if pgs-module("pagination") { @include meta.load-css("components/pagination"); }

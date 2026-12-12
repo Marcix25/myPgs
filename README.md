@@ -173,6 +173,7 @@ reference source before creating new markup.
 - [formAddon](docs/components/formAddon.md)
 - [formControls](docs/components/formControls.md)
 - [icon](docs/components/icon.md)
+- [listGroup](docs/components/listGroup.md)
 - [listbox](docs/components/listbox.md)
 - [logo](docs/components/logo.md)
 - [menu](docs/components/menu.md)

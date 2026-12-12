@@ -14,6 +14,7 @@
         "formControls": { "scss": "components/formControls", "js": "formControls", "requires": ["form"] },
         "formValidate": { "js": "formValidate", "requires": ["alerts", "toast"] },
         "icon": { "scss": "components/icon" },
+        "listGroup": { "scss": "components/listGroup", "requires": ["icon"] },
         "listbox": { "scss": "components/listbox", "js": "listbox" },
         "logo": { "scss": "components/logo" },
         "menu": { "scss": "components/menu" },

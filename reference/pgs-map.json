@@ -920,6 +920,19 @@
         "pgs-options": [],
         "pgs-data": []
     },
+    "listGroup": {
+        "pgs": [
+            "listGroup-detail",
+            "listGroup-footer",
+            "listGroup-header"
+        ],
+        "pgs-generated": [],
+        "pgs-options": [
+            "iconBoxed",
+            "lsgPlain"
+        ],
+        "pgs-data": []
+    },
     "logo": {
         "pgs": [
             "logo-image",

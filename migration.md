@@ -382,6 +382,11 @@ Silent changes and new features of `search`:
 - `dropdown` inside the content of another `dropdown`: it opens as a submenu, beside that panel, with no option: on the right, on the left when the right has no room, its first row level with its own, and in place under its trigger (state `inPlace`, no position of its own) when neither side has room. On hover (`drpHover`) it opens from its whole row, not from its trigger alone. A `drpTooltip` inside a panel still opens around its own trigger.
 - `buttonGroup['btgJoined']`: the buttons side by side with no room between them or around them, each with its own
   look, squared where it meets the next: a button with two actions, a link and the arrow of its dropdown.
+- `listGroup`: the list of rows of an app, as the settings of a phone: a group with rounded corners, a title
+  (`listGroup-header`), a note (`listGroup-footer`), a value at the end of a row (`listGroup-detail`) and hairlines
+  that start where the text starts. The element of each `li` decides the row: a link takes a chevron, a button is an
+  action, a label holds a `toggle` or a radio (a check mark on the one chosen), a div only shows; `lsgPlain` sets
+  the rows on the page with only the hairlines; `--listGroup-*`. CSS only, a part of `assets/modules.json`.
 - `buttonGroup`: a set of buttons on a background of its own with a hairline between them, for a toolbar, a
   segmented choice or the list of a menu (`<ul pgs="buttonGroup['btgVertical' 'btgFill']">` inside a vertical
   `menu`, plain `buttonGroup` in a `menuHorizontal`); `btgVertical`, `btgFill`, `--buttonGroup-*`; a child with

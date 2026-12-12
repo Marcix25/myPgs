@@ -3442,6 +3442,237 @@
   flex: 1 1 0;
 }
 
+:is([pgs~=listGroup], [pgs*="listGroup["]) {
+  --listGroup-background: var(--color-box);
+  --listGroup-borderRadius: min(var(--borderRadius-elements), calc(var(--listGroup-item-minHeight) / 2));
+  --listGroup-gap: calc(var(--gap-details) / 2);
+  --listGroup-item-minHeight: calc(var(--control-height) * 1.5);
+  --listGroup-item-paddingInline: var(--padding-paragraphs);
+  --listGroup-item-paddingBlock: var(--padding-paragraphs);
+  --listGroup-item-gap: var(--gap-paragraphs);
+  --listGroup-item-color: var(--color-black);
+  --listGroup-item-background-hover: var(--hover-background);
+  --listGroup-item-color-hover: var(--hover-color);
+  --listGroup-item-action-color: var(--color-link);
+  --listGroup-detail-color: var(--color-text);
+  --listGroup-small-fontSize: calc(var(--font-size-text) * .875);
+  --listGroup-chevron-icon: var(--icon-glyph-chevronDown);
+  --listGroup-check-icon: var(--icon-glyph-check);
+  --listGroup-check-color: var(--twoState-color);
+  --listGroup-timing: 400ms ease-out;
+  display: flex;
+  flex-direction: column;
+  gap: var(--listGroup-gap);
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where([pgs~=listGroup-header], [pgs~=listGroup-footer]) {
+  margin: 0;
+  padding-inline: var(--listGroup-item-paddingInline);
+  font-size: var(--listGroup-small-fontSize);
+  font-weight: normal;
+  line-height: 1.4;
+  color: var(--listGroup-detail-color);
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--listGroup-background);
+  border-radius: var(--listGroup-borderRadius);
+  overflow: clip;
+  --_listGroup-item-paddingInline: var(--listGroup-item-paddingInline);
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol):where(:has(> :where(li) > :where(*) > :where([pgs*="'iconBoxed'"]):first-child)) {
+  --_listGroup-item-paddingInline: calc((var(--listGroup-item-minHeight) - var(--icon-size, 1em) * 2) / 2);
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) {
+  position: relative;
+  --_listGroup-item-inset: var(--_listGroup-item-paddingInline);
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) + :where(li)::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--_listGroup-item-inset) var(--_listGroup-item-paddingInline);
+  border-block-start: var(--border-complete);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) + :where(li)::before {
+    transition: opacity var(--listGroup-timing);
+  }
+}
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li):has(> :where(*) > :where(i, [pgs~=icon], [pgs*="icon["]):first-child) {
+  --_listGroup-item-inset: calc(var(--_listGroup-item-paddingInline) + var(--icon-size, 1em) + var(--listGroup-item-gap));
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li):has(> :where(*) > :where([pgs*="'iconBoxed'"]):first-child) {
+  --_listGroup-item-inset: calc(var(--_listGroup-item-paddingInline) + var(--icon-size, 1em) * 2 + var(--listGroup-item-gap));
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li):has(> :where(a, button, label):is(:hover, :focus-visible, :has(:focus-visible)))::before, :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li):has(> :where(a, button, label):is(:hover, :focus-visible, :has(:focus-visible))) + :where(li)::before {
+  opacity: 0;
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a, button, label, div) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--listGroup-item-gap);
+  inline-size: 100%;
+  min-block-size: var(--listGroup-item-minHeight);
+  margin: 0;
+  padding: var(--listGroup-item-paddingBlock) var(--_listGroup-item-paddingInline);
+  border: 0;
+  background: transparent;
+  color: var(--listGroup-item-color);
+  font: inherit;
+  line-height: 1.2;
+  text-align: start;
+  text-decoration: none;
+  transition: var(--clickable-transition);
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a, button, label, div) > :where(span:first-of-type) {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a, button, label, div) :where(small) {
+  display: block;
+  font-size: var(--listGroup-small-fontSize);
+  color: var(--listGroup-detail-color);
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a, button, label, div) > :where(i, [pgs~=icon], [pgs*="icon["]) {
+  flex-shrink: 0;
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) :where([pgs~=listGroup-detail]) {
+  flex-shrink: 0;
+  color: var(--listGroup-detail-color);
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a, button, label) {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a, button, label):hover {
+  background: var(--listGroup-item-background-hover);
+  color: var(--listGroup-item-color-hover);
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a, button, label):focus-visible, :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a, button, label):has(:focus-visible) {
+  outline: var(--focus-visible);
+  outline-offset: -3px;
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a, button, label):where(:disabled, :has(input:disabled)) {
+  opacity: 0.5;
+  cursor: not-allowed !important;
+  background: transparent;
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a) {
+  --icon: var(--listGroup-chevron-icon);
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a)::after {
+  line-height: 1;
+  font-size: var(--icon-size, 1em);
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-color: var(--icon-color, currentColor);
+  vertical-align: -0.125em;
+  content: "";
+}
+
+@media (forced-colors: active) {
+  :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a)::after {
+    background-color: CanvasText;
+  }
+  :where(a) :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a)::after {
+    background-color: LinkText;
+  }
+  :where(button) :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a)::after {
+    background-color: ButtonText;
+  }
+}
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a)::after {
+  -webkit-mask: var(--icon) center/contain no-repeat;
+  mask: var(--icon) center/contain no-repeat;
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a)::after {
+  flex-shrink: 0;
+  rotate: -90deg;
+  color: var(--listGroup-detail-color);
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a):dir(rtl)::after {
+  rotate: 90deg;
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(button) {
+  color: var(--listGroup-item-action-color);
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(label) > :where(input[type=radio]) {
+  --icon: var(--listGroup-check-icon);
+  line-height: 1;
+  font-size: var(--icon-size, 1em);
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-color: var(--icon-color, currentColor);
+  vertical-align: -0.125em;
+  content: "";
+}
+
+@media (forced-colors: active) {
+  :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(label) > :where(input[type=radio]) {
+    background-color: CanvasText;
+  }
+  :where(a) :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(label) > :where(input[type=radio]) {
+    background-color: LinkText;
+  }
+  :where(button) :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(label) > :where(input[type=radio]) {
+    background-color: ButtonText;
+  }
+}
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(label) > :where(input[type=radio]) {
+  -webkit-mask: var(--icon) center/contain no-repeat;
+  mask: var(--icon) center/contain no-repeat;
+  appearance: none;
+  flex-shrink: 0;
+  margin: 0;
+  border: 0;
+  outline: 0;
+  cursor: pointer;
+  --icon-color: var(--listGroup-check-color);
+  opacity: 0;
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(label) > :where(input[type=radio]):checked {
+  opacity: 1;
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]):where([pgs*="'lsgPlain'"]) {
+  --listGroup-background: transparent;
+  --listGroup-borderRadius: 0px;
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]):where([pgs*="'lsgPlain'"]) > :where(ul, ol) {
+  border-block-end: var(--border-complete);
+}
+
 :is([pgs~=accordionContainer], [pgs*="accordionContainer["]) {
   --accordionContainer-gap: 1rem;
   display: flex;

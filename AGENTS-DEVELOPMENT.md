@@ -60,6 +60,7 @@ Do not edit generated `dist/` files as the source of truth; `dist/index.d.ts` is
   | `cnt` | `container` | `cntNone` |
   | `dialog` | `modal`, `notificationBell` | `dialogRight`, `dialogAnimationZoom` (they act on the `<dialog>`, not on the wrapper) |
   | `drp` | `dropdown` | `drpHover`, `drpTooltip` |
+  | `lsg` | `listGroup` | `lsgPlain` |
   | `mg` | `margin`, `marginTop` and the other sides | `mgAuto`, `mgElements`, `mgTpElements` |
   | `otl` | `outline` | `otlPrimary`, `otlThin` |
   | `ov` | `overflow` | `ovHidden`, `ovAutoY` |
