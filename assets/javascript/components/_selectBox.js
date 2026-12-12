@@ -16,7 +16,7 @@ const TYPEAHEAD_RESET = 500;
 //
 // Options, all off by default:
 // - selectBoxSearch: a search field over the list filters the options (and the groups by their label)
-// - selectBoxChips: on a multiple select, each chosen option is a chip with a button that takes it away
+// - selectBoxChips: on a multiple select, each chosen option is a chip (button btnChip round a checked checkbox) that unchecking takes away
 // - selectBoxCollapse: the optgroups open and close from their heading
 // - selectBoxMax[n] (pgs-data): on a multiple select, at most n options can be chosen
 function PGS_selectBox_build(root) {
@@ -271,22 +271,26 @@ function PGS_selectBox_build(root) {
         if (select.disabled && isOpen()) close();
     };
 
+    // a chip is a chip of the library, a label with btnChip round a checkbox that is checked: Button draws it, with
+    // the colors of a checked button and the crossed circle; unchecking it takes its option away
     const chipOf = (option) => {
         const chip = document.createElement("li");
         pgs(chip).add("_selectBox-chips-item");
 
-        const label = document.createElement("span");
-        pgs(label).add("_selectBox-chips-item-label");
-        label.replaceChildren(...contentOf(option));
+        const label = document.createElement("label");
+        pgs(label).add("button");
+        pgs(label).option("button").add("btnMini", "btnChip");
+        label.title = `${chipRemoveText} ${labelOf(option).trim()}`;
 
-        const remove = document.createElement("button");
-        remove.type = "button";
-        pgs(remove).add("_selectBox-chips-item-remove");
-        remove.setAttribute("aria-label", `${chipRemoveText} ${labelOf(option).trim()}`);
-        remove.dataset.optionIndex = String(option.index);
-        remove.disabled = select.disabled;
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = true;
+        pgs(checkbox).add("_selectBox-chips-item-checkbox");
+        checkbox.dataset.optionIndex = String(option.index);
+        checkbox.disabled = select.disabled;
 
-        chip.append(label, remove);
+        label.append(checkbox, ...contentOf(option));
+        chip.append(label);
         return chip;
     };
 
@@ -482,19 +486,21 @@ function PGS_selectBox_build(root) {
         if (group && collapsible && !(search && search.value)) toggleGroup(group);
     }, { signal });
 
-    // a chip takes its option away with its button; a click elsewhere on the chips opens the list
+    // a chip takes its option away when its checkbox is unchecked; a click elsewhere on the chips opens the list
     chips?.addEventListener("click", (event) => {
-        const remove = event.target.closest('[pgs~="_selectBox-chips-item-remove"]');
-        if (!remove) {
-            if (!isOpen()) open();
-            return;
-        }
-        const option = select.options[Number(remove.dataset.optionIndex)];
+        if (event.target.closest('[pgs~="_selectBox-chips-item"]')) return;
+        if (!isOpen()) open();
+    }, { signal });
+
+    chips?.addEventListener("change", (event) => {
+        const checkbox = event.target.closest('[pgs~="_selectBox-chips-item-checkbox"]');
+        if (!checkbox || checkbox.checked) return;
+        const option = select.options[Number(checkbox.dataset.optionIndex)];
         if (!option || select.disabled) return;
         option.selected = false;
         announce(option);
         sync();
-        // the chip and its button are gone: the focus goes back to the field
+        // the chip and its checkbox are gone: the focus goes back to the field
         if (!isOpen()) button.focus();
     }, { signal });
 

@@ -20,14 +20,13 @@ The field box that wraps a label and its control, and additional form controls f
 - `_selectBox-panel-search`: with selectBoxSearch, the search field at the top of the panel, an input of type search drawn by the library as input['inputMini'] (see Form), with --selectBox-panel-search-margin round it, the same on every side (the side padding of the options, so it starts where their text starts); it takes the focus while the list is open and the keys of the list work in it.
 - `_selectBox-panel-noResults`: with selectBoxSearch, the message under the list when nothing matches the search (role status); it also takes listbox-message, which draws it.
 - `_selectBox-chips`: with selectBoxChips, the list of the chosen options before the button.
-- `_selectBox-chips-item`: one chosen option in the chips, reading --selectBox-chips-item-background, --selectBox-chips-item-color, --selectBox-chips-item-borderRadius, --selectBox-chips-item-padding, --selectBox-chips-item-gap and --selectBox-chips-item-fontSize.
-- `_selectBox-chips-item-label`: the text of a chip, with what the <template> of its option holds.
-- `_selectBox-chips-item-remove`: the button of a chip that takes its option away, drawn with --selectBox-chips-item-remove-icon (the cross) and named by selectBoxChipRemove and the text of the option.
+- `_selectBox-chips-item`: one chosen option in the chips, holding a chip of the library: a label button['btnMini' 'btnChip'] (see Button) round a checked checkbox and the text of the option with what its <template> holds; Button draws it with the colors of a checked button and the crossed circle. Unchecking it takes the option away; its title is selectBoxChipRemove and the text of the option.
+- `_selectBox-chips-item-checkbox`: the checked checkbox of a chip, which keeps the index of its option.
 
 ## PGS Options (component brackets)
 
 - `selectBoxSearch`: inside selectBox's own bracket, a search field at the top of the open list filters the options as it is typed, without minding capitals and accents; an option shows when its text or the label of its optgroup holds what is typed, and a group with nothing left hides its heading. A letter typed on the closed button opens the list and starts the search with it.
-- `selectBoxChips`: inside selectBox's own bracket, on a select multiple, the box of the field holds each chosen option as a chip with a button that takes it away, and the button that opens the list follows them; the placeholder shows only while nothing is chosen.
+- `selectBoxChips`: inside selectBox's own bracket, on a select multiple, the box of the field holds each chosen option as a chip of the library (button['btnMini' 'btnChip'] round a checked checkbox: a click unchecks it and takes the option away), and the button that opens the list follows them; one row of chips keeps the box as tall as a control. The placeholder shows only while nothing is chosen.
 - `selectBoxCollapse`: inside selectBox's own bracket, the heading of an optgroup opens and closes its options: the select box writes open or closed on the listbox-list-group, which listbox draws with its chevron; a group opens the first time when it holds a chosen option, the keys open the group of the option they reach, and a search shows every group that matches.
 - `noInput`: inside field's own bracket, `field['noInput']`, for a field whose control is not a text input (a checkbox, a radio group, a range, a color input, a toggle, chips): no input carries the room for the label, so the field keeps it as its own padding, all around and with more room above, and draws the border (--border-complete) itself.
 
@@ -36,7 +35,7 @@ The field box that wraps a label and its control, and additional form controls f
 - `selectBoxMax`: on a select multiple, the most options that can be chosen, as selectBoxMax[5]; once they are chosen the others are disabled in the list and the selectBox takes the state full. Ignored on a single select.
 - `selectBoxSearchPlaceholder`: the placeholder and the name of the search field of selectBoxSearch, as selectBoxSearchPlaceholder[your text]. Defaults to "Search".
 - `selectBoxNoResults`: the message shown when nothing matches the search, as selectBoxNoResults[your text]. Defaults to "No results".
-- `selectBoxChipRemove`: the word before the text of the option that names the button of a chip, as selectBoxChipRemove[your text]. Defaults to "Remove".
+- `selectBoxChipRemove`: the word before the text of the option in the title of a chip, the tooltip that says a click takes it away, as selectBoxChipRemove[your text]. Defaults to "Remove".
 
 ## PGS States
 
@@ -90,6 +89,9 @@ The field box that wraps a label and its control, and additional form controls f
 ### Other
 
 - `inputMini`: the small input the search field of selectBoxSearch is drawn as; see Form.
+- `button`: the chips of selectBoxChips are buttons of the library; see Button.
+- `btnMini`: the small size of those chips; see Button.
+- `btnChip`: the chip look of those buttons, with the crossed circle once checked; see Button.
 - `listbox`: draws the panel of a select box, its list and its options (listbox-list, listbox-list-option, listbox-list-group); see Listbox.
 - `listbox-message`: draws the message of a select box with a search when nothing matches; see Listbox.
 

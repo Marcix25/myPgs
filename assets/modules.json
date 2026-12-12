@@ -10,7 +10,7 @@
         "card": { "scss": "components/card" },
         "dropdown": { "scss": "components/dropdown", "js": "dropdown" },
         "form": { "scss": "components/form" },
-        "formAddon": { "scss": "components/formAddon", "js": "formAddon", "requires": ["form", "listbox"] },
+        "formAddon": { "scss": "components/formAddon", "js": "formAddon", "requires": ["form", "listbox", "button", "icon"] },
         "formControls": { "scss": "components/formControls", "js": "formControls", "requires": ["form"] },
         "formValidate": { "js": "formValidate", "requires": ["alerts", "toast"] },
         "icon": { "scss": "components/icon" },

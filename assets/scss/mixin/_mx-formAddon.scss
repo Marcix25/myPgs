@@ -187,13 +187,6 @@
     // the room round the search field of selectBoxSearch, the same on every side: the side padding of the
     // options, so it starts where their text starts
     --selectBox-panel-search-margin: var(--padding-paragraphs);
-    --selectBox-chips-item-background: var(--current-background);
-    --selectBox-chips-item-color: var(--current-color);
-    --selectBox-chips-item-borderRadius: var(--borderRadius-paragraphs);
-    --selectBox-chips-item-padding: calc(var(--padding-details) / 2) var(--padding-details);
-    --selectBox-chips-item-gap: var(--gap-details);
-    --selectBox-chips-item-fontSize: .9em;
-    --selectBox-chips-item-remove-icon: var(--icon-glyph-close);
     position: relative;
     display: block;
     width: 100%;
@@ -330,9 +323,9 @@
     // own box and keeps the chevron at the end
     &:where([pgs*="'selectBoxChips'"]):has(> [pgs~="_selectBox-chips"]) {
         @include controlBox();
-        // the one control of one line that wraps, as a button: rows of chips keep the gap between them above and
-        // below too, or they would touch the border (one row is still --control-height tall)
-        --input-paddingBlock: var(--selectBox-gap);
+        // the one control of one line that wraps, as a button: one row of chips (btnMini, --control-height-details)
+        // is still --control-height tall, the room left above and below it shared out inside the border
+        --input-paddingBlock: calc((var(--control-height) - var(--control-height-details)) / 2 - var(--border-width));
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -367,45 +360,13 @@
         }
     }
 
+    // the chips themselves are chips of the library, button['btnMini' 'btnChip'], which draws them: here only their place
     >:where([pgs~="_selectBox-chips"]) {
         display: contents;
 
         :where([pgs~="_selectBox-chips-item"]) {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--selectBox-chips-item-gap);
+            display: flex;
             max-width: 100%;
-            padding: var(--selectBox-chips-item-padding);
-            border-radius: var(--selectBox-chips-item-borderRadius);
-            background: var(--selectBox-chips-item-background);
-            color: var(--selectBox-chips-item-color);
-            font-size: var(--selectBox-chips-item-fontSize);
-            line-height: 1.2;
-        }
-
-        :where([pgs~="_selectBox-chips-item-label"]) {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--selectBox-chips-item-gap);
-            min-width: 0;
-        }
-
-        :where([pgs~="_selectBox-chips-item-remove"]) {
-            display: inline-grid;
-            place-items: center;
-            flex-shrink: 0;
-            padding: 0;
-            border: 0;
-            background: transparent;
-            color: inherit;
-            cursor: pointer;
-            opacity: .7;
-            --icon-size: .8em;
-            @include icon(var(--selectBox-chips-item-remove-icon), "::before");
-
-            &:hover { opacity: 1; }
-            &:focus-visible { @include focusRing(); }
-            &:disabled { cursor: not-allowed; }
         }
     }
 

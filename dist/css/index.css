@@ -2654,13 +2654,6 @@
   --selectBox-timing: 300ms;
   --selectBox-gap: var(--gap-details);
   --selectBox-panel-search-margin: var(--padding-paragraphs);
-  --selectBox-chips-item-background: var(--current-background);
-  --selectBox-chips-item-color: var(--current-color);
-  --selectBox-chips-item-borderRadius: var(--borderRadius-paragraphs);
-  --selectBox-chips-item-padding: calc(var(--padding-details) / 2) var(--padding-details);
-  --selectBox-chips-item-gap: var(--gap-details);
-  --selectBox-chips-item-fontSize: .9em;
-  --selectBox-chips-item-remove-icon: var(--icon-glyph-close);
   position: relative;
   display: block;
   width: 100%;
@@ -2958,7 +2951,7 @@
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> [pgs~=_selectBox-chips]) {
-  --input-paddingBlock: var(--selectBox-gap);
+  --input-paddingBlock: calc((var(--control-height) - var(--control-height-details)) / 2 - var(--border-width));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -3002,76 +2995,8 @@
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-chips]) :where([pgs~=_selectBox-chips-item]) {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--selectBox-chips-item-gap);
+  display: flex;
   max-width: 100%;
-  padding: var(--selectBox-chips-item-padding);
-  border-radius: var(--selectBox-chips-item-borderRadius);
-  background: var(--selectBox-chips-item-background);
-  color: var(--selectBox-chips-item-color);
-  font-size: var(--selectBox-chips-item-fontSize);
-  line-height: 1.2;
-}
-
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-chips]) :where([pgs~=_selectBox-chips-item-label]) {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--selectBox-chips-item-gap);
-  min-width: 0;
-}
-
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-chips]) :where([pgs~=_selectBox-chips-item-remove]) {
-  display: inline-grid;
-  place-items: center;
-  flex-shrink: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  opacity: 0.7;
-  --icon-size: .8em;
-  --icon: var(--selectBox-chips-item-remove-icon);
-}
-
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-chips]) :where([pgs~=_selectBox-chips-item-remove])::before {
-  line-height: 1;
-  font-size: var(--icon-size, 1em);
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background-color: var(--icon-color, currentColor);
-  vertical-align: -0.125em;
-  content: "";
-}
-
-@media (forced-colors: active) {
-  :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-chips]) :where([pgs~=_selectBox-chips-item-remove])::before {
-    background-color: CanvasText;
-  }
-  :where(a) :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-chips]) :where([pgs~=_selectBox-chips-item-remove])::before {
-    background-color: LinkText;
-  }
-  :where(button) :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-chips]) :where([pgs~=_selectBox-chips-item-remove])::before {
-    background-color: ButtonText;
-  }
-}
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-chips]) :where([pgs~=_selectBox-chips-item-remove])::before {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
-}
-
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-chips]) :where([pgs~=_selectBox-chips-item-remove]):hover {
-  opacity: 1;
-}
-
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-chips]) :where([pgs~=_selectBox-chips-item-remove]):focus-visible {
-  outline: var(--focus-visible);
-}
-
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-chips]) :where([pgs~=_selectBox-chips-item-remove]):disabled {
-  cursor: not-allowed;
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]):has(> :is([pgs~=select], [pgs*="select["])[pgs-state~=errorField]) > :where([pgs~=_selectBox-button]), :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> :is([pgs~=select], [pgs*="select["])[pgs-state~=errorField]):has(> [pgs~=_selectBox-chips]) {

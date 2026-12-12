@@ -301,8 +301,14 @@ Silent changes and new features of `search`:
   by the JavaScript as `_selectBox-panel-search`: `_selectBox-panel-search-input` and the field around it are
   gone, with `--selectBox-panel-search-height`; the input takes its look from Form, and
   `--selectBox-panel-search-margin` (the side padding of the options, the same on every side) is the room round it.
-- New variables of `selectBox`: `--selectBox-gap` (the room in the button and between the chips),
-  `--selectBox-chips-item-gap` and `--selectBox-chips-item-fontSize`.
+- New variable of `selectBox`: `--selectBox-gap` (the room in the button and between the chips).
+- The chips of `selectBoxChips` are chips of the library: each `_selectBox-chips-item` holds a
+  `<label pgs="button['btnMini' 'btnChip']">` round a checked checkbox (`_selectBox-chips-item-checkbox`), drawn by
+  Button with the colors of a checked button and the crossed circle; unchecking it takes the option away, and
+  `selectBoxChipRemove` is now its title. `_selectBox-chips-item-label`, `_selectBox-chips-item-remove` and
+  `--selectBox-chips-item-background` / `-color` / `-borderRadius` / `-padding` / `-remove-icon` are gone: style the
+  chips as buttons. One row of chips keeps the box `--control-height` tall. The part `formAddon` of
+  `assets/modules.json` now requires `button` and `icon`.
 - The options of a `listbox` have square corners: `--listbox-list-option-borderRadius` is `0px` (it followed the
   radius of the box less its padding).
 - An option of a `listbox` is at least `--listbox-list-option-minHeight` tall: `--control-height-details` with a
