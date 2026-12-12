@@ -258,6 +258,7 @@ token string too, as `roots` does.
 | label hidden with its control | hidden when anything inside it was `hidden` (an icon, a span) | hidden only when the control inside it or right after it is |
 | `textarea` | bottom-right radius 40px | the radius of an input on every corner |
 | `range` | `--range-size` `--borderRadius-texts` | `--range-size` 2.0rem: the thumb is the toggle's (grows 20% on hover; the toggle thumb grows 20% too, was 40%), on a track half as tall as the thumb (`--range-track-height`), centered on it; painted part `--twoState-color`, thumb `--twoState-background` framed by a ring in `--range-thumb-borderColor`, as a checked toggle; under the pointer, as a toggle, the part still to travel and the border take the hover colors (`--range-background-hover`, `--range-borderColor-hover`) and the thumb keeps its color (`--range-thumb-background-hover` was `--hover-color`) |
+| `toggle` and `range` radius | rail and thumb `--borderRadius-paragraphs` (15px), so a larger `--toggle-size` turned them into rounded rectangles; a border or padding on the input from elsewhere drew a second shape offset from the rail | `--toggle-borderRadius`, half the height of the rail, and the thumb half its own height: pills at any size; the input has no border or padding of its own, the rail is the whole box |
 
 ### New (opt-in)
 

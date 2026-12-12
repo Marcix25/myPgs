@@ -62,6 +62,8 @@
 @mixin toggle() {
     --toggle-size: var(--control-mark-size);
     --toggle-border: var(--border-style) var(--border-width);
+    // half the height of the rail with its border, so rail and thumb stay pills at any --toggle-size
+    --toggle-borderRadius: calc(var(--toggle-size) / 2 + var(--border-width));
     // the rail
     --toggle-rail-background: var(--clickable-background);
     --toggle-rail-background-hover: var(--hover-background);
@@ -102,13 +104,16 @@
         background: var(--toggle-rail-background);
         color: var(--toggle-thumb-background);
         border-color: var(--toggle-rail-borderColor);
-        border-radius: var(--borderRadius-paragraphs);
+        border-radius: var(--toggle-borderRadius);
+        // the rail (::before) is the whole box: a border or a padding of the input from elsewhere would make
+        // the input a second shape round it, offset by that much
+        border-width: 0;
+        padding: 0;
 
         &::after,
         &::before {
             content: "";
             display: block;
-            border-radius: var(--borderRadius-paragraphs);
 
             @media (prefers-reduced-motion: no-preference) { transition: all 250ms; }
         }
@@ -123,6 +128,7 @@
             height: var(--toggle-size);
             border: var(--toggle-border);
             border-color: inherit;
+            border-radius: inherit;
         }
 
         //### thumb

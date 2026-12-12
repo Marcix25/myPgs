@@ -1343,7 +1343,7 @@
   box-sizing: content-box;
   width: calc(var(--range-size) + 2px);
   height: calc(var(--range-size) - 2px * 2);
-  border-radius: var(--borderRadius-paragraphs);
+  border-radius: calc(var(--range-size) / 2 - 2px + var(--border-width));
   background-color: currentColor;
   border: var(--border-width) var(--border-style) currentColor;
   box-shadow: 0 0 0 var(--_range-ring) var(--range-thumb-borderColor);
@@ -1360,7 +1360,7 @@
   box-sizing: content-box;
   width: calc(var(--range-size) + 2px);
   height: calc(var(--range-size) - 2px * 2);
-  border-radius: var(--borderRadius-paragraphs);
+  border-radius: calc(var(--range-size) / 2 - 2px + var(--border-width));
   background-color: currentColor;
   border: var(--border-width) var(--border-style) currentColor;
   box-shadow: 0 0 0 var(--_range-ring) var(--range-thumb-borderColor);
@@ -2505,6 +2505,7 @@
 [pgs~=toggle] {
   --toggle-size: var(--control-mark-size);
   --toggle-border: var(--border-style) var(--border-width);
+  --toggle-borderRadius: calc(var(--toggle-size) / 2 + var(--border-width));
   --toggle-rail-background: var(--clickable-background);
   --toggle-rail-background-hover: var(--hover-background);
   --toggle-rail-background-checked: var(--twoState-color);
@@ -2584,13 +2585,14 @@
   background: var(--toggle-rail-background);
   color: var(--toggle-thumb-background);
   border-color: var(--toggle-rail-borderColor);
-  border-radius: var(--borderRadius-paragraphs);
+  border-radius: var(--toggle-borderRadius);
+  border-width: 0;
+  padding: 0;
 }
 
 [pgs~=toggle] :where(input)::after, [pgs~=toggle] :where(input)::before {
   content: "";
   display: block;
-  border-radius: var(--borderRadius-paragraphs);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2607,13 +2609,14 @@
   height: var(--toggle-size);
   border: var(--toggle-border);
   border-color: inherit;
+  border-radius: inherit;
 }
 
 [pgs~=toggle] :where(input)::after {
   box-sizing: content-box;
   width: calc(var(--toggle-size) + 2px);
   height: calc(var(--toggle-size) - 2px * 2);
-  border-radius: var(--borderRadius-paragraphs);
+  border-radius: calc(var(--toggle-size) / 2 - 2px + var(--border-width));
   background-color: currentColor;
   border: var(--border-width) var(--border-style) currentColor;
   opacity: 1;
