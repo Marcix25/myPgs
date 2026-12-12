@@ -848,6 +848,7 @@
             "icon-sun",
             "icon-triangleExclamation",
             "iconBoxed",
+            "iconBoxedInverted",
             "iconDuo",
             "iconLarge",
             "iconMedium"
@@ -929,6 +930,7 @@
         "pgs-generated": [],
         "pgs-options": [
             "iconBoxed",
+            "iconBoxedInverted",
             "lsgPlain"
         ],
         "pgs-data": []

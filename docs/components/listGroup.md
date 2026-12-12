@@ -35,6 +35,10 @@ The list of rows of an app, as the settings of a phone: a group on a background 
 - `icon-lock`: a settings glyph, from the myIcons pack the demo loads.
 - `icon-globe`: a settings glyph, from the myIcons pack the demo loads.
 
+### Other
+
+- `iconBoxedInverted`: the same surface filled with the text color, which the rows line up the same way; see Icon.
+
 ## CSS Variables
 
 - `--listGroup-background`

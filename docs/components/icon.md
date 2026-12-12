@@ -11,6 +11,7 @@ The glyphs the library draws itself, as inline SVG rather than a font. The token
 ## PGS Options (component brackets)
 
 - `iconBoxed`: turns the element into the circular surface a glyph sits inside. It is the container and says nothing about what it holds, so a built-in glyph and an icon from any other set sit in it alike.
+- `iconBoxedInverted`: the surface of iconBoxed with its colors swapped, written on its own, `icon['iconBoxedInverted' 'icon-check']`, with no iconBoxed next to it: the surface is filled with the text color and the glyph takes the page background (--color-background), so the box reads as a solid mark rather than a tint. Set color on it to change the fill, and --boxed-color to paint the glyph another color.
 - `iconMedium`: sets --icon-size to 1.5em, a preset for a glyph that needs to stand out a little more than the size it inherits from the surrounding text.
 - `iconLarge`: sets --icon-size to 2.25em, the next preset up from iconMedium (the same step of one and a half), for a glyph that has to stand out clearly from the text around it.
 - `iconDuo`: next to icon-hamburgerTwo, the only two-layer glyph, `icon['icon-hamburgerTwo' 'iconDuo']`: draws it as two layers, one bar on ::before and one on ::after, so a component can color or animate each bar on its own. Without it the same glyph draws flat, as one shape.
@@ -109,4 +110,13 @@ A glyph placed in iconBoxed, the circular surface that holds one icon.
 ```html
 <i pgs="icon['iconBoxed' 'icon-check']"></i>
 <i pgs="icon['iconBoxed' 'icon-close']"></i>
+```
+
+### Inverted surface
+
+iconBoxedInverted: the surface filled with the text color and the glyph in the page background.
+
+```html
+<i pgs="icon['iconBoxedInverted' 'icon-check']"></i>
+<i pgs="icon['iconBoxedInverted' 'icon-close']"></i>
 ```

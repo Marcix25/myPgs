@@ -61,7 +61,7 @@
 
         // rows with boxed icons: the room on the sides is the room above and below the box, so the corners of
         // the group, half a row, go round the boxes. The box is twice the icon
-        &:where(:has(>:where(li)>:where(*)>:where([pgs*="'iconBoxed'"]):first-child)) {
+        &:where(:has(>:where(li)>:where(*)>:where([pgs*="'iconBoxed'"], [pgs*="'iconBoxedInverted'"]):first-child)) {
             --_listGroup-item-paddingInline: calc((var(--listGroup-item-minHeight) - var(--icon-size, 1em) * 2) / 2);
         }
     }
@@ -86,7 +86,7 @@
 
         // a row with an icon at the start: the hairline starts past it, as the text does
         &:has(>:where(*)>:where(i, [pgs~="icon"], [pgs*="icon\5B"]):first-child) { --_listGroup-item-inset: calc(var(--_listGroup-item-paddingInline) + var(--icon-size, 1em) + var(--listGroup-item-gap)); }
-        &:has(>:where(*)>:where([pgs*="'iconBoxed'"]):first-child) { --_listGroup-item-inset: calc(var(--_listGroup-item-paddingInline) + var(--icon-size, 1em) * 2 + var(--listGroup-item-gap)); }
+        &:has(>:where(*)>:where([pgs*="'iconBoxed'"], [pgs*="'iconBoxedInverted'"]):first-child) { --_listGroup-item-inset: calc(var(--_listGroup-item-paddingInline) + var(--icon-size, 1em) * 2 + var(--listGroup-item-gap)); }
 
         // a row under the pointer or with the focus loses the hairlines that touch it, so its background is
         // not cut by them

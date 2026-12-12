@@ -389,6 +389,8 @@ Silent changes and new features of `search`:
 - `--box-borderRadius-inner` and `--card-borderRadius-inner` (`--borderRadius-paragraphs`): the radius of what is inside;
   the outer radius is that plus the padding, so changing either keeps the corners concentric. A project that set
   `--box-borderRadius` or `--card-borderRadius` keeps its value.
+- `icon['iconBoxedInverted']`: an iconBoxed (it needs no iconBoxed next to it) filled with the text color and the glyph in `--color-background`;
+  `color` changes the fill, `--boxed-color` the glyph.
 - `modal-dialog-content-footer`: the actions under the part that scrolls, always in view.
 - `accordion['accOpenBox']`, `steps['stepsLastHighlight']`, `table['tableStriped' 'tableHover' 'tableBordered']`.
 - `dropdown['drpSmall' 'drpMedium' 'drpFull']`: a fixed width of a third of the page, half the page or the whole

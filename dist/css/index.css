@@ -2419,7 +2419,7 @@
     background-color: ButtonText;
   }
 }
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconBoxed'"]) {
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconBoxed'"], [pgs*="'iconBoxedInverted'"]) {
   --boxed-size: calc(var(--icon-size, 1em) / 1.5);
   --boxed-padding: .5rem;
   --boxed-background: var(--color-box-transparent);
@@ -2430,14 +2430,22 @@
   align-items: center;
   background-color: var(--boxed-background);
   padding: var(--boxed-padding);
+  flex-shrink: 0;
   width: calc(var(--boxed-size, var(--font-size-text)) * 3);
+  height: calc(var(--boxed-size, var(--font-size-text)) * 3);
 }
 
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconBoxed'"]) :where(i, [pgs~=icon], [pgs*="icon["]) {
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconBoxed'"], [pgs*="'iconBoxedInverted'"]) :where(i, [pgs~=icon], [pgs*="icon["]) {
   display: inline-grid;
   place-items: center;
   block-size: var(--boxed-size);
   aspect-ratio: 1;
+}
+
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconBoxedInverted'"]) {
+  --boxed-color: var(--color-background);
+  --boxed-background: currentColor;
+  --icon-color: var(--boxed-color);
 }
 
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconMedium'"]) {
@@ -3339,7 +3347,7 @@
   --_listGroup-item-paddingInline: var(--listGroup-item-paddingInline);
 }
 
-:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol):where(:has(> :where(li) > :where(*) > :where([pgs*="'iconBoxed'"]):first-child)) {
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol):where(:has(> :where(li) > :where(*) > :where([pgs*="'iconBoxed'"], [pgs*="'iconBoxedInverted'"]):first-child)) {
   --_listGroup-item-paddingInline: calc((var(--listGroup-item-minHeight) - var(--icon-size, 1em) * 2) / 2);
 }
 
@@ -3366,7 +3374,7 @@
   --_listGroup-item-inset: calc(var(--_listGroup-item-paddingInline) + var(--icon-size, 1em) + var(--listGroup-item-gap));
 }
 
-:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li):has(> :where(*) > :where([pgs*="'iconBoxed'"]):first-child) {
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li):has(> :where(*) > :where([pgs*="'iconBoxed'"], [pgs*="'iconBoxedInverted'"]):first-child) {
   --_listGroup-item-inset: calc(var(--_listGroup-item-paddingInline) + var(--icon-size, 1em) * 2 + var(--listGroup-item-gap));
 }
 

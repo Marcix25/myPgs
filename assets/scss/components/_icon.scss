@@ -64,7 +64,17 @@
     }
 
     //+ ICON BOX
-    &:where([pgs*="'iconBoxed'"]) { @include boxed(); }
+    // iconBoxedInverted is a boxed icon on its own, so it does not need iconBoxed next to it
+    &:where([pgs*="'iconBoxed'"], [pgs*="'iconBoxedInverted'"]) { @include boxed(); }
+
+    //+ ICON BOXED INVERTED
+    // the colors swapped: the surface takes the text color and the glyph the page background, so
+    // the box reads as a filled mark instead of a tint. color tints it, --boxed-color repaints the glyph
+    &:where([pgs*="'iconBoxedInverted'"]) {
+        --boxed-color: var(--color-background);
+        --boxed-background: currentColor;
+        --icon-color: var(--boxed-color);
+    }
 
     //+ ICON MEDIUM
     // one and a half times the text, then the same step again for iconLarge
