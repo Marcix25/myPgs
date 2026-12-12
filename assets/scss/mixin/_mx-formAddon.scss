@@ -182,10 +182,17 @@
 @mixin selectBox() {
     --selectBox-icon: var(--icon-glyph-chevronDown);
     --selectBox-timing: 300ms;
+    // the room between what the button holds (the value, the chevron) and between the chips of selectBoxChips
+    --selectBox-gap: var(--gap-details);
+    // the room round the search field of selectBoxSearch, the same on every side: the side padding of the
+    // options, so it starts where their text starts
+    --selectBox-panel-search-margin: var(--padding-paragraphs);
     --selectBox-chips-item-background: var(--current-background);
     --selectBox-chips-item-color: var(--current-color);
     --selectBox-chips-item-borderRadius: var(--borderRadius-paragraphs);
     --selectBox-chips-item-padding: calc(var(--padding-details) / 2) var(--padding-details);
+    --selectBox-chips-item-gap: var(--gap-details);
+    --selectBox-chips-item-fontSize: .9em;
     --selectBox-chips-item-remove-icon: var(--icon-glyph-close);
     position: relative;
     display: block;
@@ -235,7 +242,7 @@
         @include controlBox();
         display: flex;
         align-items: center;
-        gap: var(--gap-details);
+        gap: var(--selectBox-gap);
         text-align: left;
         cursor: pointer;
         @include icon(var(--selectBox-icon), "::after");
@@ -251,7 +258,7 @@
         // a block, so a long text still ends in an ellipsis
         >:where([pgs~="_selectBox-button-value"]) {
             >* {
-                margin-right: var(--gap-details);
+                margin-right: var(--selectBox-gap);
                 vertical-align: middle;
             }
 
@@ -308,58 +315,13 @@
 
     //## PANEL SEARCH
     // selectBoxSearch: the search field, the list and the message for no match, in one box that is a listbox
-    // too (the JavaScript gives it the token): listbox draws it, and the list inside it, as a listbox in a
-    // listbox. Here only the search field, which belongs to the select box
-    >:where([pgs~="_selectBox-panel"]) {
-        // the search field looks like the field of a search (pgs="search"): a pill on --color-box with the
-        // magnifying glass before the input, which draws no box of its own
-        >:where([pgs~="_selectBox-panel-search"]) {
-            // as tall as the controls (--control-height), as a search: the input fills it
-            --selectBox-panel-search-background: var(--color-box);
-            --selectBox-panel-search-color: var(--color-black);
-            display: flex;
-            align-items: center;
-            gap: var(--gap-details);
-            padding-inline: var(--SIZE-paragraphs);
-            min-block-size: var(--control-height);
-            border: var(--border-width) var(--border-color) var(--border-style);
-            border-radius: calc(var(--control-height) / 2);
-            background-color: var(--selectBox-panel-search-background);
-            color: var(--selectBox-panel-search-color);
-            @include icon(var(--icon-glyph-magnifyingGlass), "::before");
-
-            &::before { flex-shrink: 0; }
-            &:has(> [pgs~="_selectBox-panel-search-input"]:focus-visible) { @include focusRing(); }
-
-            // the input, _selectBox-panel-search-input: a part of the field, not an input with a box of its own.
-            // The field is the box: the input takes the text of the controls (inputBase) and fills the field
-            // inside its border, with no border, background, radius or padding of its own
-            >:where([pgs~="_selectBox-panel-search-input"]) {
-                @include inputBase(60%);
-                border: 0;
-                border-radius: 0;
-                background: transparent;
-                padding: 0;
-                min-block-size: calc(var(--control-height) - var(--border-width) * 2);
-                flex: 1;
-                min-width: 0;
-                color: inherit;
-                font-weight: var(--font-weight-bold);
-
-                &::placeholder {
-                    color: color-mix(in srgb, var(--selectBox-panel-search-color) 60%, transparent);
-                    opacity: 1;
-                }
-
-                &:focus-visible { outline: unset; }
-
-                &::-webkit-search-cancel-button,
-                &::-webkit-search-decoration {
-                    -webkit-appearance: none;
-                    appearance: none;
-                }
-            }
-        }
+    // (see Listbox). The field is an input of the library, input['inputMini'], which draws it: here only the
+    // room round it
+    >:where([pgs~="_selectBox-panel"])>:where([pgs~="_selectBox-panel-search"]) {
+        flex-shrink: 0;
+        // the panel stretches it: as wide as the panel less the room, not the 100% of an input plus the room
+        width: auto;
+        margin: var(--selectBox-panel-search-margin);
     }
 
     //## CHIPS
@@ -370,11 +332,11 @@
         @include controlBox();
         // the one control of one line that wraps, as a button: rows of chips keep the gap between them above and
         // below too, or they would touch the border (one row is still --control-height tall)
-        --input-paddingBlock: var(--gap-details);
+        --input-paddingBlock: var(--selectBox-gap);
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: var(--gap-details);
+        gap: var(--selectBox-gap);
 
         >:where([pgs~="_selectBox-button"]) {
             flex: 1 1 8ch;
@@ -411,20 +373,20 @@
         :where([pgs~="_selectBox-chips-item"]) {
             display: inline-flex;
             align-items: center;
-            gap: var(--gap-details);
+            gap: var(--selectBox-chips-item-gap);
             max-width: 100%;
             padding: var(--selectBox-chips-item-padding);
             border-radius: var(--selectBox-chips-item-borderRadius);
             background: var(--selectBox-chips-item-background);
             color: var(--selectBox-chips-item-color);
-            font-size: .9em;
+            font-size: var(--selectBox-chips-item-fontSize);
             line-height: 1.2;
         }
 
         :where([pgs~="_selectBox-chips-item-label"]) {
             display: inline-flex;
             align-items: center;
-            gap: var(--gap-details);
+            gap: var(--selectBox-chips-item-gap);
             min-width: 0;
         }
 

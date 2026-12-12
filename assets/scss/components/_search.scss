@@ -31,9 +31,7 @@
     }
 
     // openUp (a state): the list opens above the form, which squares its top corners instead
-    &[pgs-state~="open"][pgs-state~="openUp"] {
-        border-radius: 0 0 var(--search-borderRadius) var(--search-borderRadius);
-    }
+    &[pgs-state~="open"][pgs-state~="openUp"] { border-radius: 0 0 var(--search-borderRadius) var(--search-borderRadius); }
 
     // the field draws no outline of its own (it would be cut by the rounded corners), the form carries the ring
     &:has(> [pgs~="search-input"]:focus-visible) {
@@ -55,7 +53,7 @@
     // input or a textarea). The bar is the box: the field takes the text of the controls (inputBase) and fills
     // the bar inside its border, with no border, background or radius of its own
     >:where([pgs~="search-input"]) {
-        @include inputBase(60%);
+        @include inputBase();
         border: 0;
         border-radius: 0;
         background: transparent;
@@ -65,11 +63,6 @@
         color: var(--search-color);
         font-weight: var(--font-weight-bold);
         cursor: text !important;
-
-        &::placeholder {
-            color: color-mix(in srgb, var(--search-color) 60%, transparent);
-            opacity: 1;
-        }
 
         &:focus-visible { outline: unset; }
 
@@ -105,9 +98,7 @@
     &[pgs-state~="open"] :where([pgs~="search-suggestions"]) { display: flex; }
 
     // openUp (a state): no room below the form and more above, the list lies over it, joined to its top
-    &[pgs-state~="openUp"] :where([pgs~="search-suggestions"]) {
-        inset: auto calc(var(--search-borderWidth) * -1) calc(100% + var(--listbox-offset));
-    }
+    &[pgs-state~="openUp"] :where([pgs~="search-suggestions"]) { inset: auto calc(var(--search-borderWidth) * -1) calc(100% + var(--listbox-offset)); }
 
     @at-root :where([pgs~="modal-dialog"]) #{&} {
         height: max-content;

@@ -297,9 +297,19 @@ Silent changes and new features of `search`:
 - The input of the search carries the token `input` (`<input pgs="input" type="search">`): it takes the look and
   the height of an input, and the search only drops its box (border, background) and fits it inside the bar.
   Without the token the browser draws its own box inside the bar. Add `pgs="input"` to every search input.
-- The search field of a `selectBoxSearch` panel works the same: its input gets the token `input` from the
-  JavaScript, the field is `--control-height` tall; `--selectBox-panel-search-height` is gone, the input
-  fills the field with its text centred.
+- The search field of a `selectBoxSearch` panel is an input of the library, `input['inputMini']` (36px), generated
+  by the JavaScript as `_selectBox-panel-search`: `_selectBox-panel-search-input` and the field around it are
+  gone, with `--selectBox-panel-search-height`; the input takes its look from Form, and
+  `--selectBox-panel-search-margin` (the side padding of the options, the same on every side) is the room round it.
+- New variables of `selectBox`: `--selectBox-gap` (the room in the button and between the chips),
+  `--selectBox-chips-item-gap` and `--selectBox-chips-item-fontSize`.
+- The options of a `listbox` have square corners: `--listbox-list-option-borderRadius` is `0px` (it followed the
+  radius of the box less its padding).
+- An option of a `listbox` is at least `--listbox-list-option-minHeight` tall: `--control-height-details` with a
+  mouse, `--control-height` on a touch screen (`pointer: coarse`).
+- The options after a `listbox-list-group` (the optgroups of a select box) stand in by
+  `--listbox-list-group-indent` and the gap, with a line on their left, `--listbox-list-group-line`, under the
+  start of the text of the heading.
 - The bar is `--control-height` tall (48px), its input filling it, as the other controls: `--search-height` is gone
   (set `--control-height` on the search for another height), `--search-paddingBlock` is gone too (the input
   fills the bar with its text centred), and a submit

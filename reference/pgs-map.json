@@ -1462,8 +1462,7 @@
             "_selectBox-panel",
             "_selectBox-panel-list",
             "_selectBox-panel-noResults",
-            "_selectBox-panel-search",
-            "_selectBox-panel-search-input"
+            "_selectBox-panel-search"
         ],
         "pgs-options": [
             "selectBoxChips",

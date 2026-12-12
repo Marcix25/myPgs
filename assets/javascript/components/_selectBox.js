@@ -84,18 +84,13 @@ function PGS_selectBox_build(root) {
     pgs(panel).add("listbox");
 
     let search = null;
-    let searchField = null;
     let noResults = null;
     if (searchable) {
-        // the field looks like the one of a search (pgs="search"): a pill with the magnifying glass before the input
-        searchField = document.createElement("div");
-        pgs(searchField).add("_selectBox-panel-search");
-
+        // the search field is an input of the library, the small one (inputMini): its look is the one of Form
         search = document.createElement("input");
         search.type = "search";
-        // a part of the select box, not an input with a box of its own: the field around it is the box
-        pgs(search).add("_selectBox-panel-search-input");
-        searchField.append(search);
+        pgs(search).add("_selectBox-panel-search", "input");
+        pgs(search).option("input").add("inputMini");
         search.placeholder = searchPlaceholder;
         search.setAttribute("aria-label", searchPlaceholder);
         search.setAttribute("aria-controls", listId);
@@ -112,7 +107,7 @@ function PGS_selectBox_build(root) {
         noResults.hidden = true;
 
     }
-    panel.append(...[searchField, list, noResults].filter(Boolean));
+    panel.append(...[search, list, noResults].filter(Boolean));
 
     // the chosen options of a selectBoxChips, before the button, each with its own button to take it away
     let chips = null;

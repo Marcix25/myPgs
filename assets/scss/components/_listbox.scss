@@ -15,14 +15,17 @@
     --listbox-color: var(--color-text);
     --listbox-border: var(--border-width) var(--border-color) var(--border-style);
     --listbox-borderRadius: var(--borderRadius-paragraphs);
-    --listbox-padding: calc(var(--padding-details) / 2);
-    --listbox-gap: var(--listbox-padding);
+    --listbox-padding: 0rem;
+    --listbox-gap: 0rem;
     // read by the component that lays the list under its control: the space between the two
-    --listbox-offset: 0px;
+    --listbox-offset: 0rem;
     --listbox-maxHeight: 30rem;
     --listbox-list-option-padding: var(--padding-details) var(--padding-paragraphs);
-    // the radius of an option follows the one of the box, less its padding, so the corners run parallel
-    --listbox-list-option-borderRadius: calc(var(--listbox-borderRadius) - var(--listbox-padding));
+    // an option is at least as tall as a small control with a mouse, as tall as a control on a touch screen,
+    // where a finger needs the room (see below)
+    --listbox-list-option-minHeight: var(--control-height-details);
+    // the options are rows with square corners: the box is rounded, not the rows in it
+    --listbox-list-option-borderRadius: 0px;
     --listbox-list-option-background-active: var(--hover-background);
     --listbox-list-option-color-active: var(--hover-color);
     --listbox-list-option-background-selected: var(--current-background);
@@ -31,6 +34,9 @@
     --listbox-list-option-icon-size: 1.25em;
     // the chevron of a group that opens and closes, and how long it takes to turn
     --listbox-list-group-icon: var(--icon-glyph-chevronDown);
+    // the options of a group stand in from its heading, with a line on their left under the start of its text
+    --listbox-list-group-line: var(--border-width) var(--border-style) var(--border-color);
+    --listbox-list-group-indent: var(--padding-paragraphs);
     --listbox-timing: 300ms;
     // the box: what it holds (a field, the list, a message) in a column the gap apart. It keeps its height
     // and does not scroll, the list does (a ring round a field in the box would be cut)
@@ -50,6 +56,9 @@
     font-weight: var(--font-weight-text);
     line-height: 1.5;
     text-align: left;
+
+    //- touch
+    @media (pointer: coarse) { --listbox-list-option-minHeight: var(--control-height); }
 
     //## attached
     // a list joined to the field that opened it (search, selectBox): the component writes on it where it lies,
@@ -90,6 +99,7 @@
         display: flex;
         align-items: center;
         gap: var(--gap-details);
+        min-block-size: var(--listbox-list-option-minHeight);
         padding: var(--listbox-list-option-padding);
         border-radius: var(--listbox-list-option-borderRadius);
         cursor: pointer;
@@ -124,6 +134,25 @@
         >:where(i, svg, img, [pgs~="icon"]) {
             flex: 0 0 var(--listbox-list-option-icon-size);
             text-align: center;
+        }
+    }
+
+    //## option of a group
+    // the options after the heading of a group belong to it (the list is flat: the heading, then its options):
+    // they stand in by the indent and the gap, and a line runs down their left under the start of the text of
+    // the heading, unbroken through the gaps between them. An option written after the last group, outside any
+    // optgroup, would take it too: write those before the first group, as a select lists them
+    :where([pgs~="listbox-list-group"])~:where([pgs~="listbox-list-option"]) {
+        position: relative;
+        margin-inline-start: calc(var(--listbox-list-group-indent) + var(--gap-details));
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset-block: calc(var(--listbox-gap) / -2);
+            inset-inline-start: calc(var(--gap-details) * -1);
+            border-inline-start: var(--listbox-list-group-line);
+            pointer-events: none;
         }
     }
 

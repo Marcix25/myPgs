@@ -169,7 +169,7 @@
 
 //# INPUT & TEXTAREA
 //## input base
-@mixin inputBase($opacityPlaceholder) {
+@mixin inputBase($opacityPlaceholder: 50%) {
     appearance: none;
     width: 100%;
     letter-spacing: 0.03em;
@@ -226,7 +226,7 @@
     --input-border: var(--border-width) var(--border-color) var(--border-style);
     --input-borderRadius: var(--borderRadius-paragraphs);
     --input-background: var(--color-white);
-    @include inputBase(60%);
+    @include inputBase();
     border: var(--input-border);
     background-color: var(--input-background);
     border-radius: var(--input-borderRadius);

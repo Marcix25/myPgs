@@ -728,7 +728,7 @@
 
 [pgs~=textarea]::placeholder {
   color: var(--color-black);
-  opacity: 60%;
+  opacity: 50%;
   font-weight: var(--font-weight-text);
 }
 
@@ -784,7 +784,7 @@
 
 :is([pgs~=input], [pgs*="input["])::placeholder {
   color: var(--color-black);
-  opacity: 60%;
+  opacity: 50%;
   font-weight: var(--font-weight-text);
 }
 
@@ -1462,7 +1462,7 @@
 
 [pgs~=file]::placeholder {
   color: var(--color-black);
-  opacity: 60%;
+  opacity: 50%;
   font-weight: var(--font-weight-text);
 }
 
@@ -1580,7 +1580,7 @@
 
 :is([pgs~=select], [pgs*="select["])::placeholder {
   color: var(--color-black);
-  opacity: 60%;
+  opacity: 50%;
   font-weight: var(--font-weight-text);
 }
 
@@ -1671,18 +1671,21 @@
   --listbox-color: var(--color-text);
   --listbox-border: var(--border-width) var(--border-color) var(--border-style);
   --listbox-borderRadius: var(--borderRadius-paragraphs);
-  --listbox-padding: calc(var(--padding-details) / 2);
-  --listbox-gap: var(--listbox-padding);
-  --listbox-offset: 0px;
+  --listbox-padding: 0rem;
+  --listbox-gap: 0rem;
+  --listbox-offset: 0rem;
   --listbox-maxHeight: 30rem;
   --listbox-list-option-padding: var(--padding-details) var(--padding-paragraphs);
-  --listbox-list-option-borderRadius: calc(var(--listbox-borderRadius) - var(--listbox-padding));
+  --listbox-list-option-minHeight: var(--control-height-details);
+  --listbox-list-option-borderRadius: 0px;
   --listbox-list-option-background-active: var(--hover-background);
   --listbox-list-option-color-active: var(--hover-color);
   --listbox-list-option-background-selected: var(--current-background);
   --listbox-list-option-color-selected: var(--current-color);
   --listbox-list-option-icon-size: 1.25em;
   --listbox-list-group-icon: var(--icon-glyph-chevronDown);
+  --listbox-list-group-line: var(--border-width) var(--border-style) var(--border-color);
+  --listbox-list-group-indent: var(--padding-paragraphs);
   --listbox-timing: 300ms;
   display: flex;
   flex-direction: column;
@@ -1701,6 +1704,11 @@
   text-align: left;
 }
 
+@media (pointer: coarse) {
+  :where([pgs~=listbox]) {
+    --listbox-list-option-minHeight: var(--control-height);
+  }
+}
 :where([pgs~=listbox])[pgs-state~=below] {
   border-top-left-radius: 0;
   border-top-right-radius: 0;
@@ -1732,6 +1740,7 @@
   display: flex;
   align-items: center;
   gap: var(--gap-details);
+  min-block-size: var(--listbox-list-option-minHeight);
   padding: var(--listbox-list-option-padding);
   border-radius: var(--listbox-list-option-borderRadius);
   cursor: pointer;
@@ -1762,6 +1771,20 @@
 :where([pgs~=listbox]) :where([pgs~=listbox-list-option]) > :where(i, svg, img, [pgs~=icon]) {
   flex: 0 0 var(--listbox-list-option-icon-size);
   text-align: center;
+}
+
+:where([pgs~=listbox]) :where([pgs~=listbox-list-group]) ~ :where([pgs~=listbox-list-option]) {
+  position: relative;
+  margin-inline-start: calc(var(--listbox-list-group-indent) + var(--gap-details));
+}
+
+:where([pgs~=listbox]) :where([pgs~=listbox-list-group]) ~ :where([pgs~=listbox-list-option])::before {
+  content: "";
+  position: absolute;
+  inset-block: calc(var(--listbox-gap) / -2);
+  inset-inline-start: calc(var(--gap-details) * -1);
+  border-inline-start: var(--listbox-list-group-line);
+  pointer-events: none;
 }
 
 :where([pgs~=listbox]) :where([pgs~=listbox-list-group]) {
@@ -2629,10 +2652,14 @@
 :is([pgs~=selectBox], [pgs*="selectBox["]) {
   --selectBox-icon: var(--icon-glyph-chevronDown);
   --selectBox-timing: 300ms;
+  --selectBox-gap: var(--gap-details);
+  --selectBox-panel-search-margin: var(--padding-paragraphs);
   --selectBox-chips-item-background: var(--current-background);
   --selectBox-chips-item-color: var(--current-color);
   --selectBox-chips-item-borderRadius: var(--borderRadius-paragraphs);
   --selectBox-chips-item-padding: calc(var(--padding-details) / 2) var(--padding-details);
+  --selectBox-chips-item-gap: var(--gap-details);
+  --selectBox-chips-item-fontSize: .9em;
   --selectBox-chips-item-remove-icon: var(--icon-glyph-close);
   position: relative;
   display: block;
@@ -2673,7 +2700,7 @@
   }
   :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(:is([pgs~=select], [pgs*="select["])[multiple])::placeholder {
     color: var(--color-black);
-    opacity: 60%;
+    opacity: 50%;
     font-weight: var(--font-weight-text);
   }
   :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(:is([pgs~=select], [pgs*="select["])[multiple]) {
@@ -2734,7 +2761,7 @@
 
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button])::placeholder {
   color: var(--color-black);
-  opacity: 60%;
+  opacity: 50%;
   font-weight: var(--font-weight-text);
 }
 
@@ -2770,7 +2797,7 @@
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button]) {
   display: flex;
   align-items: center;
-  gap: var(--gap-details);
+  gap: var(--selectBox-gap);
   text-align: left;
   cursor: pointer;
   --icon: var(--selectBox-icon);
@@ -2814,7 +2841,7 @@
   }
 }
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button]) > :where([pgs~=_selectBox-button-value]) > * {
-  margin-right: var(--gap-details);
+  margin-right: var(--selectBox-gap);
   vertical-align: middle;
 }
 
@@ -2873,106 +2900,9 @@
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) {
-  --selectBox-panel-search-background: var(--color-box);
-  --selectBox-panel-search-color: var(--color-black);
-  display: flex;
-  align-items: center;
-  gap: var(--gap-details);
-  padding-inline: var(--SIZE-paragraphs);
-  min-block-size: var(--control-height);
-  border: var(--border-width) var(--border-color) var(--border-style);
-  border-radius: calc(var(--control-height) / 2);
-  background-color: var(--selectBox-panel-search-background);
-  color: var(--selectBox-panel-search-color);
-  --icon: var(--icon-glyph-magnifyingGlass);
-}
-
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search])::before {
-  line-height: 1;
-  font-size: var(--icon-size, 1em);
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background-color: var(--icon-color, currentColor);
-  vertical-align: -0.125em;
-  content: "";
-}
-
-@media (forced-colors: active) {
-  :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search])::before {
-    background-color: CanvasText;
-  }
-  :where(a) :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search])::before {
-    background-color: LinkText;
-  }
-  :where(button) :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search])::before {
-    background-color: ButtonText;
-  }
-}
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search])::before {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
-}
-
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search])::before {
   flex-shrink: 0;
-}
-
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]):has(> [pgs~=_selectBox-panel-search-input]:focus-visible) {
-  outline: var(--focus-visible);
-}
-
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where([pgs~=_selectBox-panel-search-input]) {
-  appearance: none;
-  width: 100%;
-  letter-spacing: 0.03em;
-  font-family: var(--font);
-  font-size: var(--font-size-text);
-  line-height: 1.2;
-  vertical-align: top;
-  color: var(--color-black);
-}
-
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where([pgs~=_selectBox-panel-search-input])::placeholder {
-  color: var(--color-black);
-  opacity: 60%;
-  font-weight: var(--font-weight-text);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where([pgs~=_selectBox-panel-search-input]):hover:where(:not(:disabled, [disabled])) {
-    border-color: var(--hover-borderColor);
-  }
-}
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where([pgs~=_selectBox-panel-search-input])[disabled] {
-  opacity: 0.5;
-  cursor: not-allowed !important;
-}
-
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where([pgs~=_selectBox-panel-search-input]) {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  padding: 0;
-  min-block-size: calc(var(--control-height) - var(--border-width) * 2);
-  flex: 1;
-  min-width: 0;
-  color: inherit;
-  font-weight: var(--font-weight-bold);
-}
-
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where([pgs~=_selectBox-panel-search-input])::placeholder {
-  color: color-mix(in srgb, var(--selectBox-panel-search-color) 60%, transparent);
-  opacity: 1;
-}
-
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where([pgs~=_selectBox-panel-search-input]):focus-visible {
-  outline: unset;
-}
-
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where([pgs~=_selectBox-panel-search-input])::-webkit-search-cancel-button, :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-panel]) > :where([pgs~=_selectBox-panel-search]) > :where([pgs~=_selectBox-panel-search-input])::-webkit-search-decoration {
-  -webkit-appearance: none;
-  appearance: none;
+  width: auto;
+  margin: var(--selectBox-panel-search-margin);
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> [pgs~=_selectBox-chips]) {
@@ -2994,7 +2924,7 @@
 
 :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> [pgs~=_selectBox-chips])::placeholder {
   color: var(--color-black);
-  opacity: 60%;
+  opacity: 50%;
   font-weight: var(--font-weight-text);
 }
 
@@ -3028,11 +2958,11 @@
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> [pgs~=_selectBox-chips]) {
-  --input-paddingBlock: var(--gap-details);
+  --input-paddingBlock: var(--selectBox-gap);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--gap-details);
+  gap: var(--selectBox-gap);
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> [pgs~=_selectBox-chips]) > :where([pgs~=_selectBox-button]) {
@@ -3074,20 +3004,20 @@
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-chips]) :where([pgs~=_selectBox-chips-item]) {
   display: inline-flex;
   align-items: center;
-  gap: var(--gap-details);
+  gap: var(--selectBox-chips-item-gap);
   max-width: 100%;
   padding: var(--selectBox-chips-item-padding);
   border-radius: var(--selectBox-chips-item-borderRadius);
   background: var(--selectBox-chips-item-background);
   color: var(--selectBox-chips-item-color);
-  font-size: 0.9em;
+  font-size: var(--selectBox-chips-item-fontSize);
   line-height: 1.2;
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-chips]) :where([pgs~=_selectBox-chips-item-label]) {
   display: inline-flex;
   align-items: center;
-  gap: var(--gap-details);
+  gap: var(--selectBox-chips-item-gap);
   min-width: 0;
 }
 
@@ -5531,7 +5461,7 @@
 
 :is([pgs~=search], [pgs*="search["]) > :where([pgs~=search-input])::placeholder {
   color: var(--color-black);
-  opacity: 60%;
+  opacity: 50%;
   font-weight: var(--font-weight-text);
 }
 
@@ -5555,11 +5485,6 @@
   color: var(--search-color);
   font-weight: var(--font-weight-bold);
   cursor: text !important;
-}
-
-:is([pgs~=search], [pgs*="search["]) > :where([pgs~=search-input])::placeholder {
-  color: color-mix(in srgb, var(--search-color) 60%, transparent);
-  opacity: 1;
 }
 
 :is([pgs~=search], [pgs*="search["]) > :where([pgs~=search-input]):focus-visible {
