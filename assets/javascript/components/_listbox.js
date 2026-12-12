@@ -66,8 +66,9 @@ function PGS_listbox_attach(list, settings = {}) {
     };
 
     // the option the keys are on: the state active, which listbox draws, and aria-activedescendant on the
-    // controls. The list scrolls to it, inside itself, without moving the page
-    const setActive = (target) => {
+    // controls. The list scrolls to it, inside itself, without moving the page (not when the pointer set it:
+    // the option is already under the pointer, and a scroll would move another one there)
+    const setActive = (target, { scroll = true } = {}) => {
         const option = toOption(target);
         if (active) pgs(active).state.remove("active");
         active = option && navigable(option) ? option : null;
@@ -81,6 +82,7 @@ function PGS_listbox_attach(list, settings = {}) {
         callbacks.onActive?.(active);
         pgs(active).state.add("active");
         controls.forEach(control => control.setAttribute("aria-activedescendant", active.id));
+        if (!scroll) return active;
 
         const listRect = list.getBoundingClientRect();
         const optionRect = active.getBoundingClientRect();
@@ -239,6 +241,15 @@ function PGS_listbox_attach(list, settings = {}) {
         if (option && list.contains(option)) choose(option, event);
     }, { signal });
 
+    // the option under a moving mouse becomes the active one, as in a native list: the keys go on from it, and
+    // the option they were on loses its look, which would read as a second chosen one. Only a move: the list
+    // scrolling under a still pointer leaves the keys where they are; a finger does not hover
+    list.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch") return;
+        const option = event.target instanceof Element ? event.target.closest('[pgs~="listbox-list-option"]') : null;
+        if (option && option !== active && list.contains(option) && navigable(option)) setActive(option, { scroll: false });
+    }, { signal });
+
     // a pointer down outside the owner, or the focus leaving it for another element of the page, closes the list
     document.addEventListener("pointerdown", (event) => {
         if (isOpen() && !owner.contains(event.target)) dismiss("outside");
@@ -287,7 +298,7 @@ function PGS_listbox_attach(list, settings = {}) {
         options,
         isNavigable: navigable,
         active: activeOption,
-        setActive,
+        setActive: target => setActive(target),
         move,
         first,
         last,

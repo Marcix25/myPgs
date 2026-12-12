@@ -313,6 +313,8 @@ Silent changes and new features of `search`:
   radius of the box less its padding).
 - An option of a `listbox` is at least `--listbox-list-option-minHeight` tall: `--control-height-details` with a
   mouse, `--control-height` on a touch screen (`pointer: coarse`).
+- With `pgs.listbox` (search, selectBox), a moving mouse makes the option under it the active one (the state
+  `active` and `aria-activedescendant`), as a native list: the option the keys were on no longer stays lit.
 - The options after a `listbox-list-group` (the optgroups of a select box) stand in by
   `--listbox-list-group-indent` and the gap, with a line on their left, `--listbox-list-group-line`, under the
   start of the text of the heading.
