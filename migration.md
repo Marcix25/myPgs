@@ -160,6 +160,8 @@ token string too, as `roots` does.
 
 - `--control-height` (`--SIZE-paragraphs` × 2 + `--font-size-text` + the border, 48px): the one height of the controls. Buttons, inputs, selects, the select box and the search take it: changing it resizes them all.
 - `--control-height-details` (three quarters of `--control-height`, 36px): the small step of the controls, named as the steps of the other scales: the height of `btnMini`, `inputMini`, the chips and the buttons of an alert (dismiss and actions). Set `--control-height` on `:root` and the step follows; for a single control pick the step instead of writing another `--control-height`.
+- `--control-borderRadius` (half of `--control-height`, never more than `--borderRadius-elements`: 24px): the corner of input, field, search,
+  listbox and buttonGroup, written in one place; a button follows its own height (`--button-minHeight`).
 - `--control-mark-size` (2rem): the one size of the mark of a checkbox, a radio, a toggle and the thumb of a range; `--checkbox-size`, `--radio-size`, `--toggle-size` and `--range-size` read it and can still be set one by one. It is not a share of `--control-height`, so a taller control does not bring a bigger mark.
 - The `details` step, 0.75rem: `gapDetails`, `mgDetails`, `pdDetails`, `radDetails`, `--gap-details`,
   `--padding-details`, `--margin-details`, `--borderRadius-details`, `--SIZE-details`; for the space between small
@@ -247,7 +249,9 @@ token string too, as `roots` does.
 | --- | --- | --- |
 | file input | a rounded button inside the box; 50px, its button (48px) out of the box; in a field 103.5px | the button is a band at the start of the box, its whole height, in the clickable colors, parted from the name of the file by a line; the box is `--input-minHeight` (48px), in a field the band fills the row under the label and the field is as tall as the others (74.7px) |
 | input, select, select box height | `--input-padding` on every side round a line of 1.2 × the text: 51.2px | `--input-minHeight` (`--control-height`, 48px, as a button) with `--input-paddingBlock` (half of `--input-padding`, as on a button) only the least room round the text: the height decides. A textarea and a select with `multiple` take `--input-padding` above and below, a control in a `field` the padding of the field |
-| input, select and select box button in a `field` | their own `--input-borderRadius`: a `--field-borderRadius` of the project was covered by the corners of the control and showed nothing | `--input-borderRadius: var(--field-borderRadius)`: the control takes the radius of the field (by default the same, 1.5rem) |
+| input, select and select box button in a `field` | their own `--input-borderRadius`: a `--field-borderRadius` of the project was covered by the corners of the control and showed nothing | `--input-borderRadius: var(--field-borderRadius)`: the control takes the radius of the field (`--control-borderRadius`, 24px, as an input on its own; the field was `--borderRadius-paragraphs`, 1.5rem) |
+| input, select and select box button radius | `--input-borderRadius` `--borderRadius-paragraphs` (1.5rem) | `--control-borderRadius`: half of `--control-height`, at most `--borderRadius-elements` (24px), a pill as a button |
+| `label` | `--label-paddingInline` `--padding-paragraphs` (1.5rem), the corners only on `labelBox` | `--padding-details` (0.75rem): `labelBox`, `labelTab` and the label of a `field` sit closer to their edge; `--label-borderRadius` is set on every label (it shows only where the label has a box) |
 | options of a `select` with `multiple` | radius `--borderRadius-paragraphs` less half the padding, written as a fixed value | `--input-borderRadius` less half the padding: a project that changes the radius of the inputs rounds the options with it (by default the same) |
 | `label` | white box with a border, rounded on every corner | plain text in `--label-color`, `--label-fontSize` 1.1em, `--label-weight` bold. The box is `label['labelBox']` (on one line with an ellipsis) |
 | `pgs="legend"` | the same box as `label` | the same as `label` under its own token, options included: `legend['labelBox']`, `legend['labelTab']` |
@@ -310,6 +314,8 @@ Silent changes and new features of `search`:
   `--selectBox-chips-item-background` / `-color` / `-borderRadius` / `-padding` / `-remove-icon` are gone: style the
   chips as buttons. One row of chips keeps the box `--control-height` tall. The part `formAddon` of
   `assets/modules.json` now requires `button` and `icon`.
+- The box of a `listbox` is `--color-box` (`--listbox-background`, was `--color-white`) and its corners are
+  `--control-borderRadius` (`--listbox-borderRadius`, was `--borderRadius-paragraphs`): the corners of the field above it.
 - The options of a `listbox` have square corners: `--listbox-list-option-borderRadius` is `0px` (it followed the
   radius of the box less its padding).
 - An option of a `listbox` is at least `--listbox-list-option-minHeight` tall: `--control-height-details` with a
@@ -336,6 +342,7 @@ Silent changes and new features of `search`:
 
 | what | 5.0.8 | now |
 | --- | --- | --- |
+| `breadcrumb` colors | links `--color-primary-strong`, separator `--color-primary-soft` | links `--color-text` (`--breadcrumb-color`), separator `--color-gray` (`--breadcrumb-separator-color`) |
 | `stepTabs-next` | the primary colors of its own (`--button-background` `--color-primary`) | the look of the button: write `button['btnPrimary']` on it to keep the primary look |
 | `dropdown` look | a panel: `--dropdown-padding` 1rem, `--dropdown-borderRadius` the padding, border, background, an arrow | none (breaking change 4). `drpTooltip` draws the panel and the arrow: `--dropdown-padding` 1.5rem (`--padding-paragraphs`), the radius the inner one plus the padding (`--dropdown-borderRadius-inner`, `--borderRadius-paragraphs`, + `--dropdown-padding`, 3rem), worked out on the panel; `--dropdown-borderRadius` has no default any more: set, it wins. The colour and border properties keep their names, read by `drpTooltip` only |
 | `card`, `box` padding | `--padding-elements` (3rem), radius 4.5rem | the paragraph padding plus the detail one (2.25rem), radius 3.75rem (the inner 1.5rem plus the padding). For the old room write `card['cardLarge']` / `box['boxLarge']` |
@@ -367,6 +374,7 @@ Silent changes and new features of `search`:
 | `button` sides | `--button-paddingInline` twice `--button-padding` (3rem), 2.25rem (`--button-paddingInline-short`) beside an icon | four thirds of `--button-padding`, the same beside an icon wherever it is written, as the buttons of Apple: 2rem on a button of 4.8rem, 1.2rem on `btnMini`. Buttons are narrower. `--button-paddingInline-short` is gone (breaking change 27) |
 | `accordion` on a native `<button>` | `role="button"` and `tabindex="0"` added | added only to a trigger that is not a `<button>` |
 | alert close (`toast`, `notification`, `alertContainer`) | removed at once | fades out in 300ms (none under `prefers-reduced-motion`) |
+| empty `alertContainer` | in the layout: the one the JavaScript makes before the submit button took a gap of the form | out of the layout while it holds no alert (`display: none`), shown when one comes in |
 | `toast` container written by hand | no live region | `aria-live="polite"` and `aria-relevant="additions"` unless it has its own |
 | `listbox` / `selectBox` `destroy()` | left `aria-hidden`, `aria-expanded` and the `tabindex` of the select behind | removes what it wrote and gives the select back its own `tabindex` |
 | `selectBox` search field (`selectBoxSearch`), its input | the JavaScript gave it the token `input` too, and the select box reshaped it through `--input-*` | only `_selectBox-panel-search-input`: the select box draws it (the text of the controls, no box of its own). Same look; a rule written for `[pgs~="input"]` no longer reaches it |

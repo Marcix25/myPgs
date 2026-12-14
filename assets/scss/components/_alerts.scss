@@ -1,7 +1,10 @@
 @use "../mixin/mixin" as *;
 
 // declared here so editors suggest it: mark your own wrapper to say where the alerts go, or the JavaScript creates one before the submit button
-[pgs~="alertContainer"] {}
+// While it holds no alert it is out of the layout, so the gap of a form or flex around it does not count it;
+// it shows as soon as the JavaScript puts an alert in it, and goes away again when the last one is closed.
+// :has(*) and not :empty, so a hand-written container with only spaces or line breaks inside counts as empty too
+:where([pgs~="alertContainer"]):not(:has(*)) { display: none; }
 
 // the shared card skin for alerts, notifications and toasts: a hand-written alert keeps the bare
 // names; one built through the JS API (_notification.js, _toast.js) gets the underscore, so

@@ -3,7 +3,7 @@
 :is([pgs~="search"], [pgs*="search\5B"]) {
     // as tall as the other controls (--control-height): the field (search-input) fills it
     --search-input-padding: 0px;
-    --search-borderRadius: calc(var(--control-height) / 2);
+    --search-borderRadius: var(--control-borderRadius);
     --search-background: var(--color-box);
     --search-color: var(--color-black);
     --search-borderWidth: var(--border-width);
@@ -42,7 +42,7 @@
         // the clip-path trims the top of its own, which would otherwise draw a line across the seam
         :where([pgs~="search-suggestions"]) {
             @include focusRing();
-            clip-path: inset(0 -10px -10px);
+            clip-path: inset(1px -10px -10px);
         }
 
         &[pgs-state~="openUp"] :where([pgs~="search-suggestions"]) { clip-path: inset(-10px -10px 0); }

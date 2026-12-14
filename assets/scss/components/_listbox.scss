@@ -10,11 +10,11 @@
 // selectBox) draw their own field and decide where the box lies and when it shows, never how it looks. Every
 // rule is under :where, so a project changes the look by setting these tokens, on every list or on one alone
 :where([pgs~="listbox"]) {
-    --listbox-background: var(--color-white);
+    --listbox-background: var(--color-box);
     // the color of the text, the one bodyBase gives a <ul> too: the list reads the same as a <ul> or as any other tag
     --listbox-color: var(--color-text);
     --listbox-border: var(--border-width) var(--border-color) var(--border-style);
-    --listbox-borderRadius: var(--borderRadius-paragraphs);
+    --listbox-borderRadius: var(--control-borderRadius);
     --listbox-padding: 0rem;
     --listbox-gap: 0rem;
     // read by the component that lays the list under its control: the space between the two

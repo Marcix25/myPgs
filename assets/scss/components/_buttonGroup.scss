@@ -19,7 +19,7 @@
     // --borderRadius-elements; their height is a control's less the inset above and below. In a row the group is
     // a pill anyway; in a column (btgVertical) it is tall, and a radius worked out from the full value went
     // rounder than its buttons
-    --buttonGroup-borderRadius-inner: min(var(--borderRadius-elements), calc(var(--control-height) / 2 - var(--_buttonGroup-inset)));
+    --buttonGroup-borderRadius-inner: calc(var(--control-borderRadius) - var(--_buttonGroup-inset));
     --buttonGroup-borderRadius: calc(var(--buttonGroup-borderRadius-inner) + var(--_buttonGroup-inset));
     --buttonGroup-timing: 400ms ease-out;
 

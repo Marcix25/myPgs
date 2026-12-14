@@ -50,7 +50,7 @@
     --label-borderRadius: var(--borderRadius-paragraphs);
     --label-offsetInline: var(--label-borderRadius);
     // the padding is read here too: a field sets it on its label, which has no box
-    --label-paddingInline: var(--padding-paragraphs);
+    --label-paddingInline: var(--padding-details);
     --label-paddingBlock: 0px;
     --label-color: var(--color-black);
     --label-fontSize: 1.1em;
@@ -69,13 +69,13 @@
     margin-bottom: var(--label-gap);
     font-size: var(--label-fontSize);
     font-weight: var(--label-weight);
-
+    border-radius: var(--label-borderRadius);
 
     //## next to its control
     // a label written next to its control, in a column with a gap (form, fieldset, flex['column']), gives that
     // gap back: the two stay --label-gap apart, as inside a wrapper. Only a direct child: --gap is inherited,
     // and inside any other container there is no gap to give back
-    :where([pgs~="form"], [pgs~="fieldset"], :is([pgs~="flex"], [pgs*="flex\5B"])[pgs*="'column'"]) > &:where(:not(legend):has(+ *)) { margin-bottom: calc(var(--label-gap) - var(--gap, 0px)); }
+    :where([pgs~="form"], [pgs~="fieldset"], :is([pgs~="flex"], [pgs*="flex\5B"])[pgs*="'column'"])>&:where(:not(legend):has(+ *)) { margin-bottom: calc(var(--label-gap) - var(--gap, 0px)); }
 
     //## disabled
     &:where(:has(+ [disabled], > [disabled])) { @include disabled(); }
@@ -175,7 +175,6 @@
     letter-spacing: 0.03em;
     font-family: var(--font);
     font-size: var(--font-size-text);
-    // the line of every control (a button too): 1.2 of its own text
     line-height: 1.2;
     vertical-align: top;
     color: var(--color-black);
@@ -224,7 +223,7 @@
     --input-paddingBlock: calc(var(--input-padding) / 2);
     --input-minHeight: var(--control-height);
     --input-border: var(--border-width) var(--border-color) var(--border-style);
-    --input-borderRadius: var(--borderRadius-paragraphs);
+    --input-borderRadius: var(--control-borderRadius);
     --input-background: var(--color-white);
     @include inputBase();
     border: var(--input-border);

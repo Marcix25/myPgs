@@ -3,11 +3,11 @@
 // the separator and the color of the step the reader is on
 [pgs~="breadcrumb"] {
     --breadcrumb-fontSize: 1.4rem;
-    --breadcrumb-color: var(--color-primary-strong);
+    --breadcrumb-color: var(--color-text);
     --breadcrumb-color-hover: var(--hover-color);
     --breadcrumb-color-current: var(--current-color);
     --breadcrumb-separator-type: "/";
-    --breadcrumb-separator-color: var(--color-primary-soft);
+    --breadcrumb-separator-color: var(--color-gray);
     --breadcrumb-separator-gap: var(--gap-details);
     font-size: var(--breadcrumb-fontSize);
     line-height: 1;

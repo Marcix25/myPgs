@@ -307,7 +307,7 @@
     // ring of the list on the side it shares with the field
     &[pgs-state~="open"]:has(> [pgs~="_selectBox-button"]:focus-visible)>:where([pgs~="_selectBox-panel"]) {
         @include focusRing();
-        clip-path: inset(0 -10px -10px);
+        clip-path: inset(1px -10px -10px);
     }
 
     &[pgs-state~="openUp"]:has(> [pgs~="_selectBox-button"]:focus-visible)>:where([pgs~="_selectBox-panel"]) { clip-path: inset(-10px -10px 0); }
@@ -396,7 +396,7 @@
 @mixin field() {
     --field-gap: var(--gap-details);
     --field-padding: var(--padding-paragraphs);
-    --field-borderRadius: var(--borderRadius-paragraphs);
+    --field-borderRadius: var(--control-borderRadius);
     --field-paddingTop: calc(var(--field-padding) + var(--font-size-text) + var(--field-gap));
     --field-label-paddingTop: calc(var(--border-width) + var(--field-padding) + (var(--font-size-text) + var(--field-gap)) / 2);
     --field-background: var(--color-white);
