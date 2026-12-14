@@ -1,4 +1,8 @@
 @use "../mixin/mixin" as *;
+@use "../loader";
+
+// the parts this one is built on (the requires of assets/modules.json): loaded once, see _loader.scss
+@include loader.load("components/listbox"); // the box of the suggestions
 
 :is([pgs~="search"], [pgs*="search\5B"]) {
     // as tall as the other controls (--control-height): the field (search-input) fills it

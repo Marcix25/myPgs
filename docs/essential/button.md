@@ -1,4 +1,4 @@
-<!-- Automatically generated from reference/html/components/button.html. Edit reference/html/components/button.html and run npm run docs:generate again. -->
+<!-- Automatically generated from reference/html/essential/button.html. Edit reference/html/essential/button.html and run npm run docs:generate again. -->
 
 # Button
 

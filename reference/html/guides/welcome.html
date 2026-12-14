@@ -85,29 +85,56 @@ import "mypgs/style.css";</code></pre>
     <div pgs="flex['column' 'gapParagraphs']">
         <h2 class="demoContent-heading demoContent-heading-h2">Only what a project uses</h2>
         <p>Every component is in the bundle by default.</p>
-        <p>A project can list the ones it uses in a <code>mypgs.config.json</code> next to its build config.</p>
-        <p>The example lists every name of <code>assets/modules.json</code>: copy it and remove what the project does not use.</p>
+        <p>A project sets the ones it uses in a <code>mypgs.config.json</code> next to its build config: each part <code>true</code> or <code>false</code>, under <code>page</code> (the parts of the page) and <code>components</code>.</p>
+        <p>The example has every part, in the order it was added to the library, so a new one is always at the end. It is <code>mypgs.config.example.json</code> at the root of the package, rewritten at every release: copy it and set to <code>false</code> what the project does not use.</p>
         <div class="exampleSource" data-kind="json">
             <strong class="exampleSource-title">mypgs.config.json</strong>
             <button type="button" class="exampleSource-copy" pgs="button['btnIconOnly'] height['heightAuto']" aria-label="Copy the code"><i pgs="icon['icon-copy']" aria-hidden="true"></i></button>
 <pre><code class="language-json">{
-    "include": [
-        "accordion", "alerts", "badges", "breadcrumb", "button",
-        "buttonGroup", "card", "dropdown", "form", "formAddon",
-        "formControls", "formValidate", "icon", "listGroup", "listbox",
-        "logo", "menu", "modal", "notification", "pagination",
-        "pageNav", "rating", "search", "slides", "steps",
-        "stepTabs", "summary", "table", "tabs", "toast",
-        "pageShell", "header", "navSmart", "footer"
-    ]
+    &quot;page&quot;: {
+        &quot;header&quot;: true,
+        &quot;footer&quot;: true,
+        &quot;pageShell&quot;: true,
+        &quot;navSmart&quot;: true
+    },
+    &quot;components&quot;: {
+        &quot;accordion&quot;: true,
+        &quot;dropdown&quot;: true,
+        &quot;form&quot;: true,
+        &quot;logo&quot;: true,
+        &quot;menu&quot;: true,
+        &quot;modal&quot;: true,
+        &quot;notification&quot;: true,
+        &quot;slides&quot;: true,
+        &quot;steps&quot;: true,
+        &quot;table&quot;: true,
+        &quot;tabs&quot;: true,
+        &quot;toast&quot;: true,
+        &quot;stepTabs&quot;: true,
+        &quot;badges&quot;: true,
+        &quot;summary&quot;: true,
+        &quot;card&quot;: true,
+        &quot;search&quot;: true,
+        &quot;formAddon&quot;: true,
+        &quot;alerts&quot;: true,
+        &quot;breadcrumb&quot;: true,
+        &quot;pageNav&quot;: true,
+        &quot;formControls&quot;: true,
+        &quot;listbox&quot;: true,
+        &quot;formValidate&quot;: true,
+        &quot;buttonGroup&quot;: true,
+        &quot;pagination&quot;: true,
+        &quot;rating&quot;: true,
+        &quot;listGroup&quot;: true
+    }
 }</code></pre>
         </div>
         <ul pgs="list">
-            <li>Every part not listed is left out, a component added to the library later too, until the project lists it.</li>
-            <li>What a listed part needs is added, with a message: a modal brings its button and icon, a toast its alerts.</li>
-            <li>An unknown name stops the build.</li>
-            <li>Without the file, or without <code>include</code> in it, every part is in.</li>
-            <li>The base, the patterns (color, border, typography, general) and the layout utilities (section, flex, grid, flexGrid, breakpoints, utilities, spacing, size) are always in.</li>
+            <li>A part that is <code>false</code> or missing is left out, a component added to the library later too, until the project sets it to <code>true</code>.</li>
+            <li>What a part that is on needs is added, with a message: a toast brings its alerts, a search its listbox.</li>
+            <li>An unknown name, a name in the wrong section or a value that is not <code>true</code> or <code>false</code> stops the build.</li>
+            <li>Without the file every part is in.</li>
+            <li>Always in, and not in the file: the essential parts (button and icon, which most components are built on; written in the file they are ignored, with a message), the base, the patterns (color, border, typography, general) and the layout utilities (section, flex, grid, flexGrid, breakpoints, utilities, spacing, size).</li>
         </ul>
         <p><code>mypgs/build</code> reads the file and gives the build what it needs. It works on the sources, the SCSS and <code>import "mypgs"</code>, not on the prebuilt <code>style.css</code>.</p>
         <div class="exampleSource" data-kind="javascript">

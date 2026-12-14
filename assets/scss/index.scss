@@ -1,9 +1,11 @@
 @use "sass:meta";
 @use "sass:list";
+@use "loader";
 
-// the parts a project leaves out, by the names of assets/modules.json: (slides, toast). mypgs/build
-// writes it from the include of mypgs.config.json (every part not listed, and not required by one that
-// is); set by hand (before the import, or with @use ... with) it is taken as it is
+// the parts a project leaves out, by the names of the page and components of assets/modules.json:
+// (slides, toast). mypgs/build writes it from mypgs.config.json (every part that is false or missing there,
+// and not required by one that is on); set by hand (before the import, or with @use ... with) it is taken as
+// it is. The essential parts (button, icon) are not in it: they are always loaded
 $pgs-exclude: () !default;
 
 @function pgs-module($name) { @return not list.index($pgs-exclude, $name); }
@@ -15,35 +17,39 @@ $pgs-exclude: () !default;
 @include meta.load-css("base/darkmode");
 
 //# COMPONENTS
-@if pgs-module("card") { @include meta.load-css("components/card"); }
-@if pgs-module("form") { @include meta.load-css("components/form"); }
-@if pgs-module("formControls") { @include meta.load-css("components/formControls"); }
-@if pgs-module("listbox") { @include meta.load-css("components/listbox"); }
-@if pgs-module("button") { @include meta.load-css("components/button"); }
-@if pgs-module("icon") { @include meta.load-css("components/icon"); }
-@if pgs-module("formAddon") { @include meta.load-css("components/formAddon"); }
-@if pgs-module("menu") { @include meta.load-css("components/menu"); }
-@if pgs-module("buttonGroup") { @include meta.load-css("components/buttonGroup"); }
-@if pgs-module("listGroup") { @include meta.load-css("components/listGroup"); }
-@if pgs-module("accordion") { @include meta.load-css("components/accordion"); }
-@if pgs-module("breadcrumb") { @include meta.load-css("components/breadcrumb"); }
-@if pgs-module("pagination") { @include meta.load-css("components/pagination"); }
-@if pgs-module("rating") { @include meta.load-css("components/rating"); }
-@if pgs-module("dropdown") { @include meta.load-css("components/dropdown"); }
-@if pgs-module("modal") { @include meta.load-css("components/modal"); }
-@if pgs-module("pageNav") { @include meta.load-css("components/pageNav"); }
-@if pgs-module("slides") { @include meta.load-css("components/slides"); }
-@if pgs-module("steps") { @include meta.load-css("components/steps"); }
-@if pgs-module("table") { @include meta.load-css("components/table"); }
-@if pgs-module("tabs") { @include meta.load-css("components/tabs"); }
-@if pgs-module("stepTabs") { @include meta.load-css("components/stepTabs"); }
-@if pgs-module("summary") { @include meta.load-css("components/summary"); }
-@if pgs-module("badges") { @include meta.load-css("components/badges"); }
-@if pgs-module("alerts") { @include meta.load-css("components/alerts"); }
-@if pgs-module("notification") { @include meta.load-css("components/notification"); }
-@if pgs-module("toast") { @include meta.load-css("components/toast"); }
-@if pgs-module("search") { @include meta.load-css("components/search"); }
-@if pgs-module("logo") { @include meta.load-css("components/logo"); }
+// every part through loader.load (_loader.scss), which writes it once: a part asks for the parts it is built
+// on at its top, and each of those comes before it here, so the order of the CSS is the one of this file.
+// button and icon are the essential ones (assets/scss/essential/): always loaded, at this point of the
+// cascade, among the components that come before and after them
+@if pgs-module("card") { @include loader.load("components/card"); }
+@if pgs-module("form") { @include loader.load("components/form"); }
+@if pgs-module("formControls") { @include loader.load("components/formControls"); }
+@if pgs-module("listbox") { @include loader.load("components/listbox"); }
+@include loader.load("essential/button");
+@include loader.load("essential/icon");
+@if pgs-module("formAddon") { @include loader.load("components/formAddon"); }
+@if pgs-module("menu") { @include loader.load("components/menu"); }
+@if pgs-module("buttonGroup") { @include loader.load("components/buttonGroup"); }
+@if pgs-module("listGroup") { @include loader.load("components/listGroup"); }
+@if pgs-module("accordion") { @include loader.load("components/accordion"); }
+@if pgs-module("breadcrumb") { @include loader.load("components/breadcrumb"); }
+@if pgs-module("pagination") { @include loader.load("components/pagination"); }
+@if pgs-module("rating") { @include loader.load("components/rating"); }
+@if pgs-module("dropdown") { @include loader.load("components/dropdown"); }
+@if pgs-module("modal") { @include loader.load("components/modal"); }
+@if pgs-module("pageNav") { @include loader.load("components/pageNav"); }
+@if pgs-module("slides") { @include loader.load("components/slides"); }
+@if pgs-module("steps") { @include loader.load("components/steps"); }
+@if pgs-module("table") { @include loader.load("components/table"); }
+@if pgs-module("tabs") { @include loader.load("components/tabs"); }
+@if pgs-module("stepTabs") { @include loader.load("components/stepTabs"); }
+@if pgs-module("summary") { @include loader.load("components/summary"); }
+@if pgs-module("badges") { @include loader.load("components/badges"); }
+@if pgs-module("alerts") { @include loader.load("components/alerts"); }
+@if pgs-module("notification") { @include loader.load("components/notification"); }
+@if pgs-module("toast") { @include loader.load("components/toast"); }
+@if pgs-module("search") { @include loader.load("components/search"); }
+@if pgs-module("logo") { @include loader.load("components/logo"); }
 
 //# LAYOUT
 @include meta.load-css("layout/section");
@@ -54,10 +60,12 @@ $pgs-exclude: () !default;
 @include meta.load-css("layout/utilities");
 @include meta.load-css("layout/spacing");
 @include meta.load-css("layout/size");
-@if pgs-module("pageShell") { @include meta.load-css("layout/pageShell"); }
-@if pgs-module("header") { @include meta.load-css("layout/header"); }
-@if pgs-module("navSmart") { @include meta.load-css("layout/navSmart"); }
-@if pgs-module("footer") { @include meta.load-css("layout/footer"); }
+
+//# PAGE
+@if pgs-module("pageShell") { @include loader.load("page/pageShell"); }
+@if pgs-module("header") { @include loader.load("page/header"); }
+@if pgs-module("navSmart") { @include loader.load("page/navSmart"); }
+@if pgs-module("footer") { @include loader.load("page/footer"); }
 
 //# PATTERNS
 @include meta.load-css("base/color");

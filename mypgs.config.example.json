@@ -1,0 +1,39 @@
+{
+    "$comment": "Copy as mypgs.config.json and set to false what the project does not use; a part that is false or missing is left out, a new part of the library is added at the end of its section. Always in, not listed: the essential parts (button, icon), the base and the layout utilities. See the README of mypgs.",
+    "page": {
+        "header": true,
+        "footer": true,
+        "pageShell": true,
+        "navSmart": true
+    },
+    "components": {
+        "accordion": true,
+        "dropdown": true,
+        "form": true,
+        "logo": true,
+        "menu": true,
+        "modal": true,
+        "notification": true,
+        "slides": true,
+        "steps": true,
+        "table": true,
+        "tabs": true,
+        "toast": true,
+        "stepTabs": true,
+        "badges": true,
+        "summary": true,
+        "card": true,
+        "search": true,
+        "formAddon": true,
+        "alerts": true,
+        "breadcrumb": true,
+        "pageNav": true,
+        "formControls": true,
+        "listbox": true,
+        "formValidate": true,
+        "buttonGroup": true,
+        "pagination": true,
+        "rating": true,
+        "listGroup": true
+    }
+}

@@ -1,4 +1,8 @@
 @use "../mixin/mixin" as *;
+@use "../loader";
+
+// the parts this one is built on (the requires of assets/modules.json): loaded once, see _loader.scss
+@include loader.load("components/form"); // range, file, inputColor and select share the box and the label of form
 
 //= FORM CONTROLS
 // The secondary tokens of a form, each one with its own: range, file, inputColor and select.

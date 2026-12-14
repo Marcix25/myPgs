@@ -2,6 +2,6 @@
 import { createRequire } from "module";
 
 const require = createRequire(import.meta.url);
-const { pgsModules, modules } = require("./build.cjs");
+const { pgsModules, modules, essential, exampleConfig } = require("./build.cjs");
 
-export { pgsModules, modules };
+export { pgsModules, modules, essential, exampleConfig };

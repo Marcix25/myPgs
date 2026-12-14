@@ -1,3 +1,9 @@
+@use "../loader";
+
+// the parts this one is built on (the requires of assets/modules.json): loaded once, see _loader.scss
+@include loader.load("components/alerts"); // each notification is an alert card
+@include loader.load("components/modal"); // the panel is a modal dialog
+
 //# NOTIFICATION
 [pgs~="notificationLoad"] {
 

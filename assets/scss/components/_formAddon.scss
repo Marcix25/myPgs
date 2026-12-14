@@ -1,4 +1,9 @@
 @use "../mixin/mixin" as *;
+@use "../loader";
+
+// the parts this one is built on (the requires of assets/modules.json): loaded once, see _loader.scss
+@include loader.load("components/form"); // the select box button, the field and the toggle sit on the look of an input and a label
+@include loader.load("components/listbox"); // the list of a select box
 
 //= FORM ADDON
 [pgs~="checkboxBackground"] { @include checkboxBackground(); }

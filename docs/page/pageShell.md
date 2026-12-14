@@ -1,4 +1,4 @@
-<!-- Automatically generated from reference/html/layout/pageShell.html. Edit reference/html/layout/pageShell.html and run npm run docs:generate again. -->
+<!-- Automatically generated from reference/html/page/pageShell.html. Edit reference/html/page/pageShell.html and run npm run docs:generate again. -->
 
 # Page Shell
 

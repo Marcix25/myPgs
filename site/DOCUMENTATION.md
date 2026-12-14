@@ -185,7 +185,7 @@ Details and cross-references, past what the table already says:
 - `<demo demo-h3>` — see `modal.html`'s `<demo demo-h3="Standard modal" demo-description="...">`
   right above its `<div pgs="modal" ... demo="component">`. The heading is never an attribute on the
   example itself, so it can't compete with the real `pgs-state` the example is documenting.
-- `<demo demo-h2>` — used when a file's examples split into named sets (see `layout/pageShell.html`'s
+- `<demo demo-h2>` — used when a file's examples split into named sets (see `page/pageShell.html`'s
   "Page Shell" and "Page Shell - Scroll" groups). Most files only ever need `demo-h3`.
   Both `demo-render.js`'s `extractDemoBlocks` and the doc generator's own in
   `scripts/generate-component-docs.js` walk the markup in document order, pairing a `demo-h3` marker

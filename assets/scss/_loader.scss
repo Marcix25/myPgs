@@ -1,0 +1,26 @@
+@use "sass:map";
+@use "sass:meta";
+
+//= LOADER
+// Loads a part of the library (a file under assets/scss/, by the same path as in assets/modules.json) once per
+// compilation, wherever it is asked for. meta.load-css writes the CSS of a file every time it is called, and @use,
+// which writes it once, cannot sit inside the @if that index.scss gates every part with: this does both.
+//
+// index.scss loads every part through it, and a part declares here the parts it is built on, at its top:
+//
+//     @use "../loader";
+//     @include loader.load("components/alerts");
+//
+// Each part is loaded at its own place in index.scss, after the parts it needs, so the line in the part loads
+// nothing and the cascade is the one of index.scss. It only loads something when the part it names was left out
+// (a $pgs-exclude written by hand that forgets it): then it comes in right before the part that needs it, instead
+// of missing. The same list is the requires of assets/modules.json, which mypgs/build reads for the JavaScript
+// too; scripts/pgs.test.cjs checks that the two agree.
+$_loaded: ();
+
+@mixin load($path) {
+    @if not map.has-key($_loaded, $path) {
+        $_loaded: map.set($_loaded, $path, true) !global;
+        @include meta.load-css($path);
+    }
+}

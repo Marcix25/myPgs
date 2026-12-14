@@ -342,69 +342,191 @@ test('dist/index.d.ts declares every module registerModules registers', () => {
 });
 
 //= MODULES
-// assets/modules.json is what a project can leave out: index.scss, _imports.js and the files under
-// assets/javascript/modules/ have to agree with it, or an excluded part would stay (or a kept one go)
-const { modules: MODULES } = JSON.parse(read('assets/modules.json'));
+// assets/modules.json is what a project can leave out (page, components) and what it cannot (essential):
+// index.scss, _imports.js and the files under assets/javascript/modules/ have to agree with it, or an
+// excluded part would stay (or a kept one go)
+const MANIFEST = JSON.parse(read('assets/modules.json'));
+const SECTIONS = ['page', 'components'];
+const MODULES = Object.assign({}, ...SECTIONS.map(section => MANIFEST[section]));
+const scssFile = name => path.join(root, 'assets/scss', path.dirname(name), `_${path.basename(name)}.scss`);
 
 test('assets/modules.json agrees with index.scss and _imports.js', () => {
     const scss = read('assets/scss/index.scss');
     const imports = read('assets/javascript/_imports.js');
     const jsFiles = fs.readdirSync(path.join(root, 'assets/javascript/modules')).map(file => file.replace(/\.js$/, ''));
 
-    for (const [name, module] of Object.entries(MODULES)) {
-        assert(module.scss || module.js, `${name} has neither scss nor js`);
-        if (module.scss) {
-            assert(fs.existsSync(path.join(root, 'assets/scss', path.dirname(module.scss), `_${path.basename(module.scss)}.scss`)), `${module.scss} not found`);
-            assert(scss.includes(`@if pgs-module("${name}") { @include meta.load-css("${module.scss}"); }`), `index.scss does not gate ${module.scss} on ${name}`);
-        }
-        if (module.js) {
-            assert(jsFiles.includes(module.js), `assets/javascript/modules/${module.js}.js not found`);
-        }
-        for (const needed of module.requires ?? []) assert(MODULES[needed], `${name} requires an unknown ${needed}`);
+    // a name is in one list only, and each list keeps its own folder
+    const names = [...Object.keys(MANIFEST.essential), ...Object.keys(MODULES)];
+    assert.equal(new Set(names).size, names.length, 'a name is in more than one list');
+
+    for (const [name, part] of Object.entries(MANIFEST.essential)) {
+        assert(part.scss.startsWith('essential/'), `${name}: an essential part lives in essential/`);
+        assert(fs.existsSync(scssFile(part.scss)), `${part.scss} not found`);
+        assert(scss.includes(`\n@include loader.load("${part.scss}");`), `index.scss does not always load ${part.scss}`);
+        assert(!scss.includes(`pgs-module("${name}")`), `index.scss gates the essential ${name}`);
+        assert(!part.js && !part.requires, `${name}: an essential part has no js and requires nothing`);
     }
 
-    // every scss file index.scss gates is a module, every module file is imported, and only core is always there
+    for (const section of SECTIONS) {
+        for (const [name, part] of Object.entries(MANIFEST[section])) {
+            assert(part.scss || part.js, `${name} has neither scss nor js`);
+            if (part.scss) {
+                assert(part.scss.startsWith(`${section}/`), `${name}: a part of ${section} lives in ${section}/`);
+                assert(fs.existsSync(scssFile(part.scss)), `${part.scss} not found`);
+                assert(scss.includes(`@if pgs-module("${name}") { @include loader.load("${part.scss}"); }`), `index.scss does not gate ${part.scss} on ${name}`);
+            }
+            if (part.js) assert(jsFiles.includes(part.js), `assets/javascript/modules/${part.js}.js not found`);
+            for (const needed of part.requires ?? []) {
+                assert(MODULES[needed], `${name} requires ${needed}, which is not a part a project can leave out`);
+            }
+        }
+    }
+
+    // every scss file index.scss gates is a part, every module file is imported, and only core is always there
     for (const [, name] of scss.matchAll(/pgs-module\("([^"]+)"\)/g)) assert(MODULES[name], `index.scss gates an unknown ${name}`);
-    const declaredJs = Object.values(MODULES).map(module => module.js).filter(Boolean);
+    const declaredJs = Object.values(MODULES).map(part => part.js).filter(Boolean);
     for (const file of jsFiles) {
         assert(imports.includes(`import "./modules/${file}.js";`), `_imports.js does not import modules/${file}.js`);
         if (file !== 'core') assert(declaredJs.includes(file), `modules/${file}.js is not in assets/modules.json`);
     }
 });
 
-test('the welcome guide lists every name of assets/modules.json', () => {
-    // the example mypgs.config.json is the complete list, to copy and trim
+// a part names at its top the parts it is built on (loader.load, see _loader.scss): the same list as its requires,
+// less the parts with no SCSS, and each of them is loaded before it in index.scss, so the line loads nothing and
+// the order of the CSS stays the one of index.scss
+test('the SCSS of a part loads the parts of its requires, which index.scss loads before it', () => {
+    const scss = read('assets/scss/index.scss');
+    const position = file => scss.indexOf(`loader.load("${file}")`);
+    for (const [name, part] of Object.entries(MODULES)) {
+        if (!part.scss) continue;
+        const source = read(path.relative(root, scssFile(part.scss)));
+        const loads = [...source.matchAll(/^@include loader\.load\("([^"]+)"\);/gm)].map(match => match[1]).sort();
+        const required = (part.requires ?? []).filter(needed => MODULES[needed].scss).map(needed => MODULES[needed].scss).sort();
+        assert.deepEqual(loads, required, `${part.scss}: its loader.load lines and its requires in assets/modules.json`);
+        for (const file of loads) assert(position(file) < position(part.scss), `index.scss loads ${file} after ${part.scss}, which needs it`);
+    }
+    assert(!/meta\.load-css\("(components|page|essential)\//.test(scss), 'index.scss loads a part past loader.load');
+});
+
+test('mypgs.config.example.json is up to date with assets/modules.json', () => {
+    const { exampleConfig } = require('../plugins/build.cjs');
+    assert.equal(read('mypgs.config.example.json'), exampleConfig(), 'run npm run config:example');
+});
+
+test('the welcome guide shows every part of assets/modules.json, in its order', () => {
     const welcome = read('reference/html/guides/welcome.html');
     const example = welcome.match(/<code class="language-json">([\s\S]*?)<\/code>/);
     assert(example, 'the example mypgs.config.json is not there');
-    const decoded = example[1].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-    assert.deepEqual([...JSON.parse(decoded).include].sort(), Object.keys(MODULES).sort());
+    const decoded = example[1].replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+    const shown = JSON.parse(decoded);
+    for (const section of SECTIONS) assert.deepEqual(Object.keys(shown[section]), Object.keys(MANIFEST[section]), `the ${section} of the welcome guide`);
 });
 
-test('mypgs/build includes the listed parts and what they require', () => {
-    const { pgsModules, modules } = require('../plugins/build.cjs');
-    const all = Object.keys(modules);
+// the JavaScript of a part builds markup with the tokens of other parts (the listbox of a search, the alerts of a
+// toast): each of those parts has to be in its requires, or a project that turns the part on would get markup
+// with no style. The owner of a token is the reference file that documents it (@pgs, @pgs-generated)
+test('the requires of a part cover the tokens its JavaScript builds', () => {
+    const owners = new Map();
+    const folders = { essential: 'essential', page: 'page', components: 'components' };
+    for (const [folder] of Object.entries(folders)) {
+        for (const file of fs.readdirSync(path.join(root, 'reference/html', folder))) {
+            const name = file.replace(/\.html$/, '');
+            const text = read(`reference/html/${folder}/${file}`);
+            for (const section of text.matchAll(/@pgs(?:-generated)?\n([\s\S]*?)(?:\n \*\n|\n \*\/)/g)) {
+                for (const [, token] of section[1].matchAll(/^ \* - ([\w-]+):/gm)) if (!owners.has(token)) owners.set(token, name);
+            }
+        }
+    }
+    const ownerOf = token => {
+        for (let current = token; current; current = current.includes('-') ? current.slice(0, current.lastIndexOf('-')) : '') {
+            if (owners.has(current)) return owners.get(current);
+        }
+        return null;
+    };
 
-    // no config: every part is in
+    // a module file and every file it imports, past _pgs.js
+    const sourcesOf = file => {
+        const seen = new Set();
+        const visit = current => {
+            if (seen.has(current) || current.endsWith('/_pgs.js')) return;
+            seen.add(current);
+            for (const [, relative] of read(current).matchAll(/^import [^;]*? from "(\.[^"]+)";/gm)) {
+                visit(path.posix.join(path.posix.dirname(current), relative));
+            }
+        };
+        visit(file);
+        return [...seen].map(read).join('\n');
+    };
+
+    const needsOf = name => {
+        const needs = new Set([name]);
+        const add = current => (MODULES[current].requires ?? []).forEach(needed => { if (!needs.has(needed)) { needs.add(needed); add(needed); } });
+        add(name);
+        return needs;
+    };
+
+    const missing = [];
+    for (const [name, part] of Object.entries(MODULES)) {
+        if (!part.js) continue;
+        // not the comments, nor the messages that tell the author what to write (warn, invalid)
+        const source = sourcesOf(`assets/javascript/modules/${part.js}.js`)
+            .split('\n').filter(line => !/^\s*\/\/|\.(warn|invalid)\(/.test(line)).join('\n');
+        const tokens = new Set();
+        for (const [, args] of source.matchAll(/pgs\([^()]*\)\.add\(([^)]*)\)/g)) for (const [, token] of args.matchAll(/"([\w-]+)"/g)) tokens.add(token);
+        for (const [, token] of source.matchAll(/pgs=\\?["']([\w-]+)/g)) tokens.add(token);
+
+        const needs = needsOf(name);
+        for (const token of tokens) {
+            const owner = ownerOf(token) ?? ownerOf(token.replace(/^_/, ''));
+            if (owner && MODULES[owner] && !needs.has(owner)) missing.push(`${name} builds ${token} (${owner})`);
+        }
+    }
+    assert.deepEqual(missing, [], 'add the owner to the requires of the part in assets/modules.json');
+});
+
+test('mypgs/build includes the parts that are on and what they require', () => {
+    const os = require('node:os');
+    const { pgsModules, modules, essential } = require('../plugins/build.cjs');
+    const all = Object.keys(modules);
+    const config = content => {
+        const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mypgs-')), 'mypgs.config.json');
+        fs.writeFileSync(file, typeof content === 'string' ? content : JSON.stringify(content));
+        return file;
+    };
+
+    // no config: every part is in; the essential ones are never parts
     const none = pgsModules({ config: path.join(root, 'no-such-config.json'), warn: false });
     assert.deepEqual(none.include, all);
     assert.equal(none.sass, '$pgs-exclude: ();\n');
     assert.deepEqual(none.alias, {});
+    assert.deepEqual(none.essential, Object.keys(essential));
+    assert(!all.includes('button') && !all.includes('icon'));
 
-    // a modal brings its button and icon; everything else, a component added later too, is out
-    const some = pgsModules({ include: ['modal'], warn: false });
-    assert.deepEqual(some.include, ['button', 'icon', 'modal']);
-    assert.equal(some.exclude.length, all.length - 3);
-    assert(some.sass.includes('slides') && !some.sass.includes('modal'));
+    // true is in, false and missing are out, a component added later too
+    const some = pgsModules({ config: config({ page: { header: true, footer: false }, components: { modal: true, slides: false } }), warn: false });
+    assert.deepEqual(some.include, ['header', 'modal']);
+    assert.equal(some.exclude.length, all.length - 2);
+    assert(some.sass.includes('slides') && some.sass.includes('footer') && !some.sass.includes('modal'));
     assert(Object.keys(some.alias).some(file => file.endsWith('/slides.js')));
     assert(!Object.keys(some.alias).some(file => file.endsWith('/modal.js')));
 
-    // a chain: formValidate brings toast, which brings alerts, which brings button and icon
-    assert.deepEqual(pgsModules({ include: ['formValidate'], warn: false }).include, ['alerts', 'button', 'formValidate', 'icon', 'toast']);
+    // a chain: formValidate brings toast, which brings alerts; the order is the one of assets/modules.json
+    assert.deepEqual(pgsModules({ config: config({ components: { formValidate: true } }), warn: false }).include, ['toast', 'alerts', 'formValidate']);
 
-    // an empty list keeps only what is always there
-    assert.deepEqual(pgsModules({ include: [], warn: false }).exclude, all);
-    assert.equal(pgsModules({ include: ['card'], warn: false }).sass.includes('$pgs-exclude: (accordion,'), true);
+    // an essential part written in the file is ignored; $ keys are comments
+    assert.deepEqual(pgsModules({ config: config({ $comment: 'x', components: { button: false, card: true } }), warn: false }).include, ['card']);
 
+    // an empty file keeps only what is always there
+    assert.deepEqual(pgsModules({ config: config({}), warn: false }).exclude, all);
+
+    // the list form, for a script
+    assert.deepEqual(pgsModules({ include: ['search'], warn: false }).include, ['search', 'listbox']);
+
+    assert.throws(() => pgsModules({ config: config({ components: { slide: true } }) }), /unknown in "components": slide/);
+    assert.throws(() => pgsModules({ config: config({ components: { header: true } }) }), /"header" goes under "page"/);
+    assert.throws(() => pgsModules({ config: config({ components: { card: 'true' } }) }), /must be true or false/);
+    assert.throws(() => pgsModules({ config: config({ include: ['card'] }) }), /"include" and "exclude" are not read/);
+    assert.throws(() => pgsModules({ config: config({ layout: {} }) }), /unknown layout/);
+    assert.throws(() => pgsModules({ config: config('{ nope') }), /is not valid JSON/);
     assert.throws(() => pgsModules({ include: ['slide'] }), /unknown in include: slide/);
 });

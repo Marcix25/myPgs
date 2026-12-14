@@ -1,4 +1,8 @@
 @use "../mixin/mixin" as *;
+@use "../loader";
+
+// the parts this one is built on (the requires of assets/modules.json): loaded once, see _loader.scss
+@include loader.load("components/alerts"); // the toast is the shared alert card, countdown bar included
 
 //# TOAST GROUP / TRIGGER
 // a hand-written container keeps the bare name; a generated one gets the underscore (see

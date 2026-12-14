@@ -1,4 +1,4 @@
-<!-- Automatically generated from reference/html/layout/footer.html. Edit reference/html/layout/footer.html and run npm run docs:generate again. -->
+<!-- Automatically generated from reference/html/page/footer.html. Edit reference/html/page/footer.html and run npm run docs:generate again. -->
 
 # Footer
 

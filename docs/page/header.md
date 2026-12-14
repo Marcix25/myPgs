@@ -1,4 +1,4 @@
-<!-- Automatically generated from reference/html/layout/header.html. Edit reference/html/layout/header.html and run npm run docs:generate again. -->
+<!-- Automatically generated from reference/html/page/header.html. Edit reference/html/page/header.html and run npm run docs:generate again. -->
 
 # Header
 

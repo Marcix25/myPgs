@@ -27,7 +27,9 @@ const WELCOME_ENTRY = { path: "welcome", title: "Welcome" };
 const CATEGORY_LABELS = {
     base: "Base",
     components: "Components",
+    essential: "Essential",
     layout: "Layout",
+    page: "Page",
     patterns: "Patterns",
     helper: "Helper",
     guides: "Guides",
@@ -46,9 +48,9 @@ const referenceFiles = [
     "components/notification.html",
     "components/card.html",
     "components/slides.html",
-    "components/button.html",
+    "essential/button.html",
     "components/buttonGroup.html",
-    "components/icon.html",
+    "essential/icon.html",
     "components/formAddon.html",
     "components/form.html",
     "components/formControls.html",
@@ -70,8 +72,8 @@ const referenceFiles = [
     "components/steps.html",
     "components/table.html",
     "components/toast.html",
-    "layout/header.html",
-    "layout/navSmart.html",
+    "page/header.html",
+    "page/navSmart.html",
     "layout/flex.html",
     "layout/grid.html",
     "layout/breakpoints.html",
@@ -79,8 +81,8 @@ const referenceFiles = [
     "layout/size.html",
     "layout/utilities.html",
     "layout/section.html",
-    "layout/pageShell.html",
-    "layout/footer.html",
+    "page/pageShell.html",
+    "page/footer.html",
     "helper/pgs.html",
     "helper/init.html",
     "helper/formValidate.html",
@@ -99,9 +101,9 @@ const ENTRY_ICONS = {
     "components/notification.html": "bell",
     "components/card.html": "idCard",
     "components/slides.html": "images",
-    "components/button.html": "mouse",
+    "essential/button.html": "mouse",
     "components/buttonGroup.html": "gridLayout",
-    "components/icon.html": "icons",
+    "essential/icon.html": "icons",
     "components/formAddon.html": "puzzle",
     "components/form.html": "formEdit",
     "components/formControls.html": "checkbox",
@@ -131,10 +133,10 @@ const ENTRY_ICONS = {
     "layout/size.html": "rulerAngle",
     "layout/utilities.html": "gear",
     "layout/section.html": "gridLayout",
-    "layout/pageShell.html": "sidebar",
-    "layout/header.html": "header",
-    "layout/navSmart.html": "windowTab",
-    "layout/footer.html": "footer",
+    "page/pageShell.html": "sidebar",
+    "page/header.html": "header",
+    "page/navSmart.html": "windowTab",
+    "page/footer.html": "footer",
     "helper/pgs.html": "code",
     "helper/init.html": "refresh",
     "helper/formValidate.html": "clipboardCheck",
@@ -646,7 +648,7 @@ function renderNavHtml(entries, withHeadingIds = true) {
 // TOP LEVEL: turns one reference/html/*.html file's raw text into its full panel HTML — the
 // header, the doc block, the script-block sections and the rendered examples
 function renderReferencePanelHtml(path, rawFileText, cssText) {
-    const isSection = path !== "layout/section.html" && path !== "layout/pageShell.html";
+    const isSection = path !== "layout/section.html" && path !== "page/pageShell.html";
     let title = getReferenceTitle(path);
     let bodyHtml;
 

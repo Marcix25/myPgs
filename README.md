@@ -6,7 +6,7 @@ The library provides a design-system foundation: layouts, spacing, colors, butto
 
 ## What it includes
 
-- `assets/scss/`: SCSS sources divided into base, layout, components, and mixins.
+- `assets/scss/`: SCSS sources divided into base, essential, layout, page, components, and mixins.
 - `assets/javascript/`: the `pgs` helper, JavaScript components, and helpers.
 - `reference/`: canonical HTML references for components, layouts, and guides.
 - `dist/css/`: compiled CSS.
@@ -73,19 +73,30 @@ To import only the mixins:
 
 ### Only what a project uses
 
-Every component is in the bundle by default. A project can list the ones it uses in a
-`mypgs.config.json` in the folder the build runs from (`pgsModules()` reads it from `process.cwd()`;
-`pgsModules({ config: "path/to/mypgs.config.json" })` reads another one), by the names of
-[`assets/modules.json`](assets/modules.json):
+Every part is in the bundle by default. A project sets the ones it uses in a `mypgs.config.json` in the
+folder the build runs from (`pgsModules()` reads it from `process.cwd()`;
+`pgsModules({ config: "path/to/mypgs.config.json" })` reads another one): each part `true` or `false`,
+under `page` (the parts of the page: header, footer, pageShell, navSmart) and `components`, by the names of
+[`assets/modules.json`](assets/modules.json).
 
 ```json
-{ "include": ["button", "icon", "form", "formAddon", "modal", "menu"] }
+{
+    "page": { "header": true, "footer": true, "pageShell": false, "navSmart": false },
+    "components": { "form": true, "formAddon": true, "modal": true, "menu": true }
+}
 ```
 
-Every part not listed is left out, a component added to the library later too, until the project lists
-it. What a listed part needs (the button and icon of a modal, the alerts of a toast) is added, with a
-message; an unknown name stops the build. `mypgs/build` reads the file and gives the build what it
-needs; it requires compiling the sources (the SCSS and `import "mypgs"`), not the prebuilt `style.css`.
+[`mypgs.config.example.json`](mypgs.config.example.json) has every part, on, in the order it was added to
+the library, so a new one is always at the end of its section; it is rewritten at every release
+(`npm run config:example`, run by `npm run precommit`). Copy it and set to `false` what the project does not
+use; after an update, compare the end of each section with your file to see what is new.
+
+A part that is `false` or missing is left out, a component added to the library later too, until the
+project sets it to `true`. What a part that is on needs (the alerts of a toast, the listbox of a search) is
+added, with a message. An unknown name, a name under the wrong section, a value that is not `true` or
+`false`, or the old `"include"` list stops the build. Keys starting with `$` are comments. `mypgs/build`
+reads the file and gives the build what it needs; it requires compiling the sources (the SCSS and
+`import "mypgs"`), not the prebuilt `style.css`.
 
 ```js
 // webpack.config.js
@@ -109,8 +120,10 @@ export default defineConfig({
 });
 ```
 
-The base, the patterns (color, border, typography, general) and the layout utilities (section, flex,
-grid, flexGrid, breakpoints, utilities, spacing, size) are always there. A module left out is missing
+Always there, and not in the file: the essential parts (`button` and `icon`, in `assets/scss/essential/`,
+which most components are built on; written in the file they are ignored, with a message), the base, the
+patterns (color, border, typography, general) and the layout utilities (section, flex, grid, flexGrid,
+breakpoints, utilities, spacing, size). A module left out is missing
 from `pgs` (`pgs.slides` is `undefined`), and `formValidate` left out removes `pgs.helper.formValidate`.
 
 ### Markup
@@ -159,20 +172,25 @@ reference source before creating new markup.
 - [svg](docs/base/svg.md)
 - [border](docs/base/border.md)
 
+### Essential
+
+Always loaded: a project cannot leave them out.
+
+- [button](docs/essential/button.md)
+- [icon](docs/essential/icon.md)
+
 ### Components
 
 - [accordion](docs/components/accordion.md)
 - [alerts](docs/components/alerts.md)
 - [badges](docs/components/badges.md)
 - [breadcrumb](docs/components/breadcrumb.md)
-- [button](docs/components/button.md)
 - [buttonGroup](docs/components/buttonGroup.md)
 - [card](docs/components/card.md)
 - [dropdown](docs/components/dropdown.md)
 - [form](docs/components/form.md)
 - [formAddon](docs/components/formAddon.md)
 - [formControls](docs/components/formControls.md)
-- [icon](docs/components/icon.md)
 - [listGroup](docs/components/listGroup.md)
 - [listbox](docs/components/listbox.md)
 - [logo](docs/components/logo.md)
@@ -194,13 +212,16 @@ reference source before creating new markup.
 ### Layout
 
 - [section](docs/layout/section.md)
-- [header](docs/layout/header.md)
-- [navSmart](docs/layout/navSmart.md)
-- [footer](docs/layout/footer.md)
-- [pageShell](docs/layout/pageShell.md)
 - [flex](docs/layout/flex.md)
 - [grid](docs/layout/grid.md)
 - [breakpoints](docs/layout/breakpoints.md)
 - [spacing](docs/layout/spacing.md)
 - [size](docs/layout/size.md)
 - [utilities](docs/layout/utilities.md)
+
+### Page
+
+- [pageShell](docs/page/pageShell.md)
+- [header](docs/page/header.md)
+- [navSmart](docs/page/navSmart.md)
+- [footer](docs/page/footer.md)

@@ -104,20 +104,24 @@ Import only the mixins when the project does not need the library stylesheet sou
 
 ### Only the components a project uses
 
-A project that compiles the sources can keep its bundle to the components it uses: it lists them in
-`mypgs.config.json` (`{ "include": ["button", "icon", "modal"] }`, the names of `mypgs/modules.json`;
-read from the folder the build runs from, `process.cwd()`, unless `pgsModules({ config })` names another file;
-every part not listed is left out, a new one of the library too) and passes `require("mypgs/build").pgsModules()` to its build: `alias` to the
+A project that compiles the sources can keep its bundle to the parts it uses: it sets each one `true` or
+`false` in `mypgs.config.json`, under `page` and `components`
+(`{ "page": { "header": true }, "components": { "modal": true } }`, the names of `mypgs/modules.json`; start
+from `mypgs/mypgs.config.example.json`, which has all of them in the order they were added; read from the
+folder the build runs from, `process.cwd()`, unless `pgsModules({ config })` names another file; a part that
+is `false` or missing is left out, a new one of the library too) and passes `require("mypgs/build").pgsModules()` to its build: `alias` to the
 `resolve.alias` of the JavaScript bundle, `sass` to the `additionalData` of `sass-loader` (the SCSS entry
 must pass `$pgs-exclude` on through `$with`, as above), or `vite()` as a Vite plugin. The README has the
 full setup.
 
 - Build the list from what the project uses: search it (templates, PHP, JS, content) for the tokens and the
   `pgs.<module>` API. A component not listed has no CSS and no JavaScript, and `pgs.<module>` is `undefined`.
-- When using a new component in a project with the file, add it to `include`.
+- When using a new component in a project with the file, set it to `true` under its section; after updating
+  mypgs, compare the end of each section of `mypgs.config.example.json` with the file to see what is new.
+- `button` and `icon` are essential: always in, never written in the file.
 - When one bundle serves several sites (a parent theme loaded by its child themes), the config belongs to
   the project that builds the bundle, and it lists what any of those sites uses.
-- What a listed component requires is added anyway, with a message.
+- What a component that is on requires is added anyway, with a message.
 
 ## 5. SCSS Usage
 

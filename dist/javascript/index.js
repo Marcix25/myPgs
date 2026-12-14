@@ -6521,10 +6521,373 @@ function PGS_invalid(scope, message) {
 
 /***/ },
 
-/***/ "./assets/javascript/layout/_header.js"
+/***/ "./assets/javascript/modules/accordion.js"
+/*!************************************************!*\
+  !*** ./assets/javascript/modules/accordion.js ***!
+  \************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _components_accordion_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_accordion.js */ "./assets/javascript/components/_accordion.js");
+// accordion: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module: the component is neither imported nor started
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ accordion: _components_accordion_js__WEBPACK_IMPORTED_MODULE_1__.PGS_accordion });
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/alerts.js"
 /*!*********************************************!*\
-  !*** ./assets/javascript/layout/_header.js ***!
+  !*** ./assets/javascript/modules/alerts.js ***!
   \*********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _components_alerts_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_alerts.js */ "./assets/javascript/components/_alerts.js");
+// alerts: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module: the component is neither imported nor started
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ alert: _components_alerts_js__WEBPACK_IMPORTED_MODULE_1__.PGS_alert });
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/core.js"
+/*!*******************************************!*\
+  !*** ./assets/javascript/modules/core.js ***!
+  \*******************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _base_darkmode_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../base/_darkmode.js */ "./assets/javascript/base/_darkmode.js");
+/* harmony import */ var _base_svg_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../base/_svg.js */ "./assets/javascript/base/_svg.js");
+// always there, and published first: every page reads the theme and recolors its SVGs
+
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ darkmode: _base_darkmode_js__WEBPACK_IMPORTED_MODULE_1__.PGS_darkmode, svg: _base_svg_js__WEBPACK_IMPORTED_MODULE_2__.PGS_svg });
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/dropdown.js"
+/*!***********************************************!*\
+  !*** ./assets/javascript/modules/dropdown.js ***!
+  \***********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _components_dropdown_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_dropdown.js */ "./assets/javascript/components/_dropdown.js");
+// dropdown: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module: the component is neither imported nor started
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ dropdown: _components_dropdown_js__WEBPACK_IMPORTED_MODULE_1__.PGS_dropdown });
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/formAddon.js"
+/*!************************************************!*\
+  !*** ./assets/javascript/modules/formAddon.js ***!
+  \************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _components_selectBox_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_selectBox.js */ "./assets/javascript/components/_selectBox.js");
+// formAddon, the selectBox behind it: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module: the component is neither imported nor started
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ selectBox: _components_selectBox_js__WEBPACK_IMPORTED_MODULE_1__.PGS_selectBox });
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/formControls.js"
+/*!***************************************************!*\
+  !*** ./assets/javascript/modules/formControls.js ***!
+  \***************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _components_range_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_range.js */ "./assets/javascript/components/_range.js");
+// formControls, the range behind it: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module: the component is neither imported nor started
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ range: _components_range_js__WEBPACK_IMPORTED_MODULE_1__.PGS_range });
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/formValidate.js"
+/*!***************************************************!*\
+  !*** ./assets/javascript/modules/formValidate.js ***!
+  \***************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _helper_formValidate_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../helper/_formValidate.js */ "./assets/javascript/helper/_formValidate.js");
+// formValidate: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module and pgs.helper.formValidate is not there
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.formValidate = _helper_formValidate_js__WEBPACK_IMPORTED_MODULE_1__.PGS_formValidate;
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/header.js"
+/*!*********************************************!*\
+  !*** ./assets/javascript/modules/header.js ***!
+  \*********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _page_header_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../page/_header.js */ "./assets/javascript/page/_header.js");
+// header: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module: the component is neither imported nor started
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ header: _page_header_js__WEBPACK_IMPORTED_MODULE_1__.PGS_header });
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/listbox.js"
+/*!**********************************************!*\
+  !*** ./assets/javascript/modules/listbox.js ***!
+  \**********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _components_listbox_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_listbox.js */ "./assets/javascript/components/_listbox.js");
+// listbox: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module. search and formAddon require it: they import the
+// controller themselves, this file only publishes it as pgs.listbox
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ listbox: _components_listbox_js__WEBPACK_IMPORTED_MODULE_1__.PGS_listbox });
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/modal.js"
+/*!********************************************!*\
+  !*** ./assets/javascript/modules/modal.js ***!
+  \********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _components_modal_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_modal.js */ "./assets/javascript/components/_modal.js");
+// modal: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module: the component is neither imported nor started
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ modal: _components_modal_js__WEBPACK_IMPORTED_MODULE_1__.PGS_modal });
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/navSmart.js"
+/*!***********************************************!*\
+  !*** ./assets/javascript/modules/navSmart.js ***!
+  \***********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _page_navSmart_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../page/_navSmart.js */ "./assets/javascript/page/_navSmart.js");
+// navSmart: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module: the component is neither imported nor started
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ navSmart: _page_navSmart_js__WEBPACK_IMPORTED_MODULE_1__.PGS_navSmart });
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/notification.js"
+/*!***************************************************!*\
+  !*** ./assets/javascript/modules/notification.js ***!
+  \***************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _components_notification_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_notification.js */ "./assets/javascript/components/_notification.js");
+// notification: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module: the component is neither imported nor started
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ notification: _components_notification_js__WEBPACK_IMPORTED_MODULE_1__.PGS_notification });
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/pageNav.js"
+/*!**********************************************!*\
+  !*** ./assets/javascript/modules/pageNav.js ***!
+  \**********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _components_pageNav_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_pageNav.js */ "./assets/javascript/components/_pageNav.js");
+// pageNav: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module: the component is neither imported nor started
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ pageNav: _components_pageNav_js__WEBPACK_IMPORTED_MODULE_1__.PGS_pageNav });
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/search.js"
+/*!*********************************************!*\
+  !*** ./assets/javascript/modules/search.js ***!
+  \*********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _components_search_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_search.js */ "./assets/javascript/components/_search.js");
+// search: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module: the component is neither imported nor started
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ search: _components_search_js__WEBPACK_IMPORTED_MODULE_1__.PGS_search });
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/slides.js"
+/*!*********************************************!*\
+  !*** ./assets/javascript/modules/slides.js ***!
+  \*********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _components_slides_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_slides.js */ "./assets/javascript/components/_slides.js");
+// slides: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module: the component is neither imported nor started
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ slides: _components_slides_js__WEBPACK_IMPORTED_MODULE_1__.PGS_slides });
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/stepTabs.js"
+/*!***********************************************!*\
+  !*** ./assets/javascript/modules/stepTabs.js ***!
+  \***********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _components_stepTabs_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_stepTabs.js */ "./assets/javascript/components/_stepTabs.js");
+// stepTabs: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module: the component is neither imported nor started
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ stepTabs: _components_stepTabs_js__WEBPACK_IMPORTED_MODULE_1__.PGS_stepTabs });
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/summary.js"
+/*!**********************************************!*\
+  !*** ./assets/javascript/modules/summary.js ***!
+  \**********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _components_summary_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_summary.js */ "./assets/javascript/components/_summary.js");
+// summary: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module: the component is neither imported nor started
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ summary: _components_summary_js__WEBPACK_IMPORTED_MODULE_1__.PGS_summary });
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/tabs.js"
+/*!*******************************************!*\
+  !*** ./assets/javascript/modules/tabs.js ***!
+  \*******************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _components_tabs_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_tabs.js */ "./assets/javascript/components/_tabs.js");
+// tabs: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module: the component is neither imported nor started
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ tabs: _components_tabs_js__WEBPACK_IMPORTED_MODULE_1__.PGS_tabs });
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/toast.js"
+/*!********************************************!*\
+  !*** ./assets/javascript/modules/toast.js ***!
+  \********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _components_toast_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_toast.js */ "./assets/javascript/components/_toast.js");
+// toast: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module: the component is neither imported nor started
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ toast: _components_toast_js__WEBPACK_IMPORTED_MODULE_1__.PGS_toast });
+
+
+/***/ },
+
+/***/ "./assets/javascript/page/_header.js"
+/*!*******************************************!*\
+  !*** ./assets/javascript/page/_header.js ***!
+  \*******************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
@@ -6855,10 +7218,10 @@ const PGS_header = {
 
 /***/ },
 
-/***/ "./assets/javascript/layout/_navSmart.js"
-/*!***********************************************!*\
-  !*** ./assets/javascript/layout/_navSmart.js ***!
-  \***********************************************/
+/***/ "./assets/javascript/page/_navSmart.js"
+/*!*********************************************!*\
+  !*** ./assets/javascript/page/_navSmart.js ***!
+  \*********************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
@@ -7038,369 +7401,6 @@ const PGS_navSmart = {
     init: PGS_navSmart_init,
     api: PGS_navSmart_api
 };
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/accordion.js"
-/*!************************************************!*\
-  !*** ./assets/javascript/modules/accordion.js ***!
-  \************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _components_accordion_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_accordion.js */ "./assets/javascript/components/_accordion.js");
-// accordion: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ accordion: _components_accordion_js__WEBPACK_IMPORTED_MODULE_1__.PGS_accordion });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/alerts.js"
-/*!*********************************************!*\
-  !*** ./assets/javascript/modules/alerts.js ***!
-  \*********************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _components_alerts_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_alerts.js */ "./assets/javascript/components/_alerts.js");
-// alerts: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ alert: _components_alerts_js__WEBPACK_IMPORTED_MODULE_1__.PGS_alert });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/core.js"
-/*!*******************************************!*\
-  !*** ./assets/javascript/modules/core.js ***!
-  \*******************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _base_darkmode_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../base/_darkmode.js */ "./assets/javascript/base/_darkmode.js");
-/* harmony import */ var _base_svg_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../base/_svg.js */ "./assets/javascript/base/_svg.js");
-// always there, and published first: every page reads the theme and recolors its SVGs
-
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ darkmode: _base_darkmode_js__WEBPACK_IMPORTED_MODULE_1__.PGS_darkmode, svg: _base_svg_js__WEBPACK_IMPORTED_MODULE_2__.PGS_svg });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/dropdown.js"
-/*!***********************************************!*\
-  !*** ./assets/javascript/modules/dropdown.js ***!
-  \***********************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _components_dropdown_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_dropdown.js */ "./assets/javascript/components/_dropdown.js");
-// dropdown: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ dropdown: _components_dropdown_js__WEBPACK_IMPORTED_MODULE_1__.PGS_dropdown });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/formAddon.js"
-/*!************************************************!*\
-  !*** ./assets/javascript/modules/formAddon.js ***!
-  \************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _components_selectBox_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_selectBox.js */ "./assets/javascript/components/_selectBox.js");
-// formAddon, the selectBox behind it: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ selectBox: _components_selectBox_js__WEBPACK_IMPORTED_MODULE_1__.PGS_selectBox });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/formControls.js"
-/*!***************************************************!*\
-  !*** ./assets/javascript/modules/formControls.js ***!
-  \***************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _components_range_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_range.js */ "./assets/javascript/components/_range.js");
-// formControls, the range behind it: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ range: _components_range_js__WEBPACK_IMPORTED_MODULE_1__.PGS_range });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/formValidate.js"
-/*!***************************************************!*\
-  !*** ./assets/javascript/modules/formValidate.js ***!
-  \***************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _helper_formValidate_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../helper/_formValidate.js */ "./assets/javascript/helper/_formValidate.js");
-// formValidate: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module and pgs.helper.formValidate is not there
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.formValidate = _helper_formValidate_js__WEBPACK_IMPORTED_MODULE_1__.PGS_formValidate;
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/header.js"
-/*!*********************************************!*\
-  !*** ./assets/javascript/modules/header.js ***!
-  \*********************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _layout_header_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../layout/_header.js */ "./assets/javascript/layout/_header.js");
-// header: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ header: _layout_header_js__WEBPACK_IMPORTED_MODULE_1__.PGS_header });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/listbox.js"
-/*!**********************************************!*\
-  !*** ./assets/javascript/modules/listbox.js ***!
-  \**********************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _components_listbox_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_listbox.js */ "./assets/javascript/components/_listbox.js");
-// listbox: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module. search and formAddon require it: they import the
-// controller themselves, this file only publishes it as pgs.listbox
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ listbox: _components_listbox_js__WEBPACK_IMPORTED_MODULE_1__.PGS_listbox });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/modal.js"
-/*!********************************************!*\
-  !*** ./assets/javascript/modules/modal.js ***!
-  \********************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _components_modal_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_modal.js */ "./assets/javascript/components/_modal.js");
-// modal: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ modal: _components_modal_js__WEBPACK_IMPORTED_MODULE_1__.PGS_modal });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/navSmart.js"
-/*!***********************************************!*\
-  !*** ./assets/javascript/modules/navSmart.js ***!
-  \***********************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _layout_navSmart_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../layout/_navSmart.js */ "./assets/javascript/layout/_navSmart.js");
-// navSmart: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ navSmart: _layout_navSmart_js__WEBPACK_IMPORTED_MODULE_1__.PGS_navSmart });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/notification.js"
-/*!***************************************************!*\
-  !*** ./assets/javascript/modules/notification.js ***!
-  \***************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _components_notification_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_notification.js */ "./assets/javascript/components/_notification.js");
-// notification: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ notification: _components_notification_js__WEBPACK_IMPORTED_MODULE_1__.PGS_notification });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/pageNav.js"
-/*!**********************************************!*\
-  !*** ./assets/javascript/modules/pageNav.js ***!
-  \**********************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _components_pageNav_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_pageNav.js */ "./assets/javascript/components/_pageNav.js");
-// pageNav: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ pageNav: _components_pageNav_js__WEBPACK_IMPORTED_MODULE_1__.PGS_pageNav });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/search.js"
-/*!*********************************************!*\
-  !*** ./assets/javascript/modules/search.js ***!
-  \*********************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _components_search_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_search.js */ "./assets/javascript/components/_search.js");
-// search: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ search: _components_search_js__WEBPACK_IMPORTED_MODULE_1__.PGS_search });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/slides.js"
-/*!*********************************************!*\
-  !*** ./assets/javascript/modules/slides.js ***!
-  \*********************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _components_slides_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_slides.js */ "./assets/javascript/components/_slides.js");
-// slides: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ slides: _components_slides_js__WEBPACK_IMPORTED_MODULE_1__.PGS_slides });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/stepTabs.js"
-/*!***********************************************!*\
-  !*** ./assets/javascript/modules/stepTabs.js ***!
-  \***********************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _components_stepTabs_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_stepTabs.js */ "./assets/javascript/components/_stepTabs.js");
-// stepTabs: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ stepTabs: _components_stepTabs_js__WEBPACK_IMPORTED_MODULE_1__.PGS_stepTabs });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/summary.js"
-/*!**********************************************!*\
-  !*** ./assets/javascript/modules/summary.js ***!
-  \**********************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _components_summary_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_summary.js */ "./assets/javascript/components/_summary.js");
-// summary: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ summary: _components_summary_js__WEBPACK_IMPORTED_MODULE_1__.PGS_summary });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/tabs.js"
-/*!*******************************************!*\
-  !*** ./assets/javascript/modules/tabs.js ***!
-  \*******************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _components_tabs_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_tabs.js */ "./assets/javascript/components/_tabs.js");
-// tabs: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ tabs: _components_tabs_js__WEBPACK_IMPORTED_MODULE_1__.PGS_tabs });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/toast.js"
-/*!********************************************!*\
-  !*** ./assets/javascript/modules/toast.js ***!
-  \********************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _components_toast_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_toast.js */ "./assets/javascript/components/_toast.js");
-// toast: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ toast: _components_toast_js__WEBPACK_IMPORTED_MODULE_1__.PGS_toast });
 
 
 /***/ }

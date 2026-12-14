@@ -7,13 +7,16 @@ This guide is for AI/Codex agents modifying the `mypgs` repository itself. For p
 The source of truth is organized as follows:
 
 - `assets/scss/base/`: global foundations and variables;
-- `assets/scss/layout/`: reusable layout tokens;
-- `assets/scss/components/`: component selectors;
+- `assets/scss/essential/`: the components most others are built on (button, icon), always loaded;
+- `assets/scss/layout/`: reusable layout tokens (section, flex, grid, spacing...), always loaded;
+- `assets/scss/page/`: the parts of the page (pageShell, header, navSmart, footer), each one a project can leave out;
+- `assets/scss/components/`: component selectors, each one a project can leave out;
 - `assets/scss/mixin/`: public and private SCSS mixins;
 - `assets/javascript/base/`: base runtime behavior;
 - `assets/javascript/components/`: reusable component modules;
+- `assets/javascript/page/`: the behavior of the parts of the page (header, navSmart);
 - `assets/javascript/helper/`: reusable JavaScript helpers;
-- icons: mypgs carries no `.svg`. The original files and the full pack live in the sibling `myIcons` repository (`../myIcons/svg/`, built into `dist/icons.css` with `npm run build` there). `assets/scss/mixin/_mx-icons.scss` holds only the glyphs listed in `CORE_ICONS` of `scripts/sync-icons.js`, the ones a component of the library draws by itself; `npm run icons:sync` regenerates it from the pack and never hand-edit its data URIs; it also rewrites the grid and the counts of `site/page/icons.html` (between its `icons:grid` comments) through `scripts/sync-icons-page.js`, which `npm run icons:page` runs alone. When a component starts to draw a new glyph, add the name to `CORE_ICONS` (and `reference/html/components/icon.html`), never copy an `.svg` into this repository. A glyph that is not in `CORE_ICONS` must not be used by the library's own JavaScript or SCSS; the demo site loads the pack only to show it in the examples, through a copy `npm run sitebuild` makes in `site/assets/css/myicons.min.css` (the site is served from this repository, which cannot reach `../myIcons`).
+- icons: mypgs carries no `.svg`. The original files and the full pack live in the sibling `myIcons` repository (`../myIcons/svg/`, built into `dist/icons.css` with `npm run build` there). `assets/scss/mixin/_mx-icons.scss` holds only the glyphs listed in `CORE_ICONS` of `scripts/sync-icons.js`, the ones a component of the library draws by itself; `npm run icons:sync` regenerates it from the pack and never hand-edit its data URIs; it also rewrites the grid and the counts of `site/page/icons.html` (between its `icons:grid` comments) through `scripts/sync-icons-page.js`, which `npm run icons:page` runs alone. When a component starts to draw a new glyph, add the name to `CORE_ICONS` (and `reference/html/essential/icon.html`), never copy an `.svg` into this repository. A glyph that is not in `CORE_ICONS` must not be used by the library's own JavaScript or SCSS; the demo site loads the pack only to show it in the examples, through a copy `npm run sitebuild` makes in `site/assets/css/myicons.min.css` (the site is served from this repository, which cannot reach `../myIcons`).
 - `reference/html/`: canonical markup and documentation metadata, including `reference/html/guides/` for narrative guide pages (rendered as prose, not a component example — see `scripts/generate-guide-docs.js`);
 - `docs/`: generated documentation, entirely produced by `scripts/generate-component-docs.js` and `scripts/generate-guide-docs.js` — there is no hand-maintained file left under `docs/`;
 - `dist/`: compiled package assets, except `dist/index.d.ts`, which no build writes: it is maintained by hand;
@@ -182,11 +185,11 @@ They are two separate mechanisms, both at the end of `assets/javascript/_pgs.js`
 For a reusable component:
 
 1. Add or update its mixins in `assets/scss/mixin/` when composition is useful.
-2. Add its public selector in `assets/scss/components/`.
-3. Import it from `assets/scss/index.scss`, gated as `@if pgs-module("name") { @include meta.load-css(...); }`.
+2. Add its public selector in `assets/scss/components/` (in `assets/scss/page/` for a part of the page).
+3. Import it from `assets/scss/index.scss`, gated as `@if pgs-module("name") { @include loader.load("components/name"); }`, after the parts it is built on. When it is built on other parts, name them at the top of its file, `@use "../loader";` then `@include loader.load("components/other");` with the reason beside it: `_loader.scss` writes each part once, so the line loads nothing when index.scss already did, and the same parts go in its `requires` (step 6).
 4. Add JavaScript only when behavior is required.
 5. Register the JavaScript module when it needs a `pgs.*` public API, in its own file under `assets/javascript/modules/`.
-6. Add it to `assets/modules.json` (`scss`, `js`, and in `requires` what it cannot work without: the components whose markup its JavaScript builds, the ones whose rules it builds on). `scripts/pgs.test.cjs` fails when `modules.json`, `index.scss` and `_imports.js` disagree.
+6. Add it at the end of its section of `assets/modules.json` (`components` or `page`: the lists are in the order the parts were added, so a project sees what is new at the end of `mypgs.config.example.json`), with `scss`, `js`, and in `requires` what it cannot work without: the components whose markup its JavaScript builds, the ones whose rules it builds on (not `button` and `icon`, which are essential and always there). `scripts/pgs.test.cjs` fails when `modules.json`, `index.scss` and `_imports.js` disagree, when the JavaScript of a part builds the tokens of a part missing from its `requires`, and when `mypgs.config.example.json` is not up to date (`npm run precommit` rewrites it). A new essential part is the exception: a change of what every project gets, to agree on first; it goes under `essential`, in `assets/scss/essential/`, loaded with no gate.
 7. Add or update the canonical HTML reference.
 8. Update declarations and README when the public usage changes.
 9. Regenerate generated documentation.
@@ -277,7 +280,7 @@ placed immediately before it carries the title and description instead, so the t
 the same tag. `<demo demo-h3="Title" demo-description="...">` titles the `demo="component"` element it
 immediately precedes; `<demo demo-h2="Title" demo-description="...">` introduces a heading one level
 up, grouping every example that follows until the next `demo-h2` (used when a file's examples split
-into named groups, such as `layout/pageShell.html`'s "Page Shell" and "Page Shell - Scroll" sets — most files only
+into named groups, such as `page/pageShell.html`'s "Page Shell" and "Page Shell - Scroll" sets — most files only
 ever need `demo-h3`). A `demo="component"` that itself contains a nested `demo="component"` (as in
 `formAddon.html`'s outer `<form>` around several inner examples) is transparent: it carries no heading
 of its own, and a `<demo>` marker only ever precedes an actual titleable leaf.
@@ -321,6 +324,7 @@ After relevant changes:
 ```sh
 npm run webpack                     # compiles assets/ into dist/
 node scripts/generate-pgs-map.js    # reads dist/css/index.css
+npm run config:example              # writes mypgs.config.example.json from assets/modules.json
 npm run docs:generate               # reads the SCSS and JavaScript sources
 npm run sitebuild                   # reads dist/css/index.css and reference/html/
 npm test

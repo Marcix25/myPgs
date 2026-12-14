@@ -19,6 +19,7 @@
             "default": "./plugins/build.cjs"
         },
         "./modules.json": "./assets/modules.json",
+        "./mypgs.config.example.json": "./mypgs.config.example.json",
         "./vite-plugin-pgs": {
             "types": "./plugins/vite-plugin-pgs.d.ts",
             "import": "./plugins/vite-plugin-pgs.js",
@@ -41,12 +42,14 @@
         "AGENTS-DEVELOPMENT.md",
         "AGENTS-USAGE.md",
         "README.md",
-        "migration.md"
+        "migration.md",
+        "mypgs.config.example.json"
     ],
     "scripts": {
         "sitebuild": "node scripts/build-site-static.js",
         "webpack": "webpack",
         "docs:generate": "node scripts/generate-component-docs.js && node scripts/generate-guide-docs.js",
+        "config:example": "node scripts/generate-config-example.js",
         "icons:sync": "node scripts/sync-icons.js && node scripts/sync-icons-page.js",
         "icons:page": "node scripts/sync-icons-page.js",
         "pgs-map": "webpack && node scripts/generate-pgs-map.js",

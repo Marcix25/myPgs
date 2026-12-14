@@ -1,4 +1,4 @@
-<!-- Automatically generated from reference/html/components/icon.html. Edit reference/html/components/icon.html and run npm run docs:generate again. -->
+<!-- Automatically generated from reference/html/essential/icon.html. Edit reference/html/essential/icon.html and run npm run docs:generate again. -->
 
 # Icon
 

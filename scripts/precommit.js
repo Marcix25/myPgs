@@ -14,6 +14,7 @@ const { execSync } = require("child_process");
 const steps = [
     ["build", "npx webpack"],
     ["pgs-map", "node scripts/generate-pgs-map.js"],
+    ["config:example", "node scripts/generate-config-example.js"],
     ["docs:generate", "npm run docs:generate"],
     ["sitebuild", "npm run sitebuild"],
     ["test", "npm test"],

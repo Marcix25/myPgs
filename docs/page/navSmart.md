@@ -1,4 +1,4 @@
-<!-- Automatically generated from reference/html/layout/navSmart.html. Edit reference/html/layout/navSmart.html and run npm run docs:generate again. -->
+<!-- Automatically generated from reference/html/page/navSmart.html. Edit reference/html/page/navSmart.html and run npm run docs:generate again. -->
 
 # NavSmart
 
