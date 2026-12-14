@@ -4471,11 +4471,13 @@
   --slides-width-tablet: 100%;
   --slides-width-mobile: 100%;
   --slides-arrows-space: calc(var(--control-height-details) + var(--gap-paragraphs));
+  --slides-container-bleed: var(--padding-details);
   --slides-dots-dot-background-active: var(--current-color);
 }
 
 :is([pgs~=slides], [pgs*="slides["]) :where([pgs~=slides-container]) {
   width: 100%;
+  padding: var(--slides-container-bleed);
   overflow-x: scroll;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
@@ -4523,20 +4525,20 @@
   display: contents;
 }
 
-:is([pgs~=slides], [pgs*="slides["]) :where([pgs~=_slides-arrows-prev]),
-:is([pgs~=slides], [pgs*="slides["]) :where([pgs~=_slides-arrows-next]) {
+:is([pgs~=slides], [pgs*="slides["]) :where([pgs~=_slides-arrows]) :where([pgs~=_slides-arrows-prev]),
+:is([pgs~=slides], [pgs*="slides["]) :where([pgs~=_slides-arrows]) :where([pgs~=_slides-arrows-next]) {
   position: relative;
   z-index: 4;
   order: -1;
 }
 
-:is([pgs~=slides], [pgs*="slides["]) :where([pgs~=_slides-arrows-prev]):where([pgs~=_slides-arrows-prev]),
-:is([pgs~=slides], [pgs*="slides["]) :where([pgs~=_slides-arrows-next]):where([pgs~=_slides-arrows-prev]) {
+:is([pgs~=slides], [pgs*="slides["]) :where([pgs~=_slides-arrows]) :where([pgs~=_slides-arrows-prev]):where([pgs~=_slides-arrows-prev]),
+:is([pgs~=slides], [pgs*="slides["]) :where([pgs~=_slides-arrows]) :where([pgs~=_slides-arrows-next]):where([pgs~=_slides-arrows-prev]) {
   margin-left: auto;
 }
 
-:is([pgs~=slides], [pgs*="slides["]) :where([pgs~=_slides-arrows-prev]):where([pgs~=_slides-arrows-next]),
-:is([pgs~=slides], [pgs*="slides["]) :where([pgs~=_slides-arrows-next]):where([pgs~=_slides-arrows-next]) {
+:is([pgs~=slides], [pgs*="slides["]) :where([pgs~=_slides-arrows]) :where([pgs~=_slides-arrows-prev]):where([pgs~=_slides-arrows-next]),
+:is([pgs~=slides], [pgs*="slides["]) :where([pgs~=_slides-arrows]) :where([pgs~=_slides-arrows-next]):where([pgs~=_slides-arrows-next]) {
   margin-right: var(--padding-details);
 }
 

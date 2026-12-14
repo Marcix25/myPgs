@@ -342,6 +342,7 @@ Silent changes and new features of `search`:
 
 | what | 5.0.8 | now |
 | --- | --- | --- |
+| `slides-container` | no padding: the shadow or the focus outline of a slide was cut at the edge of the track | `--slides-container-bleed` (`--padding-details`, 0.75rem) of padding round the slides; `0` for the old look |
 | `breadcrumb` colors | links `--color-primary-strong`, separator `--color-primary-soft` | links `--color-text` (`--breadcrumb-color`), separator `--color-gray` (`--breadcrumb-separator-color`) |
 | `stepTabs-next` | the primary colors of its own (`--button-background` `--color-primary`) | the look of the button: write `button['btnPrimary']` on it to keep the primary look |
 | `dropdown` look | a panel: `--dropdown-padding` 1rem, `--dropdown-borderRadius` the padding, border, background, an arrow | none (breaking change 4). `drpTooltip` draws the panel and the arrow: `--dropdown-padding` 1.5rem (`--padding-paragraphs`), the radius the inner one plus the padding (`--dropdown-borderRadius-inner`, `--borderRadius-paragraphs`, + `--dropdown-padding`, 3rem), worked out on the panel; `--dropdown-borderRadius` has no default any more: set, it wins. The colour and border properties keep their names, read by `drpTooltip` only |

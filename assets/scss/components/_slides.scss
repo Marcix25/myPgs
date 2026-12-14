@@ -30,6 +30,10 @@
     // the generated arrows are btnMini, so the track keeps the height of a btnMini above it (plus the paragraph
     // gap). Their size is the one of the button: change it on the button, not here
     --slides-arrows-space: calc(var(--control-height-details) + var(--gap-paragraphs));
+    // the room round the slides inside the track: a track that scrolls on one axis clips the other too, so a
+    // shadow or a focus outline of a slide would be cut at its edge. A few px, enough for an outline and a
+    // light shadow; raise it for a larger shadow, 0 for slides flush with the track
+    --slides-container-bleed: var(--padding-details);
     // a dot holds no text, so the current state shows through its ink color (--current-color), the strong one:
     // --current-background, the pale one, would hardly stand out from a resting dot
     --slides-dots-dot-background-active: var(--current-color);
@@ -37,6 +41,7 @@
     //## CONTAINER SLIDES
     :where([pgs~="slides-container"]) {
         width: 100%;
+        padding: var(--slides-container-bleed);
         overflow-x: scroll;
         overflow-y: hidden;
         scroll-snap-type: x mandatory;
@@ -80,19 +85,22 @@
 
     // the wrapper of the generated arrows has no box of its own unless one of the rules below gives it one:
     // its buttons are then laid out as the flex items of the slides, like a hand-written pair would be
-    :where([pgs~="_slides-arrows"]) { display: contents; }
-
-    // the generated arrows, wherever they stay in the flow (next to a hand-written arrow, see below): one line
-    // above the track, at the right
-    :where([pgs~="_slides-arrows-prev"]),
-    :where([pgs~="_slides-arrows-next"]) {
-        position: relative;
-        z-index: 4;
-        order: -1;
-
-        &:where([pgs~="_slides-arrows-prev"]) { margin-left: auto; }
-        &:where([pgs~="_slides-arrows-next"]) { margin-right: var(--padding-details); }
+    :where([pgs~="_slides-arrows"]) { 
+        display: contents; 
+            
+        // the generated arrows, wherever they stay in the flow (next to a hand-written arrow, see below): one line
+        // above the track, at the right
+        :where([pgs~="_slides-arrows-prev"]),
+        :where([pgs~="_slides-arrows-next"]) {
+            position: relative;
+            z-index: 4;
+            order: -1;
+    
+            &:where([pgs~="_slides-arrows-prev"]) { margin-left: auto; }
+            &:where([pgs~="_slides-arrows-next"]) { margin-right: var(--padding-details); }
+        }
     }
+
 
     // the generated arrows are built by the module after the page has loaded, so a line of their own
     // in the flow would push everything down at that moment. Their wrapper is laid at the top right out
