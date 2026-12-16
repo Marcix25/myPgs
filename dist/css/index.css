@@ -226,11 +226,6 @@
   object-fit: contain;
 }
 
-:where([pgs*="body["]):where([pgs*="'bodyImg'"]) object,
-:where([pgs*="body["]):where([pgs*="'bodyImg'"]) lottie-player {
-  transition: opacity 200ms;
-}
-
 :where([pgs*="body["]):where([pgs*="'bodyImg'"]) a img,
 :where([pgs*="body["]):where([pgs*="'bodyImg'"]) a object,
 :where([pgs*="body["]):where([pgs*="'bodyImg'"]) a lottie-player {
@@ -239,10 +234,6 @@
 
 :where([pgs*="body["]):where([pgs*="'bodyImg'"]) svg {
   fill: currentColor;
-}
-
-:where([pgs*="body["]):where([pgs*="'bodyImg'"]):not([pgs-state~=objectLoaded]) :is(object[type="image/svg+xml"], lottie-player) {
-  opacity: 0;
 }
 
 :where([pgs*="body["]):where([pgs*="'bodyImg'"]) picture {
@@ -1132,9 +1123,9 @@
   display: inline-block;
   width: 1em;
   height: 1em;
-  background-color: var(--icon-color, currentColor);
   vertical-align: -0.125em;
   content: "";
+  background-color: var(--icon-color, currentColor);
 }
 
 @media (forced-colors: active) {
@@ -1811,9 +1802,9 @@
   display: inline-block;
   width: 1em;
   height: 1em;
-  background-color: var(--icon-color, currentColor);
   vertical-align: -0.125em;
   content: "";
+  background-color: var(--icon-color, currentColor);
 }
 
 @media (forced-colors: active) {
@@ -2013,9 +2004,9 @@
   display: inline-block;
   width: 1em;
   height: 1em;
-  background-color: var(--icon-color, currentColor);
   vertical-align: -0.125em;
   content: "";
+  background-color: var(--icon-color, currentColor);
 }
 
 @media (forced-colors: active) {
@@ -2047,9 +2038,9 @@
   display: inline-block;
   width: 1em;
   height: 1em;
-  background-color: var(--icon-color, currentColor);
   vertical-align: -0.125em;
   content: "";
+  background-color: var(--icon-color, currentColor);
 }
 
 @media (forced-colors: active) {
@@ -2235,19 +2226,26 @@
   display: inline-block;
   width: 1em;
   height: 1em;
-  background-color: var(--icon-color, currentColor);
   vertical-align: -0.125em;
   content: "";
 }
 
+:is([pgs~=icon], [pgs*="icon["])::after {
+  font-size: var(--icon-size, 1em);
+}
+
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-"], [class^=icon-], [class*=" icon-"])::before {
+  background-color: var(--icon-color, currentColor);
+}
+
 @media (forced-colors: active) {
-  :is([pgs~=icon], [pgs*="icon["])::before {
+  :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-"], [class^=icon-], [class*=" icon-"])::before {
     background-color: CanvasText;
   }
-  :where(a) :is([pgs~=icon], [pgs*="icon["])::before {
+  :where(a) :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-"], [class^=icon-], [class*=" icon-"])::before {
     background-color: LinkText;
   }
-  :where(button) :is([pgs~=icon], [pgs*="icon["])::before {
+  :where(button) :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-"], [class^=icon-], [class*=" icon-"])::before {
     background-color: ButtonText;
   }
 }
@@ -2426,12 +2424,12 @@
   --boxed-padding: .5rem;
   --boxed-background: var(--color-box-transparent);
   border-radius: 50%;
-  display: flex;
   aspect-ratio: 1;
   justify-content: center;
   align-items: center;
   background-color: var(--boxed-background);
   padding: var(--boxed-padding);
+  display: flex;
   flex-shrink: 0;
   width: calc(var(--boxed-size, var(--font-size-text)) * 3);
   height: calc(var(--boxed-size, var(--font-size-text)) * 3);
@@ -2444,10 +2442,21 @@
   aspect-ratio: 1;
 }
 
+:is([pgs~=icon], [pgs*="icon["])[pgs*="'iconBoxed'"], :is([pgs~=icon], [pgs*="icon["])[pgs*="'iconBoxedInverted'"] {
+  display: flex;
+  flex-shrink: 0;
+  width: calc(var(--boxed-size, var(--font-size-text)) * 3);
+  height: calc(var(--boxed-size, var(--font-size-text)) * 3);
+}
+
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconBoxedInverted'"]) {
   --boxed-color: var(--color-background);
   --boxed-background: currentColor;
   --icon-color: var(--boxed-color);
+}
+
+:is([pgs~=icon], [pgs*="icon["])[pgs*="'iconBoxedInverted'"]::before, :is([pgs~=icon], [pgs*="icon["])[pgs*="'iconBoxedInverted'"]::after {
+  color: var(--boxed-color);
 }
 
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconMedium'"]) {
@@ -2815,9 +2824,9 @@
   display: inline-block;
   width: 1em;
   height: 1em;
-  background-color: var(--icon-color, currentColor);
   vertical-align: -0.125em;
   content: "";
+  background-color: var(--icon-color, currentColor);
 }
 
 @media (forced-colors: active) {
@@ -3457,9 +3466,9 @@
   display: inline-block;
   width: 1em;
   height: 1em;
-  background-color: var(--icon-color, currentColor);
   vertical-align: -0.125em;
   content: "";
+  background-color: var(--icon-color, currentColor);
 }
 
 @media (forced-colors: active) {
@@ -3499,9 +3508,9 @@
   display: inline-block;
   width: 1em;
   height: 1em;
-  background-color: var(--icon-color, currentColor);
   vertical-align: -0.125em;
   content: "";
+  background-color: var(--icon-color, currentColor);
 }
 
 @media (forced-colors: active) {
@@ -3607,9 +3616,9 @@
   display: inline-block;
   width: 1em;
   height: 1em;
-  background-color: var(--icon-color, currentColor);
   vertical-align: -0.125em;
   content: "";
+  background-color: var(--icon-color, currentColor);
 }
 
 @media (forced-colors: active) {
@@ -3675,6 +3684,10 @@
 
 :is([pgs~=accordion], [pgs*="accordion["]):is([pgs*="'accOpenBox'"], :is([pgs~=accordionContainer], [pgs*="accordionContainer["])[pgs*="'accOpenBox'"] > *)[pgs-state~=open]::after, :is([pgs~=accordion], [pgs*="accordion["]):is([pgs*="'accOpenBox'"], :is([pgs~=accordionContainer], [pgs*="accordionContainer["])[pgs*="'accOpenBox'"] > *)[pgs-state~=open] + :is([pgs~=accordion], [pgs*="accordion["])::after {
   opacity: 0;
+}
+
+:is([pgs~=accordion], [pgs*="accordion["]):where([pgs*="'accPaddingInlineUnset'"], :is([pgs~=accordionContainer], [pgs*="accordionContainer["])[pgs*="'accPaddingInlineUnset'"] > *) {
+  padding-inline: 0;
 }
 
 :is([pgs~=accordion], [pgs*="accordion["])[pgs-state~=open] {

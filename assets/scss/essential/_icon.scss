@@ -22,6 +22,9 @@
 // The glyph lands on ::before, which is also where an icon font paints, so an element carrying
 // both this and a font class draws once, and the one loaded last wins: the option is in :where(), so
 // it weighs the same as a font's single class (a project that needs this one to win raises it).
+// The box on ::before is painted only where a mask cuts a glyph out of it: an icon-* option, or a
+// glyph of your own on a class that starts with icon-. A font glyph is a character, not a mask, so a
+// painted box would be a filled square under it.
 // the size of every icon, unless a container or the icon itself sets its own: 1em, the size of the text
 // around the icon. An unregistered custom property is inherited as written, so the em is resolved where
 // the icon reads it, not on :root. At no specificity, so a project's own :root always wins
@@ -37,6 +40,15 @@
 
 :is([pgs~="icon"], [pgs*="icon\5B"]) {
     &::before{ @include iconBase(); }
+
+    // the second layer of a two-layer font glyph (Font Awesome duotone draws it on ::after) at the size
+    // of the first, which iconBase() gives ::before: the two layers then stay one glyph at any --icon-size
+    &::after { font-size: var(--icon-size, 1em); }
+
+    // the paint of the box, only where a mask draws the glyph: the icon-* options (the ones carried
+    // here and the ones of the myIcons pack, written the same way) and a glyph of your own, a class
+    // that starts with icon- (.icon-cookie). Before the duo rules, whose two layers set their own
+    &:where([pgs*="'icon-"], [class^="icon-"], [class*=" icon-"])::before { @include iconPaint(); }
 
     // the key is the bare glyph name, so both prefixes are written out here: the drawing goes on
     // --icon-glyph-*, away from the icon's own configuration, and the option keeps the icon-
@@ -67,6 +79,13 @@
     // iconBoxedInverted is a boxed icon on its own, so it does not need iconBoxed next to it
     &:where([pgs*="'iconBoxed'"], [pgs*="'iconBoxedInverted'"]) { @include boxed(); }
 
+    // the shape of the circle once more, outside :where(): the box is the element itself, and an icon
+    // font sets display and width on it with a class of the same weight (Font Awesome: inline-block,
+    // 1.25em), which, loaded after, would turn the circle into a strip as wide as its container. Only
+    // the shape: the colors and --boxed-* stay at the weight of an option, for a project to set them
+    &[pgs*="'iconBoxed'"],
+    &[pgs*="'iconBoxedInverted'"] { @include boxedGeometry(); }
+
     //+ ICON BOXED INVERTED
     // the colors swapped: the surface takes the text color and the glyph the page background, so
     // the box reads as a filled mark instead of a tint. color tints it, --boxed-color repaints the glyph
@@ -75,6 +94,12 @@
         --boxed-background: currentColor;
         --icon-color: var(--boxed-color);
     }
+
+    // a font glyph is a character: it takes color, not --icon-color, and the text color is the one of
+    // the surface. Outside :where(), for a font sets the color of its layers (Font Awesome duotone) with
+    // a class and the pseudo-element, the same weight
+    &[pgs*="'iconBoxedInverted'"]::before,
+    &[pgs*="'iconBoxedInverted'"]::after { color: var(--boxed-color); }
 
     //+ ICON MEDIUM
     // one and a half times the text, then the same step again for iconLarge

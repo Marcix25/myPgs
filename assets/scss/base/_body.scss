@@ -67,10 +67,6 @@
             object-fit: contain;
         }
 
-        // the fade-in of the svg module (see objectLoaded below): an <img> never changes its opacity
-        object,
-        lottie-player { transition: opacity 200ms; }
-
         a {
 
             img,
@@ -81,9 +77,6 @@
         }
 
         svg { fill: currentColor; }
-
-        // held back until the svg module has run its first pass: it adds the state objectLoaded to the body, which is this element
-        &:not([pgs-state~="objectLoaded"]) :is(object[type="image/svg+xml"], lottie-player) { opacity: 0; }
 
         picture {
             display: block;

@@ -153,9 +153,6 @@ function PGS_svg_init(root = document) {
     initAspectRatio(root);
     svgColors.applyColorsSVG();
     svgColors.applyColorsLottie();
-
-    // read by SCSS (body without the state objectLoaded) to hold back <object>s until the first pass is done
-    if (document.body) pgs(document.body).state.add("objectLoaded");
 }
 
 svgColors.init();

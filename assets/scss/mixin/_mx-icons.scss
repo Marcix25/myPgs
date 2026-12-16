@@ -9,16 +9,25 @@
 //## iconBase
 // the font-size takes --icon-size and the box is 1em of it: --icon-size read again for the width would be
 // resolved at that font-size, and a value in em (iconMedium, a vertical button) would count twice. Unset,
-// --icon-size is 1em, the size of the text around the icon
+// --icon-size is 1em, the size of the text around the icon.
+// Only the box: the paint is iconPaint(), given only where a mask cuts the glyph out of it. A box painted
+// with no mask is a filled square, which is what an icon font (its glyph a character on the same ::before)
+// drew under its glyph when the box was always painted
 @mixin iconBase() {
     line-height: 1;
     font-size: var(--icon-size, 1em);
     display: inline-block;
     width: 1em;
     height: 1em;
-    background-color: var(--icon-color, currentColor);
     vertical-align: -0.125em;
     content: "";
+}
+
+//## iconPaint
+// the color of a glyph drawn through a mask: the box of iconBase() filled with it, the mask cutting the
+// shape out. Only next to a mask, or the whole box is painted
+@mixin iconPaint() {
+    background-color: var(--icon-color, currentColor);
     @include _iconForcedColors();
 }
 
@@ -48,10 +57,12 @@
 
     @if ($on == "") {
         @include iconBase();
+        @include iconPaint();
         @include svgBase64(var(--icon));
     } @else {
         &#{$on} {
             @include iconBase();
+            @include iconPaint();
             @include svgBase64(var(--icon));
         }
     }
@@ -98,22 +109,29 @@
 }
 
 //## ICON BOX
+//### boxedGeometry
+// the shape of the circle, the part an icon font fights with display and width on its own class (Font
+// Awesome: inline-block, 1.25em). A height of its own as well as a width, so a flex parent can neither
+// stretch it into an oval on the cross axis (stretch only applies to an auto size) nor squeeze it on
+// the main axis
+@mixin boxedGeometry() {
+    display: flex;
+    flex-shrink: 0;
+    width: calc(var(--boxed-size, var(--font-size-text)) * 3);
+    height: calc(var(--boxed-size, var(--font-size-text)) * 3);
+}
+
 @mixin boxed() {
     --boxed-size: calc(var(--icon-size, 1em) / 1.5);
     --boxed-padding: .5rem;
     --boxed-background: var(--color-box-transparent);
     border-radius: 50%;
-    display: flex;
     aspect-ratio: 1;
     justify-content: center;
     align-items: center;
     background-color: var(--boxed-background);
     padding: var(--boxed-padding);
-    // a height of its own as well as a width, so a flex parent can neither stretch it into an oval on
-    // the cross axis (stretch only applies to an auto size) nor squeeze it on the main axis
-    flex-shrink: 0;
-    width: calc(var(--boxed-size, var(--font-size-text)) * 3);
-    height: calc(var(--boxed-size, var(--font-size-text)) * 3);
+    @include boxedGeometry();
 
     :where(i, [pgs~="icon"], [pgs*="icon\5B"]) {
         display: inline-grid;

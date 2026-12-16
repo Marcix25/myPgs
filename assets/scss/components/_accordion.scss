@@ -15,6 +15,10 @@ $accordionGap: 1.0rem;
 
     // accOpenBox on the container gives the option to every accordion of the group (see accOpenBox below)
     &:where([pgs*="'accOpenBox'"]) {}
+
+    // accPaddingInlineUnset on the container gives the option to every accordion of the group (see
+    // accPaddingInlineUnset below)
+    &:where([pgs*="'accPaddingInlineUnset'"]) {}
 }
 
 //# ACCORDION
@@ -112,6 +116,15 @@ $accordionGap: 1.0rem;
             &::after,
             & + :is([pgs~="accordion"], [pgs*="accordion\5B"])::after { opacity: 0; }
         }
+    }
+
+    //+ accPaddingInlineUnset
+    // no padding at the sides: the button, the panel and the divider line start and end where the text
+    // around the accordion does, as in a box or a column of its own. The block padding stays. Written
+    // on the accordion, or on its accordionContainer for the whole group; after the accordion insert
+    // above, so a nested accordion that takes it loses that inset too
+    &:where([pgs*="'accPaddingInlineUnset'"], :is([pgs~="accordionContainer"], [pgs*="accordionContainer\5B"])[pgs*="'accPaddingInlineUnset'"] > *) {
+        padding-inline: 0;
     }
 
     //## STATE OPEN
