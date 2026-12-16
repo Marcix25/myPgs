@@ -15,7 +15,7 @@ const WITHHELD_OPTIONS = new Set(["iconDuo"]);
 const PROJECT_ROOT = path.resolve(__dirname, "..");
 const REFERENCE_ROOT = path.join(PROJECT_ROOT, "reference", "html");
 const DOCS_ROOT = path.join(PROJECT_ROOT, "docs");
-const MANAGED_DOC_DIRECTORIES = ["base", "essential", "components", "layout", "page", "patterns", "helper"]
+const MANAGED_DOC_DIRECTORIES = ["base", "features", "essential", "components", "layout", "page", "patterns", "helper"]
     .map(directory => path.join(DOCS_ROOT, directory));
 const SOURCE_ROOTS = [
     path.join(PROJECT_ROOT, "assets", "javascript"),
@@ -196,7 +196,10 @@ function parseDocumentationBlock(file, source) {
     });
 
     const isHelper = toPosix(path.relative(REFERENCE_ROOT, file)).startsWith("helper/");
-    const requiredTags = isHelper ? HELPER_REQUIRED_TAGS : REQUIRED_TAGS;
+    // a part with no token of its own (the svg feature: turned on in mypgs.config.json, used through pgs.svg)
+    // is documented by its API, like a helper
+    const tokenless = !seenTags.has("pgs") && Array.isArray(data.api) && data.api.length > 0;
+    const requiredTags = isHelper || tokenless ? HELPER_REQUIRED_TAGS : REQUIRED_TAGS;
     requiredTags.forEach(tag => {
         const value = data[tag];
         if (!seenTags.has(tag) || (Array.isArray(value) ? value.length === 0 : !value)) {

@@ -112,18 +112,10 @@
   --color-secondary-soft: light-dark(color-mix(in srgb, var(--color-secondary), var(--color-white) 78%), color-mix(in srgb, var(--color-secondary), var(--color-white) 60%));
   --color-quaternary-soft: light-dark(color-mix(in srgb, var(--color-quaternary), var(--color-white) 78%), color-mix(in srgb, var(--color-quaternary), var(--color-white) 60%));
   --color-tertiary-soft: light-dark(color-mix(in srgb, var(--color-tertiary), var(--color-white) 78%), color-mix(in srgb, var(--color-tertiary), var(--color-white) 60%));
-  --color-primary-light: color-mix(in srgb, var(--color-primary), var(--color-whiteFixed) 78%);
-  --color-secondary-light: color-mix(in srgb, var(--color-secondary), var(--color-whiteFixed) 78%);
-  --color-quaternary-light: color-mix(in srgb, var(--color-quaternary), var(--color-whiteFixed) 78%);
-  --color-tertiary-light: color-mix(in srgb, var(--color-tertiary), var(--color-whiteFixed) 78%);
   --color-primary-strong: light-dark(color-mix(in srgb, var(--color-primary), var(--color-black) 60%), color-mix(in srgb, var(--color-primary), var(--color-black) 78%));
   --color-secondary-strong: light-dark(color-mix(in srgb, var(--color-secondary), var(--color-black) 60%), color-mix(in srgb, var(--color-secondary), var(--color-black) 78%));
   --color-quaternary-strong: light-dark(color-mix(in srgb, var(--color-quaternary), var(--color-black) 60%), color-mix(in srgb, var(--color-quaternary), var(--color-black) 78%));
   --color-tertiary-strong: light-dark(color-mix(in srgb, var(--color-tertiary), var(--color-black) 60%), color-mix(in srgb, var(--color-tertiary), var(--color-black) 78%));
-  --color-primary-dark: color-mix(in srgb, var(--color-primary), var(--color-blackFixed) 60%);
-  --color-secondary-dark: color-mix(in srgb, var(--color-secondary), var(--color-blackFixed) 60%);
-  --color-quaternary-dark: color-mix(in srgb, var(--color-quaternary), var(--color-blackFixed) 60%);
-  --color-tertiary-dark: color-mix(in srgb, var(--color-tertiary), var(--color-blackFixed) 60%);
   --color-white: light-dark(#FFFFFF, #000000);
   --color-black: light-dark(#000000, #FFFFFF);
   --color-white-transparent: color-mix(in srgb, var(--color-white) 50%, transparent 50%);
@@ -8442,16 +8434,8 @@
   background: var(--color-primary-soft);
 }
 
-[pgs*="background["][pgs*="'bgPrimaryLight'"] {
-  background: var(--color-primary-light);
-}
-
 [pgs*="background["][pgs*="'bgPrimaryStrong'"] {
   background: var(--color-primary-strong);
-}
-
-[pgs*="background["][pgs*="'bgPrimaryDark'"] {
-  background: var(--color-primary-dark);
 }
 
 [pgs*="background["][pgs*="'bgSecondary'"] {
@@ -8462,16 +8446,8 @@
   background: var(--color-secondary-soft);
 }
 
-[pgs*="background["][pgs*="'bgSecondaryLight'"] {
-  background: var(--color-secondary-light);
-}
-
 [pgs*="background["][pgs*="'bgSecondaryStrong'"] {
   background: var(--color-secondary-strong);
-}
-
-[pgs*="background["][pgs*="'bgSecondaryDark'"] {
-  background: var(--color-secondary-dark);
 }
 
 [pgs*="background["][pgs*="'bgTertiary'"] {
@@ -8482,16 +8458,8 @@
   background: var(--color-tertiary-soft);
 }
 
-[pgs*="background["][pgs*="'bgTertiaryLight'"] {
-  background: var(--color-tertiary-light);
-}
-
 [pgs*="background["][pgs*="'bgTertiaryStrong'"] {
   background: var(--color-tertiary-strong);
-}
-
-[pgs*="background["][pgs*="'bgTertiaryDark'"] {
-  background: var(--color-tertiary-dark);
 }
 
 [pgs*="background["][pgs*="'bgQuaternary'"] {
@@ -8502,16 +8470,8 @@
   background: var(--color-quaternary-soft);
 }
 
-[pgs*="background["][pgs*="'bgQuaternaryLight'"] {
-  background: var(--color-quaternary-light);
-}
-
 [pgs*="background["][pgs*="'bgQuaternaryStrong'"] {
   background: var(--color-quaternary-strong);
-}
-
-[pgs*="background["][pgs*="'bgQuaternaryDark'"] {
-  background: var(--color-quaternary-dark);
 }
 
 [pgs*="background["][pgs*="'bgInfo'"] {
@@ -8602,16 +8562,8 @@
   color: var(--color-primary-soft);
 }
 
-[pgs*="textColor["][pgs*="'txtPrimaryLight'"] {
-  color: var(--color-primary-light);
-}
-
 [pgs*="textColor["][pgs*="'txtPrimaryStrong'"] {
   color: var(--color-primary-strong);
-}
-
-[pgs*="textColor["][pgs*="'txtPrimaryDark'"] {
-  color: var(--color-primary-dark);
 }
 
 [pgs*="textColor["][pgs*="'txtSecondary'"] {
@@ -8626,16 +8578,8 @@
   color: var(--color-secondary-soft);
 }
 
-[pgs*="textColor["][pgs*="'txtSecondaryLight'"] {
-  color: var(--color-secondary-light);
-}
-
 [pgs*="textColor["][pgs*="'txtSecondaryStrong'"] {
   color: var(--color-secondary-strong);
-}
-
-[pgs*="textColor["][pgs*="'txtSecondaryDark'"] {
-  color: var(--color-secondary-dark);
 }
 
 [pgs*="textColor["][pgs*="'txtTertiary'"] {
@@ -8650,16 +8594,8 @@
   color: var(--color-tertiary-soft);
 }
 
-[pgs*="textColor["][pgs*="'txtTertiaryLight'"] {
-  color: var(--color-tertiary-light);
-}
-
 [pgs*="textColor["][pgs*="'txtTertiaryStrong'"] {
   color: var(--color-tertiary-strong);
-}
-
-[pgs*="textColor["][pgs*="'txtTertiaryDark'"] {
-  color: var(--color-tertiary-dark);
 }
 
 [pgs*="textColor["][pgs*="'txtQuaternary'"] {
@@ -8674,16 +8610,8 @@
   color: var(--color-quaternary-soft);
 }
 
-[pgs*="textColor["][pgs*="'txtQuaternaryLight'"] {
-  color: var(--color-quaternary-light);
-}
-
 [pgs*="textColor["][pgs*="'txtQuaternaryStrong'"] {
   color: var(--color-quaternary-strong);
-}
-
-[pgs*="textColor["][pgs*="'txtQuaternaryDark'"] {
-  color: var(--color-quaternary-dark);
 }
 
 [pgs*="textColor["][pgs*="'txtInfo'"] {

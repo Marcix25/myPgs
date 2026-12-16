@@ -76,11 +76,14 @@ To import only the mixins:
 Every part is in the bundle by default. A project sets the ones it uses in a `mypgs.config.json` in the
 folder the build runs from (`pgsModules()` reads it from `process.cwd()`;
 `pgsModules({ config: "path/to/mypgs.config.json" })` reads another one): each part `true` or `false`,
-under `page` (the parts of the page: header, footer, pageShell, navSmart) and `components`, by the names of
+under `features` (what acts on the whole page rather than on a block of markup: darkmode, the theme switch
+and its stored choice; svg, the recoloring and the aspect ratio of external SVGs), `page` (the parts of the
+page: header, footer, pageShell, navSmart) and `components`, by the names of
 [`assets/modules.json`](assets/modules.json).
 
 ```json
 {
+    "features": { "darkmode": true, "svg": false },
     "page": { "header": true, "footer": true, "pageShell": false, "navSmart": false },
     "components": { "form": true, "formAddon": true, "modal": true, "menu": true }
 }
@@ -168,9 +171,14 @@ reference source before creating new markup.
 - [general](docs/base/general.md)
 - [typography](docs/base/typography.md)
 - [color](docs/base/color.md)
-- [darkmode](docs/base/darkmode.md)
-- [svg](docs/base/svg.md)
 - [border](docs/base/border.md)
+
+### Features
+
+What acts on the whole page; a project can leave each one out.
+
+- [darkmode](docs/features/darkmode.md)
+- [svg](docs/features/svg.md)
 
 ### Essential
 

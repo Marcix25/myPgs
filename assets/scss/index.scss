@@ -2,7 +2,7 @@
 @use "sass:list";
 @use "loader";
 
-// the parts a project leaves out, by the names of the page and components of assets/modules.json:
+// the parts a project leaves out, by the names of the features, page and components of assets/modules.json:
 // (slides, toast). mypgs/build writes it from mypgs.config.json (every part that is false or missing there,
 // and not required by one that is on); set by hand (before the import, or with @use ... with) it is taken as
 // it is. The essential parts (button, icon) are not in it: they are always loaded
@@ -14,7 +14,11 @@ $pgs-exclude: () !default;
 @include meta.load-css("base/variables", $with: ("pgs-header": pgs-module("header"), "pgs-navSmart": pgs-module("navSmart")));
 @include meta.load-css("base/zIndex");
 @include meta.load-css("base/body");
-@include meta.load-css("base/darkmode");
+
+//# FEATURES
+// what acts on the whole page: the theme. svg has no CSS of its own (features/_svg.scss is only the
+// source of its documentation), its part is the JavaScript
+@if pgs-module("darkmode") { @include loader.load("features/darkmode"); }
 
 //# COMPONENTS
 // every part through loader.load (_loader.scss), which writes it once: a part asks for the parts it is built

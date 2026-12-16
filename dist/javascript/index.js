@@ -21,34 +21,36 @@ return /******/ (() => { // webpackBootstrap
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./_pgs.js */ "./assets/javascript/_pgs.js");
 /* harmony import */ var _helper_init_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./helper/_init.js */ "./assets/javascript/helper/_init.js");
-/* harmony import */ var _modules_core_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./modules/core.js */ "./assets/javascript/modules/core.js");
-/* harmony import */ var _modules_accordion_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./modules/accordion.js */ "./assets/javascript/modules/accordion.js");
-/* harmony import */ var _modules_alerts_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modules/alerts.js */ "./assets/javascript/modules/alerts.js");
-/* harmony import */ var _modules_dropdown_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./modules/dropdown.js */ "./assets/javascript/modules/dropdown.js");
-/* harmony import */ var _modules_modal_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./modules/modal.js */ "./assets/javascript/modules/modal.js");
-/* harmony import */ var _modules_pageNav_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./modules/pageNav.js */ "./assets/javascript/modules/pageNav.js");
-/* harmony import */ var _modules_header_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./modules/header.js */ "./assets/javascript/modules/header.js");
-/* harmony import */ var _modules_navSmart_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./modules/navSmart.js */ "./assets/javascript/modules/navSmart.js");
-/* harmony import */ var _modules_notification_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./modules/notification.js */ "./assets/javascript/modules/notification.js");
-/* harmony import */ var _modules_toast_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./modules/toast.js */ "./assets/javascript/modules/toast.js");
-/* harmony import */ var _modules_listbox_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./modules/listbox.js */ "./assets/javascript/modules/listbox.js");
-/* harmony import */ var _modules_search_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./modules/search.js */ "./assets/javascript/modules/search.js");
-/* harmony import */ var _modules_formControls_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./modules/formControls.js */ "./assets/javascript/modules/formControls.js");
-/* harmony import */ var _modules_formAddon_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./modules/formAddon.js */ "./assets/javascript/modules/formAddon.js");
-/* harmony import */ var _modules_slides_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./modules/slides.js */ "./assets/javascript/modules/slides.js");
-/* harmony import */ var _modules_stepTabs_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./modules/stepTabs.js */ "./assets/javascript/modules/stepTabs.js");
-/* harmony import */ var _modules_summary_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./modules/summary.js */ "./assets/javascript/modules/summary.js");
-/* harmony import */ var _modules_tabs_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./modules/tabs.js */ "./assets/javascript/modules/tabs.js");
-/* harmony import */ var _modules_formValidate_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./modules/formValidate.js */ "./assets/javascript/modules/formValidate.js");
+/* harmony import */ var _modules_darkmode_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./modules/darkmode.js */ "./assets/javascript/modules/darkmode.js");
+/* harmony import */ var _modules_svg_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./modules/svg.js */ "./assets/javascript/modules/svg.js");
+/* harmony import */ var _modules_accordion_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modules/accordion.js */ "./assets/javascript/modules/accordion.js");
+/* harmony import */ var _modules_alerts_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./modules/alerts.js */ "./assets/javascript/modules/alerts.js");
+/* harmony import */ var _modules_dropdown_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./modules/dropdown.js */ "./assets/javascript/modules/dropdown.js");
+/* harmony import */ var _modules_modal_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./modules/modal.js */ "./assets/javascript/modules/modal.js");
+/* harmony import */ var _modules_pageNav_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./modules/pageNav.js */ "./assets/javascript/modules/pageNav.js");
+/* harmony import */ var _modules_header_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./modules/header.js */ "./assets/javascript/modules/header.js");
+/* harmony import */ var _modules_navSmart_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./modules/navSmart.js */ "./assets/javascript/modules/navSmart.js");
+/* harmony import */ var _modules_notification_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./modules/notification.js */ "./assets/javascript/modules/notification.js");
+/* harmony import */ var _modules_toast_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./modules/toast.js */ "./assets/javascript/modules/toast.js");
+/* harmony import */ var _modules_listbox_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./modules/listbox.js */ "./assets/javascript/modules/listbox.js");
+/* harmony import */ var _modules_search_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./modules/search.js */ "./assets/javascript/modules/search.js");
+/* harmony import */ var _modules_formControls_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./modules/formControls.js */ "./assets/javascript/modules/formControls.js");
+/* harmony import */ var _modules_formAddon_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./modules/formAddon.js */ "./assets/javascript/modules/formAddon.js");
+/* harmony import */ var _modules_slides_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./modules/slides.js */ "./assets/javascript/modules/slides.js");
+/* harmony import */ var _modules_stepTabs_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./modules/stepTabs.js */ "./assets/javascript/modules/stepTabs.js");
+/* harmony import */ var _modules_summary_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./modules/summary.js */ "./assets/javascript/modules/summary.js");
+/* harmony import */ var _modules_tabs_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./modules/tabs.js */ "./assets/javascript/modules/tabs.js");
+/* harmony import */ var _modules_formValidate_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./modules/formValidate.js */ "./assets/javascript/modules/formValidate.js");
 
 
 
 
-// each file imports its component, which starts itself on import, and publishes it: on pgs, except
-// core, which publishes two (darkmode, svg) and cannot be left out, and formValidate, which goes on
-// pgs.helper. A project lists the ones it uses in mypgs.config.json: its build (mypgs/build) resolves
-// the others to an empty module. The order is the order the modules are published in, which
-// pgs.helper.init walks
+// each file imports its feature or component, which starts itself on import, and publishes it: on pgs,
+// except formValidate, which goes on pgs.helper. A project lists the ones it uses in mypgs.config.json:
+// its build (mypgs/build) resolves the others to an empty module. The order is the order the modules are
+// published in, which pgs.helper.init walks: the features first, so every page reads the theme before
+// the components start
+
 
 
 
@@ -548,356 +550,6 @@ globalThis.pgs ??= pgs;
 // webpack build can mark "mypgs" as external and resolve it to this at runtime instead of
 // bundling (and re-running) a whole second copy of the library
 globalThis.mypgs ??= { pgs };
-
-
-/***/ },
-
-/***/ "./assets/javascript/base/_darkmode.js"
-/*!*********************************************!*\
-  !*** ./assets/javascript/base/_darkmode.js ***!
-  \*********************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   PGS_darkmode: () => (/* binding */ PGS_darkmode)
-/* harmony export */ });
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _svg_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./_svg.js */ "./assets/javascript/base/_svg.js");
-
-
-
-//= DARKMODE
-
-const INITIALIZED_BUTTONS = new WeakSet();
-
-//# STORED CHOICE
-// "true" (dark), "false" (light) or "system" (the theme of the operating system). localStorage throws when
-// the browser blocks site data, and answers null in some private windows: either way the choice lives in
-// memory for the rest of the page, so the switch still works
-const STORAGE_KEY = "screenIsDarkMode";
-const SYSTEM = "system";
-let memoryChoice = null;
-
-function readStoredChoice() {
-    try {
-        const stored = localStorage.getItem(STORAGE_KEY);
-        if (stored !== null) return stored;
-    } catch (_) { }
-    return memoryChoice;
-}
-
-function writeStoredChoice(choice) {
-    memoryChoice = String(choice);
-    try { localStorage.setItem(STORAGE_KEY, memoryChoice); } catch (_) { }
-}
-
-//# SYSTEM THEME
-// the theme of the operating system, read live: a page that follows it changes with it
-const SYSTEM_QUERY = typeof matchMedia === "function" ? matchMedia("(prefers-color-scheme: dark)") : null;
-
-// with nothing stored, a page whose html carries htmlDarkmodeFollowSystem follows the system, any other starts light
-function followsSystem() {
-    const stored = readStoredChoice();
-    if (stored === SYSTEM) return true;
-    if (stored === "true" || stored === "false") return false;
-    return (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(document.documentElement).contains("htmlDarkmodeFollowSystem");
-}
-
-function isDarkMode() {
-    return followsSystem() ? Boolean(SYSTEM_QUERY?.matches) : readStoredChoice() === "true";
-}
-
-//# SET STATUS
-function setDarkmodeStatus(toggle = false) {
-    let dark = isDarkMode();
-
-    // a click on a switch fixes the theme it leads to, which leaves the system behind
-    if (toggle) {
-        dark = !dark;
-        writeStoredChoice(dark);
-    }
-
-    const system = followsSystem();
-
-    // SET
-    (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(document.documentElement).state.toggle("darkmode", dark);
-    (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(document.documentElement).state.toggle("darkmodeSystem", system);
-    if (document.body) (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(document.body).state.toggle("darkmode", dark);
-    // END SET
-
-    // the separate buttons say which of the three is the current one
-    markButtons(document, currentMode());
-
-    // on the root element, like every pgs:* event: it bubbles up to the document, and detail.element is
-    // the element it was dispatched on
-    _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.dispatch(document.documentElement, _svg_js__WEBPACK_IMPORTED_MODULE_1__.PGS_svg.eventChangeColor, { isDarkMode: dark });
-}
-
-//# THREE STATES
-// a darkmodeToggle['tglFollowSystem'] has three states and goes round them: light, dark, the system, light again
-function hasThreeStates(button) {
-    return (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(button).option("darkmodeToggle").contains("tglFollowSystem");
-}
-
-function nextOfThree() {
-    if (followsSystem()) writeStoredChoice(false);
-    else writeStoredChoice(isDarkMode() ? SYSTEM : true);
-    setDarkmodeStatus(false);
-}
-
-//# SEPARATE BUTTONS
-// a darkmodeButtons holds one button per state, darkmodeButtons-light, darkmodeButtons-dark and
-// darkmodeButtons-system: a click picks that state, and the one of the current state is marked pressed
-const BUTTON_MODES = { "darkmodeButtons-light": "false", "darkmodeButtons-dark": "true", "darkmodeButtons-system": SYSTEM };
-
-function currentMode() {
-    if (followsSystem()) return SYSTEM;
-    return isDarkMode() ? "true" : "false";
-}
-
-function modeOf(button) {
-    return Object.entries(BUTTON_MODES).find(([token]) => (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(button).contains(token))?.[1];
-}
-
-function markButtons(root, mode) {
-    ;(0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(root).querySelectorAll(Object.keys(BUTTON_MODES)).forEach(button => {
-        const pressed = modeOf(button) === mode;
-        (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(button).state.toggle("active", pressed);
-        button.setAttribute("aria-pressed", String(pressed));
-    });
-}
-
-function pickMode(mode) {
-    writeStoredChoice(mode);
-    setDarkmodeStatus(false);
-}
-
-// the system changed its theme: only a page that follows it changes too
-SYSTEM_QUERY?.addEventListener?.("change", () => {
-    if (followsSystem()) setDarkmodeStatus(false);
-});
-
-//# INIT
-// applies the stored theme to the root as soon as the bundle is parsed in the head, so a
-// reload never paints the wrong one first
-if (typeof document !== "undefined") setDarkmodeStatus();
-
-// binds the switches in root that are not bound yet. Switches already bound are left untouched, so
-// pgs.helper.init(el) on a page that is already running changes nothing else: it does not re-apply the
-// theme or fire the color event again. The icon of a switch is not drawn here: the author writes a
-// darkmodeToggle-light and a darkmodeToggle-dark in it (and a darkmodeToggle-system in one with three states),
-// and the stylesheet shows the one of the current state
-function PGS_darkmode_init(root = document) {
-    const buttons = _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.roots(root, "darkmodeToggle", "darkmode.init").filter(button => !INITIALIZED_BUTTONS.has(button));
-
-    buttons.forEach(button => {
-        INITIALIZED_BUTTONS.add(button);
-
-        button.addEventListener("click", () => hasThreeStates(button) ? nextOfThree() : setDarkmodeStatus(true));
-    });
-
-    _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.roots(root, "darkmodeButtons", "darkmode.init").forEach(group => {
-        const buttons = Array.from((0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(group).querySelectorAll(Object.keys(BUTTON_MODES))).filter(button => !INITIALIZED_BUTTONS.has(button));
-
-        buttons.forEach(button => {
-            INITIALIZED_BUTTONS.add(button);
-            button.addEventListener("click", () => pickMode(modeOf(button)));
-        });
-
-        markButtons(group, currentMode());
-    });
-}
-
-// the first pass once the page is ready: the body exists now, so it takes the theme too
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.onDocumentReady(() => {
-    setDarkmodeStatus(false);
-    PGS_darkmode_init();
-});
-
-const PGS_darkmode = {
-    init: PGS_darkmode_init
-};
-
-
-/***/ },
-
-/***/ "./assets/javascript/base/_svg.js"
-/*!****************************************!*\
-  !*** ./assets/javascript/base/_svg.js ***!
-  \****************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   PGS_svg: () => (/* binding */ PGS_svg)
-/* harmony export */ });
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-
-
-//= SVG & LOTTIE COLORS
-
-const SVG_OBJECT = 'object[type="image/svg+xml"]';
-
-// the <object> elements that hold an svg: the root itself when it is one, then everything under it
-function svgObjects(root = document) {
-    const objects = Array.from(root.querySelectorAll(SVG_OBJECT));
-    if (root instanceof Element && root.matches(SVG_OBJECT)) objects.unshift(root);
-    return objects;
-}
-
-const svgColors = {
-    eventChangeColor: "pgs:svg:changeColor",
-    watchedObjects: new WeakSet(),
-    watchedLotties: new WeakSet(),
-
-    _normalizeColor: (color = "") => {
-        return color.replace(/\s/g, "").toLowerCase();
-    },
-
-    _getCurrentDarkmode: () => {
-        return (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(document.documentElement).state.contains("darkmode");
-    },
-
-    // the "old & new" pairs an author declares as --svg-color-0 … --svg-color-19
-    searchColor() {
-        const ROOT = getComputedStyle(document.documentElement);
-        const colors = [];
-
-        for (let I = 0; I < 20; I++) {
-            const color = ROOT.getPropertyValue("--svg-color-" + I).toLowerCase().split("&").map(value => value.trim());
-            if (color[0] && color[1]) colors.push([color[0], color[1]]);
-        }
-
-        return colors;
-    },
-
-    _changeColor(svgDoc, isDarkMode, colors) {
-        if (!svgDoc) return;
-
-        svgDoc.querySelectorAll("[fill], [stroke]").forEach(fillStroke => {
-            for (const color of colors) {
-                const OLD = svgColors._normalizeColor(color[0]);
-                const NEW = svgColors._normalizeColor(color[1]);
-
-                ["fill", "stroke"].forEach(attr => {
-                    const current = svgColors._normalizeColor(fillStroke.getAttribute(attr) || "");
-                    if (!current) return;
-
-                    fillStroke.style.transition = "fill 0.5s ease, stroke 0.5s ease";
-
-                    if (isDarkMode && current === OLD) fillStroke.setAttribute(attr, NEW);
-                    if (!isDarkMode && current === NEW) fillStroke.setAttribute(attr, OLD);
-                });
-            }
-        });
-    },
-
-    _getLottieSvg(lottiePlayer) {
-        return lottiePlayer.shadowRoot?.querySelector("svg") || null;
-    },
-
-    init() {
-        if (typeof document === "undefined") return;
-
-        document.addEventListener(svgColors.eventChangeColor, event => {
-            svgColors.applyColorsSVG(event.detail?.isDarkMode ?? svgColors._getCurrentDarkmode());
-            svgColors.applyColorsLottie(event.detail?.isDarkMode ?? svgColors._getCurrentDarkmode());
-        });
-
-        _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.onDocumentReady(PGS_svg_init);
-    },
-
-    applyColorsSVG(isDarkMode = svgColors._getCurrentDarkmode()) {
-        if (!(0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(document).querySelector("svgChangeColor")) return;
-
-        const colors = svgColors.searchColor();
-
-        svgObjects().forEach(obj => {
-            if (!svgColors.watchedObjects.has(obj)) {
-                obj.addEventListener("load", () => svgColors._changeColor(obj.contentDocument, svgColors._getCurrentDarkmode(), svgColors.searchColor()));
-                svgColors.watchedObjects.add(obj);
-            }
-
-            if (obj.contentDocument) svgColors._changeColor(obj.contentDocument, isDarkMode, colors);
-        });
-    },
-
-    applyColorsLottie(isDarkMode = svgColors._getCurrentDarkmode()) {
-        // svgChangeColor gates both passes: Lottie recolors from the same --svg-color-N pairs,
-        // so there is no separate lottieChangeColor to opt into any more
-        if (!(0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(document).querySelector("svgChangeColor")) return;
-
-        const colors = svgColors.searchColor();
-
-        document.querySelectorAll("lottie-player").forEach(lottiePlayer => {
-            if (!svgColors.watchedLotties.has(lottiePlayer)) {
-                lottiePlayer.addEventListener("load", () => svgColors._changeColor(svgColors._getLottieSvg(lottiePlayer), svgColors._getCurrentDarkmode(), svgColors.searchColor()));
-                svgColors.watchedLotties.add(lottiePlayer);
-            }
-
-            if (lottiePlayer.shadowRoot) svgColors._changeColor(svgColors._getLottieSvg(lottiePlayer), isDarkMode, colors);
-        });
-    },
-};
-
-//# ASPECT RATIO
-// an <object> that holds an svg keeps the ratio its object-fit asks for: "cover" slices the
-// drawing, anything else fits it whole. The ratio is applied on every load of the object, so
-// swapping its data keeps working, and again whenever the object is resized
-const ASPECT_OBSERVERS = new WeakMap();
-const ASPECT_WATCHED = new WeakSet();
-
-function applyAspectRatio(obj) {
-    const svg = obj.contentDocument?.querySelector("svg");
-    if (!svg) return;
-
-    svg.setAttribute("preserveAspectRatio", getComputedStyle(obj).objectFit === "cover" ? "xMidYMid slice" : "xMidYMid meet");
-}
-
-function syncAspectRatio(obj) {
-    ASPECT_OBSERVERS.get(obj)?.disconnect();
-    ASPECT_OBSERVERS.delete(obj);
-
-    if (!obj.contentDocument?.querySelector("svg")) return;
-
-    applyAspectRatio(obj);
-
-    const observer = new ResizeObserver(_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.rafThrottle(() => applyAspectRatio(obj)));
-    observer.observe(obj);
-    ASPECT_OBSERVERS.set(obj, observer);
-}
-
-function initAspectRatio(root) {
-    svgObjects(root).forEach(obj => {
-        if (!ASPECT_WATCHED.has(obj)) {
-            ASPECT_WATCHED.add(obj);
-            obj.addEventListener("load", () => syncAspectRatio(obj));
-        }
-
-        syncAspectRatio(obj);
-    });
-}
-
-//# INIT
-function PGS_svg_init(root = document) {
-    if (!(root instanceof Document || root instanceof Element)) {
-        throw _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.invalid("svg.init", "root must be a Document or an Element");
-    }
-
-    initAspectRatio(root);
-    svgColors.applyColorsSVG();
-    svgColors.applyColorsLottie();
-}
-
-svgColors.init();
-
-const PGS_svg = {
-    init: PGS_svg_init,
-    eventChangeColor: svgColors.eventChangeColor,
-    applyColorsSVG: isDarkMode => svgColors.applyColorsSVG(isDarkMode),
-    applyColorsLottie: isDarkMode => svgColors.applyColorsLottie(isDarkMode),
-};
 
 
 /***/ },
@@ -5773,6 +5425,358 @@ _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.onDocumentReady(PGS_toastLoad_in
 
 /***/ },
 
+/***/ "./assets/javascript/features/_darkmode.js"
+/*!*************************************************!*\
+  !*** ./assets/javascript/features/_darkmode.js ***!
+  \*************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PGS_darkmode: () => (/* binding */ PGS_darkmode)
+/* harmony export */ });
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+
+
+//= DARKMODE
+
+const INITIALIZED_BUTTONS = new WeakSet();
+
+// the event the svg feature recolors on (pgs.svg.eventChangeColor): written out, not imported, so a project
+// that turns svg off in mypgs.config.json leaves its code out of the bundle while darkmode still announces
+// every change of theme
+const EVENT_CHANGE_COLOR = "pgs:svg:changeColor";
+
+//# STORED CHOICE
+// "true" (dark), "false" (light) or "system" (the theme of the operating system). localStorage throws when
+// the browser blocks site data, and answers null in some private windows: either way the choice lives in
+// memory for the rest of the page, so the switch still works
+const STORAGE_KEY = "screenIsDarkMode";
+const SYSTEM = "system";
+let memoryChoice = null;
+
+function readStoredChoice() {
+    try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored !== null) return stored;
+    } catch (_) { }
+    return memoryChoice;
+}
+
+function writeStoredChoice(choice) {
+    memoryChoice = String(choice);
+    try { localStorage.setItem(STORAGE_KEY, memoryChoice); } catch (_) { }
+}
+
+//# SYSTEM THEME
+// the theme of the operating system, read live: a page that follows it changes with it
+const SYSTEM_QUERY = typeof matchMedia === "function" ? matchMedia("(prefers-color-scheme: dark)") : null;
+
+// with nothing stored, a page whose html carries htmlDarkmodeFollowSystem follows the system, any other starts light
+function followsSystem() {
+    const stored = readStoredChoice();
+    if (stored === SYSTEM) return true;
+    if (stored === "true" || stored === "false") return false;
+    return (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(document.documentElement).contains("htmlDarkmodeFollowSystem");
+}
+
+function isDarkMode() {
+    return followsSystem() ? Boolean(SYSTEM_QUERY?.matches) : readStoredChoice() === "true";
+}
+
+//# SET STATUS
+function setDarkmodeStatus(toggle = false) {
+    let dark = isDarkMode();
+
+    // a click on a switch fixes the theme it leads to, which leaves the system behind
+    if (toggle) {
+        dark = !dark;
+        writeStoredChoice(dark);
+    }
+
+    const system = followsSystem();
+
+    // SET
+    (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(document.documentElement).state.toggle("darkmode", dark);
+    (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(document.documentElement).state.toggle("darkmodeSystem", system);
+    if (document.body) (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(document.body).state.toggle("darkmode", dark);
+    // END SET
+
+    // the separate buttons say which of the three is the current one
+    markButtons(document, currentMode());
+
+    // on the root element, like every pgs:* event: it bubbles up to the document, and detail.element is
+    // the element it was dispatched on
+    _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.dispatch(document.documentElement, EVENT_CHANGE_COLOR, { isDarkMode: dark });
+}
+
+//# THREE STATES
+// a darkmodeToggle['tglFollowSystem'] has three states and goes round them: light, dark, the system, light again
+function hasThreeStates(button) {
+    return (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(button).option("darkmodeToggle").contains("tglFollowSystem");
+}
+
+function nextOfThree() {
+    if (followsSystem()) writeStoredChoice(false);
+    else writeStoredChoice(isDarkMode() ? SYSTEM : true);
+    setDarkmodeStatus(false);
+}
+
+//# SEPARATE BUTTONS
+// a darkmodeButtons holds one button per state, darkmodeButtons-light, darkmodeButtons-dark and
+// darkmodeButtons-system: a click picks that state, and the one of the current state is marked pressed
+const BUTTON_MODES = { "darkmodeButtons-light": "false", "darkmodeButtons-dark": "true", "darkmodeButtons-system": SYSTEM };
+
+function currentMode() {
+    if (followsSystem()) return SYSTEM;
+    return isDarkMode() ? "true" : "false";
+}
+
+function modeOf(button) {
+    return Object.entries(BUTTON_MODES).find(([token]) => (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(button).contains(token))?.[1];
+}
+
+function markButtons(root, mode) {
+    ;(0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(root).querySelectorAll(Object.keys(BUTTON_MODES)).forEach(button => {
+        const pressed = modeOf(button) === mode;
+        (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(button).state.toggle("active", pressed);
+        button.setAttribute("aria-pressed", String(pressed));
+    });
+}
+
+function pickMode(mode) {
+    writeStoredChoice(mode);
+    setDarkmodeStatus(false);
+}
+
+// the system changed its theme: only a page that follows it changes too
+SYSTEM_QUERY?.addEventListener?.("change", () => {
+    if (followsSystem()) setDarkmodeStatus(false);
+});
+
+//# INIT
+// applies the stored theme to the root as soon as the bundle is parsed in the head, so a
+// reload never paints the wrong one first
+if (typeof document !== "undefined") setDarkmodeStatus();
+
+// binds the switches in root that are not bound yet. Switches already bound are left untouched, so
+// pgs.helper.init(el) on a page that is already running changes nothing else: it does not re-apply the
+// theme or fire the color event again. The icon of a switch is not drawn here: the author writes a
+// darkmodeToggle-light and a darkmodeToggle-dark in it (and a darkmodeToggle-system in one with three states),
+// and the stylesheet shows the one of the current state
+function PGS_darkmode_init(root = document) {
+    const buttons = _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.roots(root, "darkmodeToggle", "darkmode.init").filter(button => !INITIALIZED_BUTTONS.has(button));
+
+    buttons.forEach(button => {
+        INITIALIZED_BUTTONS.add(button);
+
+        button.addEventListener("click", () => hasThreeStates(button) ? nextOfThree() : setDarkmodeStatus(true));
+    });
+
+    _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.roots(root, "darkmodeButtons", "darkmode.init").forEach(group => {
+        const buttons = Array.from((0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(group).querySelectorAll(Object.keys(BUTTON_MODES))).filter(button => !INITIALIZED_BUTTONS.has(button));
+
+        buttons.forEach(button => {
+            INITIALIZED_BUTTONS.add(button);
+            button.addEventListener("click", () => pickMode(modeOf(button)));
+        });
+
+        markButtons(group, currentMode());
+    });
+}
+
+// the first pass once the page is ready: the body exists now, so it takes the theme too
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.onDocumentReady(() => {
+    setDarkmodeStatus(false);
+    PGS_darkmode_init();
+});
+
+const PGS_darkmode = {
+    init: PGS_darkmode_init
+};
+
+
+/***/ },
+
+/***/ "./assets/javascript/features/_svg.js"
+/*!********************************************!*\
+  !*** ./assets/javascript/features/_svg.js ***!
+  \********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PGS_svg: () => (/* binding */ PGS_svg)
+/* harmony export */ });
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+
+
+//= SVG & LOTTIE COLORS
+
+const SVG_OBJECT = 'object[type="image/svg+xml"]';
+
+// the <object> elements that hold an svg: the root itself when it is one, then everything under it
+function svgObjects(root = document) {
+    const objects = Array.from(root.querySelectorAll(SVG_OBJECT));
+    if (root instanceof Element && root.matches(SVG_OBJECT)) objects.unshift(root);
+    return objects;
+}
+
+const svgColors = {
+    eventChangeColor: "pgs:svg:changeColor",
+    watchedObjects: new WeakSet(),
+    watchedLotties: new WeakSet(),
+
+    _normalizeColor: (color = "") => {
+        return color.replace(/\s/g, "").toLowerCase();
+    },
+
+    _getCurrentDarkmode: () => {
+        return (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(document.documentElement).state.contains("darkmode");
+    },
+
+    // the "old & new" pairs an author declares as --svg-color-0 … --svg-color-19
+    searchColor() {
+        const ROOT = getComputedStyle(document.documentElement);
+        const colors = [];
+
+        for (let I = 0; I < 20; I++) {
+            const color = ROOT.getPropertyValue("--svg-color-" + I).toLowerCase().split("&").map(value => value.trim());
+            if (color[0] && color[1]) colors.push([color[0], color[1]]);
+        }
+
+        return colors;
+    },
+
+    _changeColor(svgDoc, isDarkMode, colors) {
+        if (!svgDoc) return;
+
+        svgDoc.querySelectorAll("[fill], [stroke]").forEach(fillStroke => {
+            for (const color of colors) {
+                const OLD = svgColors._normalizeColor(color[0]);
+                const NEW = svgColors._normalizeColor(color[1]);
+
+                ["fill", "stroke"].forEach(attr => {
+                    const current = svgColors._normalizeColor(fillStroke.getAttribute(attr) || "");
+                    if (!current) return;
+
+                    fillStroke.style.transition = "fill 0.5s ease, stroke 0.5s ease";
+
+                    if (isDarkMode && current === OLD) fillStroke.setAttribute(attr, NEW);
+                    if (!isDarkMode && current === NEW) fillStroke.setAttribute(attr, OLD);
+                });
+            }
+        });
+    },
+
+    _getLottieSvg(lottiePlayer) {
+        return lottiePlayer.shadowRoot?.querySelector("svg") || null;
+    },
+
+    init() {
+        if (typeof document === "undefined") return;
+
+        document.addEventListener(svgColors.eventChangeColor, event => {
+            svgColors.applyColorsSVG(event.detail?.isDarkMode ?? svgColors._getCurrentDarkmode());
+            svgColors.applyColorsLottie(event.detail?.isDarkMode ?? svgColors._getCurrentDarkmode());
+        });
+
+        _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.onDocumentReady(PGS_svg_init);
+    },
+
+    // the pass runs wherever the svg feature is on (mypgs.config.json): with no --svg-color-N pair declared
+    // there is nothing to swap, so it stops here and touches no file
+    applyColorsSVG(isDarkMode = svgColors._getCurrentDarkmode()) {
+        const colors = svgColors.searchColor();
+        if (!colors.length) return;
+
+        svgObjects().forEach(obj => {
+            if (!svgColors.watchedObjects.has(obj)) {
+                obj.addEventListener("load", () => svgColors._changeColor(obj.contentDocument, svgColors._getCurrentDarkmode(), svgColors.searchColor()));
+                svgColors.watchedObjects.add(obj);
+            }
+
+            if (obj.contentDocument) svgColors._changeColor(obj.contentDocument, isDarkMode, colors);
+        });
+    },
+
+    // the same pass for every lottie-player, from the same --svg-color-N pairs
+    applyColorsLottie(isDarkMode = svgColors._getCurrentDarkmode()) {
+        const colors = svgColors.searchColor();
+        if (!colors.length) return;
+
+        document.querySelectorAll("lottie-player").forEach(lottiePlayer => {
+            if (!svgColors.watchedLotties.has(lottiePlayer)) {
+                lottiePlayer.addEventListener("load", () => svgColors._changeColor(svgColors._getLottieSvg(lottiePlayer), svgColors._getCurrentDarkmode(), svgColors.searchColor()));
+                svgColors.watchedLotties.add(lottiePlayer);
+            }
+
+            if (lottiePlayer.shadowRoot) svgColors._changeColor(svgColors._getLottieSvg(lottiePlayer), isDarkMode, colors);
+        });
+    },
+};
+
+//# ASPECT RATIO
+// an <object> that holds an svg keeps the ratio its object-fit asks for: "cover" slices the
+// drawing, anything else fits it whole. The ratio is applied on every load of the object, so
+// swapping its data keeps working, and again whenever the object is resized
+const ASPECT_OBSERVERS = new WeakMap();
+const ASPECT_WATCHED = new WeakSet();
+
+function applyAspectRatio(obj) {
+    const svg = obj.contentDocument?.querySelector("svg");
+    if (!svg) return;
+
+    svg.setAttribute("preserveAspectRatio", getComputedStyle(obj).objectFit === "cover" ? "xMidYMid slice" : "xMidYMid meet");
+}
+
+function syncAspectRatio(obj) {
+    ASPECT_OBSERVERS.get(obj)?.disconnect();
+    ASPECT_OBSERVERS.delete(obj);
+
+    if (!obj.contentDocument?.querySelector("svg")) return;
+
+    applyAspectRatio(obj);
+
+    const observer = new ResizeObserver(_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.rafThrottle(() => applyAspectRatio(obj)));
+    observer.observe(obj);
+    ASPECT_OBSERVERS.set(obj, observer);
+}
+
+function initAspectRatio(root) {
+    svgObjects(root).forEach(obj => {
+        if (!ASPECT_WATCHED.has(obj)) {
+            ASPECT_WATCHED.add(obj);
+            obj.addEventListener("load", () => syncAspectRatio(obj));
+        }
+
+        syncAspectRatio(obj);
+    });
+}
+
+//# INIT
+function PGS_svg_init(root = document) {
+    if (!(root instanceof Document || root instanceof Element)) {
+        throw _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.invalid("svg.init", "root must be a Document or an Element");
+    }
+
+    initAspectRatio(root);
+    svgColors.applyColorsSVG();
+    svgColors.applyColorsLottie();
+}
+
+svgColors.init();
+
+const PGS_svg = {
+    init: PGS_svg_init,
+    eventChangeColor: svgColors.eventChangeColor,
+    applyColorsSVG: isDarkMode => svgColors.applyColorsSVG(isDarkMode),
+    applyColorsLottie: isDarkMode => svgColors.applyColorsLottie(isDarkMode),
+};
+
+
+/***/ },
+
 /***/ "./assets/javascript/helper/_dom.js"
 /*!******************************************!*\
   !*** ./assets/javascript/helper/_dom.js ***!
@@ -6556,22 +6560,21 @@ _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ alert: _components_al
 
 /***/ },
 
-/***/ "./assets/javascript/modules/core.js"
-/*!*******************************************!*\
-  !*** ./assets/javascript/modules/core.js ***!
-  \*******************************************/
+/***/ "./assets/javascript/modules/darkmode.js"
+/*!***********************************************!*\
+  !*** ./assets/javascript/modules/darkmode.js ***!
+  \***********************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _base_darkmode_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../base/_darkmode.js */ "./assets/javascript/base/_darkmode.js");
-/* harmony import */ var _base_svg_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../base/_svg.js */ "./assets/javascript/base/_svg.js");
-// always there, and published first: every page reads the theme and recolors its SVGs
+/* harmony import */ var _features_darkmode_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../features/_darkmode.js */ "./assets/javascript/features/_darkmode.js");
+// darkmode: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module: the feature is neither imported nor started
 
 
 
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ darkmode: _base_darkmode_js__WEBPACK_IMPORTED_MODULE_1__.PGS_darkmode, svg: _base_svg_js__WEBPACK_IMPORTED_MODULE_2__.PGS_svg });
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ darkmode: _features_darkmode_js__WEBPACK_IMPORTED_MODULE_1__.PGS_darkmode });
 
 
 /***/ },
@@ -6839,6 +6842,25 @@ __webpack_require__.r(__webpack_exports__);
 
 
 _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ summary: _components_summary_js__WEBPACK_IMPORTED_MODULE_1__.PGS_summary });
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/svg.js"
+/*!******************************************!*\
+  !*** ./assets/javascript/modules/svg.js ***!
+  \******************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _features_svg_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../features/_svg.js */ "./assets/javascript/features/_svg.js");
+// svg: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module: the feature is neither imported nor started
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ svg: _features_svg_js__WEBPACK_IMPORTED_MODULE_1__.PGS_svg });
 
 
 /***/ },

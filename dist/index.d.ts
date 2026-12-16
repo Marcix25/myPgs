@@ -551,10 +551,11 @@ declare global {
     (root: Element): PgsElementApi;
     (root: Document | Element): PgsApi;
     registerModules(modules: Record<string, any>): PgsFunction;
-    // always there: _pgs.js fills helper, and modules/core.js (darkmode, svg) cannot be left out
+    // always there: _pgs.js fills helper. The others, the features included, are missing when a project
+    // turns them off in mypgs.config.json
     helper: PgsHelper;
-    darkmode: PgsInitOnlyModule;
-    svg: PgsSvgModule;
+    darkmode?: PgsInitOnlyModule;
+    svg?: PgsSvgModule;
     accordion?: PgsModule<PgsAccordionInstance>;
     alert?: PgsAlertModule;
     dropdown?: PgsModule<PgsDropdownInstance>;

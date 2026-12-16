@@ -105,11 +105,11 @@ Import only the mixins when the project does not need the library stylesheet sou
 ### Only the components a project uses
 
 A project that compiles the sources can keep its bundle to the parts it uses: it sets each one `true` or
-`false` in `mypgs.config.json`, under `page` and `components`
-(`{ "page": { "header": true }, "components": { "modal": true } }`, the names of `mypgs/modules.json`; start
+`false` in `mypgs.config.json`, under `features` (darkmode, svg), `page` and `components`
+(`{ "features": { "darkmode": true, "svg": false }, "page": { "header": true }, "components": { "modal": true } }`, the names of `mypgs/modules.json`; start
 from `mypgs/mypgs.config.example.json`, which has all of them in the order they were added; read from the
 folder the build runs from, `process.cwd()`, unless `pgsModules({ config })` names another file; a part that
-is `false` or missing is left out, a new one of the library too) and passes `require("mypgs/build").pgsModules()` to its build: `alias` to the
+is `false` or missing is left out, a new one of the library too, so a file without `features` has no theme switch and no SVG recoloring) and passes `require("mypgs/build").pgsModules()` to its build: `alias` to the
 `resolve.alias` of the JavaScript bundle, `sass` to the `additionalData` of `sass-loader` (the SCSS entry
 must pass `$pgs-exclude` on through `$with`, as above), or `vite()` as a Vite plugin. The README has the
 full setup.

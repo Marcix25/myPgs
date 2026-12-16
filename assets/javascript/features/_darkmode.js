@@ -1,9 +1,13 @@
 import { pgs } from "../_pgs.js";
-import { PGS_svg } from "./_svg.js";
 
 //= DARKMODE
 
 const INITIALIZED_BUTTONS = new WeakSet();
+
+// the event the svg feature recolors on (pgs.svg.eventChangeColor): written out, not imported, so a project
+// that turns svg off in mypgs.config.json leaves its code out of the bundle while darkmode still announces
+// every change of theme
+const EVENT_CHANGE_COLOR = "pgs:svg:changeColor";
 
 //# STORED CHOICE
 // "true" (dark), "false" (light) or "system" (the theme of the operating system). localStorage throws when
@@ -65,7 +69,7 @@ function setDarkmodeStatus(toggle = false) {
 
     // on the root element, like every pgs:* event: it bubbles up to the document, and detail.element is
     // the element it was dispatched on
-    pgs.helper.dispatch(document.documentElement, PGS_svg.eventChangeColor, { isDarkMode: dark });
+    pgs.helper.dispatch(document.documentElement, EVENT_CHANGE_COLOR, { isDarkMode: dark });
 }
 
 //# THREE STATES

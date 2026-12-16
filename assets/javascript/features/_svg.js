@@ -73,10 +73,11 @@ const svgColors = {
         pgs.helper.onDocumentReady(PGS_svg_init);
     },
 
+    // the pass runs wherever the svg feature is on (mypgs.config.json): with no --svg-color-N pair declared
+    // there is nothing to swap, so it stops here and touches no file
     applyColorsSVG(isDarkMode = svgColors._getCurrentDarkmode()) {
-        if (!pgs(document).querySelector("svgChangeColor")) return;
-
         const colors = svgColors.searchColor();
+        if (!colors.length) return;
 
         svgObjects().forEach(obj => {
             if (!svgColors.watchedObjects.has(obj)) {
@@ -88,12 +89,10 @@ const svgColors = {
         });
     },
 
+    // the same pass for every lottie-player, from the same --svg-color-N pairs
     applyColorsLottie(isDarkMode = svgColors._getCurrentDarkmode()) {
-        // svgChangeColor gates both passes: Lottie recolors from the same --svg-color-N pairs,
-        // so there is no separate lottieChangeColor to opt into any more
-        if (!pgs(document).querySelector("svgChangeColor")) return;
-
         const colors = svgColors.searchColor();
+        if (!colors.length) return;
 
         document.querySelectorAll("lottie-player").forEach(lottiePlayer => {
             if (!svgColors.watchedLotties.has(lottiePlayer)) {

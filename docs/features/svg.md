@@ -1,12 +1,8 @@
-<!-- Automatically generated from reference/html/base/svg.html. Edit reference/html/base/svg.html and run npm run docs:generate again. -->
+<!-- Automatically generated from reference/html/features/svg.html. Edit reference/html/features/svg.html and run npm run docs:generate again. -->
 
 # SVG colors
 
-Recolors external SVG and Lottie files when the theme changes, swapping each declared color pair between its light and dark value. One token enables both passes, since they read the same --svg-color-N pairs: any object type="image/svg+xml" and any lottie-player on the page recolor together. Alongside it, and needing no token at all, every <object type="image/svg+xml"> on the page has its preserveAspectRatio kept in step with the object-fit it is given in CSS — slice for cover, meet for anything else — and re-read whenever the element is resized, so an external SVG crops and scales the way an <img> in the same box would. Both passes need the file to be same-origin, since they reach inside its document.
-
-## PGS
-
-- `svgChangeColor`: enables the whole recoloring pass, for every matching object and lottie-player on the page — a Lottie player needs no marker of its own, since there is nothing left to opt out of it independently.
+Recolors external SVG and Lottie files when the theme changes, swapping each declared color pair between its light and dark value. It needs no token: the feature is on or off in mypgs.config.json ("features": { "svg": true }), and while it is on every object type="image/svg+xml" and every lottie-player on the page recolor together, from the same --svg-color-N pairs; with no pair declared nothing is touched. Alongside it, every <object type="image/svg+xml"> on the page has its preserveAspectRatio kept in step with the object-fit it is given in CSS — slice for cover, meet for anything else — and re-read whenever the element is resized, so an external SVG crops and scales the way an <img> in the same box would. Both passes need the file to be same-origin, since they reach inside its document.
 
 ## PGS States
 
@@ -58,7 +54,7 @@ pgs.svg.applyColorsLottie(true);
 
 ### Theme-aware SVG
 
-Colors are declared on the document as pairs, light value first and dark value second, and every --svg-color-N from 0 to 19 is read. The file must be same-origin, because the pass rewrites the fill and stroke attributes inside its document. The same svgChangeColor token also recolors every lottie-player on the page, from these same pairs.
+Colors are declared on the document as pairs, light value first and dark value second, and every --svg-color-N from 0 to 19 is read. The file must be same-origin, because the pass rewrites the fill and stroke attributes inside its document. Every lottie-player on the page recolors too, from these same pairs.
 
 
 ```html

@@ -342,11 +342,11 @@ test('dist/index.d.ts declares every module registerModules registers', () => {
 });
 
 //= MODULES
-// assets/modules.json is what a project can leave out (page, components) and what it cannot (essential):
+// assets/modules.json is what a project can leave out (features, page, components) and what it cannot (essential):
 // index.scss, _imports.js and the files under assets/javascript/modules/ have to agree with it, or an
 // excluded part would stay (or a kept one go)
 const MANIFEST = JSON.parse(read('assets/modules.json'));
-const SECTIONS = ['page', 'components'];
+const SECTIONS = ['features', 'page', 'components'];
 const MODULES = Object.assign({}, ...SECTIONS.map(section => MANIFEST[section]));
 const scssFile = name => path.join(root, 'assets/scss', path.dirname(name), `_${path.basename(name)}.scss`);
 
@@ -382,12 +382,12 @@ test('assets/modules.json agrees with index.scss and _imports.js', () => {
         }
     }
 
-    // every scss file index.scss gates is a part, every module file is imported, and only core is always there
+    // every scss file index.scss gates is a part, and every module file is imported and is a part
     for (const [, name] of scss.matchAll(/pgs-module\("([^"]+)"\)/g)) assert(MODULES[name], `index.scss gates an unknown ${name}`);
     const declaredJs = Object.values(MODULES).map(part => part.js).filter(Boolean);
     for (const file of jsFiles) {
         assert(imports.includes(`import "./modules/${file}.js";`), `_imports.js does not import modules/${file}.js`);
-        if (file !== 'core') assert(declaredJs.includes(file), `modules/${file}.js is not in assets/modules.json`);
+        assert(declaredJs.includes(file), `modules/${file}.js is not in assets/modules.json`);
     }
 });
 
@@ -405,7 +405,7 @@ test('the SCSS of a part loads the parts of its requires, which index.scss loads
         assert.deepEqual(loads, required, `${part.scss}: its loader.load lines and its requires in assets/modules.json`);
         for (const file of loads) assert(position(file) < position(part.scss), `index.scss loads ${file} after ${part.scss}, which needs it`);
     }
-    assert(!/meta\.load-css\("(components|page|essential)\//.test(scss), 'index.scss loads a part past loader.load');
+    assert(!/meta\.load-css\("(features|components|page|essential)\//.test(scss), 'index.scss loads a part past loader.load');
 });
 
 test('mypgs.config.example.json is up to date with assets/modules.json', () => {
@@ -427,7 +427,7 @@ test('the welcome guide shows every part of assets/modules.json, in its order', 
 // with no style. The owner of a token is the reference file that documents it (@pgs, @pgs-generated)
 test('the requires of a part cover the tokens its JavaScript builds', () => {
     const owners = new Map();
-    const folders = { essential: 'essential', page: 'page', components: 'components' };
+    const folders = { essential: 'essential', features: 'features', page: 'page', components: 'components' };
     for (const [folder] of Object.entries(folders)) {
         for (const file of fs.readdirSync(path.join(root, 'reference/html', folder))) {
             const name = file.replace(/\.html$/, '');
@@ -513,6 +513,12 @@ test('mypgs/build includes the parts that are on and what they require', () => {
     // a chain: formValidate brings toast, which brings alerts; the order is the one of assets/modules.json
     assert.deepEqual(pgsModules({ config: config({ components: { formValidate: true } }), warn: false }).include, ['toast', 'alerts', 'formValidate']);
 
+    // the features are parts like the others: darkmode on, svg off leaves modules/svg.js out
+    const features = pgsModules({ config: config({ features: { darkmode: true, svg: false } }), warn: false });
+    assert.deepEqual(features.include, ['darkmode']);
+    assert(Object.keys(features.alias).some(file => file.endsWith('/modules/svg.js')));
+    assert(!Object.keys(features.alias).some(file => file.endsWith('/modules/darkmode.js')));
+
     // an essential part written in the file is ignored; $ keys are comments
     assert.deepEqual(pgsModules({ config: config({ $comment: 'x', components: { button: false, card: true } }), warn: false }).include, ['card']);
 
@@ -524,6 +530,7 @@ test('mypgs/build includes the parts that are on and what they require', () => {
 
     assert.throws(() => pgsModules({ config: config({ components: { slide: true } }) }), /unknown in "components": slide/);
     assert.throws(() => pgsModules({ config: config({ components: { header: true } }) }), /"header" goes under "page"/);
+    assert.throws(() => pgsModules({ config: config({ components: { darkmode: true } }) }), /"darkmode" goes under "features"/);
     assert.throws(() => pgsModules({ config: config({ components: { card: 'true' } }) }), /must be true or false/);
     assert.throws(() => pgsModules({ config: config({ include: ['card'] }) }), /"include" and "exclude" are not read/);
     assert.throws(() => pgsModules({ config: config({ layout: {} }) }), /unknown layout/);

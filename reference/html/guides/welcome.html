@@ -85,12 +85,16 @@ import "mypgs/style.css";</code></pre>
     <div pgs="flex['column' 'gapParagraphs']">
         <h2 class="demoContent-heading demoContent-heading-h2">Only what a project uses</h2>
         <p>Every component is in the bundle by default.</p>
-        <p>A project sets the ones it uses in a <code>mypgs.config.json</code> next to its build config: each part <code>true</code> or <code>false</code>, under <code>page</code> (the parts of the page) and <code>components</code>.</p>
+        <p>A project sets the ones it uses in a <code>mypgs.config.json</code> next to its build config: each part <code>true</code> or <code>false</code>, under <code>features</code> (what acts on the whole page: darkmode, svg), <code>page</code> (the parts of the page) and <code>components</code>.</p>
         <p>The example has every part, in the order it was added to the library, so a new one is always at the end. It is <code>mypgs.config.example.json</code> at the root of the package, rewritten at every release: copy it and set to <code>false</code> what the project does not use.</p>
         <div class="exampleSource" data-kind="json">
             <strong class="exampleSource-title">mypgs.config.json</strong>
             <button type="button" class="exampleSource-copy" pgs="button['btnIconOnly'] height['heightAuto']" aria-label="Copy the code"><i pgs="icon['icon-copy']" aria-hidden="true"></i></button>
 <pre><code class="language-json">{
+    &quot;features&quot;: {
+        &quot;darkmode&quot;: true,
+        &quot;svg&quot;: true
+    },
     &quot;page&quot;: {
         &quot;header&quot;: true,
         &quot;footer&quot;: true,

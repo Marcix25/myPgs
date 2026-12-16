@@ -2,11 +2,12 @@
 // its build config, each part true or false under its section:
 //
 //     {
+//         "features": { "darkmode": true, "svg": false },
 //         "page": { "header": true, "footer": true, "pageShell": false, "navSmart": false },
 //         "components": { "accordion": true, "modal": true, "slides": false }
 //     }
 //
-// The names are those of the page and components of assets/modules.json; mypgs.config.example.json, at the
+// The names are those of the features, page and components of assets/modules.json; mypgs.config.example.json, at the
 // root of the package, has all of them, in the order they were added, to copy and trim. A part that is false or
 // missing is left out, so a component added to the library later stays out of the project until it is set to
 // true. What a part that is on needs (the alerts of a toast, the listbox of a search) is added, with a message.
@@ -23,9 +24,9 @@ const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
 const MANIFEST = require("../assets/modules.json");
-const SECTIONS = ["page", "components"];
+const SECTIONS = ["features", "page", "components"];
 const ESSENTIAL = MANIFEST.essential;
-// every part a project can leave out, page first, each in the order it was added
+// every part a project can leave out, features first, then page, each in the order it was added
 const MODULES = Object.assign({}, ...SECTIONS.map(section => MANIFEST[section]));
 const PREFIX = "[mypgs]";
 
@@ -41,7 +42,7 @@ function readConfig(file, { warn = true } = {}) {
     }
 
     if ("include" in config || "exclude" in config) {
-        throw new Error(`${PREFIX} ${file}: "include" and "exclude" are not read any more. Set each part true or false under "page" and "components", as in mypgs.config.example.json`);
+        throw new Error(`${PREFIX} ${file}: "include" and "exclude" are not read any more. Set each part true or false under "features", "page" and "components", as in mypgs.config.example.json`);
     }
 
     const unknownSections = Object.keys(config).filter(key => !key.startsWith("$") && !SECTIONS.includes(key));

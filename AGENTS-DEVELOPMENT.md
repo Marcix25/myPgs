@@ -8,11 +8,12 @@ The source of truth is organized as follows:
 
 - `assets/scss/base/`: global foundations and variables;
 - `assets/scss/essential/`: the components most others are built on (button, icon), always loaded;
+- `assets/scss/features/`: what acts on the whole page rather than on a block of markup (darkmode; `_svg.scss` is only the source of the svg documentation), each one a project can leave out;
 - `assets/scss/layout/`: reusable layout tokens (section, flex, grid, spacing...), always loaded;
 - `assets/scss/page/`: the parts of the page (pageShell, header, navSmart, footer), each one a project can leave out;
 - `assets/scss/components/`: component selectors, each one a project can leave out;
 - `assets/scss/mixin/`: public and private SCSS mixins;
-- `assets/javascript/base/`: base runtime behavior;
+- `assets/javascript/features/`: the behavior of the features (darkmode, svg), each one a project can leave out;
 - `assets/javascript/components/`: reusable component modules;
 - `assets/javascript/page/`: the behavior of the parts of the page (header, navSmart);
 - `assets/javascript/helper/`: reusable JavaScript helpers;
@@ -145,7 +146,7 @@ Example component structure:
 - Component initialization accepts a root, `init(root = document)`: see "Module lifecycle" below.
 - Use `WeakMap` for per-element public APIs when the component owns instances.
 - Export modules with `init` and/or `api` when public lifecycle access is needed.
-- Register a module in its own file in `assets/javascript/modules/` (it imports the component and calls `pgs.registerModules`), and import that file from `assets/javascript/_imports.js` (`index.js` loads it): a module starts itself on import, so there is no second list to keep in `index.js`. The file is what a project leaves out when its `mypgs.config.json` does not include the module: `mypgs/build` resolves it to an empty module. `modules/core.js` (darkmode, svg) is the only one that is always in.
+- Register a module in its own file in `assets/javascript/modules/` (it imports the component and calls `pgs.registerModules`), and import that file from `assets/javascript/_imports.js` (`index.js` loads it): a module starts itself on import, so there is no second list to keep in `index.js`. The file is what a project leaves out when its `mypgs.config.json` does not include the module: `mypgs/build` resolves it to an empty module. Every module can be left out, the features (darkmode, svg) included: no other code may import a feature's file or expect `pgs.darkmode` or `pgs.svg` to be there (darkmode writes out the name of the svg event instead of importing it).
 - Keep visual state in `pgs-state`, not arbitrary CSS classes.
 - Update `dist/index.d.ts` by hand when a public API changes: no build or script generates it (webpack does not emit declarations), so it is the one `dist/` file edited directly. It ships with `plugins/vite-plugin-pgs.d.ts`, the declaration file of the Vite plugin.
 - Validate options and produce clear errors for invalid public input.

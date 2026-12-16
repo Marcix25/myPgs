@@ -1,4 +1,4 @@
-<!-- Automatically generated from reference/html/base/darkmode.html. Edit reference/html/base/darkmode.html and run npm run docs:generate again. -->
+<!-- Automatically generated from reference/html/features/darkmode.html. Edit reference/html/features/darkmode.html and run npm run docs:generate again. -->
 
 # Darkmode
 

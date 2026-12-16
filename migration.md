@@ -49,7 +49,9 @@ Reading the tables: a flag is written inside the bracket of the component that o
 | 25 | `menu['menuShort']` (the links overlapped by half their side padding) and `menu['menuIconOnlyCurrent']` (the icon of a link shown only on the current one) | gone, with no replacement: delete them. A menu without them keeps the full padding between its links and shows every icon; for an icon only on the current link, write the icon only in that link |
 | 26 | `menu`: a JavaScript module (`pgs.menu`) gave every item with a submenu a toggle (`_menu-submenuButton`, or a `menu-submenuButton` written by hand) that opened the submenu in place (state `open`); in a `menuHorizontal` the submenus of the first level floated as dropdowns (the module made the item a `dropdown`) | the stylesheet alone draws it, with no JavaScript: the menu is layout only, a row or a column, and a submenu written as a plain `ul` in an item is hidden. Opening and closing are written in the markup with the components that do them: a `dropdown` on the item (toggle `dropdown-button`, submenu `dropdown-content` with the look written on it, a `buttonGroup` for one; a dropdown inside its panel opens beside it as a submenu) or an `accordion` for a list that unfolds; the submenu, now their content, is shown by them. The reference of menu shows both, with the grouped menu of `buttonGroup`. `pgs.menu`, `menu-submenuButton`, `_menu-submenuButton`, `--menu-submenuButton-translateX` and the state `open` of its items are gone, and no `dropdown` is added to them. Delete a `menu-submenuButton` written by hand. |
 | 27 | `button['btnReverse']` moved the short side padding next to an icon written after the label; `--button-paddingInline-short` was the side next to an icon | the two sides of a button are the same, wherever the icon is written: `btnReverse` and `--button-paddingInline-short` are gone (just delete them) |
-| 28 | `assets/scss/components/_button.scss`, `_icon.scss`; `assets/scss/layout/_header.scss`, `_navSmart.scss`, `_footer.scss`, `_pageShell.scss`; `assets/javascript/layout/`; and their pages in `docs/components/` and `docs/layout/` | `assets/scss/essential/` (button, icon: always loaded), `assets/scss/page/` (header, navSmart, footer, pageShell), `assets/javascript/page/`; `docs/essential/` and `docs/page/`. Tokens, mixins and the compiled CSS are the same: only a project that `@use`s or links one of these files by its path changes it |
+| 28 | `assets/scss/components/_button.scss`, `_icon.scss`; `assets/scss/layout/_header.scss`, `_navSmart.scss`, `_footer.scss`, `_pageShell.scss`; `assets/javascript/layout/`; `assets/scss/base/_darkmode.scss`, `assets/javascript/base/` (`_darkmode.js`, `_svg.js`); and their pages in `docs/components/`, `docs/layout/` and `docs/base/` | `assets/scss/essential/` (button, icon: always loaded), `assets/scss/page/` (header, navSmart, footer, pageShell), `assets/javascript/page/`; `assets/scss/features/` and `assets/javascript/features/` (darkmode, svg); `docs/essential/`, `docs/page/` and `docs/features/`. Tokens, mixins and the compiled CSS are the same: only a project that `@use`s or links one of these files by its path changes it |
+| 29 | the fixed variants `--color-primary-light`, `--color-primary-dark` (and the same for secondary, tertiary, quaternary), with their flags `background['bgPrimaryLight']`, `['bgPrimaryDark']`, `textColor['txtPrimaryLight']`, `['txtPrimaryDark']`, ... | gone, with no alias: `--color-*-soft` and `--color-*-strong` (`bgPrimarySoft`, `txtPrimaryStrong`, ...) are the variants, and follow the theme. Where the fixed one is wanted, write it in the project: `color-mix(in srgb, var(--color-primary), var(--color-blackFixed) 60%)` for the dark one, `color-mix(in srgb, var(--color-primary), var(--color-whiteFixed) 78%)` for the light one |
+| 30 | `svgChangeColor`, written anywhere on the page, turned on the recoloring of external SVGs and Lottie players | gone: the recoloring runs wherever the svg feature is on in `mypgs.config.json` (`"features": { "svg": true }`) and some `--svg-color-N` pair is declared. Delete the token; left in place it does nothing |
 
 ## Renamed custom properties
 
@@ -454,7 +456,7 @@ Silent changes and new features of `search`:
 ## Packaging and build
 
 - A project that compiles the sources can keep only the parts it uses: `mypgs.config.json`, each part `true` or
-  `false` under `page` (pageShell, header, navSmart, footer) and `components`, the names of `assets/modules.json`,
+  `false` under `features` (darkmode, svg), `page` (pageShell, header, navSmart, footer) and `components`, the names of `assets/modules.json`,
   read by the new export `mypgs/build` (`pgsModules()`: `alias` for webpack `resolve.alias`, `sass` for
   `sass-loader` `additionalData`, `vite()` for Vite). A part that is `false` or missing is left out; what a part
   that is on requires is added; without the file everything is in, as before.
@@ -462,6 +464,11 @@ Silent changes and new features of `search`:
   on, in the order it was added: copy it and set to `false` what the project does not use. It is rewritten at
   every release and a new part is always at the end of its section, so the end of each section is what is new.
 - `button` and `icon` are essential (`assets/scss/essential/`): always loaded, not in the file.
+- The features act on the whole page rather than on a block of markup: `darkmode` (the theme switch, its stored
+  choice and the CSS of its label and icons) and `svg` (the recoloring of external SVGs and Lottie players and the
+  `preserveAspectRatio` of every `<object>` SVG). They are parts like the others, so a `mypgs.config.json` without
+  `features` has neither: write `"features": { "darkmode": true, "svg": true }` to keep them. `pgs.darkmode` and
+  `pgs.svg` are missing when they are off. The color pairs of the theme stay in `base/_variables.scss` either way.
 - A part names at the top of its SCSS the parts it is built on (`@include loader.load("components/alerts")` in
   `_toast.scss`), the same as its `requires`: `assets/scss/_loader.scss` writes each part once, so a `$pgs-exclude`
   written by hand that leaves out a part another one needs still gets it, without a second copy.
@@ -573,8 +580,14 @@ grep -rnE "menu(Horizontal|Vertical)|pgs=[^ ]?.menu[\"' ]" .
 # 27 btnReverse and --button-paddingInline-short removed. Hit: delete them
 grep -rnE "btnReverse|button-paddingInline-short" .
 
-# 28 essential/ and page/. Hit: the new path (components/_button|_icon -> essential/, layout/_header|_navSmart|_footer|_pageShell -> page/)
-grep -rnE "scss/components/_?(button|icon)|scss/layout/_?(header|navSmart|footer|pageShell)|javascript/layout/|docs/components/(button|icon)|docs/layout/(header|navSmart|footer|pageShell)" --include=*.scss --include=*.js --include=*.php --include=*.md .
+# 28 essential/, page/ and features/. Hit: the new path (components/_button|_icon -> essential/, layout/_header|_navSmart|_footer|_pageShell -> page/, base/_darkmode|_svg -> features/)
+grep -rnE "scss/components/_?(button|icon)|scss/layout/_?(header|navSmart|footer|pageShell)|javascript/layout/|scss/base/_?darkmode|javascript/base/|docs/components/(button|icon)|docs/layout/(header|navSmart|footer|pageShell)|docs/base/(darkmode|svg)" --include=*.scss --include=*.js --include=*.php --include=*.md .
+
+# 29 the fixed -light / -dark variants removed. Hit: --color-*-soft / -strong, or the color-mix written in the project
+grep -rnE -- "--color-(primary|secondary|tertiary|quaternary)-(light|dark)\b|(bg|txt)(Primary|Secondary|Tertiary|Quaternary)(Light|Dark)\b" .
+
+# 30 svgChangeColor removed. Hit: delete the token (the svg feature in mypgs.config.json is the switch)
+grep -rn 'svgChangeColor' .
 
 # steps. Hit: add steps['stepsLastHighlight'] to keep the highlighted last circle
 grep -rnE 'pgs(=\\?["'"'"']|\()[^"'"'"']*\bsteps\b' .

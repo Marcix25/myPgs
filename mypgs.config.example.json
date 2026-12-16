@@ -1,5 +1,9 @@
 {
     "$comment": "Copy as mypgs.config.json and set to false what the project does not use; a part that is false or missing is left out, a new part of the library is added at the end of its section. Always in, not listed: the essential parts (button, icon), the base and the layout utilities. See the README of mypgs.",
+    "features": {
+        "darkmode": true,
+        "svg": true
+    },
     "page": {
         "header": true,
         "footer": true,
