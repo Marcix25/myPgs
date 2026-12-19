@@ -6,15 +6,19 @@ Collection of compact indicators for displaying categories, priorities, and visu
 
 ## PGS
 
-- `badge`: identifies the base badge variant.
+- `badge`: identifies the base badge variant. It stays on one line and, when it is wider than its container, ends its text with an ellipsis; an icon goes before the text. A flex item that holds a badge needs minWidth0 to let it shrink.
 
 ## PGS Options (component brackets)
 
 - `badgePrimary`: applies the solid primary color, with the text of a primary surface; the same look as btnPrimary.
 - `badgeStrong`: applies the stronger primary color with white text; the same look as btnStrong.
 - `badgeSoft`: applies the light primary background with the strong primary text.
+- `badgeSecondary`: applies the solid secondary color, with the text of a secondary surface; the same look as btnSecondary.
+- `badgeSecondarySoft`: applies the light secondary background with the strong secondary text.
+- `badgeLarge`: sets the text at the size of the body text, with the icon and the padding in proportion; for a badge that carries information to read, such as a place or a date.
 - `badgeSuccess`: represents a successful result.
 - `badgeDot`: adds a dot indicator to the badge.
+- `badgeWrap`: lets the text go to the next line beside the icon, with no ellipsis.
 - `badgeWarning`: represents a warning.
 - `badgeError`: represents an error.
 - `badgeInfo`: represents informational content.
@@ -75,6 +79,63 @@ Light primary background with the strong primary text.
 <span pgs="badge['badgeSoft']">
     Soft
 </span>
+```
+
+### Secondary
+
+Badge using the solid secondary color, like btnSecondary.
+
+```html
+<span pgs="badge['badgeSecondary']">
+    Secondary
+</span>
+```
+
+### Secondary soft
+
+Light secondary background with the strong secondary text.
+
+```html
+<span pgs="badge['badgeSecondarySoft']">
+    Secondary soft
+</span>
+```
+
+### Large
+
+badgeLarge sets the text at the size of the body text, for information to read; it combines with any color.
+
+```html
+<span pgs="badge['badgeSecondarySoft' 'badgeLarge']">
+    <i pgs="icon['icon-circleInfo']" aria-hidden="true"></i>
+    Full time
+</span>
+```
+
+### Ellipsis
+
+A badge wider than its container ends its text with an ellipsis.
+
+```html
+<div style="max-width: 20rem">
+    <span pgs="badge['badgeSoft']">
+        <i pgs="icon['icon-circleInfo']" aria-hidden="true"></i>
+        Full time in presence, national collective agreement
+    </span>
+</div>
+```
+
+### Wrap
+
+badgeWrap lets the text go to the next line beside the icon.
+
+```html
+<div style="max-width: 20rem">
+    <span pgs="badge['badgeSoft' 'badgeWrap']">
+        <i pgs="icon['icon-circleInfo']" aria-hidden="true"></i>
+        Full time in presence, national collective agreement
+    </span>
+</div>
 ```
 
 ### Dot

@@ -1,16 +1,18 @@
+// The badge stays on one line and, when it is wider than its container, ends its text with an ellipsis:
+// an inline-block, since a text-overflow needs the text in a block container (in a flex container the
+// text is an anonymous item and is only clipped). The space after the icon is its margin, so the icon
+// goes before the text. badgeWrap lets the text go to the next line beside the icon
 @mixin _badge() {
     --badge-background: var(--color-box);
     --badge-color: var(--color-black);
     --badge-size: 0.85rem;
     --badge-fontSize: 1.25rem;
     --badge-icon-size: 1.10rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: calc(var(--badge-size) / 2);
+    display: inline-block;
+    vertical-align: middle;
     width: max-content;
     max-width: 100%;
-    min-height: calc(var(--badge-size) * 2.2);
+    min-width: 0;
     padding: var(--badge-size);
     border-radius: var(--borderRadius-paragraphs);
     background: var(--badge-background);
@@ -20,14 +22,38 @@
     line-height: 1;
     text-decoration: none;
     white-space: nowrap;
+    overflow: hidden;
     overflow-wrap: normal;
+    text-overflow: ellipsis;
 
     :where(i, [pgs~="icon"], [pgs*="icon\5B"]) {
         color: var(--badge-color);
         font-size: var(--badge-icon-size);
         --icon-size: var(--badge-icon-size);
         scale: 1.3;
+        vertical-align: middle;
+        margin-inline-end: calc(var(--badge-size) / 2);
     }
+}
+
+// Wrap: a flex row, the icon on the left and the text that goes to the next line beside it, with no
+// ellipsis
+@mixin _badgeWrap() {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--badge-size) / 2);
+    line-height: 1.25;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+
+    :where(i, [pgs~="icon"], [pgs*="icon\5B"]) {
+        flex: 0 0 auto;
+        margin-inline-end: 0;
+    }
+
+    &::before { margin-inline-end: 0; }
 }
 
 :is([pgs~="badge"], [pgs*="badge\5B"]) {
@@ -48,6 +74,17 @@
     &:where([pgs*="'badgeSoft'"]) {
         --badge-background: var(--color-primary-soft);
         --badge-color: var(--color-primary-strong);
+    }
+
+    // Secondary is the look of btnSecondary; SecondarySoft is badgeSoft in the secondary color
+    &:where([pgs*="'badgeSecondary'"]) {
+        --badge-background: var(--color-secondary);
+        --badge-color: var(--color-secondary-text);
+    }
+
+    &:where([pgs*="'badgeSecondarySoft'"]) {
+        --badge-background: var(--color-secondary-soft);
+        --badge-color: var(--color-secondary-strong);
     }
 
     &:where([pgs*="'badgeSuccess'"]) {
@@ -75,10 +112,20 @@
         --badge-color: var(--color-text);
     }
 
+    // Large: the text at the size of the body text, the icon and the padding in the same proportion
+    // as the base badge
+    &:where([pgs*="'badgeLarge'"]) {
+        --badge-fontSize: var(--font-size-text);
+        --badge-icon-size: calc(var(--font-size-text) * 0.88);
+        --badge-size: calc(var(--font-size-text) * 0.68);
+    }
+
     &:where([pgs*="'badgeDot'"]) {
         &::before {
             content: "";
-            display: block;
+            display: inline-block;
+            vertical-align: middle;
+            margin-inline-end: calc(var(--badge-size) / 2);
             inline-size: 0.65em;
             block-size: 0.65em;
             flex: 0 0 auto;
@@ -86,4 +133,7 @@
             background: currentColor;
         }
     }
+
+    // after badgeDot, so that the margin of its dot gives way to the gap
+    &:where([pgs*="'badgeWrap'"]) { @include _badgeWrap(); }
 }
