@@ -75,12 +75,14 @@ $_navSmart-standIn: 0px;
         // Border
         --border-width: 0.1rem;
         --border-style: solid;
-        --border-color: color-mix(in srgb, var(--color-black) 8%, transparent);
+        // a thin share of the text color over what lies under it: 8% black in light, 20% white in dark, since
+        // 8% white on the dark background (and on --color-box, #222121) is almost the same gray and the line is lost
+        --border-color: light-dark(color-mix(in srgb, #000000 8%, transparent), color-mix(in srgb, #FFFFFF 20%, transparent));
         --border-complete: var(--border-width) var(--border-color) var(--border-style);
         // Outline
         --outline-width: 0.1rem;
         --outline-style: solid;
-        --outline-color: color-mix(in srgb, var(--color-black) 8%, transparent);
+        --outline-color: var(--border-color);
         // Page
         --page-padding: var(--SIZE-paragraphs);
         --page-top: calc(var(--_header-height) + 7lvh);
