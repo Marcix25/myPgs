@@ -5727,6 +5727,9 @@
 }
 
 :is([pgs~=flex], [pgs*="flex["])[pgs*="'column-"] {
+  --gap: var(--gap-paragraphs);
+  --_flex-gap: var(--gap);
+  gap: var(--gap);
   width: 100%;
   flex-wrap: wrap;
   flex-direction: row;
@@ -5757,12 +5760,6 @@
 
 :is([pgs~=flex], [pgs*="flex["])[pgs*="'column-"] > :is([pgs~=flexChild], [pgs*="flexChild["])[pgs*="'colSpanXxl'"] {
   --_flexChild-col: var(--flexChild-colSpan-xxl, 5);
-}
-
-:is([pgs~=flex], [pgs*="flex["])[pgs*="'column-1'"] {
-  --gap: var(--gap-paragraphs);
-  --_flex-gap: var(--gap);
-  gap: var(--gap);
 }
 
 :is([pgs~=flex], [pgs*="flex["])[pgs*="'column-1'"] > * {
@@ -5805,12 +5802,6 @@
     flex-basis: calc((100% - var(--_flex-gap) * 0) / 1);
   }
 }
-:is([pgs~=flex], [pgs*="flex["])[pgs*="'column-2'"] {
-  --gap: var(--gap-paragraphs);
-  --_flex-gap: var(--gap);
-  gap: var(--gap);
-}
-
 :is([pgs~=flex], [pgs*="flex["])[pgs*="'column-2'"] > * {
   flex: 1 0;
   --_flex-cols: 2;
@@ -5851,12 +5842,6 @@
     flex-basis: calc((100% - var(--_flex-gap) * 0) / 1);
   }
 }
-:is([pgs~=flex], [pgs*="flex["])[pgs*="'column-3'"] {
-  --gap: var(--gap-paragraphs);
-  --_flex-gap: var(--gap);
-  gap: var(--gap);
-}
-
 :is([pgs~=flex], [pgs*="flex["])[pgs*="'column-3'"] > * {
   flex: 1 0;
   --_flex-cols: 3;
@@ -5897,12 +5882,6 @@
     flex-basis: calc((100% - var(--_flex-gap) * 0) / 1);
   }
 }
-:is([pgs~=flex], [pgs*="flex["])[pgs*="'column-4'"] {
-  --gap: var(--gap-paragraphs);
-  --_flex-gap: var(--gap);
-  gap: var(--gap);
-}
-
 :is([pgs~=flex], [pgs*="flex["])[pgs*="'column-4'"] > * {
   flex: 1 0;
   --_flex-cols: 4;
@@ -5943,12 +5922,6 @@
     flex-basis: calc((100% - var(--_flex-gap) * 0) / 1);
   }
 }
-:is([pgs~=flex], [pgs*="flex["])[pgs*="'column-5'"] {
-  --gap: var(--gap-paragraphs);
-  --_flex-gap: var(--gap);
-  gap: var(--gap);
-}
-
 :is([pgs~=flex], [pgs*="flex["])[pgs*="'column-5'"] > * {
   flex: 1 0;
   --_flex-cols: 5;
@@ -5989,12 +5962,6 @@
     flex-basis: calc((100% - var(--_flex-gap) * 0) / 1);
   }
 }
-:is([pgs~=flex], [pgs*="flex["])[pgs*="'column-6'"] {
-  --gap: var(--gap-paragraphs);
-  --_flex-gap: var(--gap);
-  gap: var(--gap);
-}
-
 :is([pgs~=flex], [pgs*="flex["])[pgs*="'column-6'"] > * {
   flex: 1 0;
   --_flex-cols: 6;
@@ -6035,12 +6002,6 @@
     flex-basis: calc((100% - var(--_flex-gap) * 0) / 1);
   }
 }
-:is([pgs~=flex], [pgs*="flex["])[pgs*="'column-7'"] {
-  --gap: var(--gap-paragraphs);
-  --_flex-gap: var(--gap);
-  gap: var(--gap);
-}
-
 :is([pgs~=flex], [pgs*="flex["])[pgs*="'column-7'"] > * {
   flex: 1 0;
   --_flex-cols: 7;
@@ -6081,12 +6042,6 @@
     flex-basis: calc((100% - var(--_flex-gap) * 0) / 1);
   }
 }
-:is([pgs~=flex], [pgs*="flex["])[pgs*="'column-8'"] {
-  --gap: var(--gap-paragraphs);
-  --_flex-gap: var(--gap);
-  gap: var(--gap);
-}
-
 :is([pgs~=flex], [pgs*="flex["])[pgs*="'column-8'"] > * {
   flex: 1 0;
   --_flex-cols: 8;

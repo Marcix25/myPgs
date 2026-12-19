@@ -11,6 +11,9 @@
 
     //## COLUMN
     &[pgs*="'column-"] {
+        --gap: var(--gap-paragraphs);
+        --_flex-gap: var(--gap);
+        gap: var(--gap);
         width: 100%;
         flex-wrap: wrap;
         flex-direction: row;
@@ -59,6 +62,7 @@
     &[pgs*="'nowrap'"] { flex-wrap: nowrap; }
     &[pgs*="'wrap'"] { flex-wrap: wrap; }
     &[pgs*="'wrapReverse'"] { flex-wrap: wrap-reverse; }
+
     &[pgs*="'wrapBalance'"] {
         flex-wrap: wrap;
 
