@@ -12,12 +12,11 @@ Flex layouts: direction, wrapping, centering, a responsive column-N row that dro
 ## PGS Options (component brackets)
 
 - `inlineFlex`: uses inline-flex for the flex container.
-- `flexPlaceCenter`: centers items on both axes of a flex container, with gapParagraphs as its default gap.
 - `flexCenter`: centers items on both axes of a flex container, with no gap of its own.
 - `column`: configures a flex layout to stack items vertically, spaced by the paragraph gap.
 - `row`: configures a flex layout to arrange items horizontally and wrapping, spaced by the paragraph gap.
 - `columnReverse`: configures a flex layout to stack items vertically in reverse order.
-- `rowReverse`: configures a flex layout to arrange items horizontally in reverse order.
+- `rowReverse`: configures a flex layout to arrange items horizontally in reverse order; on a column-N row too, where a row that holds a single item at a breakpoint keeps the source order.
 - `wrap`: allows flex items to wrap.
 - `nowrap`: prevents flex items from wrapping.
 - `wrapReverse`: allows flex items to wrap, with the rows stacked in the opposite direction: the first row is at the bottom of a row layout and the first column at the end of a column layout.

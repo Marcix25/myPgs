@@ -461,6 +461,13 @@ declare global {
     values: string[];
   }
 
+  //== position
+  /** An element with position['posStickyTwoWay']: sticky under the visible header, both ways when taller than the screen. */
+  interface PgsPositionInstance extends PgsInstance<PgsPositionInstance> {
+    /** Places the element again now, as a scroll would (after changing its content without a resize, for example). */
+    update(): void;
+  }
+
   //== summary
   interface PgsSummaryMessageOptions {
     showLess?: string;
@@ -573,6 +580,7 @@ declare global {
     selectBox?: PgsModule<PgsSelectBoxInstance>;
     summary?: PgsSummaryModule;
     tabs?: PgsModule<PgsTabsInstance>;
+    position?: PgsModule<PgsPositionInstance>;
     [moduleName: string]: any;
   }
 

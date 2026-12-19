@@ -40,7 +40,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _modules_stepTabs_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./modules/stepTabs.js */ "./assets/javascript/modules/stepTabs.js");
 /* harmony import */ var _modules_summary_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./modules/summary.js */ "./assets/javascript/modules/summary.js");
 /* harmony import */ var _modules_tabs_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./modules/tabs.js */ "./assets/javascript/modules/tabs.js");
-/* harmony import */ var _modules_formValidate_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./modules/formValidate.js */ "./assets/javascript/modules/formValidate.js");
+/* harmony import */ var _modules_position_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./modules/position.js */ "./assets/javascript/modules/position.js");
+/* harmony import */ var _modules_formValidate_js__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./modules/formValidate.js */ "./assets/javascript/modules/formValidate.js");
 
 
 
@@ -50,6 +51,7 @@ __webpack_require__.r(__webpack_exports__);
 // its build (mypgs/build) resolves the others to an empty module. The order is the order the modules are
 // published in, which pgs.helper.init walks: the features first, so every page reads the theme before
 // the components start
+
 
 
 
@@ -3073,6 +3075,131 @@ function PGS_pageNav_api(selector) {
 const PGS_pageNav = {
     init: PGS_pageNav_init,
     api: PGS_pageNav_api,
+};
+
+
+/***/ },
+
+/***/ "./assets/javascript/components/_position.js"
+/*!***************************************************!*\
+  !*** ./assets/javascript/components/_position.js ***!
+  \***************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PGS_position: () => (/* binding */ PGS_position)
+/* harmony export */ });
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+
+
+const API = new WeakMap();
+
+//# BUILD
+// position['posStickyTwoWay']: the CSS keeps the element sticky under the visible header at --_position-stickyTopMax
+// (header + --position-stickyGap). When the element is taller than the room between that top and the bottom of the
+// screen, this writes --_position-stickyTop on every scroll: while it sits at its sticky top it moves with the
+// content, clamped between the top under the header and the top that puts its bottom one gap above the bottom of
+// the screen. So going down it follows the page until its bottom shows and stops there, going up it follows the
+// page until its top shows and stops under the header. An element that fits, or that is not sticky (a project may
+// set position: static on some screens), is left to the CSS
+function PGS_position_build(element) {
+    const controller = new AbortController();
+    const { signal } = controller;
+    let top = null;
+    let lastY = window.scrollY;
+
+    function setStates(tall, rectTop, maxTop, minTop) {
+        (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(element).state.toggle("stickyTall", tall);
+        (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(element).state.toggle("stuckTop", Math.abs(rectTop - maxTop) < 1);
+        (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(element).state.toggle("stuckBottom", tall && Math.abs(rectTop - minTop) < 1);
+    }
+
+    function clear() {
+        top = null;
+        element.style.removeProperty("--_position-stickyTop");
+        ["stickyTall", "stuckTop", "stuckBottom"].forEach(state => (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(element).state.remove(state));
+    }
+
+    function update() {
+        const delta = window.scrollY - lastY;
+        lastY = window.scrollY;
+
+        const style = getComputedStyle(element);
+        if (style.position !== "sticky") return clear();
+
+        const maxTop = parseFloat(style.getPropertyValue("--_position-stickyTopMax")) || 0;
+        const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--_header-heightScroll")) || 0;
+        const gap = Math.max(0, maxTop - header);
+        const minTop = window.innerHeight - element.offsetHeight - gap;
+        const rectTop = element.getBoundingClientRect().top;
+
+        // it fits: the CSS keeps it under the header
+        if (minTop >= maxTop) {
+            top = null;
+            element.style.removeProperty("--_position-stickyTop");
+            setStates(false, rectTop, maxTop, minTop);
+            return;
+        }
+
+        // at its sticky top it moves with the content; anywhere else (before its container, at its end) the page
+        // has placed it and it starts again from there
+        const base = top !== null && Math.abs(rectTop - top) < 1 ? top - delta : rectTop;
+        top = Math.min(maxTop, Math.max(minTop, base));
+        element.style.setProperty("--_position-stickyTop", `${top}px`);
+        setStates(true, element.getBoundingClientRect().top, maxTop, minTop);
+    }
+
+    const schedule = _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.rafThrottle(update);
+    window.addEventListener("scroll", schedule, { passive: true, signal });
+    window.addEventListener("resize", schedule, { signal });
+    const resizeObserver = new ResizeObserver(schedule);
+    resizeObserver.observe(element);
+    schedule();
+
+    function destroy() {
+        // a stale instance (already replaced by a refresh) must not tear down the live one
+        if (API.get(element) !== api) return;
+
+        controller.abort();
+        resizeObserver.disconnect();
+        schedule.cancel();
+        clear();
+        API.delete(element);
+    }
+
+    const api = {
+        element,
+        update,
+        destroy,
+        refresh: () => {
+            const live = API.get(element);
+            if (live && live !== api) return live;
+            destroy();
+            PGS_position_init(element);
+            return API.get(element);
+        },
+    };
+    API.set(element, api);
+}
+
+//# INIT
+function PGS_position_init(root = document) {
+    _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.roots(root, "position", "position.init")
+        .filter(element => !API.has(element) && (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(element).option("position").contains("posStickyTwoWay"))
+        .forEach(PGS_position_build);
+}
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.onDocumentReady(PGS_position_init);
+
+//# API
+function PGS_position_api(selector) {
+    return API.get(selector);
+}
+
+const PGS_position = {
+    init: PGS_position_init,
+    api: PGS_position_api
 };
 
 
@@ -6766,6 +6893,25 @@ __webpack_require__.r(__webpack_exports__);
 
 
 _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ pageNav: _components_pageNav_js__WEBPACK_IMPORTED_MODULE_1__.PGS_pageNav });
+
+
+/***/ },
+
+/***/ "./assets/javascript/modules/position.js"
+/*!***********************************************!*\
+  !*** ./assets/javascript/modules/position.js ***!
+  \***********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
+/* harmony import */ var _components_position_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_position.js */ "./assets/javascript/components/_position.js");
+// position: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
+// where the build resolves this file to an empty module: posStickyTwoWay then stays a posStickyHeader
+
+
+
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ position: _components_position_js__WEBPACK_IMPORTED_MODULE_1__.PGS_position });
 
 
 /***/ },

@@ -9,45 +9,11 @@
     &[pgs*="'column'"] { @include column(); }
     &[pgs*="'row'"] { @include row(); }
 
-    &[pgs*="'inlineFlex'"] { display: inline-flex; }
-    &[pgs*="'flexPlaceCenter'"] { @include center(); }
-
-    &[pgs*="'flexCenter'"] {
-        align-items: center;
-        justify-content: center;
-    }
-
-    &[pgs*="'columnReverse'"] { flex-direction: column-reverse; }
-    &[pgs*="'rowReverse'"] { flex-direction: row-reverse; }
-
-    //### WRAP
-    &[pgs*="'nowrap'"] { flex-wrap: nowrap; }
-    &[pgs*="'wrap'"] { flex-wrap: wrap; }
-    &[pgs*="'wrapReverse'"] { flex-wrap: wrap-reverse; }
-
-    // balance is experimental: a browser that does not know it wraps as usual
-    &[pgs*="'wrapBalance'"] {
-        flex-wrap: wrap;
-
-        @supports (flex-wrap: balance) { flex-wrap: balance; }
-    }
-
-    &[pgs*="'wrapBalance'"][pgs*="'wrapReverse'"] {
-        flex-wrap: wrap-reverse;
-
-        @supports (flex-wrap: balance wrap-reverse) { flex-wrap: balance wrap-reverse; }
-    }
-}
-
-//## COLUMN
-:is([pgs~="flex"], [pgs*="flex\5B"]) {
-    $maxColumns: 8;
-
+    //## COLUMN
     &[pgs*="'column-"] {
         width: 100%;
         flex-wrap: wrap;
         flex-direction: row;
-        @include columnFlex($maxColumns);
 
         // colSpan* spans that many columns of a column-N row (colSpanS 1 … colSpanXxl 5), capped by the
         // columns the current breakpoint leaves (--_flex-cols, published by columnFlex): colSpanL in a
@@ -72,14 +38,44 @@
         }
     }
 
-    @for $i from 1 through $maxColumns {
+    @for $i from 1 through 8 {
         &[pgs*="'column-#{$i}'"] { @include columnFlex($i); }
+    }
+
+    //### inline
+    &[pgs*="'inlineFlex'"] { display: inline-flex; }
+
+    //### direction
+    &[pgs*="'columnReverse'"] { flex-direction: column-reverse; }
+    &[pgs*="'rowReverse'"] { flex-direction: row-reverse; }
+
+    //### center
+    &[pgs*="'flexCenter'"] {
+        align-items: center;
+        justify-content: center;
+    }
+
+    //### WRAP
+    &[pgs*="'nowrap'"] { flex-wrap: nowrap; }
+    &[pgs*="'wrap'"] { flex-wrap: wrap; }
+    &[pgs*="'wrapReverse'"] { flex-wrap: wrap-reverse; }
+    &[pgs*="'wrapBalance'"] {
+        flex-wrap: wrap;
+
+        // balance is experimental: a browser that does not know it wraps as usual
+        @supports (flex-wrap: balance) { flex-wrap: balance; }
+
+        &[pgs*="'wrapReverse'"] {
+            flex-wrap: wrap-reverse;
+
+            @supports (flex-wrap: balance wrap-reverse) { flex-wrap: balance wrap-reverse; }
+        }
     }
 }
 
+//## FLEX CHILD
 // flexChild comes after the column rules on purpose: both are as specific as each other, and a flag written on
 // one item (flexFull, flexNone, flex1, flexS…flexXxl, flexValue) has to win over the basis column-N gives it
-//## FLEX CHILD
 // a separate component from flex itself, not nested under it: flexChild marks how one item
 // behaves inside the flex container it sits in, and stands on its own instead of requiring a
 // flex/flex[...] ancestor to match. A grid item uses gridChild instead

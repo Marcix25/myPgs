@@ -169,12 +169,16 @@
             "badgeDot",
             "badgeError",
             "badgeInfo",
+            "badgeLarge",
             "badgeNeutral",
             "badgePrimary",
+            "badgeSecondary",
+            "badgeSecondarySoft",
             "badgeSoft",
             "badgeStrong",
             "badgeSuccess",
-            "badgeWarning"
+            "badgeWarning",
+            "badgeWrap"
         ],
         "pgs-data": []
     },
@@ -502,7 +506,6 @@
             "contentEvenly",
             "contentStart",
             "flexCenter",
-            "flexPlaceCenter",
             "gapDetails",
             "gapElements",
             "gapGroups",
@@ -1365,7 +1368,9 @@
             "posAbsolute",
             "posRelative",
             "posStatic",
-            "posSticky"
+            "posSticky",
+            "posStickyHeader",
+            "posStickyTwoWay"
         ],
         "pgs-data": []
     },
