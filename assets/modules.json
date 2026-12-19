@@ -42,6 +42,7 @@
         "buttonGroup": { "scss": "components/buttonGroup" },
         "pagination": { "scss": "components/pagination" },
         "rating": { "scss": "components/rating" },
-        "listGroup": { "scss": "components/listGroup" }
+        "listGroup": { "scss": "components/listGroup" },
+        "position": { "js": "position" }
     }
 }

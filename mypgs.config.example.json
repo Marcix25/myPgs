@@ -38,6 +38,7 @@
         "buttonGroup": true,
         "pagination": true,
         "rating": true,
-        "listGroup": true
+        "listGroup": true,
+        "position": true
     }
 }

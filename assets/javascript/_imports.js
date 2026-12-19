@@ -26,6 +26,7 @@ import "./modules/slides.js";
 import "./modules/stepTabs.js";
 import "./modules/summary.js";
 import "./modules/tabs.js";
+import "./modules/position.js";
 import "./modules/formValidate.js";
 
 // init walks what is registered above

@@ -7,6 +7,15 @@
 // each value gets its own unique flag (posRelative, posAbsolute, posStatic, posSticky) instead of a bare
 // 'relative'/'absolute'/'static'/'sticky', so the inner checks need no anchoring at all — no other
 // component can ever produce the same quoted substring
+
+// the top a posStickyHeader / posStickyTwoWay element sticks at, registered as a length so the position module
+// reads it already in px (header visible + --position-stickyGap)
+@property --_position-stickyTopMax {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
 [pgs*="position\5B"] {
     &[pgs*="'posRelative'"] { position: relative; }
     &[pgs*="'posAbsolute'"] { position: absolute; }
@@ -15,6 +24,25 @@
     &[pgs*="'posSticky'"] {
         position: sticky;
         top: 0;
+    }
+
+    //+ posStickyHeader, posStickyTwoWay
+    // sticky under the header that is visible: --_header-heightScroll is 0 while a headerScroll header is hidden, so
+    // the element goes up with it, in the header's 300ms. --position-stickyGap is the room under the header (and, for
+    // posStickyTwoWay, above the bottom of the screen). posStickyTwoWay: on an element taller than the room, the
+    // position module writes --_position-stickyTop as the page scrolls, so the element follows the page down until
+    // its bottom reaches the bottom of the screen and up until its top is back under the header; without the module
+    // it stays a posStickyHeader. A project that wants it sticky only on some screens sets position: static on the
+    // others: the module leaves an element alone while it is not sticky
+    &:is([pgs*="'posStickyHeader'"], [pgs*="'posStickyTwoWay'"]) {
+        --_position-stickyTopMax: calc(var(--_header-heightScroll, 0px) + var(--position-stickyGap, var(--gap-elements)));
+        position: sticky;
+        top: var(--_position-stickyTop, var(--_position-stickyTopMax));
+
+        @media (prefers-reduced-motion: no-preference) { transition: top 300ms; }
+
+        // the module moves it with every scroll: a transition would leave it behind
+        &[pgs-state~="stickyTall"] { transition: none; }
     }
 }
 

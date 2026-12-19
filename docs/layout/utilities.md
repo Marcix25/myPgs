@@ -37,6 +37,8 @@ Focused layout, content, interaction, accessibility, and semantic-color utilitie
 - `posAbsolute`: inside position's own bracket, positions an element absolutely.
 - `posStatic`: inside position's own bracket, takes the positioning off an element that has one of its own, back to the normal flow.
 - `posSticky`: inside position's own bracket, keeps an element sticky when offsets are supplied by the surrounding layout.
+- `posStickyHeader`: inside position's own bracket, keeps an element sticky under the header that is visible, --position-stickyGap below it (default --gap-elements): when a headerScroll header hides, the element goes up with it.
+- `posStickyTwoWay`: inside position's own bracket, a posStickyHeader that, when taller than the screen, follows the page down until its bottom is --position-stickyGap above the bottom of the screen and stops there, and follows it up until its top is back under the header; needs the position module (mypgs.config.json), without it the element stays a posStickyHeader. Set position: static on the screens where it should not stick: the module leaves it alone.
 - `rot0`: inside rotate's own bracket, resets the rotation back to 0 degrees.
 - `rot90`: inside rotate's own bracket, rotates 90 degrees clockwise.
 - `rot180`: inside rotate's own bracket, rotates 180 degrees; this is also the default with no bracket at all.
@@ -51,6 +53,20 @@ Focused layout, content, interaction, accessibility, and semantic-color utilitie
 - `ziOne`: inside zIndex's own bracket, sets --zIndex to 1.
 - `ziTen`: inside zIndex's own bracket, sets --zIndex to 10.
 - `ziAuto`: inside zIndex's own bracket, sets --zIndex to auto, which takes a stacking order off an element that has one of its own.
+
+## PGS States
+
+- `stickyTall`: written by the position module on a posStickyTwoWay element taller than the room under the header, while the module moves it with the page.
+- `stuckTop`: written by the position module while a posStickyTwoWay element stands still under the header.
+- `stuckBottom`: written by the position module while a posStickyTwoWay element taller than the screen stands still with its bottom above the bottom of the screen.
+
+## JavaScript API
+
+- `pgs.position.init(root)`: starts the posStickyTwoWay elements within the specified Document or Element, including the element itself when it is one.
+- `pgs.position.api(element)`: returns the instance associated with the specified initialized element.
+- `instance.update()`: places the element again now, as a scroll would.
+- `instance.destroy()`: stops the module on the element and takes its states and position off.
+- `instance.refresh()`: destroy() then a fresh init of the element; returns the new instance.
 
 ## Related elements
 
@@ -120,6 +136,8 @@ Examples of the standalone MyPGS utility API.
             <span pgs="position['posAbsolute']">Absolute child</span>
         </div>
         <aside pgs="box position['posSticky']">Sticky element</aside>
+        <aside pgs="box position['posStickyHeader']">Sticky under the visible header</aside>
+        <aside pgs="box position['posStickyTwoWay']">Sticky under the header, both ways when taller than the screen</aside>
         <div pgs="box position['posRelative']">
             Base
             <span pgs="box position['posAbsolute'] zIndex" style="inset: 1rem auto auto 1rem; --zIndex: 2;">On top (zIndex: 2)</span>
