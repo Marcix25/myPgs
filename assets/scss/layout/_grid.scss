@@ -18,11 +18,7 @@
 }
 
 :is([pgs~="grid"], [pgs*="grid\5B"]) {
-    $maxColumns: 8;
-
-    &[pgs*="'column-"] { @include columnGrid($maxColumns); }
-
-    @for $i from 1 through $maxColumns {
+    @for $i from 1 through 8 {
         &[pgs*="'column-#{$i}'"] { @include columnGrid($i); }
     }
 
