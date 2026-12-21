@@ -27,6 +27,62 @@ Use `mypgs` as the design-system foundation instead of recreating standard layou
 
 Write custom CSS or JavaScript only when the required pattern does not exist in `mypgs` or is genuinely specific to the consuming project.
 
+## 2.1 Before Writing Any Project CSS
+
+Agents refactoring a site have repeatedly rebuilt what mypgs already had: hand-written `display: grid` grids next to `grid['column-N']`, a `.servizi-card` with its own padding and radius instead of `card`, pill-shaped info labels instead of `badge`, a sticky sidebar with its own `top` instead of `position['posStickyHeader']`. Each one adds code to maintain, drifts from the rest of the site in dark mode and at the breakpoints, and misses the fixes the library gets later. Follow this order every time, also when the project already contains a custom version of the pattern (extending an existing local pattern is not a reason to keep it):
+
+1. **Name the need in plain words** (a row of cards, a label with an icon, a box with a background, an element that stays visible while scrolling…).
+2. **Look it up in mypgs**: the table below, then `reference/pgs-map.json` (every root token with its options and children) and the matching file in `reference/html/layout/` or `reference/html/components/`.
+3. **Write it in the markup** with the token and its options. Adjust it with the component's public custom properties (`--badge-background`, `--card-background`, `--flexChild-basis`, `--position-stickyGap`…) from a project class on the same element.
+4. **Project SCSS keeps only what mypgs has no option for**: the project's colors on a component (through its custom properties), a decoration, a specific illustration frame, a third-party integration.
+5. **If mypgs almost fits but lacks one behavior**, do not fork it locally: say what is missing and propose adding the option to mypgs (in this repository, following `AGENTS-DEVELOPMENT.md`). The owner prefers an option in the library to a local copy.
+
+| Need | mypgs | Do not write |
+| --- | --- | --- |
+| N equal columns that step down at the breakpoints | `grid['column-3' 'gapElements']`, `gridChild['colSpanM']` for an item spanning more; `flex['column-N']` when the last row must stretch | `display: grid; grid-template-columns: …` and media queries for it |
+| A row or a stack | `flex['row' 'gapDetails']`, `flex['column' 'gapParagraphs']`, `flexCenter`, `wrap`/`nowrap`; `flexChild['flex1']`, `flexChild['flexValue']` + `--flexChild-basis` for one item | `display: flex; flex-direction; gap` in a project class |
+| A surface with background, padding, radius | `box`, `box['boxMini']`/`box['boxLarge']`; a content card: `card` with `card-img` and `card-content` (on an `<a>` for a whole-card link) | a class with its own `padding`, `border-radius`, `background` |
+| A small label, tag, info pill, counter | `badge[...]`: `badgeSoft`, `badgePrimary`, `badgeSecondarySoft`, `badgeLarge`, `badgeDot`, `badgeWrap`; colors with `--badge-background` / `--badge-color` | a pill class with `border-radius: 999px` and padding |
+| Text that must not overflow a flex item | `minWidth0` on the flex item (and on each flex ancestor that shrinks); `truncate` for one line with ellipsis | `min-width: 0` / `text-overflow` in project CSS |
+| Sticky under the header | `position['posStickyHeader']`; `position['posStickyTwoWay']` for an element taller than the screen; `--position-stickyGap` | `position: sticky; top: calc(header + …)` |
+| A link or button that looks like a button | `button[...]` (`btnStrong`, `btnSecondary`, `btnMini`, `btnIconOnly`, `btnTransparent`…) | a class restyling an `<a>` as a button |
+| An icon | `icon['icon-…']` (see §3 for glyphs outside the pack) | inline `<svg>`, a new token |
+| Spacing, size, alignment | `gap[...]`, `padding[...]`, `margin[...]`, `width[...]`, `heightMin[...]`, `aspect['aspSquare']`, `textAlign['taCenter']` | fixed `px` margins and paddings |
+| Colors | `background['bg…']`, `textColor['txt…']`, `borderColor['bd…']`; in SCSS the `--color-*` properties | hex values, or a dark-mode override for a color mypgs already switches |
+| Accordion, tabs, modal, dropdown, toast, slides, form validation… | the component and its `pgs.*` API | a local open/close script or state class |
+
+The mistakes this section exists for, side by side:
+
+```html
+<!-- Avoid: a local grid, a local card and local pills -->
+<ul class="servizi-grid">
+    <li class="servizi-card">
+        <span class="servizi-pill"><i class="fa-solid fa-clock"></i> Full time</span>
+    </li>
+</ul>
+
+<!-- Recommended: mypgs layout, card and badge; the class only carries the project's colors -->
+<ul pgs="grid['column-3' 'gapElements']">
+    <li class="servizi-card" pgs="card">
+        <div pgs="card-content">
+            <ul pgs="flex['row' 'wrap' 'gapDetails']">
+                <li pgs="badge['badgeLarge']"><i class="fa-solid fa-clock"></i> Full time</li>
+            </ul>
+        </div>
+    </li>
+</ul>
+```
+
+```scss
+// the project SCSS that is left: colors through the public custom properties
+.servizi-card [pgs*="badge"] {
+    --badge-background: var(--servizi-soft);
+    --badge-color: var(--servizi-color);
+}
+```
+
+Before finishing, search the project SCSS you touched for `display: grid`, `grid-template-columns`, `display: flex`, `flex-direction`, `position: sticky`, `border-radius: 999` and fixed `px` paddings: each hit must be something mypgs has no token for, or it goes back to the markup.
+
 ## 3. Public Conventions
 
 - `pgs` tokens are separated by spaces, for example `pgs="button modal-button"`.
@@ -206,8 +262,11 @@ Use layout references from `reference/html/layout/`, component references from `
 
 ## 8. Consumer Checklist
 
-- Did I check whether `mypgs` already provides the requested feature?
+- Did I check whether `mypgs` already provides the requested feature (the table in §2.1, `reference/pgs-map.json`)?
 - Did I open the relevant canonical HTML reference?
+- Is every grid, row, stack, surface, badge and sticky element written with mypgs tokens in the markup, with no `display: grid`/`flex`, `position: sticky` or pill CSS left in the project SCSS for it?
+- Where mypgs almost fit, did I propose the missing option for the library instead of copying the pattern locally?
+- Did I avoid inventing `pgs` tokens? Project components use ordinary CSS classes, optionally on the same element as a mypgs token.
 - Did I use `pgs-state` for runtime state and component brackets and `pgs-data` for configuration?
 - Did I use library variables and mixins instead of hardcoded replacements?
 - Did I avoid duplicating a registered JavaScript behavior?
