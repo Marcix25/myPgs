@@ -32,7 +32,7 @@
         <div class="icons-controls" pgs="flex['column' 'gapParagraphs']">
             <div pgs="flex['row' 'gapParagraphs' 'wrap' 'itemCenter']">
                 <div pgs="flex['row' 'gapParagraphs' 'wrap']" role="group" aria-label="Style of the glyphs">
-                    <button pgs="button['btnMini' 'btnTransparent']" type="button" data-style="" aria-pressed="true"><i pgs="icon['icon-star']" aria-hidden="true"></i>Outline</button>
+                    <button pgs="button['btnMini' 'btnTransparent']" type="button" data-style="" aria-pressed="true"><i pgs="icon['icon-star']" style="--icon-fill: 0" aria-hidden="true"></i>Outline</button>
                     <button pgs="button['btnMini' 'btnTransparent']" type="button" data-style="iconSolid" aria-pressed="false"><i pgs="icon['icon-star' 'iconSolid']" aria-hidden="true"></i>Solid</button>
                     <button pgs="button['btnMini' 'btnTransparent']" type="button" data-style="iconDuotone" aria-pressed="false"><i pgs="icon['icon-star' 'iconDuotone']" aria-hidden="true"></i>Duotone</button>
                 </div>
@@ -1494,6 +1494,8 @@
                     glyph.style.setProperty("--icon-color", look.color || "");
                     glyph.style.setProperty("--icon-duotone-color", look.duotone || "");
                     glyph.style.setProperty("--icon-duotone-opacity", String(Number(look.opacity) / 100));
+                    // a pressed button turns its glyph solid: the outline preview keeps its own fill
+                    glyph.style.setProperty("--icon-fill", button.getAttribute("data-style") ? "" : "0");
                 });
                 var text = hex(getComputedStyle(grid).color);
                 colorInput.value = look.color || text;

@@ -37,6 +37,8 @@
 
         [aria-current="page"] {
             color: var(--breadcrumb-color-current);
+            // its glyph turns solid, as on a current button
+            --icon-fill: 1;
             font-weight: var(--font-weight-bold);
         }
 

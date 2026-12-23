@@ -2,7 +2,7 @@
 
 # Breadcrumb
 
-Hierarchical navigation that shows the current page path with links, separators, and a semantic indication of the active item.
+Hierarchical navigation that shows the current page path with links, separators, and a semantic indication of the active item: the item with aria-current="page" takes --breadcrumb-color-current and bold, and an icon in it turns solid (--icon-fill: 1).
 
 ## PGS
 

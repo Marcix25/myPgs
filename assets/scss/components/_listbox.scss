@@ -124,6 +124,8 @@
         &[aria-selected="true"] {
             background: var(--listbox-list-option-background-selected);
             color: var(--listbox-list-option-color-selected);
+            // its glyph turns solid, as on a current button
+            --icon-fill: 1;
         }
 
         &[aria-disabled="true"] { @include disabled(); }

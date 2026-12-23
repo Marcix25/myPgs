@@ -46,6 +46,8 @@
         background-color: var(--checkboxBackground-background-checked);
         border-color: var(--checkboxBackground-borderColor-checked);
         color: var(--checkboxBackground-color-checked);
+        // its glyph turns solid, as on a checked two-state button
+        --icon-fill: 1;
     }
 
     //## label

@@ -101,20 +101,26 @@
 //## BUTTON CURRENT
 // part of every button: aria-current="page" or aria-selected="true" is what marks it, with no option
 // the button reads the state from its ARIA, so no component has to recolor it: any aria-current but false (page,
-// step, location, true...: an empty one is false too) and aria-selected="true"
+// step, location, true...: an empty one is false too) and aria-selected="true". Its glyph turns solid
+// (--icon-fill: 1, the fill of the icons inside it that do not choose their own style)
 @mixin buttonCurrent() {
 
     &:where([aria-current]:not([aria-current="false"], [aria-current=""])),
     &:where([aria-selected=true]) {
         @include _buttonColor("-current");
+        --icon-fill: 1;
     }
 }
 
 //## BUTTON PRESSED
 // a toggle button, aria-pressed="true", takes the checked colors of a two-state button: the chosen one of a
-// segmented choice in a buttonGroup, the button of the current theme in darkmodeButtons
+// segmented choice in a buttonGroup, the button of the current theme in darkmodeButtons. Its glyph turns solid,
+// as on a current button
 @mixin buttonPressed() {
-    &:where([aria-pressed=true]) { @include _buttonColor("-twoState"); }
+    &:where([aria-pressed=true]) {
+        @include _buttonColor("-twoState");
+        --icon-fill: 1;
+    }
 }
 
 //## BUTTON TWO-STATE
@@ -133,7 +139,11 @@
     }
 
     //## BUTTON CHECKED
-    &:has(input:checked) { @include _buttonColor("-twoState"); }
+    // the checked colors, and the glyph solid, as on a current button
+    &:has(input:checked) {
+        @include _buttonColor("-twoState");
+        --icon-fill: 1;
+    }
 
     //## FOCUS
     // the input is invisible: the ring is drawn on the button that holds it
@@ -284,6 +294,7 @@
     // buttonCurrent(): an open dropdown or accordion button is not "current"
     &:where([aria-expanded=true]) {
         @include _buttonColor("-current");
+        --icon-fill: 1;
     }
 
     --button-padding: .35rem;
