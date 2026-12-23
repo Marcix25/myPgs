@@ -1,6 +1,9 @@
+@use "../mixin/mixin" as *;
+
 //= RATING - RATING INPUT
 // a score out of a number of stars. Read only, it is one element whose stars are a mask of the star
-// glyph repeated --rating-max times, filled from the left up to --rating-value: a half or any
+// glyph repeated --rating-max times (the solid star of myIcons as an SVG, $icon-star-mask: a
+// character of the font cannot repeat as a mask does), filled from the left up to --rating-value: a half or any
 // fraction needs no markup of its own. ratingInput turns it into the control that sets the score,
 // one radio per star
 
@@ -23,8 +26,8 @@
     background: linear-gradient(to right,
         var(--rating-color) calc(var(--rating-value) * var(--rating-size) + round(down, var(--rating-value), 1) * var(--rating-gap)),
         var(--rating-color-empty) 0);
-    -webkit-mask: var(--icon-glyph-star) left center / var(--rating-size) var(--rating-size) space no-repeat;
-    mask: var(--icon-glyph-star) left center / var(--rating-size) var(--rating-size) space no-repeat;
+    -webkit-mask: $icon-star-mask left center / var(--rating-size) var(--rating-size) space no-repeat;
+    mask: $icon-star-mask left center / var(--rating-size) var(--rating-size) space no-repeat;
 
     //+ RATING INPUT
     // the same stars, one radio each, written by the author inside a fieldset: the radio is the
@@ -53,8 +56,8 @@
             height: var(--rating-size);
             cursor: pointer;
             background-color: var(--rating-color-empty);
-            -webkit-mask: var(--icon-glyph-star) center / contain no-repeat;
-            mask: var(--icon-glyph-star) center / contain no-repeat;
+            -webkit-mask: $icon-star-mask center / contain no-repeat;
+            mask: $icon-star-mask center / contain no-repeat;
 
             @media (prefers-reduced-motion: no-preference) {
                 transition: background-color 150ms;

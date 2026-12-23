@@ -62,7 +62,7 @@
         // rows with boxed icons: the room on the sides is the room above and below the box, so the corners of
         // the group, half a row, go round the boxes. The box is twice the icon
         &:where(:has(>:where(li)>:where(*)>:where([pgs*="'iconBoxed'"], [pgs*="'iconBoxedInverted'"]):first-child)) {
-            --_listGroup-item-paddingInline: calc((var(--listGroup-item-minHeight) - var(--icon-size, 1em) * 2) / 2);
+            --_listGroup-item-paddingInline: calc((var(--listGroup-item-minHeight) - var(--icon-size, 1.25em) * 2) / 2);
         }
     }
 
@@ -85,8 +85,8 @@
         }
 
         // a row with an icon at the start: the hairline starts past it, as the text does
-        &:has(>:where(*)>:where(i, [pgs~="icon"], [pgs*="icon\5B"]):first-child) { --_listGroup-item-inset: calc(var(--_listGroup-item-paddingInline) + var(--icon-size, 1em) + var(--listGroup-item-gap)); }
-        &:has(>:where(*)>:where([pgs*="'iconBoxed'"], [pgs*="'iconBoxedInverted'"]):first-child) { --_listGroup-item-inset: calc(var(--_listGroup-item-paddingInline) + var(--icon-size, 1em) * 2 + var(--listGroup-item-gap)); }
+        &:has(>:where(*)>:where(i, [pgs~="icon"], [pgs*="icon\5B"]):first-child) { --_listGroup-item-inset: calc(var(--_listGroup-item-paddingInline) + var(--icon-size, 1.25em) + var(--listGroup-item-gap)); }
+        &:has(>:where(*)>:where([pgs*="'iconBoxed'"], [pgs*="'iconBoxedInverted'"]):first-child) { --_listGroup-item-inset: calc(var(--_listGroup-item-paddingInline) + var(--icon-size, 1.25em) * 2 + var(--listGroup-item-gap)); }
 
         // a row under the pointer or with the focus loses the hairlines that touch it, so its background is
         // not cut by them
@@ -180,9 +180,14 @@
     >:where(ul, ol)>:where(li)>:where(button) { color: var(--listGroup-item-action-color); }
 
     //### CHOICE
-    // a radio is the check mark at the end of the row, shown on the one chosen
+    // a radio is the check mark at the end of the row, shown on the one chosen. The glyph is a character, so it
+    // is drawn on ::after and the radio is only its box, as large as the glyph
     >:where(ul, ol)>:where(li)>:where(label)>:where(input[type=radio]) {
-        @include icon(var(--listGroup-check-icon), "");
+        @include icon(var(--listGroup-check-icon), "::after");
+        display: inline-grid;
+        place-items: center;
+        width: var(--icon-size, 1.25em);
+        height: var(--icon-size, 1.25em);
         appearance: none;
         flex-shrink: 0;
         margin: 0;

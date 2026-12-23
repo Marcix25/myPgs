@@ -1,34 +1,28 @@
 //= SYNC ICONS
-// reads the glyphs the library draws by itself from the myIcons pack (../myIcons/svg/) and writes their
-// content into assets/scss/mixin/_mx-icons.scss as the url("data:image/svg+xml,...") data URIs the
-// icon component consumes. mypgs holds no .svg of its own: myIcons is the only place the originals
-// live. Run it after editing one of them in myIcons, or after changing CORE_ICONS:
+// reads the glyphs the library draws by itself from the myIcons pack and writes them into mypgs:
+// - assets/scss/essential/_iconFont.scss, whole: the license of the drawings and the @font-face of the core
+//   part of the myIcons font (dist/core.woff2 of the pack, embedded as data:), with its unicode-range. The
+//   myIcons stylesheet declares the rest of the same font under the same family, so a page with both takes
+//   every glyph from the part that has it
+// - the end of assets/scss/mixin/_mx-icons.scss, from the first $icon- variable on: the character of each core
+//   glyph ($icon-name, gathered in $icons-builtin, read from dist/core.json of the pack) and the star the rating draws as a
+//   mask ($icon-star-mask, from dist/core/solid of the pack), since a character cannot repeat as a mask does
+// Run it after rebuilding myIcons, or after changing CORE_ICONS:
 // npm run icons:sync
 //
-// Which glyphs mypgs carries is the CORE_ICONS list below, nothing else is read from myIcons. Add a
-// name there only when a component of the library draws that glyph on its own (a button, an alert,
-// the dark-mode toggle...), since each one costs bytes in every project's stylesheet. Every other
-// glyph is in the myIcons stylesheet, which is loaded next to mypgs and writes the same icon option.
+// Which glyphs mypgs carries is the CORE_ICONS list below, and the pack marks the same ones core in its
+// ICONS.md (its scripts/package_icons.py cuts the core font from those): the two lists have to agree, the
+// script stops if they do not. Add a name only when a component of the library draws that glyph on its own,
+// since each one costs bytes in every project's stylesheet.
 //
-// The pack folder is ../myIcons/svg by default, or the MYICONS_DIR environment variable.
-//
-// Naming convention read from the pack (the same one myIcons's scripts/build-icons.js reads):
-// - "icon-name.svg" is a single-layer glyph -> $icon-name, added to $icons-builtin under the bare
-//   key "name", which _icon.scss turns into the icon bracket flag icon-name and the --icon-glyph-name
-//   custom property.
-// - "icon-name-before.svg" + "icon-name-after.svg" (same base name, -before/-after suffix) are the
-//   two layers of a duo glyph -> $icon-name-before/-after, paired as name in $icons-duo. -before
-//   draws on ::before, -after on ::after. A name in CORE_ICONS_DUO takes both from the pack.
-//
-// The generated part of _mx-icons.scss, from the first $icon- variable to the end of the file, is
-// rewritten whole on every run: a glyph that leaves CORE_ICONS leaves the stylesheet too, and
-// leaves it as a breaking change for whoever writes that option without the pack loaded.
+// The pack folder is ../myIcons by default, or the MYICONS_DIR environment variable.
 const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
-const ICONS_DIR = process.env.MYICONS_DIR ? path.resolve(process.env.MYICONS_DIR) : path.resolve(ROOT, "../myIcons/svg");
+const PACK = process.env.MYICONS_DIR ? path.resolve(process.env.MYICONS_DIR) : path.resolve(ROOT, "../myIcons");
 const ICONS_SCSS = path.join(ROOT, "assets/scss/mixin/_mx-icons.scss");
+const FONT_SCSS = path.join(ROOT, "assets/scss/essential/_iconFont.scss");
 
 // the glyphs a component of the library draws by itself
 const CORE_ICONS = [
@@ -48,8 +42,15 @@ const CORE_ICONS = [
     "star", // rating
 ];
 
-// the core glyphs that also have a two-layer version in the pack
-const CORE_ICONS_DUO = ["hamburgerTwo"];
+function read(file) {
+    const full = path.join(PACK, file);
+    if (!fs.existsSync(full)) throw new Error(`${full} not found: build myIcons (npm run build there) or set MYICONS_DIR`);
+    return fs.readFileSync(full);
+}
+
+// a character as Sass keeps it: a quoted string whose content is the CSS string, so the escape reaches the
+// stylesheet as written (\e031) instead of the private-use character itself
+const char = code => `'"\\\\${code}"'`;
 
 function encodeSvg(raw) {
     return raw
@@ -64,56 +65,62 @@ function encodeSvg(raw) {
         .trim();
 }
 
-function readSvg(name) {
-    const file = path.join(ICONS_DIR, `icon-${name}.svg`);
-    if (!fs.existsSync(file)) throw new Error(`${file} not found (listed in CORE_ICONS of scripts/sync-icons.js)`);
-    return fs.readFileSync(file, "utf8");
-}
-
-function declaration(varName, raw) {
-    return `$${varName}: url("data:image/svg+xml,${encodeSvg(raw)}");`;
-}
-
 function main() {
-    if (!fs.existsSync(ICONS_DIR)) throw new Error(`the icon pack was not found at ${ICONS_DIR}; clone myIcons next to mypgs or set MYICONS_DIR`);
+    const core = JSON.parse(read("dist/core.json"));
+    const names = Object.keys(core.glyphs);
+    const missing = CORE_ICONS.filter(name => !names.includes(name));
+    const extra = names.filter(name => !CORE_ICONS.includes(name));
+    if (missing.length || extra.length) throw new Error(`CORE_ICONS and the core glyphs of myIcons differ: missing in the pack ${missing.join(", ") || "none"}, only in the pack ${extra.join(", ") || "none"}`);
 
-    const declarations = [];
-    CORE_ICONS.forEach(name => declarations.push(declaration(`icon-${name}`, readSvg(name))));
-    CORE_ICONS_DUO.forEach(name => {
-        declarations.push(declaration(`icon-${name}-before`, readSvg(`${name}-before`)));
-        declarations.push(declaration(`icon-${name}-after`, readSvg(`${name}-after`)));
-    });
+    const license = read("LICENSE-ICONS.txt").toString("utf8").trim();
+    const font = read("dist/core.woff2").toString("base64");
+    // the star of the rating, the solid drawing cut to the star itself (it spans 1 to 23 of the 24 units), so
+    // the stars of the mask touch the edges of their cell as the gap between them expects
+    const star = read("dist/core/solid/icon-star.svg").toString("utf8")
+        .replace(/ width="24" height="24" viewBox="0 0 24 24" color="[^"]*"/, ` viewBox="1 1 22 22"`)
+        .replace(/ fill="currentColor"/, "");
+
+    const fontScss = [
+        "//= ICON FONT",
+        "// generated by scripts/sync-icons.js from the myIcons pack: do not edit by hand. The core part of the myIcons",
+        "// font, the glyphs the library draws by itself; the myIcons stylesheet declares the rest under the same family",
+        "/*! myIcons, core glyphs. Drawn from Lucide",
+        license,
+        "*/",
+        "@font-face {",
+        "    font-family: myIcons;",
+        "    font-weight: 100 900;",
+        "    font-style: normal;",
+        "    font-display: block;",
+        `    unicode-range: ${core.unicodeRange};`,
+        `    src: url(data:font/woff2;base64,${font}) format("woff2");`,
+        "}",
+        "",
+    ].join("\n");
 
     const generated = [
-        ...declarations,
-        "//the drawable set. The key is the bare glyph name: the two prefixes are written where they are",
-        "//used, icon- for the public option (pgs \"icon['icon-star']\") and --icon-glyph- for the custom",
-        "//property that carries the drawing, so the glyphs never mix with the icon's own configuration.",
-        "//This is only the set the library draws by itself; the rest of the glyphs are in the myIcons pack, which",
-        "//writes the same option. Removing or renaming a key is a breaking change, since the keys are public",
-        "//through that option.",
+        ...CORE_ICONS.map(name => `$icon-${name}: ${char(core.glyphs[name])};`),
+        "//the drawable set, the characters above by the bare glyph name",
         "$icons-builtin: (",
         ...CORE_ICONS.map(name => `    ${name}: $icon-${name},`),
         ");",
-        "//Two-layer glyphs. Unlike the single-path set above, their paths are drawn on ::before and ::after",
-        "//so a component can color or animate each layer independently.",
-        "$icons-duo: (",
-        ...CORE_ICONS_DUO.map(name => `    ${name}: ($icon-${name}-before, $icon-${name}-after),`),
-        ");",
+        "//the star of the rating, a mask repeated along the row",
+        `$icon-star-mask: url("data:image/svg+xml,${encodeSvg(star)}");`,
         "",
     ].join("\n");
 
     const scss = fs.readFileSync(ICONS_SCSS, "utf8");
-    const start = scss.search(/^\$icon-/m);
+    const start = scss.search(/^\$icons?-/m);
     if (start === -1) throw new Error("no $icon- variable found in _mx-icons.scss, the generated part has no anchor");
     const next = scss.slice(0, start) + generated;
+    const fontBefore = fs.existsSync(FONT_SCSS) ? fs.readFileSync(FONT_SCSS, "utf8") : "";
 
-    const changed = next !== scss;
-    if (changed) fs.writeFileSync(ICONS_SCSS, next, "utf8");
+    if (next !== scss) fs.writeFileSync(ICONS_SCSS, next, "utf8");
+    if (fontScss !== fontBefore) fs.writeFileSync(FONT_SCSS, fontScss, "utf8");
 
-    console.log(`[sync-icons] ${CORE_ICONS.length} glyphs (${CORE_ICONS_DUO.length} duo) read from ${path.relative(ROOT, ICONS_DIR)}, _mx-icons.scss ${changed ? "rewritten" : "already up to date"}.`);
+    console.log(`[sync-icons] ${CORE_ICONS.length} glyphs read from ${path.relative(ROOT, PACK)}, font ${(Buffer.byteLength(font) / 1024).toFixed(1)} KB as base64.`);
 }
 
 if (require.main === module) main();
 
-module.exports = { CORE_ICONS, CORE_ICONS_DUO };
+module.exports = { CORE_ICONS };

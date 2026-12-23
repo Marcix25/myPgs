@@ -9,10 +9,31 @@
     max-width: 24rem;
 }
 
-.icons-toolbar [data-scope][aria-pressed="true"] {
+.icons-toolbar [data-scope][aria-pressed="true"],
+.icons-controls [aria-pressed="true"] {
     background: var(--current-background);
     border-color: var(--current-borderColor);
     color: var(--current-color);
+}
+
+/* = CONTROLS (style, colors, opacity, stroke of the glyphs in the grid) */
+.icons-control {
+    cursor: pointer;
+}
+
+/* a swatch, not a full control: as high as the text of the box (on the field, where mypgs sets its size) */
+.icons-control input[type="color"] {
+    --inputColor-height: 1.75em;
+    --inputColor-width: var(--inputColor-height);
+}
+
+.icons-control output {
+    font-size: 0.8em;
+    font-variant-numeric: tabular-nums;
+}
+
+.icons-control-range input {
+    inline-size: 8rem;
 }
 
 /* = ICON ITEM (the grid itself is the library's: grid['column-8']) */

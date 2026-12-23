@@ -846,9 +846,19 @@
             "icon-triangleExclamation",
             "iconBoxed",
             "iconBoxedInverted",
-            "iconDuo",
+            "iconDuotone",
             "iconLarge",
-            "iconMedium"
+            "iconMedium",
+            "iconSolid",
+            "iconWeight100",
+            "iconWeight200",
+            "iconWeight300",
+            "iconWeight400",
+            "iconWeight500",
+            "iconWeight600",
+            "iconWeight700",
+            "iconWeight800",
+            "iconWeight900"
         ],
         "pgs-data": []
     },

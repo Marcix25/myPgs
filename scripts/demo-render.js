@@ -126,7 +126,7 @@ const ENTRY_ICONS = {
     "components/steps.html": "steps",
     "components/table.html": "table",
     "components/toast.html": "toast",
-    "base/body.html": "codeHtml",
+    "base/body.html": "code",
     "layout/flex.html": "alignLeft",
     "layout/grid.html": "grid",
     "layout/breakpoints.html": "ellipsisVertical",

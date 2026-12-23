@@ -1,9 +1,10 @@
-@use "sass:list";
 @use "../mixin/mixin" as *;
+// the core part of the myIcons font, its @font-face and the license of its drawings, written once
+@use "iconFont";
 
 //# ICON
-// A glyph, drawn from the inline SVG in mixin/_mx-icons.scss. The token says "this element is an
-// icon", the option says which one. What mixin/_mx-icons.scss holds is only what the library's own
+// A glyph, a character of the myIcons font (its core part embedded in essential/_iconFont.scss, the
+// characters in mixin/_mx-icons.scss). The token says "this element is an icon", the option says which one. What mixin/_mx-icons.scss holds is only what the library's own
 // components draw (the CORE_ICONS of scripts/sync-icons.js, read from the myIcons pack); the rest of
 // the set is the myIcons stylesheet, loaded next to this one, which writes the same option.
 //
@@ -22,19 +23,22 @@
 // The glyph lands on ::before, which is also where an icon font paints, so an element carrying
 // both this and a font class draws once, and the one loaded last wins: the option is in :where(), so
 // it weighs the same as a font's single class (a project that needs this one to win raises it).
-// The box on ::before is painted only where a mask cuts a glyph out of it: an icon-* option, or a
-// glyph of your own on a class that starts with icon-. A font glyph is a character, not a mask, so a
-// painted box would be a filled square under it.
-// the size of every icon, unless a container or the icon itself sets its own: 1em, the size of the text
-// around the icon. An unregistered custom property is inherited as written, so the em is resolved where
+// The font of myIcons is set on ::before only where an icon-* option is written: a bare icon token keeps
+// the font of the element, so a Font Awesome class on it still draws its own character.
+//
+// Every glyph has the same weight, --icon-weight (500 by default, a little heavier than the 2px stroke of Lucide, which is 400; 100 to 900), whatever the text around it. A glyph is drawn as
+// its outline; iconSolid draws the solid shape instead, iconDuotone the outline over a tint of the solid shape.
+
+// the size of every icon, unless a container or the icon itself sets its own: 1.25em, a quarter larger than
+// the text around it, the size the Lucide drawings are made for (their 2px stroke reads as in Lucide). An unregistered custom property is inherited as written, so the em is resolved where
 // the icon reads it, not on :root. At no specificity, so a project's own :root always wins
 :where(:root) {
-    --icon-size: 1em;
+    --icon-size: 1.25em;
 }
 
 :root {
-    @each $name, $url in $icons-builtin {
-        --icon-glyph-#{$name}: #{$url};
+    @each $name, $char in $icons-builtin {
+        --icon-glyph-#{$name}: #{$char};
     }
 }
 
@@ -43,36 +47,64 @@
 
     // the second layer of a two-layer font glyph (Font Awesome duotone draws it on ::after) at the size
     // of the first, which iconBase() gives ::before: the two layers then stay one glyph at any --icon-size
-    &::after { font-size: var(--icon-size, 1em); }
+    &::after { font-size: var(--icon-size, 1.25em); }
 
-    // the paint of the box, only where a mask draws the glyph: the icon-* options (the ones carried
-    // here and the ones of the myIcons pack, written the same way) and a glyph of your own, a class
-    // that starts with icon- (.icon-cookie). Before the duo rules, whose two layers set their own
-    &:where([pgs*="'icon-"], [class^="icon-"], [class*=" icon-"])::before { @include iconPaint(); }
+    // the character of the option, in the font of myIcons: the icon-* options, the ones carried here and the
+    // ones of the myIcons pack, written the same way
+    &:where([pgs*="'icon-"])::before { @include iconGlyph(); }
 
-    // the key is the bare glyph name, so both prefixes are written out here: the drawing goes on
-    // --icon-glyph-*, away from the icon's own configuration, and the option keeps the icon-
-    // form that is written in the markup. The mask has to land on ::before, where iconBase()
-    // drew the box — masking the wrapper element itself paints nothing, since that element has
-    // no background of its own.
-    @each $name, $url in $icons-builtin {
-        &:where([pgs*="'icon-#{$name}'"]) {
-            --icon: var(--icon-glyph-#{$name});
+    // the paint of a glyph of your own drawn through a mask, a class that starts with icon- (.icon-cookie)
+    &:where([class^="icon-"], [class*=" icon-"])::before { @include iconPaint(); }
 
-            &::before { @include svgBase64(var(--icon)); }
-        }
+    // the key is the bare glyph name, so both prefixes are written out here: the character goes on
+    // --icon-glyph-*, away from the icon's own configuration, and the option keeps the icon- form that is
+    // written in the markup
+    @each $name, $char in $icons-builtin {
+        &:where([pgs*="'icon-#{$name}'"]) { --icon: var(--icon-glyph-#{$name}); }
     }
 
-    //## DUO ICON
-    // Two-layer icons use a mask per pseudo-element. Keeping both layers in the same grid cell
-    // lets the component using them animate each one without needing markup solely for decoration.
-    //
-    // iconDuo is its own option, required alongside the glyph name: a name present in both
-    // $icons-builtin and $icons-duo (icon-hamburgerTwo, for a static and an animatable version of
-    // the same glyph) draws flat until iconDuo is added, at which point this rule, written after the
-    // single-mask one above, wins.
-    @each $name, $layers in $icons-duo {
-        &:where([pgs*="'icon-#{$name}'"][pgs*="'iconDuo'"]) { @include duo(list.nth($layers, 1), list.nth($layers, 2)); }
+    //+ ICON SOLID
+    // the solid shape of the glyph instead of its outline, the default: the FILL axis of the font
+    &:where([pgs*="'iconSolid'"]) { --icon-fill: 1; }
+
+    //+ ICON WEIGHT
+    // the stroke of the glyph, one option per step of the wght axis of the font: iconWeight100 to iconWeight900
+    // set --icon-weight (500 when none is written; 400 is the 2px stroke of Lucide)
+    &:where([pgs*="'iconWeight100'"]) { --icon-weight: 100; }
+    &:where([pgs*="'iconWeight200'"]) { --icon-weight: 200; }
+    &:where([pgs*="'iconWeight300'"]) { --icon-weight: 300; }
+    &:where([pgs*="'iconWeight400'"]) { --icon-weight: 400; }
+    &:where([pgs*="'iconWeight500'"]) { --icon-weight: 500; }
+    &:where([pgs*="'iconWeight600'"]) { --icon-weight: 600; }
+    &:where([pgs*="'iconWeight700'"]) { --icon-weight: 700; }
+    &:where([pgs*="'iconWeight800'"]) { --icon-weight: 800; }
+    &:where([pgs*="'iconWeight900'"]) { --icon-weight: 900; }
+
+    //+ ICON DUOTONE
+    // the outline over the solid shape in a second color, the same character twice in one grid cell:
+    // --icon-duotone-color (the icon color by default) at --icon-duotone-opacity (.32)
+    // The outline is laid over the solid shape out of the flow, at the place the solid one would take alone: the
+    // top of the inline grid of a plain icon, the middle of the circle of iconBoxed, which is a flex box and
+    // would otherwise put the two layers side by side
+    &:where([pgs*="'iconDuotone'"]) {
+        display: inline-grid;
+        place-items: center;
+        position: relative;
+        isolation: isolate;
+
+        &::before {
+            font-variation-settings: "FILL" 1, "TONE" 0;
+            color: var(--icon-duotone-color, var(--icon-color, inherit));
+            opacity: var(--icon-duotone-opacity, .32);
+        }
+
+        &::after {
+            @include iconBase();
+            @include iconGlyph();
+            position: absolute;
+            font-variation-settings: "FILL" 0, "TONE" 0;
+            z-index: 1;
+        }
     }
 
     //+ ICON BOX

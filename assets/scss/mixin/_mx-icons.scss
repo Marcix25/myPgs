@@ -10,12 +10,11 @@
 // the font-size takes --icon-size and the box is 1em of it: --icon-size read again for the width would be
 // resolved at that font-size, and a value in em (iconMedium, a vertical button) would count twice. Unset,
 // --icon-size is 1em, the size of the text around the icon.
-// Only the box: the paint is iconPaint(), given only where a mask cuts the glyph out of it. A box painted
-// with no mask is a filled square, which is what an icon font (its glyph a character on the same ::before)
-// drew under its glyph when the box was always painted
+// Only the box: the glyph is iconGlyph(), given only where a glyph of myIcons is written. The box alone draws
+// nothing, so an icon font of its own (Font Awesome) still paints its character on the same ::before
 @mixin iconBase() {
     line-height: 1;
-    font-size: var(--icon-size, 1em);
+    font-size: var(--icon-size, 1.25em);
     display: inline-block;
     width: 1em;
     height: 1em;
@@ -23,9 +22,34 @@
     content: "";
 }
 
+//## iconFont
+// the type of a glyph of myIcons: one variable font, whose weight is --icon-weight (500 by default, a little heavier than
+// the 2px stroke of Lucide, which is 400; 100 to 900), the same for every icon whatever the text around it, FILL 0 the outline (the default) and FILL 1 the solid drawing (iconSolid). A character, so the color is the text color and
+// forced colors (Windows high contrast) repaint it as any other text
+@mixin iconFont() {
+    font-family: myIcons;
+    font-style: normal;
+    font-weight: var(--icon-weight, 500);
+    font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+    font-synthesis: none;
+    letter-spacing: normal;
+    text-indent: 0;
+    text-shadow: none;
+    text-transform: none;
+    text-align: center;
+    color: var(--icon-color, inherit);
+}
+
+//## iconGlyph
+// the character of --icon in the box of iconBase()
+@mixin iconGlyph() {
+    content: var(--icon);
+    @include iconFont();
+}
+
 //## iconPaint
-// the color of a glyph drawn through a mask: the box of iconBase() filled with it, the mask cutting the
-// shape out. Only next to a mask, or the whole box is painted
+// the color of a glyph drawn through a mask, a glyph of your own on a class that starts with icon-: the box of
+// iconBase() filled with it, the mask cutting the shape out. Only next to a mask, or the whole box is painted
 @mixin iconPaint() {
     background-color: var(--icon-color, currentColor);
     @include _iconForcedColors();
@@ -35,7 +59,8 @@
 // in forced colors (Windows high contrast) the browser repaints every background-color with the page
 // background, so a glyph painted through a mask would vanish into it, currentColor included. A system
 // color is the one value it keeps: the glyph takes the one the browser gives the text around it, the
-// text color, the link color inside a link, the button text color inside a button
+// text color, the link color inside a link, the button text color inside a button. A glyph of the font
+// needs none of it: it is text
 @mixin _iconForcedColors() {
     @media (forced-colors: active) {
         background-color: CanvasText;
@@ -51,60 +76,19 @@
 }
 
 //## Icon for use in scss
-// $on is the pseudo-element that draws the glyph; "" draws it on the element itself
+// $icon is a character, a --icon-glyph-* of mypgs or of myIcons (var(--icon-glyph-chevronDown)); $on is the
+// pseudo-element that draws it, "" draws it on the element itself
 @mixin icon($icon, $on: "::before") {
     --icon: #{$icon};
 
     @if ($on == "") {
         @include iconBase();
-        @include iconPaint();
-        @include svgBase64(var(--icon));
+        @include iconGlyph();
     } @else {
         &#{$on} {
             @include iconBase();
-            @include iconPaint();
-            @include svgBase64(var(--icon));
+            @include iconGlyph();
         }
-    }
-}
-
-//## ICON DUO
-@mixin duo($iconBefore, $iconAfter) {
-    --icon-before: #{$iconBefore};
-    --icon-after: #{$iconAfter};
-    --icon-before-color: var(--icon-color, currentColor);
-    --icon-after-color: var(--icon-color, currentColor);
-    display: inline-grid;
-    place-items: center;
-    inline-size: var(--icon-size, 1em);
-    block-size: var(--icon-size, 1em);
-
-    // each layer the same way as iconBase: the font-size takes --icon-size, the layer is 1em of it
-    &::before,
-    &::after {
-        content: "";
-        display: inline-block;
-        font-size: var(--icon-size, 1em);
-        width: 1em;
-        height: 1em;
-        vertical-align: -0.125em;
-        grid-area: 1 / 1;
-    }
-
-    &::before {
-        @include svgBase64(var(--icon-before));
-        background-color: var(--icon-before-color);
-    }
-
-    &::after {
-        @include svgBase64(var(--icon-after));
-        background-color: var(--icon-after-color);
-    }
-
-    // after the two layer colors, which it replaces
-    &::before,
-    &::after {
-        @include _iconForcedColors();
     }
 }
 
@@ -122,7 +106,7 @@
 }
 
 @mixin boxed() {
-    --boxed-size: calc(var(--icon-size, 1em) / 1.5);
+    --boxed-size: calc(var(--icon-size, 1.25em) / 1.5);
     --boxed-padding: .5rem;
     --boxed-background: var(--color-box-transparent);
     border-radius: 50%;
@@ -141,36 +125,32 @@
     }
 }
 
-//# SVG ICON
-// The icons the library draws by itself, as inline SVG rather than a font, painted through
-// svgBase64() so each shape follows currentColor instead of carrying its own.
+//# GLYPHS
+// The glyphs the library draws by itself, as characters of the myIcons font (its core part, whose @font-face
+// is essential/_iconFont.scss). Generated by `npm run icons:sync` (scripts/sync-icons.js) from the myIcons
+// pack, where the drawings live: rebuild the pack and re-run it rather than hand-editing what follows. Which
+// glyphs are carried is the CORE_ICONS list in that script: only the ones a component of the library draws
+// on its own. The rest of the set is the myIcons stylesheet, loaded next to this one.
 //
-// Generated by `npm run icons:sync` (scripts/sync-icons.js) from the myIcons pack, the one place the
-// original .svg files live — edit one there and re-run it, rather than hand-editing the data URIs
-// below. Which glyphs are carried is the CORE_ICONS list in that script: only the ones a component of
-// the library draws on its own. The rest of the set is the myIcons stylesheet, loaded next to this one.
-$icon-chevronDown: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='7.54 22.32 224.77 224.77'%3E%3Cpath d='m119.91 193.48q-4.99 0-8.68-3.4l-99.58-91.98q-3.89-3.59-4.1-8.88-.21-5.3 3.38-9.18 3.59-3.89 8.88-4.1 5.3-.21 9.18 3.38l86.02 79.46q2.08 1.92 4.9 1.92 2.82 0 4.9-1.92l86.04-79.44q3.89-3.59 9.18-3.39 5.29.21 8.87 4.1 3.6 3.89 3.39 9.19-.21 5.29-4.1 8.88l-99.61 91.97q-3.67 3.39-8.67 3.39z'/%3E%3C/svg%3E");
-$icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5.4 5.36 229.17 229.17'%3E%3Cpath d='m230.46 45.78q4.11 4.13 4.11 9.94 0 5.83-4.12 9.95l-128.44 128.44q-4.12 4.11-9.94 4.11-5.83 0-9.96-4.11l-73.26-73.27q-3.77-4.34-3.41-10.09 .36-5.83 4.73-9.7 4-3.54 9.34-3.54 5.26 0 9.23 3.43l59.5 59.52q1.58 1.58 3.82 1.58 2.24 0 3.82-1.58l114.69-114.68q4.12-4.11 9.94-4.11 5.81 0 9.94 4.1z'/%3E%3C/svg%3E");
-$icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cpath d='m23.25 3.99l96.75 96.75 96.75-96.75q3.99-3.99 9.63-3.99 5.64 0 9.63 3.99 3.99 3.99 3.99 9.63 0 5.64-3.99 9.63l-96.75 96.75 96.75 96.75q3.99 3.99 3.99 9.63 0 5.64-3.99 9.63-3.99 3.99-9.63 3.99-5.64 0-9.63-3.99l-96.75-96.75-96.75 96.75q-3.99 3.99-9.63 3.99-5.64 0-9.63-3.99-3.99-3.99-3.99-9.63 0-5.64 3.99-9.63l96.75-96.75-96.75-96.75q-3.99-3.99-3.99-9.63 0-5.64 3.99-9.63 3.99-3.99 9.63-3.99 5.64 0 9.63 3.99z'/%3E%3C/svg%3E");
-$icon-magnifyingGlass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-0.08 -0.2 240.24 240.24'%3E%3Cpath d='m191.58 95.57c0 21.55-7.11 41.43-19.12 57.43l63.6 63.8q3.98 3.99 3.97 9.64-.01 5.64-4 9.62-4 3.98-9.64 3.97-5.64-.01-9.62-4l-63.57-63.78c-16 11.99-35.86 19.1-57.39 19.1-52.89 0-95.77-42.88-95.77-95.78 0-52.89 42.88-95.76 95.77-95.76 52.89 0 95.77 42.87 95.77 95.76zm-27.24 0c0-37.84-30.68-68.52-68.53-68.52-37.85 0-68.53 30.68-68.53 68.52 0 37.85 30.68 68.53 68.53 68.53 18.93 0 36.07-7.67 48.47-20.08 12.4-12.4 20.06-29.53 20.06-48.45z'/%3E%3C/svg%3E");
-$icon-circle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-0.16 -0.06 240 240'%3E%3Cpath d='m119.84-.05c66.27 0 119.99 53.72 119.99 119.99 0 66.27-53.72 119.99-119.99 119.99-66.27 0-120-53.72-120-119.99 0-66.27 53.73-119.99 120-119.99'/%3E%3C/svg%3E");
-$icon-circleXmark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0.01 -0.08 240 240'%3E%3Cpath d='m120.01-.07c66.27 0 119.99 53.72 119.99 119.99 0 66.27-53.72 119.99-119.99 119.99-66.27 0-119.99-53.72-119.99-119.99 0-66.27 53.72-119.99 119.99-119.99zm52.61 67.37c-5.38-5.37-14.1-5.37-19.49 0l-29.28 29.28c-2.1 2.12-5.52 2.14-7.64.04l-.04-.04-29.28-29.28c-5.39-5.37-14.11-5.37-19.5 0-5.37 5.39-5.37 14.11 0 19.5l29.28 29.28c2.12 2.1 2.14 5.51.04 7.63l-.04.05-29.28 29.28c-5.37 5.39-5.37 14.11 0 19.5 5.39 5.37 14.11 5.37 19.5 0l29.28-29.28c2.1-2.12 5.52-2.14 7.63-.05 .02.02.04.03.05.05l29.28 29.28c5.39 5.37 14.11 5.37 19.49 0 5.38-5.39 5.38-14.11 0-19.5l-29.27-29.28c-2.12-2.1-2.14-5.52-.05-7.64 .02-.01.04-.03.05-.04l29.27-29.28c5.38-5.39 5.38-14.11 0-19.5z'/%3E%3C/svg%3E");
-$icon-circleCheck: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0.17 -0.08 240 240'%3E%3Cpath d='m120.16-.07c66.27 0 120 53.72 120 119.99 0 66.27-53.73 119.99-120 119.99-66.27 0-119.99-53.72-119.99-119.99 0-66.27 53.72-119.99 119.99-119.99zm-63.59 121.19c-5.38 5.39-5.38 14.11 0 19.5l33.96 33.95c3.76 3.79 9.88 3.79 13.66.02 .01 0 .01-.01.02-.02l81.95-81.95c5.38-5.39 5.38-14.11 0-19.5-5.39-5.37-14.11-5.37-19.5 0l-64.91 64.92c-2.43 2.39-6.33 2.39-8.76 0l-16.92-16.92c-5.39-5.38-14.11-5.38-19.5 0z'/%3E%3C/svg%3E");
-$icon-circleInfo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0.15 -0.08 240 240'%3E%3Cpath d='m120.14-.07c66.27 0 120 53.72 120 119.99 0 66.27-53.73 119.99-120 119.99-66.26 0-119.99-53.72-119.99-119.99 0-66.27 53.73-119.99 119.99-119.99zm-18.59 108.59v66c0 10.27 8.33 18.59 18.59 18.59 10.28 0 18.61-8.32 18.61-18.59v-66c0-10.27-8.33-18.6-18.61-18.6-10.26 0-18.59 8.33-18.59 18.6zm18.59-70.79c-10.26-.02-18.6 8.29-18.62 18.56-.02 10.28 8.29 18.62 18.57 18.63h.05c10.28.02 18.62-8.3 18.63-18.56 .02-10.28-8.29-18.62-18.56-18.63z'/%3E%3C/svg%3E");
-$icon-triangleExclamation: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0.14 -0.31 239.98 239.98'%3E%3Cpath d='m96.23 25.72c7.57-13.2 24.4-17.76 37.6-10.2 4.24 2.44 7.76 5.96 10.19 10.2l92.4 160.44c7.6 13.18 3.08 30.02-10.09 37.63-4.18 2.41-8.92 3.68-13.74 3.69h-184.93c-15.21-.02-27.53-12.37-27.51-27.59 0-4.82 1.27-9.55 3.69-13.73zm5.33 49.05v56.29c0 10.25 8.32 18.56 18.56 18.56 10.26 0 18.57-8.31 18.58-18.56v-56.29c-.01-10.25-8.32-18.56-18.58-18.56-10.24 0-18.56 8.31-18.56 18.56zm18.56 90.43c-10.57-.03-19.18 8.52-19.21 19.1-.03 10.58 8.52 19.18 19.1 19.22h.11c10.59.03 19.19-8.52 19.22-19.1 .04-10.58-8.52-19.19-19.1-19.22z'/%3E%3C/svg%3E");
-$icon-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.21 1.17 237.24 237.24'%3E%3Cpath d='m95.78 1.17c.67.01 1.33.12 1.96.33 3.46 1.13 5.35 4.86 4.22 8.32-11.39 25.14-11.59 53.93-.54 79.22 21.54 49.31 78.97 71.83 128.29 50.29 .63-.21 1.29-.3 1.96-.3 3.65-.01 6.6 2.95 6.6 6.59-10.5 45.08-46 80.11-91.22 89.99-64.74 14.16-128.7-26.84-142.86-91.58-14.16-64.74 26.85-128.7 91.59-142.86z'/%3E%3C/svg%3E");
-$icon-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2.45 -2.79 244.99 244.99'%3E%3Cpath d='m120.05 61.3c32.25 0 58.4 26.15 58.4 58.4 0 32.26-26.15 58.41-58.4 58.41-32.26 0-58.41-26.15-58.41-58.41 0-32.25 26.15-58.4 58.41-58.4zm-14.17 144.42q0-5.87 4.15-10.02 4.15-4.15 10.02-4.15 5.87 0 10.02 4.15 4.15 4.15 4.15 10.02v22.3q0 5.87-4.15 10.02-4.15 4.15-10.02 4.15-5.87 0-10.02-4.15-4.15-4.15-4.15-10.02zm0-194.33q0-5.87 4.15-10.02 4.15-4.15 10.02-4.15 5.87 0 10.02 4.15 4.15 4.15 4.15 10.02v22.3q0 5.87-4.15 10.02-4.15 4.15-10.02 4.15-5.87 0-10.02-4.15-4.15-4.15-4.15-10.02zm86.01 108.31q0-5.87 4.15-10.02 4.15-4.14 10.02-4.14h22.3q5.87 0 10.02 4.14 4.15 4.15 4.15 10.02 0 5.88-4.15 10.02-4.15 4.15-10.02 4.15h-22.3q-5.87 0-10.02-4.15-4.15-4.14-4.15-10.02zm-194.33 0q0-5.87 4.15-10.02 4.16-4.14 10.02-4.14h22.31q5.86 0 10.01 4.14 4.15 4.15 4.15 10.02 0 5.87-4.15 10.02-4.15 4.15-10.01 4.15h-22.31q-5.86 0-10.02-4.14-4.15-4.16-4.15-10.03zm44.27-78.22q4.16-4.13 10.02-4.13 5.86 0 10.01 4.14l13.22 13.22q4.15 4.15 4.15 10.02 0 5.86-4.15 10.01-4.15 4.15-10.02 4.15-5.86 0-10.01-4.15l-13.22-13.22q-4.14-4.15-4.14-10.02 0-5.86 4.14-10.01zm-2.12 158.55q-4.14-4.15-4.14-10.01 0-5.87 4.14-10.02l13.22-13.22q4.15-4.14 10.02-4.14 5.86 0 10.01 4.14 4.16 4.15 4.16 10.02 0 5.87-4.15 10.02l-13.22 13.22q-4.16 4.14-10.02 4.14-5.86 0-10.01-4.14zm158.55-158.54q4.15 4.15 4.15 10.02 0 5.86-4.15 10.01l-13.21 13.22q-4.15 4.15-10.02 4.15-5.86 0-10.01-4.15-4.15-4.15-4.15-10.02 0-5.86 4.15-10.01l13.22-13.22q4.14-4.14 10.01-4.14 5.87 0 10.01 4.14zm2.12 158.54q-4.14 4.15-10.01 4.15-5.87 0-10.01-4.15l-13.22-13.22q-4.15-4.15-4.15-10.01 0-5.87 4.15-10.02 4.15-4.14 10.01-4.14 5.87 0 10.02 4.14l13.21 13.22q4.15 4.15 4.15 10.02 0 5.86-4.15 10.01z'/%3E%3C/svg%3E");
-$icon-hamburger: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cpath d='m27.24 92.76h185.52c15.04 0 27.24 12.2 27.24 27.24 0 15.04-12.2 27.24-27.24 27.24h-185.52c-15.04 0-27.24-12.2-27.24-27.24 0-15.04 12.2-27.24 27.24-27.24zm0-81.72h185.52c15.04 0 27.24 12.2 27.24 27.24 0 15.04-12.2 27.24-27.24 27.24h-185.52c-15.04 0-27.24-12.2-27.24-27.24 0-15.04 12.2-27.24 27.24-27.24zm0 163.44h185.52c15.04 0 27.24 12.2 27.24 27.24 0 15.04-12.2 27.24-27.24 27.24h-185.52c-15.04 0-27.24-12.2-27.24-27.24 0-15.04 12.2-27.24 27.24-27.24z'/%3E%3C/svg%3E");
-$icon-hamburgerTwo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cpath d='m27.24 147.24h185.52c15.04 0 27.24 12.2 27.24 27.24 0 15.04-12.2 27.24-27.24 27.24h-185.52c-15.04 0-27.24-12.2-27.24-27.24 0-15.04 12.2-27.24 27.24-27.24zm0-108.96h185.52c15.04 0 27.24 12.2 27.24 27.24 0 15.04-12.2 27.24-27.24 27.24h-185.52c-15.04 0-27.24-12.2-27.24-27.24 0-15.04 12.2-27.24 27.24-27.24z'/%3E%3C/svg%3E");
-$icon-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0.16 -0.3 240.01 240.01'%3E%3Cpath d='m100.09 18.65c4.02-11.09 16.27-16.82 27.36-12.79 5.95 2.16 10.64 6.84 12.8 12.79l17.15 47.42c1.78 4.93 6.37 8.29 11.61 8.48l50.48 1.63c11.79.38 21.04 10.24 20.66 22.03-.2 6.36-3.24 12.31-8.27 16.2l-39.88 30.97c-4.12 3.23-5.87 8.64-4.41 13.67l14.03 48.49c3.28 11.33-3.25 23.17-14.58 26.45-6.09 1.76-12.64.73-17.89-2.81l-41.79-28.34c-4.35-2.94-10.04-2.94-14.38 0l-41.8 28.34c-9.78 6.6-23.06 4.02-29.65-5.75-3.55-5.25-4.58-11.81-2.82-17.89l14.03-48.49c1.46-5.03-.29-10.44-4.41-13.67l-39.88-30.97c-9.33-7.21-11.03-20.63-3.81-29.96 3.9-5.03 9.84-8.07 16.2-8.27l50.48-1.63c5.24-.19 9.84-3.55 11.61-8.48z'/%3E%3C/svg%3E");
-$icon-hamburgerTwo-before: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cpath d='m27.24 38.28h185.52c15.04 0 27.24 12.2 27.24 27.24 0 15.04-12.2 27.24-27.24 27.24h-185.52c-15.04 0-27.24-12.2-27.24-27.24 0-15.04 12.2-27.24 27.24-27.24z'/%3E%3C/svg%3E");
-$icon-hamburgerTwo-after: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cpath d='m27.24 147.24h185.52c15.04 0 27.24 12.2 27.24 27.24 0 15.04-12.2 27.24-27.24 27.24h-185.52c-15.04 0-27.24-12.2-27.24-27.24 0-15.04 12.2-27.24 27.24-27.24z'/%3E%3C/svg%3E");
-//the drawable set. The key is the bare glyph name: the two prefixes are written where they are
-//used, icon- for the public option (pgs "icon['icon-star']") and --icon-glyph- for the custom
-//property that carries the drawing, so the glyphs never mix with the icon's own configuration.
-//This is only the set the library draws by itself; the rest of the glyphs are in the myIcons pack, which
-//writes the same option. Removing or renaming a key is a breaking change, since the keys are public
-//through that option.
+//the drawable set. The key is the bare glyph name: the two prefixes are written where they are used, icon-
+//for the public option (pgs "icon['icon-star']") and --icon-glyph- for the custom property that carries the
+//character, so the glyphs never mix with the icon's own configuration. Removing or renaming a key is a
+//breaking change, since the keys are public through that option.
+$icon-chevronDown: '"\\e031"';
+$icon-check: '"\\e02e"';
+$icon-close: '"\\e043"';
+$icon-magnifyingGlass: '"\\e099"';
+$icon-circle: '"\\e035"';
+$icon-circleXmark: '"\\e03e"';
+$icon-circleCheck: '"\\e036"';
+$icon-circleInfo: '"\\e037"';
+$icon-triangleExclamation: '"\\e0ee"';
+$icon-moon: '"\\e0a3"';
+$icon-sun: '"\\e0e0"';
+$icon-hamburger: '"\\e07b"';
+$icon-hamburgerTwo: '"\\e07c"';
+$icon-star: '"\\e0da"';
+//the drawable set, the characters above by the bare glyph name
 $icons-builtin: (
     chevronDown: $icon-chevronDown,
     check: $icon-check,
@@ -187,8 +167,5 @@ $icons-builtin: (
     hamburgerTwo: $icon-hamburgerTwo,
     star: $icon-star,
 );
-//Two-layer glyphs. Unlike the single-path set above, their paths are drawn on ::before and ::after
-//so a component can color or animate each layer independently.
-$icons-duo: (
-    hamburgerTwo: ($icon-hamburgerTwo-before, $icon-hamburgerTwo-after),
-);
+//the star of the rating, a mask repeated along the row
+$icon-star-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1 1 22 22'%3E %3Cpath d='M10.629 1.851Q10.822 1.46 11.193 1.23Q11.564 1 12 1Q12.436 1 12.807 1.23Q13.178 1.46 13.371 1.851L15.682 6.531Q15.942 7.059 16.525 7.145L21.691 7.901Q22.122 7.963 22.456 8.244Q22.79 8.526 22.925 8.941Q23.06 9.357 22.955 9.781Q22.851 10.205 22.538 10.51L18.802 14.148Q18.379 14.56 18.479 15.142L19.361 20.281Q19.436 20.708 19.272 21.115Q19.107 21.522 18.752 21.78Q18.397 22.038 17.959 22.068Q17.521 22.099 17.134 21.893L12.521 19.467Q12 19.193 11.478 19.467L6.861 21.895Q6.477 22.099 6.04 22.068Q5.602 22.037 5.248 21.779Q4.894 21.521 4.73 21.115Q4.565 20.709 4.641 20.277L5.521 15.142Q5.621 14.56 5.198 14.148L1.462 10.512Q1.15 10.21 1.044 9.784Q0.938 9.359 1.073 8.942Q1.208 8.524 1.544 8.242Q1.88 7.96 2.314 7.899L7.474 7.145Q8.058 7.06 8.319 6.531L10.628 1.852Z'/%3E %3C/svg%3E");

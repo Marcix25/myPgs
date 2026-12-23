@@ -55,7 +55,7 @@ const DEMO_PAGE = "demo.html";
 const PAGE_INCLUDE_PATTERN = /<!--\s*include:\s*page\s+(\S+?)\s*-->/;
 const COMPILED_CSS = path.join(PROJECT_ROOT, "dist", "css", "index.css");
 const ICON_PACK_CSS = process.env.MYICONS_DIR
-    ? path.join(path.resolve(process.env.MYICONS_DIR), "..", "dist", "icons.min.css")
+    ? path.join(path.resolve(process.env.MYICONS_DIR), "dist", "icons.min.css")
     : path.resolve(PROJECT_ROOT, "../myIcons/dist/icons.min.css");
 const ICON_PACK_COPY = path.join(SITE_ROOT, "assets", "css", "myicons.min.css");
 const WELCOME_FILE = path.join(REFERENCE_ROOT, "guides", "welcome.html");

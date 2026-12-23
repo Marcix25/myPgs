@@ -1,6 +1,7 @@
 /*!*****************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs.js!./assets/scss/index.scss ***!
   \*****************************************************************************************************************/
+@charset "UTF-8";
 :where([pgs~=htmlBase]):root {
   --SIZE: 3.0rem;
   --SIZE-details: calc(var(--SIZE) / 4);
@@ -1111,33 +1112,24 @@
   transition: var(--clickable-transition);
   --icon: var(--checkbox-icon);
   line-height: 1;
-  font-size: var(--icon-size, 1em);
+  font-size: var(--icon-size, 1.25em);
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
   content: "";
-  background-color: var(--icon-color, currentColor);
-}
-
-@media (forced-colors: active) {
-  [pgs~=checkbox]:where(input[type=checkbox])::after,
-  [pgs~=checkbox] :where(input[type=checkbox])::after {
-    background-color: CanvasText;
-  }
-  :where(a) [pgs~=checkbox]:where(input[type=checkbox])::after,
-  :where(a) [pgs~=checkbox] :where(input[type=checkbox])::after {
-    background-color: LinkText;
-  }
-  :where(button) [pgs~=checkbox]:where(input[type=checkbox])::after,
-  :where(button) [pgs~=checkbox] :where(input[type=checkbox])::after {
-    background-color: ButtonText;
-  }
-}
-[pgs~=checkbox]:where(input[type=checkbox])::after,
-[pgs~=checkbox] :where(input[type=checkbox])::after {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
+  content: var(--icon);
+  font-family: myIcons;
+  font-style: normal;
+  font-weight: var(--icon-weight, 500);
+  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-synthesis: none;
+  letter-spacing: normal;
+  text-indent: 0;
+  text-shadow: none;
+  text-transform: none;
+  text-align: center;
+  color: var(--icon-color, inherit);
   color: inherit;
 }
 
@@ -1790,29 +1782,24 @@
 
 :where([pgs~=listbox]) :where([pgs~=listbox-list-group]:not([hidden])):is([pgs-state~=open], [pgs-state~=closed])::after {
   line-height: 1;
-  font-size: var(--icon-size, 1em);
+  font-size: var(--icon-size, 1.25em);
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
   content: "";
-  background-color: var(--icon-color, currentColor);
-}
-
-@media (forced-colors: active) {
-  :where([pgs~=listbox]) :where([pgs~=listbox-list-group]:not([hidden])):is([pgs-state~=open], [pgs-state~=closed])::after {
-    background-color: CanvasText;
-  }
-  :where(a) :where([pgs~=listbox]) :where([pgs~=listbox-list-group]:not([hidden])):is([pgs-state~=open], [pgs-state~=closed])::after {
-    background-color: LinkText;
-  }
-  :where(button) :where([pgs~=listbox]) :where([pgs~=listbox-list-group]:not([hidden])):is([pgs-state~=open], [pgs-state~=closed])::after {
-    background-color: ButtonText;
-  }
-}
-:where([pgs~=listbox]) :where([pgs~=listbox-list-group]:not([hidden])):is([pgs-state~=open], [pgs-state~=closed])::after {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
+  content: var(--icon);
+  font-family: myIcons;
+  font-style: normal;
+  font-weight: var(--icon-weight, 500);
+  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-synthesis: none;
+  letter-spacing: normal;
+  text-indent: 0;
+  text-shadow: none;
+  text-transform: none;
+  text-align: center;
+  color: var(--icon-color, inherit);
 }
 
 :where([pgs~=listbox]) :where([pgs~=listbox-list-group]:not([hidden])):is([pgs-state~=open], [pgs-state~=closed])::after {
@@ -1992,29 +1979,24 @@
   color: inherit;
   --icon: var(--icon-glyph-circleXmark);
   line-height: 1;
-  font-size: var(--icon-size, 1em);
+  font-size: var(--icon-size, 1.25em);
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
   content: "";
-  background-color: var(--icon-color, currentColor);
-}
-
-@media (forced-colors: active) {
-  :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-    background-color: CanvasText;
-  }
-  :where(a) :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-    background-color: LinkText;
-  }
-  :where(button) :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-    background-color: ButtonText;
-  }
-}
-:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
+  content: var(--icon);
+  font-family: myIcons;
+  font-style: normal;
+  font-weight: var(--icon-weight, 500);
+  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-synthesis: none;
+  letter-spacing: normal;
+  text-indent: 0;
+  text-shadow: none;
+  text-transform: none;
+  text-align: center;
+  color: var(--icon-color, inherit);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i)) {
@@ -2026,35 +2008,30 @@
   color: inherit;
   --icon: var(--icon-glyph-circle);
   line-height: 1;
-  font-size: var(--icon-size, 1em);
+  font-size: var(--icon-size, 1.25em);
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
   content: "";
-  background-color: var(--icon-color, currentColor);
-}
-
-@media (forced-colors: active) {
-  :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-    background-color: CanvasText;
-  }
-  :where(a) :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-    background-color: LinkText;
-  }
-  :where(button) :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-    background-color: ButtonText;
-  }
-}
-:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
+  content: var(--icon);
+  font-family: myIcons;
+  font-style: normal;
+  font-weight: var(--icon-weight, 500);
+  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-synthesis: none;
+  letter-spacing: normal;
+  text-indent: 0;
+  text-shadow: none;
+  text-transform: none;
+  text-align: center;
+  color: var(--icon-color, inherit);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnIconOnly'"]) {
   padding: var(--button-paddingBlock);
   flex: 0 0;
-  min-inline-size: max(var(--button-minHeight), var(--icon-size, 1em) + var(--button-paddingBlock) * 2);
+  min-inline-size: max(var(--button-minHeight), var(--icon-size, 1.25em) + var(--button-paddingBlock) * 2);
   aspect-ratio: 1;
   justify-content: center;
   align-items: center;
@@ -2063,8 +2040,8 @@
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnIconOnly'"]) :where(i, [pgs~=icon], [pgs*="icon["]) {
   display: inline-grid;
   place-items: center;
-  inline-size: var(--icon-size, 1em);
-  block-size: var(--icon-size, 1em);
+  inline-size: var(--icon-size, 1.25em);
+  block-size: var(--icon-size, 1.25em);
   line-height: 1;
   aspect-ratio: 1;
 }
@@ -2191,30 +2168,81 @@
   --button-color: var(--color-quaternary-text);
 }
 
+/*! myIcons, core glyphs. Drawn from Lucide
+Lucide · ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2023 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2025.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The MIT License (MIT) (for portions derived from Feather)
+
+Copyright (c) 2013-2023 Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Menu and chevrons · myPgs 5.0.8 (ISC) https://github.com/Marcix25/myPgs
+*/
+@font-face {
+  font-family: myIcons;
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+  unicode-range: U+20, U+E02E, U+E031, U+E035, U+E036, U+E037, U+E03E, U+E043, U+E07B, U+E07C, U+E099, U+E0A3, U+E0DA, U+E0E0, U+E0EE;
+  src: url(data:font/woff2;base64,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) format("woff2");
+}
 :where(:root) {
-  --icon-size: 1em;
+  --icon-size: 1.25em;
 }
 
 :root {
-  --icon-glyph-chevronDown: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%277.54 22.32 224.77 224.77%27%3E%3Cpath d=%27m119.91 193.48q-4.99 0-8.68-3.4l-99.58-91.98q-3.89-3.59-4.1-8.88-.21-5.3 3.38-9.18 3.59-3.89 8.88-4.1 5.3-.21 9.18 3.38l86.02 79.46q2.08 1.92 4.9 1.92 2.82 0 4.9-1.92l86.04-79.44q3.89-3.59 9.18-3.39 5.29.21 8.87 4.1 3.6 3.89 3.39 9.19-.21 5.29-4.1 8.88l-99.61 91.97q-3.67 3.39-8.67 3.39z%27/%3E%3C/svg%3E");
-  --icon-glyph-check: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%275.4 5.36 229.17 229.17%27%3E%3Cpath d=%27m230.46 45.78q4.11 4.13 4.11 9.94 0 5.83-4.12 9.95l-128.44 128.44q-4.12 4.11-9.94 4.11-5.83 0-9.96-4.11l-73.26-73.27q-3.77-4.34-3.41-10.09 .36-5.83 4.73-9.7 4-3.54 9.34-3.54 5.26 0 9.23 3.43l59.5 59.52q1.58 1.58 3.82 1.58 2.24 0 3.82-1.58l114.69-114.68q4.12-4.11 9.94-4.11 5.81 0 9.94 4.1z%27/%3E%3C/svg%3E");
-  --icon-glyph-close: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 240 240%27%3E%3Cpath d=%27m23.25 3.99l96.75 96.75 96.75-96.75q3.99-3.99 9.63-3.99 5.64 0 9.63 3.99 3.99 3.99 3.99 9.63 0 5.64-3.99 9.63l-96.75 96.75 96.75 96.75q3.99 3.99 3.99 9.63 0 5.64-3.99 9.63-3.99 3.99-9.63 3.99-5.64 0-9.63-3.99l-96.75-96.75-96.75 96.75q-3.99 3.99-9.63 3.99-5.64 0-9.63-3.99-3.99-3.99-3.99-9.63 0-5.64 3.99-9.63l96.75-96.75-96.75-96.75q-3.99-3.99-3.99-9.63 0-5.64 3.99-9.63 3.99-3.99 9.63-3.99 5.64 0 9.63 3.99z%27/%3E%3C/svg%3E");
-  --icon-glyph-magnifyingGlass: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-0.08 -0.2 240.24 240.24%27%3E%3Cpath d=%27m191.58 95.57c0 21.55-7.11 41.43-19.12 57.43l63.6 63.8q3.98 3.99 3.97 9.64-.01 5.64-4 9.62-4 3.98-9.64 3.97-5.64-.01-9.62-4l-63.57-63.78c-16 11.99-35.86 19.1-57.39 19.1-52.89 0-95.77-42.88-95.77-95.78 0-52.89 42.88-95.76 95.77-95.76 52.89 0 95.77 42.87 95.77 95.76zm-27.24 0c0-37.84-30.68-68.52-68.53-68.52-37.85 0-68.53 30.68-68.53 68.52 0 37.85 30.68 68.53 68.53 68.53 18.93 0 36.07-7.67 48.47-20.08 12.4-12.4 20.06-29.53 20.06-48.45z%27/%3E%3C/svg%3E");
-  --icon-glyph-circle: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-0.16 -0.06 240 240%27%3E%3Cpath d=%27m119.84-.05c66.27 0 119.99 53.72 119.99 119.99 0 66.27-53.72 119.99-119.99 119.99-66.27 0-120-53.72-120-119.99 0-66.27 53.73-119.99 120-119.99%27/%3E%3C/svg%3E");
-  --icon-glyph-circleXmark: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270.01 -0.08 240 240%27%3E%3Cpath d=%27m120.01-.07c66.27 0 119.99 53.72 119.99 119.99 0 66.27-53.72 119.99-119.99 119.99-66.27 0-119.99-53.72-119.99-119.99 0-66.27 53.72-119.99 119.99-119.99zm52.61 67.37c-5.38-5.37-14.1-5.37-19.49 0l-29.28 29.28c-2.1 2.12-5.52 2.14-7.64.04l-.04-.04-29.28-29.28c-5.39-5.37-14.11-5.37-19.5 0-5.37 5.39-5.37 14.11 0 19.5l29.28 29.28c2.12 2.1 2.14 5.51.04 7.63l-.04.05-29.28 29.28c-5.37 5.39-5.37 14.11 0 19.5 5.39 5.37 14.11 5.37 19.5 0l29.28-29.28c2.1-2.12 5.52-2.14 7.63-.05 .02.02.04.03.05.05l29.28 29.28c5.39 5.37 14.11 5.37 19.49 0 5.38-5.39 5.38-14.11 0-19.5l-29.27-29.28c-2.12-2.1-2.14-5.52-.05-7.64 .02-.01.04-.03.05-.04l29.27-29.28c5.38-5.39 5.38-14.11 0-19.5z%27/%3E%3C/svg%3E");
-  --icon-glyph-circleCheck: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270.17 -0.08 240 240%27%3E%3Cpath d=%27m120.16-.07c66.27 0 120 53.72 120 119.99 0 66.27-53.73 119.99-120 119.99-66.27 0-119.99-53.72-119.99-119.99 0-66.27 53.72-119.99 119.99-119.99zm-63.59 121.19c-5.38 5.39-5.38 14.11 0 19.5l33.96 33.95c3.76 3.79 9.88 3.79 13.66.02 .01 0 .01-.01.02-.02l81.95-81.95c5.38-5.39 5.38-14.11 0-19.5-5.39-5.37-14.11-5.37-19.5 0l-64.91 64.92c-2.43 2.39-6.33 2.39-8.76 0l-16.92-16.92c-5.39-5.38-14.11-5.38-19.5 0z%27/%3E%3C/svg%3E");
-  --icon-glyph-circleInfo: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270.15 -0.08 240 240%27%3E%3Cpath d=%27m120.14-.07c66.27 0 120 53.72 120 119.99 0 66.27-53.73 119.99-120 119.99-66.26 0-119.99-53.72-119.99-119.99 0-66.27 53.73-119.99 119.99-119.99zm-18.59 108.59v66c0 10.27 8.33 18.59 18.59 18.59 10.28 0 18.61-8.32 18.61-18.59v-66c0-10.27-8.33-18.6-18.61-18.6-10.26 0-18.59 8.33-18.59 18.6zm18.59-70.79c-10.26-.02-18.6 8.29-18.62 18.56-.02 10.28 8.29 18.62 18.57 18.63h.05c10.28.02 18.62-8.3 18.63-18.56 .02-10.28-8.29-18.62-18.56-18.63z%27/%3E%3C/svg%3E");
-  --icon-glyph-triangleExclamation: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270.14 -0.31 239.98 239.98%27%3E%3Cpath d=%27m96.23 25.72c7.57-13.2 24.4-17.76 37.6-10.2 4.24 2.44 7.76 5.96 10.19 10.2l92.4 160.44c7.6 13.18 3.08 30.02-10.09 37.63-4.18 2.41-8.92 3.68-13.74 3.69h-184.93c-15.21-.02-27.53-12.37-27.51-27.59 0-4.82 1.27-9.55 3.69-13.73zm5.33 49.05v56.29c0 10.25 8.32 18.56 18.56 18.56 10.26 0 18.57-8.31 18.58-18.56v-56.29c-.01-10.25-8.32-18.56-18.58-18.56-10.24 0-18.56 8.31-18.56 18.56zm18.56 90.43c-10.57-.03-19.18 8.52-19.21 19.1-.03 10.58 8.52 19.18 19.1 19.22h.11c10.59.03 19.19-8.52 19.22-19.1 .04-10.58-8.52-19.19-19.1-19.22z%27/%3E%3C/svg%3E");
-  --icon-glyph-moon: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%271.21 1.17 237.24 237.24%27%3E%3Cpath d=%27m95.78 1.17c.67.01 1.33.12 1.96.33 3.46 1.13 5.35 4.86 4.22 8.32-11.39 25.14-11.59 53.93-.54 79.22 21.54 49.31 78.97 71.83 128.29 50.29 .63-.21 1.29-.3 1.96-.3 3.65-.01 6.6 2.95 6.6 6.59-10.5 45.08-46 80.11-91.22 89.99-64.74 14.16-128.7-26.84-142.86-91.58-14.16-64.74 26.85-128.7 91.59-142.86z%27/%3E%3C/svg%3E");
-  --icon-glyph-sun: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-2.45 -2.79 244.99 244.99%27%3E%3Cpath d=%27m120.05 61.3c32.25 0 58.4 26.15 58.4 58.4 0 32.26-26.15 58.41-58.4 58.41-32.26 0-58.41-26.15-58.41-58.41 0-32.25 26.15-58.4 58.41-58.4zm-14.17 144.42q0-5.87 4.15-10.02 4.15-4.15 10.02-4.15 5.87 0 10.02 4.15 4.15 4.15 4.15 10.02v22.3q0 5.87-4.15 10.02-4.15 4.15-10.02 4.15-5.87 0-10.02-4.15-4.15-4.15-4.15-10.02zm0-194.33q0-5.87 4.15-10.02 4.15-4.15 10.02-4.15 5.87 0 10.02 4.15 4.15 4.15 4.15 10.02v22.3q0 5.87-4.15 10.02-4.15 4.15-10.02 4.15-5.87 0-10.02-4.15-4.15-4.15-4.15-10.02zm86.01 108.31q0-5.87 4.15-10.02 4.15-4.14 10.02-4.14h22.3q5.87 0 10.02 4.14 4.15 4.15 4.15 10.02 0 5.88-4.15 10.02-4.15 4.15-10.02 4.15h-22.3q-5.87 0-10.02-4.15-4.15-4.14-4.15-10.02zm-194.33 0q0-5.87 4.15-10.02 4.16-4.14 10.02-4.14h22.31q5.86 0 10.01 4.14 4.15 4.15 4.15 10.02 0 5.87-4.15 10.02-4.15 4.15-10.01 4.15h-22.31q-5.86 0-10.02-4.14-4.15-4.16-4.15-10.03zm44.27-78.22q4.16-4.13 10.02-4.13 5.86 0 10.01 4.14l13.22 13.22q4.15 4.15 4.15 10.02 0 5.86-4.15 10.01-4.15 4.15-10.02 4.15-5.86 0-10.01-4.15l-13.22-13.22q-4.14-4.15-4.14-10.02 0-5.86 4.14-10.01zm-2.12 158.55q-4.14-4.15-4.14-10.01 0-5.87 4.14-10.02l13.22-13.22q4.15-4.14 10.02-4.14 5.86 0 10.01 4.14 4.16 4.15 4.16 10.02 0 5.87-4.15 10.02l-13.22 13.22q-4.16 4.14-10.02 4.14-5.86 0-10.01-4.14zm158.55-158.54q4.15 4.15 4.15 10.02 0 5.86-4.15 10.01l-13.21 13.22q-4.15 4.15-10.02 4.15-5.86 0-10.01-4.15-4.15-4.15-4.15-10.02 0-5.86 4.15-10.01l13.22-13.22q4.14-4.14 10.01-4.14 5.87 0 10.01 4.14zm2.12 158.54q-4.14 4.15-10.01 4.15-5.87 0-10.01-4.15l-13.22-13.22q-4.15-4.15-4.15-10.01 0-5.87 4.15-10.02 4.15-4.14 10.01-4.14 5.87 0 10.02 4.14l13.21 13.22q4.15 4.15 4.15 10.02 0 5.86-4.15 10.01z%27/%3E%3C/svg%3E");
-  --icon-glyph-hamburger: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 240 240%27%3E%3Cpath d=%27m27.24 92.76h185.52c15.04 0 27.24 12.2 27.24 27.24 0 15.04-12.2 27.24-27.24 27.24h-185.52c-15.04 0-27.24-12.2-27.24-27.24 0-15.04 12.2-27.24 27.24-27.24zm0-81.72h185.52c15.04 0 27.24 12.2 27.24 27.24 0 15.04-12.2 27.24-27.24 27.24h-185.52c-15.04 0-27.24-12.2-27.24-27.24 0-15.04 12.2-27.24 27.24-27.24zm0 163.44h185.52c15.04 0 27.24 12.2 27.24 27.24 0 15.04-12.2 27.24-27.24 27.24h-185.52c-15.04 0-27.24-12.2-27.24-27.24 0-15.04 12.2-27.24 27.24-27.24z%27/%3E%3C/svg%3E");
-  --icon-glyph-hamburgerTwo: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 240 240%27%3E%3Cpath d=%27m27.24 147.24h185.52c15.04 0 27.24 12.2 27.24 27.24 0 15.04-12.2 27.24-27.24 27.24h-185.52c-15.04 0-27.24-12.2-27.24-27.24 0-15.04 12.2-27.24 27.24-27.24zm0-108.96h185.52c15.04 0 27.24 12.2 27.24 27.24 0 15.04-12.2 27.24-27.24 27.24h-185.52c-15.04 0-27.24-12.2-27.24-27.24 0-15.04 12.2-27.24 27.24-27.24z%27/%3E%3C/svg%3E");
-  --icon-glyph-star: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270.16 -0.3 240.01 240.01%27%3E%3Cpath d=%27m100.09 18.65c4.02-11.09 16.27-16.82 27.36-12.79 5.95 2.16 10.64 6.84 12.8 12.79l17.15 47.42c1.78 4.93 6.37 8.29 11.61 8.48l50.48 1.63c11.79.38 21.04 10.24 20.66 22.03-.2 6.36-3.24 12.31-8.27 16.2l-39.88 30.97c-4.12 3.23-5.87 8.64-4.41 13.67l14.03 48.49c3.28 11.33-3.25 23.17-14.58 26.45-6.09 1.76-12.64.73-17.89-2.81l-41.79-28.34c-4.35-2.94-10.04-2.94-14.38 0l-41.8 28.34c-9.78 6.6-23.06 4.02-29.65-5.75-3.55-5.25-4.58-11.81-2.82-17.89l14.03-48.49c1.46-5.03-.29-10.44-4.41-13.67l-39.88-30.97c-9.33-7.21-11.03-20.63-3.81-29.96 3.9-5.03 9.84-8.07 16.2-8.27l50.48-1.63c5.24-.19 9.84-3.55 11.61-8.48z%27/%3E%3C/svg%3E");
+  --icon-glyph-chevronDown: "\e031";
+  --icon-glyph-check: "\e02e";
+  --icon-glyph-close: "\e043";
+  --icon-glyph-magnifyingGlass: "\e099";
+  --icon-glyph-circle: "\e035";
+  --icon-glyph-circleXmark: "\e03e";
+  --icon-glyph-circleCheck: "\e036";
+  --icon-glyph-circleInfo: "\e037";
+  --icon-glyph-triangleExclamation: "\e0ee";
+  --icon-glyph-moon: "\e0a3";
+  --icon-glyph-sun: "\e0e0";
+  --icon-glyph-hamburger: "\e07b";
+  --icon-glyph-hamburgerTwo: "\e07c";
+  --icon-glyph-star: "\e0da";
 }
 
 :is([pgs~=icon], [pgs*="icon["])::before {
   line-height: 1;
-  font-size: var(--icon-size, 1em);
+  font-size: var(--icon-size, 1.25em);
   display: inline-block;
   width: 1em;
   height: 1em;
@@ -2223,21 +2251,36 @@
 }
 
 :is([pgs~=icon], [pgs*="icon["])::after {
-  font-size: var(--icon-size, 1em);
+  font-size: var(--icon-size, 1.25em);
 }
 
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-"], [class^=icon-], [class*=" icon-"])::before {
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-"])::before {
+  content: var(--icon);
+  font-family: myIcons;
+  font-style: normal;
+  font-weight: var(--icon-weight, 500);
+  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-synthesis: none;
+  letter-spacing: normal;
+  text-indent: 0;
+  text-shadow: none;
+  text-transform: none;
+  text-align: center;
+  color: var(--icon-color, inherit);
+}
+
+:is([pgs~=icon], [pgs*="icon["]):where([class^=icon-], [class*=" icon-"])::before {
   background-color: var(--icon-color, currentColor);
 }
 
 @media (forced-colors: active) {
-  :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-"], [class^=icon-], [class*=" icon-"])::before {
+  :is([pgs~=icon], [pgs*="icon["]):where([class^=icon-], [class*=" icon-"])::before {
     background-color: CanvasText;
   }
-  :where(a) :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-"], [class^=icon-], [class*=" icon-"])::before {
+  :where(a) :is([pgs~=icon], [pgs*="icon["]):where([class^=icon-], [class*=" icon-"])::before {
     background-color: LinkText;
   }
-  :where(button) :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-"], [class^=icon-], [class*=" icon-"])::before {
+  :where(button) :is([pgs~=icon], [pgs*="icon["]):where([class^=icon-], [class*=" icon-"])::before {
     background-color: ButtonText;
   }
 }
@@ -2245,174 +2288,138 @@
   --icon: var(--icon-glyph-chevronDown);
 }
 
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-chevronDown'"])::before {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
-}
-
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-check'"]) {
   --icon: var(--icon-glyph-check);
-}
-
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-check'"])::before {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
 }
 
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-close'"]) {
   --icon: var(--icon-glyph-close);
 }
 
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-close'"])::before {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
-}
-
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-magnifyingGlass'"]) {
   --icon: var(--icon-glyph-magnifyingGlass);
-}
-
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-magnifyingGlass'"])::before {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
 }
 
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-circle'"]) {
   --icon: var(--icon-glyph-circle);
 }
 
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-circle'"])::before {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
-}
-
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-circleXmark'"]) {
   --icon: var(--icon-glyph-circleXmark);
-}
-
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-circleXmark'"])::before {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
 }
 
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-circleCheck'"]) {
   --icon: var(--icon-glyph-circleCheck);
 }
 
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-circleCheck'"])::before {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
-}
-
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-circleInfo'"]) {
   --icon: var(--icon-glyph-circleInfo);
-}
-
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-circleInfo'"])::before {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
 }
 
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-triangleExclamation'"]) {
   --icon: var(--icon-glyph-triangleExclamation);
 }
 
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-triangleExclamation'"])::before {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
-}
-
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-moon'"]) {
   --icon: var(--icon-glyph-moon);
-}
-
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-moon'"])::before {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
 }
 
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-sun'"]) {
   --icon: var(--icon-glyph-sun);
 }
 
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-sun'"])::before {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
-}
-
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-hamburger'"]) {
   --icon: var(--icon-glyph-hamburger);
-}
-
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-hamburger'"])::before {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
 }
 
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-hamburgerTwo'"]) {
   --icon: var(--icon-glyph-hamburgerTwo);
 }
 
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-hamburgerTwo'"])::before {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
-}
-
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-star'"]) {
   --icon: var(--icon-glyph-star);
 }
 
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-star'"])::before {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconSolid'"]) {
+  --icon-fill: 1;
 }
 
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-hamburgerTwo'"][pgs*="'iconDuo'"]) {
-  --icon-before: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 240 240%27%3E%3Cpath d=%27m27.24 38.28h185.52c15.04 0 27.24 12.2 27.24 27.24 0 15.04-12.2 27.24-27.24 27.24h-185.52c-15.04 0-27.24-12.2-27.24-27.24 0-15.04 12.2-27.24 27.24-27.24z%27/%3E%3C/svg%3E");
-  --icon-after: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 240 240%27%3E%3Cpath d=%27m27.24 147.24h185.52c15.04 0 27.24 12.2 27.24 27.24 0 15.04-12.2 27.24-27.24 27.24h-185.52c-15.04 0-27.24-12.2-27.24-27.24 0-15.04 12.2-27.24 27.24-27.24z%27/%3E%3C/svg%3E");
-  --icon-before-color: var(--icon-color, currentColor);
-  --icon-after-color: var(--icon-color, currentColor);
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconWeight100'"]) {
+  --icon-weight: 100;
+}
+
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconWeight200'"]) {
+  --icon-weight: 200;
+}
+
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconWeight300'"]) {
+  --icon-weight: 300;
+}
+
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconWeight400'"]) {
+  --icon-weight: 400;
+}
+
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconWeight500'"]) {
+  --icon-weight: 500;
+}
+
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconWeight600'"]) {
+  --icon-weight: 600;
+}
+
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconWeight700'"]) {
+  --icon-weight: 700;
+}
+
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconWeight800'"]) {
+  --icon-weight: 800;
+}
+
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconWeight900'"]) {
+  --icon-weight: 900;
+}
+
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconDuotone'"]) {
   display: inline-grid;
   place-items: center;
-  inline-size: var(--icon-size, 1em);
-  block-size: var(--icon-size, 1em);
+  position: relative;
+  isolation: isolate;
 }
 
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-hamburgerTwo'"][pgs*="'iconDuo'"])::before, :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-hamburgerTwo'"][pgs*="'iconDuo'"])::after {
-  content: "";
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconDuotone'"])::before {
+  font-variation-settings: "FILL" 1, "TONE" 0;
+  color: var(--icon-duotone-color, var(--icon-color, inherit));
+  opacity: var(--icon-duotone-opacity, 0.32);
+}
+
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconDuotone'"])::after {
+  line-height: 1;
+  font-size: var(--icon-size, 1.25em);
   display: inline-block;
-  font-size: var(--icon-size, 1em);
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
-  grid-area: 1/1;
+  content: "";
+  content: var(--icon);
+  font-family: myIcons;
+  font-style: normal;
+  font-weight: var(--icon-weight, 500);
+  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-synthesis: none;
+  letter-spacing: normal;
+  text-indent: 0;
+  text-shadow: none;
+  text-transform: none;
+  text-align: center;
+  color: var(--icon-color, inherit);
+  position: absolute;
+  font-variation-settings: "FILL" 0, "TONE" 0;
+  z-index: 1;
 }
 
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-hamburgerTwo'"][pgs*="'iconDuo'"])::before {
-  -webkit-mask: var(--icon-before) center/contain no-repeat;
-  mask: var(--icon-before) center/contain no-repeat;
-  background-color: var(--icon-before-color);
-}
-
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-hamburgerTwo'"][pgs*="'iconDuo'"])::after {
-  -webkit-mask: var(--icon-after) center/contain no-repeat;
-  mask: var(--icon-after) center/contain no-repeat;
-  background-color: var(--icon-after-color);
-}
-
-@media (forced-colors: active) {
-  :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-hamburgerTwo'"][pgs*="'iconDuo'"])::before, :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-hamburgerTwo'"][pgs*="'iconDuo'"])::after {
-    background-color: CanvasText;
-  }
-  :where(a) :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-hamburgerTwo'"][pgs*="'iconDuo'"])::before, :where(a) :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-hamburgerTwo'"][pgs*="'iconDuo'"])::after {
-    background-color: LinkText;
-  }
-  :where(button) :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-hamburgerTwo'"][pgs*="'iconDuo'"])::before, :where(button) :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-hamburgerTwo'"][pgs*="'iconDuo'"])::after {
-    background-color: ButtonText;
-  }
-}
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconBoxed'"], [pgs*="'iconBoxedInverted'"]) {
-  --boxed-size: calc(var(--icon-size, 1em) / 1.5);
+  --boxed-size: calc(var(--icon-size, 1.25em) / 1.5);
   --boxed-padding: .5rem;
   --boxed-background: var(--color-box-transparent);
   border-radius: 50%;
@@ -2812,29 +2819,24 @@
 
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button])::after {
   line-height: 1;
-  font-size: var(--icon-size, 1em);
+  font-size: var(--icon-size, 1.25em);
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
   content: "";
-  background-color: var(--icon-color, currentColor);
-}
-
-@media (forced-colors: active) {
-  :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button])::after {
-    background-color: CanvasText;
-  }
-  :where(a) :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button])::after {
-    background-color: LinkText;
-  }
-  :where(button) :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button])::after {
-    background-color: ButtonText;
-  }
-}
-:is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button])::after {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
+  content: var(--icon);
+  font-family: myIcons;
+  font-style: normal;
+  font-weight: var(--icon-weight, 500);
+  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-synthesis: none;
+  letter-spacing: normal;
+  text-indent: 0;
+  text-shadow: none;
+  text-transform: none;
+  text-align: center;
+  color: var(--icon-color, inherit);
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button])::after {
@@ -3354,7 +3356,7 @@
 }
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol):where(:has(> :where(li) > :where(*) > :where([pgs*="'iconBoxed'"], [pgs*="'iconBoxedInverted'"]):first-child)) {
-  --_listGroup-item-paddingInline: calc((var(--listGroup-item-minHeight) - var(--icon-size, 1em) * 2) / 2);
+  --_listGroup-item-paddingInline: calc((var(--listGroup-item-minHeight) - var(--icon-size, 1.25em) * 2) / 2);
 }
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) {
@@ -3377,11 +3379,11 @@
   }
 }
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li):has(> :where(*) > :where(i, [pgs~=icon], [pgs*="icon["]):first-child) {
-  --_listGroup-item-inset: calc(var(--_listGroup-item-paddingInline) + var(--icon-size, 1em) + var(--listGroup-item-gap));
+  --_listGroup-item-inset: calc(var(--_listGroup-item-paddingInline) + var(--icon-size, 1.25em) + var(--listGroup-item-gap));
 }
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li):has(> :where(*) > :where([pgs*="'iconBoxed'"], [pgs*="'iconBoxedInverted'"]):first-child) {
-  --_listGroup-item-inset: calc(var(--_listGroup-item-paddingInline) + var(--icon-size, 1em) * 2 + var(--listGroup-item-gap));
+  --_listGroup-item-inset: calc(var(--_listGroup-item-paddingInline) + var(--icon-size, 1.25em) * 2 + var(--listGroup-item-gap));
 }
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li):has(> :where(a, button, label):is(:hover, :focus-visible, :has(:focus-visible)))::before, :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li):has(> :where(a, button, label):is(:hover, :focus-visible, :has(:focus-visible))) + :where(li)::before {
@@ -3454,29 +3456,24 @@
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a)::after {
   line-height: 1;
-  font-size: var(--icon-size, 1em);
+  font-size: var(--icon-size, 1.25em);
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
   content: "";
-  background-color: var(--icon-color, currentColor);
-}
-
-@media (forced-colors: active) {
-  :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a)::after {
-    background-color: CanvasText;
-  }
-  :where(a) :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a)::after {
-    background-color: LinkText;
-  }
-  :where(button) :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a)::after {
-    background-color: ButtonText;
-  }
-}
-:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a)::after {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
+  content: var(--icon);
+  font-family: myIcons;
+  font-style: normal;
+  font-weight: var(--icon-weight, 500);
+  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-synthesis: none;
+  letter-spacing: normal;
+  text-indent: 0;
+  text-shadow: none;
+  text-transform: none;
+  text-align: center;
+  color: var(--icon-color, inherit);
 }
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a)::after {
@@ -3495,30 +3492,35 @@
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(label) > :where(input[type=radio]) {
   --icon: var(--listGroup-check-icon);
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(label) > :where(input[type=radio])::after {
   line-height: 1;
-  font-size: var(--icon-size, 1em);
+  font-size: var(--icon-size, 1.25em);
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
   content: "";
-  background-color: var(--icon-color, currentColor);
+  content: var(--icon);
+  font-family: myIcons;
+  font-style: normal;
+  font-weight: var(--icon-weight, 500);
+  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-synthesis: none;
+  letter-spacing: normal;
+  text-indent: 0;
+  text-shadow: none;
+  text-transform: none;
+  text-align: center;
+  color: var(--icon-color, inherit);
 }
 
-@media (forced-colors: active) {
-  :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(label) > :where(input[type=radio]) {
-    background-color: CanvasText;
-  }
-  :where(a) :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(label) > :where(input[type=radio]) {
-    background-color: LinkText;
-  }
-  :where(button) :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(label) > :where(input[type=radio]) {
-    background-color: ButtonText;
-  }
-}
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(label) > :where(input[type=radio]) {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
+  display: inline-grid;
+  place-items: center;
+  width: var(--icon-size, 1.25em);
+  height: var(--icon-size, 1.25em);
   appearance: none;
   flex-shrink: 0;
   margin: 0;
@@ -3604,29 +3606,24 @@
 
 :is([pgs~=accordion], [pgs*="accordion["]) :where([pgs~=accordion-button])::after {
   line-height: 1;
-  font-size: var(--icon-size, 1em);
+  font-size: var(--icon-size, 1.25em);
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
   content: "";
-  background-color: var(--icon-color, currentColor);
-}
-
-@media (forced-colors: active) {
-  :is([pgs~=accordion], [pgs*="accordion["]) :where([pgs~=accordion-button])::after {
-    background-color: CanvasText;
-  }
-  :where(a) :is([pgs~=accordion], [pgs*="accordion["]) :where([pgs~=accordion-button])::after {
-    background-color: LinkText;
-  }
-  :where(button) :is([pgs~=accordion], [pgs*="accordion["]) :where([pgs~=accordion-button])::after {
-    background-color: ButtonText;
-  }
-}
-:is([pgs~=accordion], [pgs*="accordion["]) :where([pgs~=accordion-button])::after {
-  -webkit-mask: var(--icon) center/contain no-repeat;
-  mask: var(--icon) center/contain no-repeat;
+  content: var(--icon);
+  font-family: myIcons;
+  font-style: normal;
+  font-weight: var(--icon-weight, 500);
+  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-synthesis: none;
+  letter-spacing: normal;
+  text-indent: 0;
+  text-shadow: none;
+  text-transform: none;
+  text-align: center;
+  color: var(--icon-color, inherit);
 }
 
 :is([pgs~=accordion], [pgs*="accordion["]) :where([pgs~=accordion-button])::after {
@@ -3798,8 +3795,8 @@
   width: calc(var(--rating-max) * var(--rating-size) + (var(--rating-max) - 1) * var(--rating-gap));
   height: var(--rating-size);
   background: linear-gradient(to right, var(--rating-color) calc(var(--rating-value) * var(--rating-size) + round(down, var(--rating-value), 1) * var(--rating-gap)), var(--rating-color-empty) 0);
-  -webkit-mask: var(--icon-glyph-star) left center/var(--rating-size) var(--rating-size) space no-repeat;
-  mask: var(--icon-glyph-star) left center/var(--rating-size) var(--rating-size) space no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%271 1 22 22%27%3E %3Cpath d=%27M10.629 1.851Q10.822 1.46 11.193 1.23Q11.564 1 12 1Q12.436 1 12.807 1.23Q13.178 1.46 13.371 1.851L15.682 6.531Q15.942 7.059 16.525 7.145L21.691 7.901Q22.122 7.963 22.456 8.244Q22.79 8.526 22.925 8.941Q23.06 9.357 22.955 9.781Q22.851 10.205 22.538 10.51L18.802 14.148Q18.379 14.56 18.479 15.142L19.361 20.281Q19.436 20.708 19.272 21.115Q19.107 21.522 18.752 21.78Q18.397 22.038 17.959 22.068Q17.521 22.099 17.134 21.893L12.521 19.467Q12 19.193 11.478 19.467L6.861 21.895Q6.477 22.099 6.04 22.068Q5.602 22.037 5.248 21.779Q4.894 21.521 4.73 21.115Q4.565 20.709 4.641 20.277L5.521 15.142Q5.621 14.56 5.198 14.148L1.462 10.512Q1.15 10.21 1.044 9.784Q0.938 9.359 1.073 8.942Q1.208 8.524 1.544 8.242Q1.88 7.96 2.314 7.899L7.474 7.145Q8.058 7.06 8.319 6.531L10.628 1.852Z%27/%3E %3C/svg%3E") left center/var(--rating-size) var(--rating-size) space no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%271 1 22 22%27%3E %3Cpath d=%27M10.629 1.851Q10.822 1.46 11.193 1.23Q11.564 1 12 1Q12.436 1 12.807 1.23Q13.178 1.46 13.371 1.851L15.682 6.531Q15.942 7.059 16.525 7.145L21.691 7.901Q22.122 7.963 22.456 8.244Q22.79 8.526 22.925 8.941Q23.06 9.357 22.955 9.781Q22.851 10.205 22.538 10.51L18.802 14.148Q18.379 14.56 18.479 15.142L19.361 20.281Q19.436 20.708 19.272 21.115Q19.107 21.522 18.752 21.78Q18.397 22.038 17.959 22.068Q17.521 22.099 17.134 21.893L12.521 19.467Q12 19.193 11.478 19.467L6.861 21.895Q6.477 22.099 6.04 22.068Q5.602 22.037 5.248 21.779Q4.894 21.521 4.73 21.115Q4.565 20.709 4.641 20.277L5.521 15.142Q5.621 14.56 5.198 14.148L1.462 10.512Q1.15 10.21 1.044 9.784Q0.938 9.359 1.073 8.942Q1.208 8.524 1.544 8.242Q1.88 7.96 2.314 7.899L7.474 7.145Q8.058 7.06 8.319 6.531L10.628 1.852Z%27/%3E %3C/svg%3E") left center/var(--rating-size) var(--rating-size) space no-repeat;
 }
 
 :is([pgs~=rating], [pgs*="rating["]):where([pgs*="'ratingInput'"]) {
@@ -3825,8 +3822,8 @@
   height: var(--rating-size);
   cursor: pointer;
   background-color: var(--rating-color-empty);
-  -webkit-mask: var(--icon-glyph-star) center/contain no-repeat;
-  mask: var(--icon-glyph-star) center/contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%271 1 22 22%27%3E %3Cpath d=%27M10.629 1.851Q10.822 1.46 11.193 1.23Q11.564 1 12 1Q12.436 1 12.807 1.23Q13.178 1.46 13.371 1.851L15.682 6.531Q15.942 7.059 16.525 7.145L21.691 7.901Q22.122 7.963 22.456 8.244Q22.79 8.526 22.925 8.941Q23.06 9.357 22.955 9.781Q22.851 10.205 22.538 10.51L18.802 14.148Q18.379 14.56 18.479 15.142L19.361 20.281Q19.436 20.708 19.272 21.115Q19.107 21.522 18.752 21.78Q18.397 22.038 17.959 22.068Q17.521 22.099 17.134 21.893L12.521 19.467Q12 19.193 11.478 19.467L6.861 21.895Q6.477 22.099 6.04 22.068Q5.602 22.037 5.248 21.779Q4.894 21.521 4.73 21.115Q4.565 20.709 4.641 20.277L5.521 15.142Q5.621 14.56 5.198 14.148L1.462 10.512Q1.15 10.21 1.044 9.784Q0.938 9.359 1.073 8.942Q1.208 8.524 1.544 8.242Q1.88 7.96 2.314 7.899L7.474 7.145Q8.058 7.06 8.319 6.531L10.628 1.852Z%27/%3E %3C/svg%3E") center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%271 1 22 22%27%3E %3Cpath d=%27M10.629 1.851Q10.822 1.46 11.193 1.23Q11.564 1 12 1Q12.436 1 12.807 1.23Q13.178 1.46 13.371 1.851L15.682 6.531Q15.942 7.059 16.525 7.145L21.691 7.901Q22.122 7.963 22.456 8.244Q22.79 8.526 22.925 8.941Q23.06 9.357 22.955 9.781Q22.851 10.205 22.538 10.51L18.802 14.148Q18.379 14.56 18.479 15.142L19.361 20.281Q19.436 20.708 19.272 21.115Q19.107 21.522 18.752 21.78Q18.397 22.038 17.959 22.068Q17.521 22.099 17.134 21.893L12.521 19.467Q12 19.193 11.478 19.467L6.861 21.895Q6.477 22.099 6.04 22.068Q5.602 22.037 5.248 21.779Q4.894 21.521 4.73 21.115Q4.565 20.709 4.641 20.277L5.521 15.142Q5.621 14.56 5.198 14.148L1.462 10.512Q1.15 10.21 1.044 9.784Q0.938 9.359 1.073 8.942Q1.208 8.524 1.544 8.242Q1.88 7.96 2.314 7.899L7.474 7.145Q8.058 7.06 8.319 6.531L10.628 1.852Z%27/%3E %3C/svg%3E") center/contain no-repeat;
 }
 
 @media (prefers-reduced-motion: no-preference) {

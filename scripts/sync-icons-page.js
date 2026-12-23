@@ -7,13 +7,13 @@
 //
 // A glyph is every "icon-name.svg" of the pack; the -before/-after layers of a duo glyph are not glyphs of
 // their own. The glyphs of CORE_ICONS in scripts/sync-icons.js, the ones mypgs carries by itself, are
-// marked core. The pack folder is ../myIcons/svg by default, or the MYICONS_DIR environment variable.
+// marked core. The pack folder is ../myIcons by default, or the MYICONS_DIR environment variable; the glyphs are its svg/.
 const fs = require("fs");
 const path = require("path");
 const { CORE_ICONS } = require("./sync-icons.js");
 
 const ROOT = path.resolve(__dirname, "..");
-const ICONS_DIR = process.env.MYICONS_DIR ? path.resolve(process.env.MYICONS_DIR) : path.resolve(ROOT, "../myIcons/svg");
+const ICONS_DIR = path.join(process.env.MYICONS_DIR ? path.resolve(process.env.MYICONS_DIR) : path.resolve(ROOT, "../myIcons"), "svg");
 const PAGE = path.join(ROOT, "site/page/icons.html");
 
 const START = "<!-- icons:grid:start";

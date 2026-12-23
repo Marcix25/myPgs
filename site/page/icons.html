@@ -5,13 +5,13 @@
     <section pgs="section['sctMax'] flex['column' 'gapElements']">
         <div pgs="flex['column' 'gapParagraphs']">
             <h1 class="demoContent-heading">Icons</h1>
-            <p>Every glyph is inline SVG painted as a mask, so it takes the text color and the font size of the element around it and needs no icon font. The token says "this is an icon", the option says which one: <code>pgs="icon['icon-name']"</code>.</p>
+            <p>Every glyph is a character of the myIcons variable font, drawn from Lucide: it takes the text color, it is a quarter larger than the text around it, and it comes as an outline, solid or duotone, with a stroke from 100 to 900. The token says "this is an icon", the option says which one: <code>pgs="icon['icon-name']"</code>.</p>
         </div>
 
         <!-- = THE SET -->
         <div pgs="flex['column' 'gapParagraphs']">
             <h2>The set</h2>
-            <p>Click a glyph to copy its HTML tag, its CSS or its SVG code.</p>
+            <p>Choose the style, the colors and the stroke, then click a glyph to copy its HTML tag, written with those options, its CSS or its SVG code.</p>
         </div>
 
         <div class="icons-toolbar" pgs="flex['row' 'gapParagraphs' 'wrap' 'itemCenter']">
@@ -23,9 +23,47 @@
                 <div pgs="search-suggestions"></div>
             </form>
             <div pgs="flex['row' 'gapParagraphs' 'wrap']" role="group" aria-label="Which glyphs to show">
-                <button pgs="button['btnMini' 'btnTransparent']" type="button" data-scope="all" aria-pressed="true">All (282)</button>
+                <button pgs="button['btnMini' 'btnTransparent']" type="button" data-scope="all" aria-pressed="true">All (268)</button>
                 <button pgs="button['btnMini' 'btnTransparent']" type="button" data-scope="core" aria-pressed="false">Core (14)</button>
-                <button pgs="button['btnMini' 'btnTransparent']" type="button" data-scope="pack" aria-pressed="false">Pack only (268)</button>
+                <button pgs="button['btnMini' 'btnTransparent']" type="button" data-scope="pack" aria-pressed="false">Pack only (254)</button>
+            </div>
+        </div>
+
+        <div class="icons-controls" pgs="flex['column' 'gapParagraphs']">
+            <div pgs="flex['row' 'gapParagraphs' 'wrap' 'itemCenter']">
+                <div pgs="flex['row' 'gapParagraphs' 'wrap']" role="group" aria-label="Style of the glyphs">
+                    <button pgs="button['btnMini' 'btnTransparent']" type="button" data-style="" aria-pressed="true"><i pgs="icon['icon-star']" aria-hidden="true"></i>Outline</button>
+                    <button pgs="button['btnMini' 'btnTransparent']" type="button" data-style="iconSolid" aria-pressed="false"><i pgs="icon['icon-star' 'iconSolid']" aria-hidden="true"></i>Solid</button>
+                    <button pgs="button['btnMini' 'btnTransparent']" type="button" data-style="iconDuotone" aria-pressed="false"><i pgs="icon['icon-star' 'iconDuotone']" aria-hidden="true"></i>Duotone</button>
+                </div>
+                <label class="icons-control" pgs="box['boxMini'] flex['row' 'gapParagraphs' 'itemCenter']">
+                    <input pgs="inputColor" type="color" id="icons-color" value="#000000">
+                    <strong>Main</strong>
+                    <output id="icons-color-value" for="icons-color"></output>
+                </label>
+                <label class="icons-control" pgs="box['boxMini'] flex['row' 'gapParagraphs' 'itemCenter']">
+                    <input pgs="inputColor" type="color" id="icons-duotone" value="#000000">
+                    <strong>Duotone</strong>
+                    <output id="icons-duotone-value" for="icons-duotone"></output>
+                </label>
+                <label class="icons-control icons-control-range" pgs="box['boxMini'] flex['row' 'gapParagraphs' 'itemCenter']">
+                    <strong>Opacity</strong>
+                    <input pgs="range" type="range" id="icons-opacity" min="0" max="100" value="32">
+                    <output id="icons-opacity-value" for="icons-opacity">32%</output>
+                </label>
+                <button pgs="button['btnMini' 'btnTransparent']" type="button" id="icons-reset">Reset</button>
+            </div>
+            <div pgs="flex['row' 'gapParagraphs' 'wrap' 'itemCenter']" role="group" aria-label="Stroke of the glyphs">
+                <strong>Weight</strong>
+                <button pgs="button['btnMini' 'btnTransparent']" type="button" data-weight="100" aria-pressed="false">100</button>
+                <button pgs="button['btnMini' 'btnTransparent']" type="button" data-weight="200" aria-pressed="false">200</button>
+                <button pgs="button['btnMini' 'btnTransparent']" type="button" data-weight="300" aria-pressed="false">300</button>
+                <button pgs="button['btnMini' 'btnTransparent']" type="button" data-weight="400" aria-pressed="false">400</button>
+                <button pgs="button['btnMini' 'btnTransparent']" type="button" data-weight="500" aria-pressed="true">500</button>
+                <button pgs="button['btnMini' 'btnTransparent']" type="button" data-weight="600" aria-pressed="false">600</button>
+                <button pgs="button['btnMini' 'btnTransparent']" type="button" data-weight="700" aria-pressed="false">700</button>
+                <button pgs="button['btnMini' 'btnTransparent']" type="button" data-weight="800" aria-pressed="false">800</button>
+                <button pgs="button['btnMini' 'btnTransparent']" type="button" data-weight="900" aria-pressed="false">900</button>
             </div>
         </div>
 
@@ -329,62 +367,6 @@
             <button class="icons-item" pgs="button['btnVertical']" type="button" data-icon="code" data-core="false" title="Show the code of icon-code">
                 <i pgs="icon['iconLarge' 'icon-code']" aria-hidden="true"></i>
                 <span class="icons-item-name">icon-code</span>
-            </button>
-            <button class="icons-item" pgs="button['btnVertical']" type="button" data-icon="codeCss" data-core="false" title="Show the code of icon-codeCss">
-                <i pgs="icon['iconLarge' 'icon-codeCss']" aria-hidden="true"></i>
-                <span class="icons-item-name">icon-codeCss</span>
-            </button>
-            <button class="icons-item" pgs="button['btnVertical']" type="button" data-icon="codeGo" data-core="false" title="Show the code of icon-codeGo">
-                <i pgs="icon['iconLarge' 'icon-codeGo']" aria-hidden="true"></i>
-                <span class="icons-item-name">icon-codeGo</span>
-            </button>
-            <button class="icons-item" pgs="button['btnVertical']" type="button" data-icon="codeHtml" data-core="false" title="Show the code of icon-codeHtml">
-                <i pgs="icon['iconLarge' 'icon-codeHtml']" aria-hidden="true"></i>
-                <span class="icons-item-name">icon-codeHtml</span>
-            </button>
-            <button class="icons-item" pgs="button['btnVertical']" type="button" data-icon="codeJs" data-core="false" title="Show the code of icon-codeJs">
-                <i pgs="icon['iconLarge' 'icon-codeJs']" aria-hidden="true"></i>
-                <span class="icons-item-name">icon-codeJs</span>
-            </button>
-            <button class="icons-item" pgs="button['btnVertical']" type="button" data-icon="codeJson" data-core="false" title="Show the code of icon-codeJson">
-                <i pgs="icon['iconLarge' 'icon-codeJson']" aria-hidden="true"></i>
-                <span class="icons-item-name">icon-codeJson</span>
-            </button>
-            <button class="icons-item" pgs="button['btnVertical']" type="button" data-icon="codeJsx" data-core="false" title="Show the code of icon-codeJsx">
-                <i pgs="icon['iconLarge' 'icon-codeJsx']" aria-hidden="true"></i>
-                <span class="icons-item-name">icon-codeJsx</span>
-            </button>
-            <button class="icons-item" pgs="button['btnVertical']" type="button" data-icon="codeMd" data-core="false" title="Show the code of icon-codeMd">
-                <i pgs="icon['iconLarge' 'icon-codeMd']" aria-hidden="true"></i>
-                <span class="icons-item-name">icon-codeMd</span>
-            </button>
-            <button class="icons-item" pgs="button['btnVertical']" type="button" data-icon="codePhp" data-core="false" title="Show the code of icon-codePhp">
-                <i pgs="icon['iconLarge' 'icon-codePhp']" aria-hidden="true"></i>
-                <span class="icons-item-name">icon-codePhp</span>
-            </button>
-            <button class="icons-item" pgs="button['btnVertical']" type="button" data-icon="codePy" data-core="false" title="Show the code of icon-codePy">
-                <i pgs="icon['iconLarge' 'icon-codePy']" aria-hidden="true"></i>
-                <span class="icons-item-name">icon-codePy</span>
-            </button>
-            <button class="icons-item" pgs="button['btnVertical']" type="button" data-icon="codeSass" data-core="false" title="Show the code of icon-codeSass">
-                <i pgs="icon['iconLarge' 'icon-codeSass']" aria-hidden="true"></i>
-                <span class="icons-item-name">icon-codeSass</span>
-            </button>
-            <button class="icons-item" pgs="button['btnVertical']" type="button" data-icon="codeScss" data-core="false" title="Show the code of icon-codeScss">
-                <i pgs="icon['iconLarge' 'icon-codeScss']" aria-hidden="true"></i>
-                <span class="icons-item-name">icon-codeScss</span>
-            </button>
-            <button class="icons-item" pgs="button['btnVertical']" type="button" data-icon="codeSql" data-core="false" title="Show the code of icon-codeSql">
-                <i pgs="icon['iconLarge' 'icon-codeSql']" aria-hidden="true"></i>
-                <span class="icons-item-name">icon-codeSql</span>
-            </button>
-            <button class="icons-item" pgs="button['btnVertical']" type="button" data-icon="codeSvg" data-core="false" title="Show the code of icon-codeSvg">
-                <i pgs="icon['iconLarge' 'icon-codeSvg']" aria-hidden="true"></i>
-                <span class="icons-item-name">icon-codeSvg</span>
-            </button>
-            <button class="icons-item" pgs="button['btnVertical']" type="button" data-icon="codeTs" data-core="false" title="Show the code of icon-codeTs">
-                <i pgs="icon['iconLarge' 'icon-codeTs']" aria-hidden="true"></i>
-                <span class="icons-item-name">icon-codeTs</span>
             </button>
             <button class="icons-item" pgs="button['btnVertical']" type="button" data-icon="columns" data-core="false" title="Show the code of icon-columns">
                 <i pgs="icon['iconLarge' 'icon-columns']" aria-hidden="true"></i>
@@ -1182,7 +1164,7 @@
                 <small><strong>Inside mypgs.</strong> Only the 14 glyphs a component of the library draws by itself are in the mypgs stylesheet: the chevrons, the close buttons, the marks on alerts, the search, dark-mode and hamburger glyphs. They come in with the library, by structure, with nothing to load. They are marked <span pgs="badge['badgeSoft']">core</span> in the set above.</small>
             </div>
             <div pgs="box">
-                <small><strong>The myIcons pack.</strong> The full set of 282 glyphs is the separate <code>@marcix/myicons</code> package, and it holds the core ones too. Load its stylesheet after mypgs and write the same option: a glyph reads the same whichever of the two holds it. Without the pack, a glyph that is not core draws nothing.</small>
+                <small><strong>The myIcons pack.</strong> The other 254 glyphs are the separate <code>@marcix/myicons</code> package: the rest of the same font, under the same name. Load its stylesheet after mypgs and write the same option: the browser takes each glyph from the part of the font that has it. Without the pack, a glyph that is not core draws nothing.</small>
             </div>
         </div>
     </section>
@@ -1261,7 +1243,7 @@
                 <div class="icons-preview" pgs="">
                     <div pgs="flex['column' 'gapParagraphs' 'itemCenter']">
                         <i pgs="icon['icon-heart']"></i>
-                        <small>1em</small>
+                        <small>1.25em</small>
                     </div>
                     <div pgs="flex['column' 'gapParagraphs' 'itemCenter']">
                         <i pgs="icon['iconMedium' 'icon-heart']"></i>
@@ -1274,7 +1256,7 @@
                 </div>
                 <div pgs="flex['column' 'gapParagraphs']">
                     <strong>Size</strong>
-                    <small>The font size of the element, or iconMedium and iconLarge. --icon-size sets any other.</small>
+                    <small>A quarter larger than the text, or iconMedium and iconLarge. --icon-size sets any other.</small>
                 </div>
                 <div class="icons-snippet" pgs="background['bgBlackFixed'] textColor['txtWhiteFixed'] marginTop['mgTpAuto']">
                     <pre><code id="icons-use-size">&lt;i pgs="icon['icon-heart']"&gt;&lt;/i&gt;
@@ -1361,15 +1343,15 @@
         <ol pgs="steps">
             <li pgs="steps-step">
                 <h3>Add the file</h3>
-                <p>Put <code>icon-name.svg</code> in <code>myIcons/svg/</code>, camelCase, one <code>viewBox</code> and no fixed colors: the shape is a mask and takes the text color.</p>
+                <p>Put <code>icon-name.svg</code> in <code>myIcons/svg/</code>, camelCase, drawn as Lucide draws: strokes on a 24 × 24 grid, no fixed colors. Add its row to <code>ICONS.md</code>.</p>
             </li>
             <li pgs="steps-step">
                 <h3>Build the pack</h3>
-                <p>Run <code>npm run build</code> in <code>myIcons</code> to rewrite <code>dist/icons.css</code>.</p>
+                <p>Run <code>npm run build</code> in <code>myIcons</code>: it draws the solid version, builds the font and splits it into the core part and <code>dist/icons.css</code>.</p>
             </li>
             <li pgs="steps-step">
                 <h3>Carry it in mypgs, only if needed</h3>
-                <p>If a component of mypgs starts to draw it on its own, add its name to <code>CORE_ICONS</code> in <code>scripts/sync-icons.js</code> and run <code>npm run icons:sync</code> in mypgs.</p>
+                <p>If a component of mypgs starts to draw it on its own, mark it <code>core</code> in <code>ICONS.md</code>, add its name to <code>CORE_ICONS</code> in <code>scripts/sync-icons.js</code> and run <code>npm run icons:sync</code> in mypgs.</p>
             </li>
         </ol>
     </section>
@@ -1454,6 +1436,106 @@
             var modal = document.getElementById("icons-modal");
             var statusTimer;
 
+            //= LOOK
+            // the style, the stroke and the colors chosen above the grid: the style and the stroke are options of
+            // every glyph (so the HTML tag in the modal is the one that draws what you see), the colors are custom
+            // properties on the grid, written in the tag only once they were changed
+            var look = { style: "", weight: "500", color: "", duotone: "", opacity: "32" };
+            var colorInput = document.getElementById("icons-color");
+            var duotoneInput = document.getElementById("icons-duotone");
+            var opacityInput = document.getElementById("icons-opacity");
+            var styleButtons = Array.prototype.slice.call(document.querySelectorAll("[data-style]"));
+            var weightButtons = Array.prototype.slice.call(document.querySelectorAll("[data-weight]"));
+
+            function hex(color) {
+                var parts = color.match(/\d+(\.\d+)?/g) || [0, 0, 0];
+                return "#" + parts.slice(0, 3).map(function (part) {
+                    return ("0" + Math.round(Number(part)).toString(16)).slice(-2);
+                }).join("");
+            }
+
+            function options(name, extra) {
+                var list = (extra || []).concat(["icon-" + name]);
+                if (look.style) list.push(look.style);
+                if (look.weight !== "500") list.push("iconWeight" + look.weight);
+                return "icon[" + list.map(function (option) { return "'" + option + "'"; }).join(" ") + "]";
+            }
+
+            function inlineStyle() {
+                var parts = [];
+                if (look.color) parts.push("--icon-color: " + look.color);
+                if (look.style === "iconDuotone") {
+                    if (look.duotone) parts.push("--icon-duotone-color: " + look.duotone);
+                    if (look.opacity !== "32") parts.push("--icon-duotone-opacity: " + Number(look.opacity) / 100);
+                }
+                return parts.join("; ");
+            }
+
+            function paint() {
+                items.forEach(function (item) {
+                    item.querySelector("i").setAttribute("pgs", options(item.getAttribute("data-icon"), ["iconLarge"]));
+                });
+                grid.style.setProperty("--icon-color", look.color || "");
+                grid.style.setProperty("--icon-duotone-color", look.duotone || "");
+                grid.style.setProperty("--icon-duotone-opacity", String(Number(look.opacity) / 100));
+                styleButtons.forEach(function (button) {
+                    button.setAttribute("aria-pressed", String(button.getAttribute("data-style") === look.style));
+                });
+                weightButtons.forEach(function (button) {
+                    button.setAttribute("aria-pressed", String(button.getAttribute("data-weight") === look.weight));
+                });
+                // the preview of each style, with the stroke and the colors chosen
+                styleButtons.forEach(function (button) {
+                    var list = ["icon-star"];
+                    if (button.getAttribute("data-style")) list.push(button.getAttribute("data-style"));
+                    if (look.weight !== "500") list.push("iconWeight" + look.weight);
+                    var glyph = button.querySelector("i");
+                    glyph.setAttribute("pgs", "icon[" + list.map(function (option) { return "'" + option + "'"; }).join(" ") + "]");
+                    glyph.style.setProperty("--icon-color", look.color || "");
+                    glyph.style.setProperty("--icon-duotone-color", look.duotone || "");
+                    glyph.style.setProperty("--icon-duotone-opacity", String(Number(look.opacity) / 100));
+                });
+                var text = hex(getComputedStyle(grid).color);
+                colorInput.value = look.color || text;
+                duotoneInput.value = look.duotone || look.color || text;
+                opacityInput.value = look.opacity;
+                document.getElementById("icons-color-value").textContent = colorInput.value;
+                document.getElementById("icons-duotone-value").textContent = duotoneInput.value;
+                document.getElementById("icons-opacity-value").textContent = look.opacity + "%";
+            }
+
+            styleButtons.forEach(function (button) {
+                button.addEventListener("click", function () {
+                    look.style = button.getAttribute("data-style");
+                    paint();
+                });
+            });
+            weightButtons.forEach(function (button) {
+                button.addEventListener("click", function () {
+                    look.weight = button.getAttribute("data-weight");
+                    paint();
+                });
+            });
+            colorInput.addEventListener("input", function () {
+                look.color = colorInput.value;
+                paint();
+            });
+            duotoneInput.addEventListener("input", function () {
+                look.duotone = duotoneInput.value;
+                paint();
+            });
+            opacityInput.addEventListener("input", function () {
+                look.opacity = opacityInput.value;
+                paint();
+            });
+            document.getElementById("icons-reset").addEventListener("click", function () {
+                look = { style: "", weight: "500", color: "", duotone: "", opacity: "32" };
+                paint();
+            });
+            // the dark mode changes the text color the pickers start from
+            new MutationObserver(paint).observe(document.documentElement, { attributes: true });
+            paint();
+
             function apply() {
                 var query = input.value.trim().toLowerCase();
                 var shown = 0;
@@ -1487,12 +1569,18 @@
                 return document.getElementById(id);
             }
 
-            // the drawing is a data URI in the custom property the stylesheet publishes, so the SVG code is
-            // read back from it instead of being written a second time on the page
+            // the glyphs on the page are the font; the SVG code is the source file of the published myIcons
+            // package, read from a CDN so the site keeps no copy of it: the outline (svg/) or the solid one
+            // (solid/), as chosen above the grid
+            var PACK_CDN = "https://unpkg.com/@marcix/myicons@3/";
+
             function svgOf(name) {
-                var value = getComputedStyle(document.documentElement).getPropertyValue("--icon-glyph-" + name).trim();
-                var match = value.match(/^url\(["']?data:image\/svg\+xml,([\s\S]*?)["']?\)$/);
-                return match ? decodeURIComponent(match[1]) : "";
+                var folder = look.style === "iconSolid" ? "solid" : "svg";
+                return fetch(PACK_CDN + folder + "/icon-" + name + ".svg").then(function (response) {
+                    return response.ok ? response.text() : "";
+                }, function () {
+                    return "";
+                });
             }
 
             // the result is said twice: in the button that was pressed, for whoever looks at it, and in the
@@ -1517,16 +1605,21 @@
                 var name = item.getAttribute("data-icon");
                 var isCore = item.getAttribute("data-core") === "true";
                 var glyph = field("icons-modal-glyph");
-                glyph.setAttribute("pgs", "icon['iconBoxed' 'iconLarge' 'icon-" + name + "']");
+                glyph.setAttribute("pgs", options(name, ["iconBoxed", "iconLarge"]));
+                glyph.style.cssText = inlineStyle();
                 field("icons-modal-title").textContent = "icon-" + name;
                 // fixed markup, no part of it comes from the page: a badge for where the glyph lives, then a line
                 field("icons-modal-origin").innerHTML = isCore
                     ? "<span pgs=\"badge['badgeSoft']\">core</span> Inside mypgs, and in the myIcons pack."
                     : "<span pgs=\"badge['badgeNeutral']\">pack</span> Only in the myIcons pack: load its stylesheet after mypgs.";
-                field("icons-copy-html").textContent = "<i pgs=\"icon['icon-" + name + "']\"></i>";
+                var style = inlineStyle();
+                field("icons-copy-html").textContent = "<i pgs=\"" + options(name) + "\"" + (style ? " style=\"" + style + "\"" : "") + "></i>";
                 field("icons-copy-css").textContent = "var(--icon-glyph-" + name + ")";
                 field("icons-copy-scss").textContent = "@include icon(var(--icon-glyph-" + name + "), \"\");";
-                field("icons-copy-svg").textContent = svgOf(name) || "Not available.";
+                field("icons-copy-svg").textContent = "";
+                svgOf(name).then(function (svg) {
+                    field("icons-copy-svg").textContent = svg.trim() || "Not available.";
+                });
                 say("");
                 globalThis.pgs.modal.api(modal).open();
             }
