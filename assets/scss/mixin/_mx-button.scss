@@ -102,7 +102,7 @@
 // part of every button: aria-current="page" or aria-selected="true" is what marks it, with no option
 // the button reads the state from its ARIA, so no component has to recolor it: any aria-current but false (page,
 // step, location, true...: an empty one is false too) and aria-selected="true". Its glyph turns solid
-// (--icon-fill: 1, the fill of the icons inside it that do not choose their own style)
+// (--icon-fill: 1, the fill of the icons inside it, outline or duotone)
 @mixin buttonCurrent() {
 
     &:where([aria-current]:not([aria-current="false"], [aria-current=""])),
@@ -155,6 +155,8 @@
 // checked, and, with no icon of its own, a mark once it is checked (a crossed circle for a checkbox, which a
 // second click takes away, a dot for a radio). The size is the button's: btnMini for a small chip
 @mixin buttonChip() {
+    --buttonChip-checkbox-icon: var(--icon-glyph-circleXmark);
+    --buttonChip-radio-icon: var(--icon-glyph-circle);
     @include buttonTwoState();
 
     //### icon
@@ -171,7 +173,7 @@
 
             &::after {
                 color: inherit;
-                @include icon(var(--icon-glyph-circleXmark), "");
+                @include icon(var(--buttonChip-checkbox-icon), "");
             }
         }
 
@@ -182,7 +184,7 @@
             &::after {
                 order: -1;
                 color: inherit;
-                @include icon(var(--icon-glyph-circle), "");
+                @include icon(var(--buttonChip-radio-icon), "");
             }
         }
     }

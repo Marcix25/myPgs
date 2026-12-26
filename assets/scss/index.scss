@@ -19,6 +19,8 @@ $pgs-exclude: () !default;
 // what acts on the whole page: the theme. svg has no CSS of its own (features/_svg.scss is only the
 // source of its documentation), its part is the JavaScript
 @if pgs-module("darkmode") { @include loader.load("features/darkmode"); }
+// the font of the core icons: a project that loads the myIcons stylesheet, which has them too, leaves it out
+@if pgs-module("iconFont") { @include loader.load("features/iconFont"); }
 
 //# COMPONENTS
 // every part through loader.load (_loader.scss), which writes it once: a part asks for the parts it is built

@@ -1,9 +1,7 @@
 @use "../mixin/mixin" as *;
-// the core part of the myIcons font, its @font-face and the license of its drawings, written once
-@use "iconFont";
 
 //# ICON
-// A glyph, a character of the myIcons font (its core part embedded in essential/_iconFont.scss, the
+// A glyph, a character of the myIcons font (its core part embedded in features/_iconFont.scss, the
 // characters in mixin/_mx-icons.scss). The token says "this element is an icon", the option says which one. What mixin/_mx-icons.scss holds is only what the library's own
 // components draw (the CORE_ICONS of scripts/sync-icons.js, read from the myIcons pack); the rest of
 // the set is the myIcons stylesheet, loaded next to this one, which writes the same option.
@@ -36,8 +34,28 @@
     --icon-size: 1.25em;
 }
 
-:root {
-    @each $name, $char in $icons-builtin {
+// a character of the system for every glyph the components or the examples write, so that none is ever a gap: the
+// ones of the myIcons font take their place, from features/_iconFont.scss (the 4 core ones, the iconFont feature)
+// and from the myIcons stylesheet (all of them), both on :root. At no specificity, so any :root wins
+$icons-system: (
+    chevronDown: '"\\25BE"',
+    check: '"\\2713"',
+    close: '"\\2715"',
+    circle: '"\\25CB"',
+    circleXmark: var(--icon-glyph-close),
+    circleCheck: var(--icon-glyph-check),
+    circleInfo: '"i"',
+    triangleExclamation: '"!"',
+    magnifyingGlass: '"\\1F50D\\FE0E"',
+    hamburger: '"\\2261"',
+    hamburgerTwo: '"="',
+    sun: '"\\2600\\FE0E"',
+    moon: '"\\263E\\FE0E"',
+    star: '"\\2605"',
+);
+
+:where(:root) {
+    @each $name, $char in $icons-system {
         --icon-glyph-#{$name}: #{$char};
     }
 }
@@ -59,7 +77,7 @@
     // the key is the bare glyph name, so both prefixes are written out here: the character goes on
     // --icon-glyph-*, away from the icon's own configuration, and the option keeps the icon- form that is
     // written in the markup
-    @each $name, $char in $icons-builtin {
+    @each $name, $char in $icons-system {
         &:where([pgs*="'icon-#{$name}'"]) { --icon: var(--icon-glyph-#{$name}); }
     }
 
@@ -86,16 +104,21 @@
     // The outline is laid over the solid shape out of the flow, at the place the solid one would take alone: the
     // top of the inline grid of a plain icon, the middle of the circle of iconBoxed, which is a flex box and
     // would otherwise put the two layers side by side
+    // In the active state of its control (--icon-fill: 1) it turns solid like an outline icon: the solid shape takes
+    // the icon color at full opacity and the outline goes, or it would close the details cut out of the shape
     &:where([pgs*="'iconDuotone'"]) {
         display: inline-grid;
         place-items: center;
         position: relative;
         isolation: isolate;
+        // the grid takes the line in place of its ::before: the same offset of iconBase(), or a duotone icon
+        // would sit higher than an outline one beside the same text
+        vertical-align: calc(var(--icon-size, 1.25em) * -.125);
 
         &::before {
             font-variation-settings: "FILL" 1, "TONE" 0;
-            color: var(--icon-duotone-color, var(--icon-color, inherit));
-            opacity: var(--icon-duotone-opacity, .32);
+            color: color-mix(in srgb, var(--icon-color, currentColor) calc(var(--icon-fill, 0) * 100%), var(--icon-duotone-color, var(--icon-color, currentColor)));
+            opacity: max(var(--icon-duotone-opacity, .32), var(--icon-fill, 0));
         }
 
         &::after {
@@ -103,6 +126,7 @@
             @include iconGlyph();
             position: absolute;
             font-variation-settings: "FILL" 0, "TONE" 0;
+            opacity: calc(1 - var(--icon-fill, 0));
             z-index: 1;
         }
     }

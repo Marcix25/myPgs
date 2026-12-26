@@ -35,7 +35,7 @@
  * - btnMini: borrowed purely to illustrate option("button"); belongs to the button component.
  * - btnIconOnly: borrowed purely to illustrate several options in one call; belongs to the button component.
  * - icon: borrowed purely to illustrate option(component).list(); belongs to the icon component.
- * - icon-moon: one of the icon-* glyphs, borrowed for the same example; belongs to the icon component.
+ * - icon-close: one of the icon-* glyphs, borrowed for the same example; belongs to the icon component.
  * - flex: borrowed to show a layout option written through option("flex"); belongs to the flex layout.
  * - itemCenter: a layout option of flex, borrowed for the same example.
  * - headerCompactFrom: borrowed purely to illustrate data.getValueBrackets/setValueBrackets; belongs to the header component.
@@ -64,8 +64,8 @@ instance.add("button").option("button").add("btnMini", "btnIconOnly");
 instance.option("button").contains("btnMini");
 instance.option("button").toggle("btnMini");
 instance.option("button").remove("btnIconOnly");
-instance.add("icon").option("icon").add("icon-moon");
-instance.option("icon").list(); // ["icon-moon"]: what the markup holds now
+instance.add("icon").option("icon").add("icon-close");
+instance.option("icon").list(); // ["icon-close"]: what the markup holds now
 instance.add("flex").option("flex").add("itemCenter");
 instance.data.getValueBrackets("headerCompactFrom"); // pgs-data only, never the pgs bracket
 instance.data.setValueBrackets("headerCompactFrom", "600");

@@ -1,12 +1,13 @@
 {
-    "$comment": "The parts of mypgs. essential: always loaded, a project cannot leave them out (the components most others are built on). features (what acts on the whole page rather than on a block of markup: the theme, the external SVGs), page and components: what a project picks in mypgs.config.json, each name true or false; a name that is false or missing is left out. Each list is in the order its parts were added to the library, so a new one is always at the end (and at the end of mypgs.config.example.json, which is generated from this file). scss: the file index.scss loads for it (index.scss decides the order of the CSS, not this list); js: the file under assets/javascript/modules/ that imports and registers it; requires: what it needs to work, added when the part is on (markup its JavaScript builds, or rules it builds on). The base, the patterns (color, border, typography, general) and the layout utilities (section, flex, grid, flexGrid, breakpoints, utilities, spacing, size) are always loaded too.",
+    "$comment": "The parts of mypgs. essential: always loaded, a project cannot leave them out (the components most others are built on). features (what acts on the whole page rather than on a block of markup: the theme, the external SVGs, the font of the core icons, off in a project that loads the myIcons stylesheet), page and components: what a project picks in mypgs.config.json, each name true or false; a name that is false or missing is left out. Each list is in the order its parts were added to the library, so a new one is always at the end (and at the end of mypgs.config.example.json, which is generated from this file). scss: the file index.scss loads for it (index.scss decides the order of the CSS, not this list); js: the file under assets/javascript/modules/ that imports and registers it; requires: what it needs to work, added when the part is on (markup its JavaScript builds, or rules it builds on). The base, the patterns (color, border, typography, general) and the layout utilities (section, flex, grid, flexGrid, breakpoints, utilities, spacing, size) are always loaded too.",
     "essential": {
         "button": { "scss": "essential/button" },
         "icon": { "scss": "essential/icon" }
     },
     "features": {
         "darkmode": { "scss": "features/darkmode", "js": "darkmode" },
-        "svg": { "js": "svg" }
+        "svg": { "js": "svg" },
+        "iconFont": { "scss": "features/iconFont" }
     },
     "page": {
         "header": { "scss": "page/header", "js": "header" },

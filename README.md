@@ -77,7 +77,8 @@ Every part is in the bundle by default. A project sets the ones it uses in a `my
 folder the build runs from (`pgsModules()` reads it from `process.cwd()`;
 `pgsModules({ config: "path/to/mypgs.config.json" })` reads another one): each part `true` or `false`,
 under `features` (what acts on the whole page rather than on a block of markup: darkmode, the theme switch
-and its stored choice; svg, the recoloring and the aspect ratio of external SVGs), `page` (the parts of the
+and its stored choice; svg, the recoloring and the aspect ratio of external SVGs; iconFont, the font of the 4
+core icons, to set to `false` in a project that loads the myIcons stylesheet, which has them too), `page` (the parts of the
 page: header, footer, pageShell, navSmart) and `components`, by the names of
 [`assets/modules.json`](assets/modules.json).
 
