@@ -52,6 +52,14 @@
         overflow: auto;
     }
 
+    //+ cascade beside
+    // a panel with a submenu open beside it does not scroll: overflow auto would clip the submenu, which is
+    // absolute inside it but drawn outside its edge, and leave it unclickable. Only while that submenu is open, so
+    // a long panel with no submenu open still scrolls inside itself
+    >:where([pgs~="dropdown-content"]:has([pgs-state~="open"]>[pgs~="dropdown-content"]:not([pgs-state~="inPlace"]))) {
+        overflow: visible;
+    }
+
     //+ cascade in place
     // a dropdown inside the content of another (a cascade, a submenu) with no room on either side opens in the
     // flow, under its trigger, inside the panel it sits in
