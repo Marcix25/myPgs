@@ -832,8 +832,8 @@
   --input-border: var(--border-width) var(--border-style) transparent;
   --input-background: transparent;
   --input-borderRadius: var(--buttonGroup-borderRadius-inner, var(--borderRadius-paragraphs));
-  --input-paddingBlock: max(0px, calc(var(--input-padding) / 2 - var(--_buttonGroup-inset, 0px)));
-  min-block-size: max(0px, var(--input-minHeight) - var(--_buttonGroup-inset, 0px) * 2);
+  --input-paddingBlock: max(0px, calc(var(--input-padding) / 2 - var(--_control-inset, 0px)));
+  min-block-size: max(0px, var(--input-minHeight) - var(--_control-inset, 0px) * 2);
   width: auto;
 }
 
@@ -2116,12 +2116,12 @@
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForButtonGroup'"]) {
-  --button-paddingBlock: max(0px, calc(var(--button-padding) / 2 - var(--_buttonGroup-inset, 0px)));
-  min-block-size: max(0px, var(--button-minHeight) - var(--_buttonGroup-inset, 0px) * 2);
+  --button-paddingBlock: max(0px, calc(var(--button-padding) / 2 - var(--_control-inset, 0px)));
+  min-block-size: max(0px, var(--button-minHeight) - var(--_control-inset, 0px) * 2);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForButtonGroup'"]):where([pgs*="'btnIconOnly'"]) {
-  min-inline-size: max(0px, var(--button-minHeight) - var(--_buttonGroup-inset, 0px) * 2);
+  min-inline-size: max(0px, var(--button-minHeight) - var(--_control-inset, 0px) * 2);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForHeader'"]) {
@@ -3133,9 +3133,9 @@
   --buttonGroup-gap: calc(var(--gap-details) / 2);
   --buttonGroup-borderWidth: 0px;
   --buttonGroup-borderColor: var(--border-color);
-  --_buttonGroup-inset: calc(var(--buttonGroup-padding) + var(--buttonGroup-borderWidth));
-  --buttonGroup-borderRadius-inner: calc(var(--control-borderRadius) - var(--_buttonGroup-inset));
-  --buttonGroup-borderRadius: calc(var(--buttonGroup-borderRadius-inner) + var(--_buttonGroup-inset));
+  --_control-inset: calc(var(--buttonGroup-padding) + var(--buttonGroup-borderWidth));
+  --buttonGroup-borderRadius-inner: calc(var(--control-borderRadius) - var(--_control-inset));
+  --buttonGroup-borderRadius: calc(var(--buttonGroup-borderRadius-inner) + var(--_control-inset));
   --buttonGroup-timing: 400ms ease-out;
   display: flex;
   flex-wrap: nowrap;
@@ -4053,24 +4053,14 @@
 }
 
 :where(dialog[pgs~=modal-dialog]) :where([pgs~=modal-dialog-content]) {
-  --section-maxWidth: calc(var(--page-width) + (var(--page-padding) * 2));
-  --section-marginInline: auto;
-  --section-paddingInline: var(--page-padding);
-  --section-paddingBlock: 0rem;
   width: 100%;
+  max-width: var(--page-width);
   position: relative;
   container-type: inline-size;
-  margin-inline: var(--section-marginInline);
-  max-width: var(--section-maxWidth);
-  padding-inline: var(--section-paddingInline);
-  padding-block: var(--section-paddingBlock);
-  --section-maxWidth: var(--page-width);
-  --section-paddingInline: 0rem;
   display: flex;
   --gap: 0;
   gap: var(--gap);
   flex-direction: column;
-  margin-inline: unset;
   cursor: auto;
   background: var(--modal-background);
   color: var(--modal-color);
@@ -5376,6 +5366,7 @@
   --search-background: var(--color-box);
   --search-color: var(--color-black);
   --search-borderWidth: var(--border-width);
+  --_control-inset: var(--search-borderWidth);
   --search-borderColor: var(--border-color);
   position: relative;
   display: flex;
@@ -5465,10 +5456,6 @@
 
 :is([pgs~=search], [pgs*="search["]):not(:has(> :is(button:not([type]), button[type=submit], input[type=submit]))) {
   --search-input-padding: var(--SIZE-paragraphs);
-}
-
-:is([pgs~=search], [pgs*="search["]) > :where(button, [pgs~=button], [pgs*="button["]) {
-  --button-minHeight: calc(var(--control-height) - var(--search-borderWidth) * 2);
 }
 
 :is([pgs~=search], [pgs*="search["]) :where([pgs~=search-suggestions]) {

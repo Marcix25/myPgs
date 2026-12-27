@@ -268,7 +268,7 @@
 //# BUTTON GROUP
 // an item of a buttonGroup: transparent, so the background of the group shows through, and as much shorter as
 // the group is padded and bordered, so the group with its buttons is as tall as a button outside it. It reads
-// --_buttonGroup-inset, which the group works out and passes down: outside a group it is 0 and only the
+// --_control-inset, which the group works out and passes down: outside a group it is 0 and only the
 // transparency is left
 @mixin buttonForButtonGroup() {
     @include buttonTransparent();
@@ -282,10 +282,10 @@
     }
     // the height and the least room round the label both lose the inset: the room alone would push a small group
     // past a small control (a btnMini group with a border of 1px was 36.5px, with the padding of a field 42px)
-    --button-paddingBlock: max(0px, calc(var(--button-padding) / 2 - var(--_buttonGroup-inset, 0px)));
-    min-block-size: max(0px, calc(var(--button-minHeight) - var(--_buttonGroup-inset, 0px) * 2));
+    --button-paddingBlock: max(0px, calc(var(--button-padding) / 2 - var(--_control-inset, 0px)));
+    min-block-size: max(0px, calc(var(--button-minHeight) - var(--_control-inset, 0px) * 2));
 
-    &:where([pgs*="'btnIconOnly'"]) { min-inline-size: max(0px, calc(var(--button-minHeight) - var(--_buttonGroup-inset, 0px) * 2)); }
+    &:where([pgs*="'btnIconOnly'"]) { min-inline-size: max(0px, calc(var(--button-minHeight) - var(--_control-inset, 0px) * 2)); }
 }
 
 //# HEADER & NAVSMART

@@ -76,8 +76,8 @@ Search markup, configuration, behavior, and usage example. Two custom events bub
 - `bgTransparent`: inside background's own bracket, sets a fully transparent background.
 - `row`: sets the horizontal direction inside the flex bracket.
 - `nowrap`: inside flex's own bracket, keeps the field and the button of the searchMinWidth example on one row.
+- `btnForButtonGroup`: on every button inside the form (the submit, the close), as in a buttonGroup: transparent, so only the icon shows, and as tall as the bar inside its border, so the bar stays as tall as a control; see Button.
 - `btnIconOnly`: presents search and close actions as icon buttons.
-- `btnTransparent`: keeps the submit button flat inside the field, so only the icon shows.
 - `icon-magnifyingGlass`: the glyph used there.
 - `icon-check`: the glyph of the one item with its own icon in the example script.
 - `icon-close`: the cross that dismisses.
@@ -111,7 +111,7 @@ Search field with live suggestions embedded directly in the page.
 
 ```html
 <form pgs="search" role="search" pgs-data="searchPlaceholder[Type a component name] searchNoResults[No component matches]" autocomplete="off" action="" method="get">
-    <button pgs="button['btnIconOnly' 'btnTransparent']" type="submit" title="Search">
+    <button pgs="button['btnForButtonGroup' 'btnIconOnly']" type="submit" title="Search">
         <i pgs="icon['icon-magnifyingGlass']"></i>
     </button>
     <input pgs="search-input" type="search" name="s" placeholder="Search" aria-label="Search" value="">
@@ -125,7 +125,7 @@ From the mobile breakpoint up the field keeps a minimum width, using pgs=&quot;s
 
 ```html
 <form pgs="search['searchMinWidth']" role="search" autocomplete="off" action="" method="get">
-    <button pgs="button['btnIconOnly' 'btnTransparent']" type="submit" title="Search">
+    <button pgs="button['btnForButtonGroup' 'btnIconOnly']" type="submit" title="Search">
         <i pgs="icon['icon-magnifyingGlass']"></i>
     </button>
     <input pgs="search-input" type="search" name="s" placeholder="Search" aria-label="Search" value="">
@@ -149,14 +149,14 @@ Search opened from an icon button inside a small modal, intended for the mobile 
         <div pgs="flex['row'] modal-dialog-content background['bgTransparent']">
 
             <form pgs="search" role="search" autocomplete="off" action="/" method="get">
-                <button pgs="button['btnIconOnly' 'btnTransparent']" type="submit" title="Search">
+                <button pgs="button['btnForButtonGroup' 'btnIconOnly']" type="submit" title="Search">
                     <i pgs="icon['icon-magnifyingGlass']"></i>
                 </button>
 
                 <input pgs="search-input" type="search" name="s" placeholder="Search" aria-label="Search" value="">
                 <div pgs="search-suggestions"></div>
 
-                <button type="button" pgs="modal-close button['btnIconOnly']" aria-label="Close search">
+                <button type="button" pgs="modal-close button['btnForButtonGroup' 'btnIconOnly']" aria-label="Close search">
                     <i pgs="icon['icon-close']"></i>
                 </button>
             </form>

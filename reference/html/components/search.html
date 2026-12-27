@@ -65,8 +65,8 @@
  * - row: sets the horizontal direction inside the flex bracket.
  * - nowrap: inside flex's own bracket, keeps the field and the button of the searchMinWidth example on one row.
  * - modalContainerPGS: moves the dialog of the overlay into the first element carrying the pgs token header (the site header, in the example), as a mobile navigation would; see Modal.
+ * - btnForButtonGroup: on every button inside the form (the submit, the close), as in a buttonGroup: transparent, so only the icon shows, and as tall as the bar inside its border, so the bar stays as tall as a control; see Button.
  * - btnIconOnly: presents search and close actions as icon buttons.
- * - btnTransparent: keeps the submit button flat inside the field, so only the icon shows.
  * - icon: draws the glyph at the start of every suggestion; see Icon for the whole set.
  * - icon-magnifyingGlass: the glyph used there.
  * - icon-check: the glyph of the one item with its own icon in the example script.
@@ -80,7 +80,7 @@
 <demo demo-h3="Inline search" demo-description="Search field with live suggestions embedded directly in the page."></demo>
 <section demo="component">
     <form pgs="search" role="search" pgs-data="searchPlaceholder[Type a component name] searchNoResults[No component matches]" autocomplete="off" action="" method="get">
-        <button pgs="button['btnIconOnly' 'btnTransparent']" type="submit" title="Search">
+        <button pgs="button['btnForButtonGroup' 'btnIconOnly']" type="submit" title="Search">
             <i pgs="icon['icon-magnifyingGlass']"></i>
         </button>
         <input pgs="search-input" type="search" name="s" placeholder="Search" aria-label="Search" value="">
@@ -91,7 +91,7 @@
 <demo demo-h3="Minimum width (searchMinWidth)" demo-description="From the mobile breakpoint up the field keeps a minimum width, using pgs=&quot;search['searchMinWidth']&quot;, so it does not shrink to its placeholder inside a row that is short of room."></demo>
 <section pgs="flex['row' 'nowrap']" demo="component">
     <form pgs="search['searchMinWidth']" role="search" autocomplete="off" action="" method="get">
-        <button pgs="button['btnIconOnly' 'btnTransparent']" type="submit" title="Search">
+        <button pgs="button['btnForButtonGroup' 'btnIconOnly']" type="submit" title="Search">
             <i pgs="icon['icon-magnifyingGlass']"></i>
         </button>
         <input pgs="search-input" type="search" name="s" placeholder="Search" aria-label="Search" value="">
@@ -112,14 +112,14 @@
             <div pgs="flex['row'] modal-dialog-content background['bgTransparent']">
 
                 <form pgs="search" role="search" autocomplete="off" action="/" method="get">
-                    <button pgs="button['btnIconOnly' 'btnTransparent']" type="submit" title="Search">
+                    <button pgs="button['btnForButtonGroup' 'btnIconOnly']" type="submit" title="Search">
                         <i pgs="icon['icon-magnifyingGlass']"></i>
                     </button>
 
                     <input pgs="search-input" type="search" name="s" placeholder="Search" aria-label="Search" value="">
                     <div pgs="search-suggestions"></div>
 
-                    <button type="button" pgs="modal-close button['btnIconOnly']" aria-label="Close search">
+                    <button type="button" pgs="modal-close button['btnForButtonGroup' 'btnIconOnly']" aria-label="Close search">
                         <i pgs="icon['icon-close']"></i>
                     </button>
                 </form>

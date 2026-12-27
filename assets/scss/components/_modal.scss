@@ -113,9 +113,13 @@
 
     //### CONTENT
     :where([pgs~="modal-dialog-content"]) {
-        @include sectionNoPadding();
+        // as wide as the dialog lets it, never wider than the page, and a container for what is inside (the
+        // container queries of a component in the panel answer to it, not to the screen)
+        width: 100%;
+        max-width: var(--page-width);
+        position: relative;
+        container-type: inline-size;
         @include column(0);
-        margin-inline: unset;
         cursor: auto;
         background: var(--modal-background);
         color: var(--modal-color);

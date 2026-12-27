@@ -255,11 +255,11 @@
     --input-border: var(--border-width) var(--border-style) transparent;
     --input-background: transparent;
     --input-borderRadius: var(--buttonGroup-borderRadius-inner, var(--borderRadius-paragraphs));
-    // --_buttonGroup-inset comes from the group (padding + border), 0 outside one. The height and the least room
+    // --_control-inset comes from the group (padding + border), 0 outside one. The height and the least room
     // round the text both lose it, as on btnForButtonGroup: the room alone would push a small group past a small
     // control (a btnMini group with a border of 1px, say)
-    --input-paddingBlock: max(0px, calc(var(--input-padding) / 2 - var(--_buttonGroup-inset, 0px)));
-    min-block-size: max(0px, calc(var(--input-minHeight) - var(--_buttonGroup-inset, 0px) * 2));
+    --input-paddingBlock: max(0px, calc(var(--input-padding) / 2 - var(--_control-inset, 0px)));
+    min-block-size: max(0px, calc(var(--input-minHeight) - var(--_control-inset, 0px) * 2));
     width: auto;
 }
 

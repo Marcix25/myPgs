@@ -13,14 +13,15 @@
     --buttonGroup-borderWidth: 0px;
     --buttonGroup-borderColor: var(--border-color);
     // how far the items sit from the outer edge, padding and border: btnForButtonGroup and inputForButtonGroup take
-    // twice this off their height, so the group is as tall as a control. Worked out here once, the items inherit it
-    --_buttonGroup-inset: calc(var(--buttonGroup-padding) + var(--buttonGroup-borderWidth));
+    // twice this off their height, so the group is as tall as a control. Worked out here once, the items inherit it.
+    // --_control-inset is shared: any container of controls (the bar of a search) sets it the same way
+    --_control-inset: calc(var(--buttonGroup-padding) + var(--buttonGroup-borderWidth));
     // the radius the buttons inside really have: as --button-borderRadius, half their height but never more than
     // --borderRadius-elements; their height is a control's less the inset above and below. In a row the group is
     // a pill anyway; in a column (btgVertical) it is tall, and a radius worked out from the full value went
     // rounder than its buttons
-    --buttonGroup-borderRadius-inner: calc(var(--control-borderRadius) - var(--_buttonGroup-inset));
-    --buttonGroup-borderRadius: calc(var(--buttonGroup-borderRadius-inner) + var(--_buttonGroup-inset));
+    --buttonGroup-borderRadius-inner: calc(var(--control-borderRadius) - var(--_control-inset));
+    --buttonGroup-borderRadius: calc(var(--buttonGroup-borderRadius-inner) + var(--_control-inset));
     --buttonGroup-timing: 400ms ease-out;
 
     display: flex;

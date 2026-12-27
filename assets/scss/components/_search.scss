@@ -11,6 +11,9 @@
     --search-background: var(--color-box);
     --search-color: var(--color-black);
     --search-borderWidth: var(--border-width);
+    // the bar is a container of controls, as a buttonGroup: a button in it with btnForButtonGroup (the submit,
+    // the close) takes twice this off its height, so the bar stays as tall as a control
+    --_control-inset: var(--search-borderWidth);
     --search-borderColor: var(--border-color);
     position: relative;
     display: flex;
@@ -83,9 +86,6 @@
     // no submit button (a button with no type submits too): the text would touch the edges of the
     // form, so the field takes room on its sides
     &:not(:has(> :is(button:not([type]), button[type="submit"], input[type="submit"]))) { --search-input-padding: var(--SIZE-paragraphs); }
-
-    // a button in the form (the submit one) fills its height inside the border, not a control and a half
-    >:where(button, [pgs~="button"], [pgs*="button\5B"]) { --button-minHeight: calc(var(--control-height) - var(--search-borderWidth) * 2); }
 
     // the box of the suggestions, written by the author: the JavaScript gives it listbox, which draws it whole
     // with the list it builds inside it (see Listbox): here it is only placed and shown while open. It is joined to the form: the form squares its corners on the side of
