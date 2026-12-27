@@ -35,41 +35,17 @@
     &[pgs-state~="installedApp"] { --navSmart-edge: var(--navSmart-edge-pwa); }
 
     //## ELEMENT
-    // one pill. It only floats: round, with a soft shadow over the page. The surface is a buttonGroup written in the
-    // markup, the same as a group of buttons in the header: on the ul of a list of links, or on the pill itself
-    // when it holds a lone button
+    // one pill. It only floats: round, with a soft shadow over the page. The surface is a buttonGroup with
+    // btgForNavSmart written in the markup, the same as a group of buttons in the header: on the ul of a list of
+    // links, or on the pill itself when it holds a lone button
     :where([pgs~="navSmart-element"]) {
         display: flex;
         align-items: stretch;
         pointer-events: auto;
         border-radius: 999px;
         box-shadow: var(--navSmart-boxShadow);
-        // the pill gives way before the screen does (flex items stop at their content otherwise), and so
-        // does what it holds: the items below are what say how far they can shrink
+        // the pill gives way before the screen does (flex items stop at their content otherwise), so the bar
+        // stays on the screen; the items keep the width btnForNavSmart gives them
         min-width: 0;
-
-        // (an icon-only item keeps its square: btnForNavSmart sizes it)
-        > :where(:not([pgs*="'btnIconOnly'"])) { min-width: 0; }
-
-        // the group is as round as the pill, whatever the height of the items (the dialog of a modal written inside
-        // the pill has its own lists and buttons, which are not items)
-        &:where([pgs~="buttonGroup"], [pgs*="buttonGroup\5B"]),
-        :where([pgs~="buttonGroup"], [pgs*="buttonGroup\5B"]):not(dialog *) { --buttonGroup-borderRadius: 999px; }
-
-        // a list of items: its reset; a list written without buttonGroup only lays them out side by side
-        ul:not(dialog *) {
-            margin: 0;
-            list-style: none;
-
-            li { display: flex; }
-        }
-
-        ul:not(dialog *, [pgs~="buttonGroup"], [pgs*="buttonGroup\5B"]) {
-            display: flex;
-            align-items: stretch;
-            gap: .1rem;
-            padding: 0;
-        }
-
     }
 }

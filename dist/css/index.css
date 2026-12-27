@@ -3149,6 +3149,15 @@
   background: var(--buttonGroup-background);
 }
 
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where(ul, ol) {
+  margin: 0;
+  list-style: none;
+}
+
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where(ul, ol) > :where(li) {
+  display: flex;
+}
+
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(*) + :where(*) {
   position: relative;
 }
@@ -3270,6 +3279,10 @@
 
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgFill'"]):where(:not([pgs*="'btgVertical'"])) > :where(*) {
   flex: 1 1 0;
+}
+
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgForNavSmart'"]) {
+  --buttonGroup-borderRadius: 999px;
 }
 
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgBorder'"]) {
@@ -8110,31 +8123,6 @@
   border-radius: 999px;
   box-shadow: var(--navSmart-boxShadow);
   min-width: 0;
-}
-
-:is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]) > :where(:not([pgs*="'btnIconOnly'"])) {
-  min-width: 0;
-}
-
-:is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]):where([pgs~=buttonGroup], [pgs*="buttonGroup["]),
-:is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]) :where([pgs~=buttonGroup], [pgs*="buttonGroup["]):not(dialog *) {
-  --buttonGroup-borderRadius: 999px;
-}
-
-:is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]) ul:not(dialog *) {
-  margin: 0;
-  list-style: none;
-}
-
-:is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]) ul:not(dialog *) li {
-  display: flex;
-}
-
-:is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]) ul:not(dialog *, [pgs~=buttonGroup], [pgs*="buttonGroup["]) {
-  display: flex;
-  align-items: stretch;
-  gap: 0.1rem;
-  padding: 0;
 }
 
 [pgs~=footer] {

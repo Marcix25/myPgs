@@ -34,6 +34,15 @@
     border-radius: var(--buttonGroup-borderRadius);
     background: var(--buttonGroup-background);
 
+    // on a list (the ul of a menu or of a bar) the items are the li: no bullets and no margin of the list, and each
+    // li lays out the button it holds
+    &:where(ul, ol) {
+        margin: 0;
+        list-style: none;
+
+        >:where(li) { display: flex; }
+    }
+
     //# LINES
     // vertical lines between the items of a row; keep the row on one line, or a wrapped row would carry a line
     // at its start
@@ -187,6 +196,11 @@
 
         &:where(:not([pgs*="'btgVertical'"]))>:where(*) { flex: 1 1 0; }
     }
+
+    //## navSmart
+    // as round as the pill of a navSmart bar, whatever the height of its items (btnForNavSmart makes them taller than
+    // a control, and the radius worked out from a control would no longer be a pill)
+    &:where([pgs*="'btgForNavSmart'"]) { --buttonGroup-borderRadius: 999px; }
 
     //## border
     // a border round the group, the width and color of every other border (--border-width, --border-color). The

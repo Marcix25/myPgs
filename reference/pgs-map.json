@@ -382,6 +382,7 @@
         "pgs-options": [
             "btgBorder",
             "btgFill",
+            "btgForNavSmart",
             "btgJoined",
             "btgVertical",
             "inputForButtonGroup"
@@ -1147,9 +1148,7 @@
             "navSmart-element"
         ],
         "pgs-generated": [],
-        "pgs-options": [
-            "btnIconOnly"
-        ],
+        "pgs-options": [],
         "pgs-data": []
     },
     "notificationBell": {
