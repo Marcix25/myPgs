@@ -20,7 +20,6 @@ Reusable surfaces for presenting structured card content or grouping simpler con
 - `cardLarge`: more room: the content padding of an element (3rem) instead of the card's 2.25rem; the radius follows the padding.
 - `boxMini`: inside box's own bracket, the same reduced padding on the box itself; the radius follows the padding.
 - `boxLarge`: inside box's own bracket, more room: the padding of an element (3rem) instead of the box's 2.25rem; the radius follows it.
-- `boxNavSmart`: inside box's own bracket, a frosted pill: fully rounded, with a thin border, a soft shadow and the page behind it blurred. It is the pill of a navSmart-element, and fits any floating surface that sits on top of other content.
 
 ## Related elements
 
@@ -43,7 +42,7 @@ Reusable surfaces for presenting structured card content or grouping simpler con
 
 ## Output
 
-Standard, wrapped-image, clickable, horizontal, fixed horizontal, large and compact cards, followed by standard, clickable, large and compact boxes and the frosted boxNavSmart pill.
+Standard, wrapped-image, clickable, horizontal, fixed horizontal, large and compact cards, followed by standard, clickable, large and compact boxes.
 ## Examples
 
 ### Standard card
@@ -197,15 +196,5 @@ The compact option reduces the internal spacing.
 <div pgs="box['boxMini']">
     <h3>Enim ad minim</h3>
     <p>Ut labore et dolore magna aliqua ut enim.</p>
-</div>
-```
-
-### Frosted pill
-
-boxNavSmart draws a fully rounded, frosted surface. It blurs what is behind it, so it reads on top of other content.
-
-```html
-<div pgs="box['boxNavSmart']">
-    <p>Frosted pill</p>
 </div>
 ```

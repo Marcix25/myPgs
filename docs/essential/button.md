@@ -10,15 +10,15 @@ Button and action-link variants with sizes, emphasis, and icon-text composition 
 
 ## PGS Options (component brackets)
 
-- `btnForButtonGroup`: for a button inside a buttonGroup: transparent like btnTransparent, so the background of the group shows through, and its height less the padding and the border of the group on both sides (--buttonGroup-padding, --buttonGroup-borderWidth; never below 0), and its least block padding less the same, so the group with its buttons is as tall as a button outside it. An icon-only button stays square. Outside a group only the transparency is left.
+- `btnForButtonGroup`: for a button inside a buttonGroup: transparent like btnTransparent, so the background of the group shows through; the item whose panel is open (aria-expanded) takes the current look, as the page you are on; and its height less the padding and the border of the group on both sides (--buttonGroup-padding, --buttonGroup-borderWidth; never below 0), and its least block padding less the same, so the group with its buttons is as tall as a button outside it. An icon-only button stays square. Outside a group only the transparency is left.
 - `btnForHeader`: for a button in a header: a long label breaks instead of overflowing. It keeps the border of the button: add btnTransparent or btnText for a button with none.
 - `btnStrong`: applies the variant with stronger visual emphasis.
 - `btnIconOnly`: identifies a compact button composed primarily of an icon: a square as wide as the button is tall, or as the icon and its padding when the button has no height of its own (--button-minHeight: 0px).
 - `btnMini`: applies the smallest size variant: --control-height-details tall (3.6rem by default) with --button-padding 0.9rem; the buttons of an alert are the same size, and btnMini with btnChip makes a small chip.
-- `btnVertical`: stacks the content vertically, the icon above the label, with the same padding on every side.
+- `btnIconTop`: the icon above the label, in the middle, with the same padding on every side: a tab of a tab bar, a tile of a toolbar. Only the shape: the size is the button's, or btnForNavSmart in the navSmart bar.
 - `btnTwoState`: for a label marked as a button that wraps its own checkbox or radio: hides the input, which still carries the semantics and the keyboard, and draws the checked state with --button-background-twoState, --button-color-twoState, --button-borderColor-twoState and --button-shadow-twoState. Without it the input stays visible and nothing changes when it is checked.
 - `btnChip`: a two-state button (it includes btnTwoState) that shows its choice as a chip: its icon pale until the pointer is over it or it is checked, and, with no icon of its own, a mark once it is checked, a crossed circle for a checkbox (a plain cross without the myIcons stylesheet) and a dot for a radio (--buttonChip-checkbox-icon and --buttonChip-radio-icon, a --icon-glyph-* or any character of --icon-font). The size is the button's: write btnMini for a small chip. A group of chips is a row, flex['row'] on the fieldset or the div that holds them.
-- `btnForNavSmart`: sizes the button as an item of the floating navSmart bar: icon above the label, no background, pill-shaped, and the current look for the page you are on (aria-current) or the panel that is open (aria-expanded). Next to btnIconOnly it drops the label's minimum width and becomes a square as wide as the bar is tall.
+- `btnForNavSmart`: the size of an item of the floating navSmart bar, and only that: no height of the controls, a small label on one line, the icon at the bar's --navSmart-icon-size, at least --navSmart-item-minWidth wide and --navSmart-item-height tall, pill-shaped. Write it with btnForButtonGroup (transparency, open item) and btnIconTop (the icon above the label); with btnIconOnly it is a square as wide as the bar is tall.
 - `btnTransparent`: drops the background and the border at rest, so only the label shows; on hover it fills like any other button. Unlike btnText it leaves the other states alone, so the same button still fills in when it carries btnStrong or aria-current.
 - `btnText`: text only: no border, no radius, no shadow and a transparent background in every state, so it never fills in on hover, aria-current or checked. Only the label color changes: --clickable-onlyText-color at rest, --hover-onlyText-color on hover, --current-onlyText-color when it is current (aria-current="page" or aria-selected="true") and --twoState-onlyText-color when checked (with btnTwoState). It has no padding on the sides (--button-paddingInline: 0px), so the button is exactly as wide as the label.
 - `btnNotHover`: the button does not answer the pointer, so it keeps its look on hover; a button that is a container for something else, such as a search form or a step dot, takes it.
@@ -135,12 +135,12 @@ Smallest button size using btnMini.
 </button>
 ```
 
-### Vertical
+### Icon on top (btnIconTop)
 
-Stacks the icon above the label using btnVertical, with the same padding on every side.
+The icon above the label, with the same padding on every side: a tab of a tab bar, a tile of a toolbar.
 
 ```html
-<button pgs="button['btnVertical']" type="button">
+<button pgs="button['btnIconTop']" type="button">
     <i pgs="icon['icon-star']"></i>
     Vertical
 </button>

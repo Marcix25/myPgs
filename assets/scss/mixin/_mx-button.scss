@@ -220,8 +220,10 @@
     display: inline-flex;
 }
 
-//## BUTTON VERTICAL
-@mixin buttonVertical() {
+//## BUTTON ICON TOP
+// the icon above the label, in the middle, with the same padding on every side: a tab of a tab bar, a tile of a
+// toolbar. Only the shape: the size is the button's, or what the container around it sets (navSmart)
+@mixin buttonIconTop() {
     padding: var(--button-paddingInline);
     --button-height: 100%;
     --icon-size: 1.45em;
@@ -270,6 +272,14 @@
 // transparency is left
 @mixin buttonForButtonGroup() {
     @include buttonTransparent();
+
+    // an item whose panel is open (aria-expanded, kept in step by modal-button or the dropdown) takes the current
+    // look, as the page you are on: in a group it is the item in use. Not in buttonCurrent(): an open dropdown or
+    // accordion button on its own is not "current"
+    &:where([aria-expanded=true]) {
+        @include _buttonColor("-current");
+        --icon-fill: 1;
+    }
     // the height and the least room round the label both lose the inset: the room alone would push a small group
     // past a small control (a btnMini group with a border of 1px was 36.5px, with the padding of a field 42px)
     --button-paddingBlock: max(0px, calc(var(--button-padding) / 2 - var(--_buttonGroup-inset, 0px)));
@@ -283,44 +293,27 @@
 @mixin buttonForHeader() { overflow-wrap: break-word; }
 
 //## NAV SMART
-// an item of the floating navSmart bar: the icon above its label inside a pill, with no background
-// of its own. It reads the bar's own property --navSmart-icon-size with a fallback, so the button still
-// draws outside a bar; the width of the item (--navSmart-item-minWidth, and how it shrinks) is the
-// bar's. The page you are on (aria-current), the selected item (aria-selected) or the item whose
-// panel is open (aria-expanded, kept in step by modal-button) takes the current look as a smaller
-// pill inside the bigger one
+// the size of an item of the floating navSmart bar, and only that: no height of the controls, a small label on one
+// line, the icon at the bar's --navSmart-icon-size, at least --navSmart-item-minWidth wide and --navSmart-item-height
+// tall, pill-shaped. The shape is btnIconTop, the transparency and the open item btnForButtonGroup. The bar's properties have a fallback, so the
+// button still draws outside a bar. With btnIconOnly it is a square as wide as the bar is tall
 @mixin buttonForNavSmart() {
-    @include buttonTransparent();
-
-    // aria-current and aria-selected already draw every button as current; aria-expanded only here, not in
-    // buttonCurrent(): an open dropdown or accordion button is not "current"
-    &:where([aria-expanded=true]) {
-        @include _buttonColor("-current");
-        --icon-fill: 1;
-    }
-
     --button-padding: .35rem;
     --button-paddingBlock: var(--button-padding);
-    --button-height: auto;
-    // the bar sizes its items: no height of the controls
     --button-minHeight: 0px;
     --button-fontSize: 1.1rem;
     --button-borderRadius: 999px;
     --button-gap: calc(var(--gap-details) / 2);
-    --icon-size: var(--navSmart-icon-size, 2.2rem);
-    // written as padding, not through --button-paddingInline: a button with an icon takes the short
-    // variable on its left (buttonBase), which would leave the item lopsided
+    --icon-size: var(--navSmart-icon-size, 2rem);
+    padding-block: var(--button-paddingBlock);
     padding-inline: calc(var(--button-padding) * 4);
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
     min-height: var(--navSmart-item-height, auto);
     white-space: nowrap;
     font-weight: var(--font-weight-text);
+    // as wide as the bar's --navSmart-item-minWidth, or as the label when that is wider
+    min-inline-size: var(--navSmart-item-minWidth, 0px);
 
-    // an item with the icon alone keeps the padding of an icon-only button, the square the icon fills
-    &[pgs*="'btnIconOnly'"] {
+    &:where([pgs*="'btnIconOnly'"]) {
         padding-inline: var(--button-paddingBlock);
         min-width: 100%;
         width: var(--navSmart-item-height, auto);

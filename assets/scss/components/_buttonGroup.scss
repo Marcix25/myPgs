@@ -79,11 +79,11 @@
 
     //## fade
     // no line on either side of the item that is the current page (aria-current, aria-selected), pressed
-    // (aria-pressed), hovered or focused: the background its button draws takes the place of the hairlines that
+    // (aria-pressed), open (aria-expanded), hovered or focused: the background its button draws takes the place of the hairlines that
     // would touch it. The item is that button, or holds it as a direct child (hovering the rest of a li, such as
     // its submenu toggle, does not count). The line above is the item's own, the line below is the next item's,
     // or the item's own ::after before an inputForButtonGroup
-    $active: '[aria-current=page], [aria-selected=true], [aria-pressed=true], :focus-visible';
+    $active: '[aria-current=page], [aria-selected=true], [aria-pressed=true], [aria-expanded=true], :focus-visible';
     $button: 'a, button, [pgs~="button"], [pgs*="button\\5B"]';
 
     >:where(#{$button}):is(#{$active}),
@@ -187,4 +187,9 @@
 
         &:where(:not([pgs*="'btgVertical'"]))>:where(*) { flex: 1 1 0; }
     }
+
+    //## border
+    // a border round the group, the width and color of every other border (--border-width, --border-color). The
+    // inset counts it, so btnForButtonGroup keeps the group as tall as a control and the corners stay concentric
+    &:where([pgs*="'btgBorder'"]) { --buttonGroup-borderWidth: var(--border-width); }
 }

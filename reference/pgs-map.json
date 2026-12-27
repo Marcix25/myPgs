@@ -332,8 +332,7 @@
         "pgs-generated": [],
         "pgs-options": [
             "boxLarge",
-            "boxMini",
-            "boxNavSmart"
+            "boxMini"
         ],
         "pgs-data": []
     },
@@ -362,6 +361,7 @@
             "btnForHeader",
             "btnForNavSmart",
             "btnIconOnly",
+            "btnIconTop",
             "btnMini",
             "btnNotHover",
             "btnPaddingEqual",
@@ -372,8 +372,7 @@
             "btnTertiary",
             "btnText",
             "btnTransparent",
-            "btnTwoState",
-            "btnVertical"
+            "btnTwoState"
         ],
         "pgs-data": []
     },
@@ -381,6 +380,7 @@
         "pgs": [],
         "pgs-generated": [],
         "pgs-options": [
+            "btgBorder",
             "btgFill",
             "btgJoined",
             "btgVertical",
@@ -1112,8 +1112,6 @@
             "_modal-close"
         ],
         "pgs-options": [
-            "btnForNavSmart",
-            "btnIconOnly",
             "dialogAnimationBottom",
             "dialogAnimationLeft",
             "dialogAnimationRight",
@@ -1150,7 +1148,6 @@
         ],
         "pgs-generated": [],
         "pgs-options": [
-            "btnForNavSmart",
             "btnIconOnly"
         ],
         "pgs-data": []

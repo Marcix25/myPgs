@@ -697,17 +697,6 @@
   --box-padding: var(--padding-elements);
 }
 
-:is([pgs~=box], [pgs*="box["]):where([pgs*="'boxNavSmart'"]) {
-  --box-padding: .4rem;
-  --box-borderRadius: 999px;
-  --box-border: 1px solid color-mix(in srgb, var(--color-black) 8%, transparent);
-  --box-boxShadow: 0 .8rem 3rem color-mix(in srgb, var(--color-blackFixed) 14%, transparent);
-  border: var(--box-border);
-  box-shadow: var(--box-boxShadow);
-  -webkit-backdrop-filter: var(--blur) saturate(1.8);
-  backdrop-filter: var(--blur) saturate(1.8);
-}
-
 [pgs~=textarea] {
   resize: vertical;
   overflow-x: hidden;
@@ -2075,7 +2064,7 @@
   display: inline-flex;
 }
 
-:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnVertical'"]) {
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnIconTop'"]) {
   padding: var(--button-paddingInline);
   --button-height: 100%;
   --icon-size: 1.45em;
@@ -2116,6 +2105,17 @@
   --button-borderColor: transparent;
   --button-background: transparent;
   --button-color: var(--clickable-onlyText-color);
+}
+
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForButtonGroup'"]):where([aria-expanded=true]) {
+  color: var(--button-color-current);
+  background: var(--button-background-current);
+  border-color: var(--button-borderColor-current);
+  box-shadow: var(--button-shadow-current);
+  --icon-fill: 1;
+}
+
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForButtonGroup'"]) {
   --button-paddingBlock: max(0px, calc(var(--button-padding) / 2 - var(--_buttonGroup-inset, 0px)));
   min-block-size: max(0px, var(--button-minHeight) - var(--_buttonGroup-inset, 0px) * 2);
 }
@@ -2129,39 +2129,22 @@
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForNavSmart'"]) {
-  --button-borderColor: transparent;
-  --button-background: transparent;
-  --button-color: var(--clickable-onlyText-color);
-}
-
-:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForNavSmart'"]):where([aria-expanded=true]) {
-  color: var(--button-color-current);
-  background: var(--button-background-current);
-  border-color: var(--button-borderColor-current);
-  box-shadow: var(--button-shadow-current);
-  --icon-fill: 1;
-}
-
-:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForNavSmart'"]) {
   --button-padding: .35rem;
   --button-paddingBlock: var(--button-padding);
-  --button-height: auto;
   --button-minHeight: 0px;
   --button-fontSize: 1.1rem;
   --button-borderRadius: 999px;
   --button-gap: calc(var(--gap-details) / 2);
-  --icon-size: var(--navSmart-icon-size, 2.2rem);
+  --icon-size: var(--navSmart-icon-size, 2rem);
+  padding-block: var(--button-paddingBlock);
   padding-inline: calc(var(--button-padding) * 4);
-  justify-content: center;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
   min-height: var(--navSmart-item-height, auto);
   white-space: nowrap;
   font-weight: var(--font-weight-text);
+  min-inline-size: var(--navSmart-item-minWidth, 0px);
 }
 
-:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForNavSmart'"])[pgs*="'btnIconOnly'"] {
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForNavSmart'"]):where([pgs*="'btnIconOnly'"]) {
   padding-inline: var(--button-paddingBlock);
   min-width: 100%;
   width: var(--navSmart-item-height, auto);
@@ -3206,10 +3189,10 @@
     transition: opacity var(--buttonGroup-timing);
   }
 }
-:is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], :focus-visible)::before, :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], :focus-visible)::after, :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], :focus-visible) + *::before,
-:is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :has(> :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], :focus-visible))::before,
-:is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :has(> :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], :focus-visible))::after,
-:is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :has(> :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], :focus-visible)) + *::before {
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], [aria-expanded=true], :focus-visible)::before, :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], [aria-expanded=true], :focus-visible)::after, :is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], [aria-expanded=true], :focus-visible) + *::before,
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :has(> :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], [aria-expanded=true], :focus-visible))::before,
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :has(> :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], [aria-expanded=true], :focus-visible))::after,
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]) > :has(> :where(a, button, [pgs~=button], [pgs*="button["]):is([aria-current=page], [aria-selected=true], [aria-pressed=true], [aria-expanded=true], :focus-visible)) + *::before {
   opacity: 0;
 }
 
@@ -3287,6 +3270,10 @@
 
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgFill'"]):where(:not([pgs*="'btgVertical'"])) > :where(*) {
   flex: 1 1 0;
+}
+
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgBorder'"]) {
+  --buttonGroup-borderWidth: var(--border-width);
 }
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) {
@@ -8090,10 +8077,11 @@
   --navSmart-gap: var(--gap-details);
   --navSmart-edge-pwa: 2.0rem;
   --navSmart-edge: calc(var(--page-padding) / 2);
-  --navSmart-item-minWidth: 7.2rem;
-  --navSmart-icon-size: 2rem;
-  --navSmart-item-height: 5.5rem;
   --navSmart-edge-homeIndicator: 2.1rem;
+  --navSmart-item-minWidth: 7.2rem;
+  --navSmart-item-height: 5.5rem;
+  --navSmart-icon-size: 2rem;
+  --navSmart-boxShadow: 0 .8rem 3rem color-mix(in srgb, var(--color-blackFixed) 14%, transparent);
   position: fixed;
   inset-inline: 0;
   bottom: max(var(--navSmart-edge), min(env(safe-area-inset-bottom, 0px), var(--navSmart-edge-homeIndicator)));
@@ -8119,57 +8107,22 @@
   display: flex;
   align-items: stretch;
   pointer-events: auto;
-  --box-padding: calc(var(--padding-paragraphs) + var(--padding-details));
-  --box-borderRadius-inner: var(--borderRadius-paragraphs);
-  --box-borderRadius: calc(var(--box-borderRadius-inner) + var(--box-padding));
-  --box-background: var(--color-box-transparent);
-  padding: var(--box-padding);
-  background: var(--box-background);
-  border-radius: var(--box-borderRadius);
-}
-
-:is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]):where(a) {
-  --box-background: var(--clickable-background);
-  display: block;
-  outline: var(--border-width) var(--border-color) var(--border-style);
-  outline-color: var(--clickable-borderColor);
-  color: var(--clickable-color);
-  transition: var(--clickable-transition);
-}
-
-:is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]):where(a) :where(h1, h2, h3, h4, h5, h6, p) {
-  color: inherit;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  :is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]):where(a):hover {
-    --box-background: var(--hover-background);
-    outline-color: var(--hover-borderColor);
-    color: var(--hover-color);
-  }
-}
-:is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]) {
-  --box-padding: .4rem;
-  --box-borderRadius: 999px;
-  --box-border: 1px solid color-mix(in srgb, var(--color-black) 8%, transparent);
-  --box-boxShadow: 0 .8rem 3rem color-mix(in srgb, var(--color-blackFixed) 14%, transparent);
-  border: var(--box-border);
-  box-shadow: var(--box-boxShadow);
-  -webkit-backdrop-filter: var(--blur) saturate(1.8);
-  backdrop-filter: var(--blur) saturate(1.8);
+  border-radius: 999px;
+  box-shadow: var(--navSmart-boxShadow);
   min-width: 0;
 }
 
-:is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]) > :where(*) {
+:is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]) > :where(:not([pgs*="'btnIconOnly'"])) {
   min-width: 0;
+}
+
+:is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]):where([pgs~=buttonGroup], [pgs*="buttonGroup["]),
+:is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]) :where([pgs~=buttonGroup], [pgs*="buttonGroup["]):not(dialog *) {
+  --buttonGroup-borderRadius: 999px;
 }
 
 :is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]) ul:not(dialog *) {
-  display: flex;
-  align-items: stretch;
-  gap: 0.1rem;
   margin: 0;
-  padding: 0;
   list-style: none;
 }
 
@@ -8177,14 +8130,11 @@
   display: flex;
 }
 
-:is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]) :where(li, [pgs~=modal], [pgs*="modal["]):not(dialog *):has(> [pgs*="'btnForNavSmart'"]:not([pgs*="'btnIconOnly'"])),
-:is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]) > [pgs*="'btnForNavSmart'"]:not([pgs*="'btnIconOnly'"]) {
-  width: auto;
-  min-width: var(--navSmart-item-minWidth);
-}
-
-:is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]) :where(li, [pgs~=modal], [pgs*="modal["]) > [pgs*="'btnForNavSmart'"]:not([pgs*="'btnIconOnly'"]) {
-  flex: 1 1 auto;
+:is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]) ul:not(dialog *, [pgs~=buttonGroup], [pgs*="buttonGroup["]) {
+  display: flex;
+  align-items: stretch;
+  gap: 0.1rem;
+  padding: 0;
 }
 
 [pgs~=footer] {

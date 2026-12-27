@@ -187,11 +187,4 @@
     &:where([pgs*="'boxLarge'"]) {
         --box-padding: var(--padding-elements);
     }
-
-    //+ navSmart
-    // a frosted pill, the surface of a navSmart-element: it frosts what is behind it, so it only
-    // reads on top of other content. Any pill-shaped floating surface can use it
-    &:where([pgs*="'boxNavSmart'"]) {
-        @include boxNavSmart()
-    }
 }

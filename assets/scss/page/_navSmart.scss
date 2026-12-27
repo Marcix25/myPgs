@@ -1,19 +1,19 @@
-@use "../mixin/mixin" as *;
-
 //= NAV SMART
 // a floating bar of pills pinned to the bottom of the screen, the way a phone's tab bar looks:
-// every navSmart-element is one frosted pill, and the elements sit side by side, so a group of
-// links and a lone button (a profile, a search) read as separate shapes. The pill is a box with boxNavSmart;
-// the items inside it are plain buttons of the button component, with btnForNavSmart
+// every navSmart-element is one floating pill, and the elements sit side by side, so a group of
+// links and a lone button (a profile, a search) read as separate shapes. The surface of a pill is a buttonGroup
+// written in the markup; the items inside it are buttons of the button component with btnForButtonGroup,
+// btnIconTop and btnForNavSmart (the size of an item of the bar)
 //# NAVSMART
 :is([pgs~="navSmart"], [pgs*="navSmart\5B"]) {
     --navSmart-gap: var(--gap-details);
     --navSmart-edge-pwa: 2.0rem;
     --navSmart-edge: calc(var(--page-padding) / 2);
-    --navSmart-item-minWidth: 7.2rem;
-    --navSmart-icon-size: 2rem;
-    --navSmart-item-height: 5.5rem;
     --navSmart-edge-homeIndicator: 2.1rem;
+    --navSmart-item-minWidth: 7.2rem;
+    --navSmart-item-height: 5.5rem;
+    --navSmart-icon-size: 2rem;
+    --navSmart-boxShadow: 0 .8rem 3rem color-mix(in srgb, var(--color-blackFixed) 14%, transparent);
     position: fixed;
     inset-inline: 0;
     bottom: max(var(--navSmart-edge), min(env(safe-area-inset-bottom, 0px), var(--navSmart-edge-homeIndicator)));
@@ -35,45 +35,41 @@
     &[pgs-state~="installedApp"] { --navSmart-edge: var(--navSmart-edge-pwa); }
 
     //## ELEMENT
-    // one pill, drawn by box with boxNavSmart. Its padding is the gap between the highlighted item
-    // and the edge, so the highlight reads as a smaller pill sliding inside it
+    // one pill. It only floats: round, with a soft shadow over the page. The surface is a buttonGroup written in the
+    // markup, the same as a group of buttons in the header: on the ul of a list of links, or on the pill itself
+    // when it holds a lone button
     :where([pgs~="navSmart-element"]) {
         display: flex;
         align-items: stretch;
         pointer-events: auto;
-        @include box();
-        @include boxNavSmart();
+        border-radius: 999px;
+        box-shadow: var(--navSmart-boxShadow);
         // the pill gives way before the screen does (flex items stop at their content otherwise), and so
         // does what it holds: the items below are what say how far they can shrink
         min-width: 0;
 
-        > :where(*) { min-width: 0; }
+        // (an icon-only item keeps its square: btnForNavSmart sizes it)
+        > :where(:not([pgs*="'btnIconOnly'"])) { min-width: 0; }
 
-        // the dialog of a modal written inside the pill has its own lists and buttons, which are not items
+        // the group is as round as the pill, whatever the height of the items (the dialog of a modal written inside
+        // the pill has its own lists and buttons, which are not items)
+        &:where([pgs~="buttonGroup"], [pgs*="buttonGroup\5B"]),
+        :where([pgs~="buttonGroup"], [pgs*="buttonGroup\5B"]):not(dialog *) { --buttonGroup-borderRadius: 999px; }
+
+        // a list of items: its reset; a list written without buttonGroup only lays them out side by side
         ul:not(dialog *) {
-            display: flex;
-            align-items: stretch;
-            gap: .1rem;
             margin: 0;
-            padding: 0;
             list-style: none;
 
             li { display: flex; }
         }
 
-        // the items, whatever holds them (a list entry, a modal wrapper, or the button itself): as wide as
-        // --navSmart-item-minWidth, or as their label when that is wider, and when the bar does not fit the
-        // screen they shrink toward the width of their label instead of overflowing it. It is a width, not
-        // a flex-basis, because the pill is sized from what its items say they are; the floor is the label
-        // (min-content), which the width alone would let overflow, and the pill and what holds the items
-        // have min-width: 0 so that this is the only floor. An icon-only item is a square and keeps its
-        // size. The button fills what holds it
-        :where(li, [pgs~="modal"], [pgs*="modal\5B"]):not(dialog *):has(> [pgs*="'btnForNavSmart'"]:not([pgs*="'btnIconOnly'"])),
-        >[pgs*="'btnForNavSmart'"]:not([pgs*="'btnIconOnly'"]) {
-            width: auto;
-            min-width: var(--navSmart-item-minWidth);
+        ul:not(dialog *, [pgs~="buttonGroup"], [pgs*="buttonGroup\5B"]) {
+            display: flex;
+            align-items: stretch;
+            gap: .1rem;
+            padding: 0;
         }
 
-        :where(li, [pgs~="modal"], [pgs*="modal\5B"])>[pgs*="'btnForNavSmart'"]:not([pgs*="'btnIconOnly'"]) { flex: 1 1 auto; }
     }
 }

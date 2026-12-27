@@ -237,7 +237,7 @@ body {
     }
 }
 
-:is([pgs~="button"], [pgs*="button\5B"])[pgs*="'btnVertical'"] {
+:is([pgs~="button"], [pgs*="button\5B"])[pgs*="'btnIconTop'"] {
     max-width: 300px;
 }
 

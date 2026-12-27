@@ -15,7 +15,7 @@
     //## type
     &:where([pgs*="'btnIconOnly'"]) { @include buttonIconOnly(); }
     &:where([pgs*="'btnMini'"]) { @include buttonMini(); }
-    &:where([pgs*="'btnVertical'"]) { @include buttonVertical(); }
+    &:where([pgs*="'btnIconTop'"]) { @include buttonIconTop(); }
     &:where([pgs*="'btnTransparent'"]) { @include buttonTransparent(); }
     &:where([pgs*="'btnText'"]) { @include buttonText(); }
     &:where([pgs*="'btnPaddingEqual'"]) { @include buttonPaddingEqual(); }

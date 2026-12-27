@@ -29,7 +29,7 @@ function readNames() {
 
 function card(name, core) {
     const badge = core ? `\n                <span class="icons-item-badge" pgs="badge['badgeSoft']">core</span>` : "";
-    return `            <button class="icons-item" pgs="button['btnVertical']" type="button" data-icon="${name}" data-core="${core}" title="Show the code of icon-${name}">
+    return `            <button class="icons-item" pgs="button['btnIconTop']" type="button" data-icon="${name}" data-core="${core}" title="Show the code of icon-${name}">
                 <i pgs="icon['iconLarge' 'icon-${name}']" aria-hidden="true"></i>
                 <span class="icons-item-name">icon-${name}</span>${badge}
             </button>`;
