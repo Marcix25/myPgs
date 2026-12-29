@@ -1,20 +1,53 @@
 @use "../mixin/mixin" as *;
 
 //= SLIDES
+//# VARIABLES
+// every public variable of the slides, at no specificity, so a project's own :root always wins; a class sets them on one
+// slides or on what holds it. An option reads the variables that carry its name (--slides-shadowDesktop-maskSize)
+:where(:root) {
+    //## slide
+    // how wide a slide is, on a desktop, up to the tablet breakpoint and up to the mobile one
+    --slides-width: calc(var(--page-width) / 2.3);
+    --slides-width-tablet: 100%;
+    --slides-width-mobile: 100%;
+
+    //## arrows
+    // the generated arrows are btnMini, so the track keeps the height of a btnMini above it (plus the paragraph
+    // gap). Their size is the one of the button: change it on the button, not here
+    --slides-arrows-space: calc(var(--control-height-details) + var(--gap-paragraphs));
+
+    //## container
+    // the room round the slides inside the track: a track that scrolls on one axis clips the other too, so a
+    // shadow or a focus outline of a slide would be cut at its edge. A few px, enough for an outline and a
+    // light shadow; raise it for a larger shadow, 0 for slides flush with the track
+    --slides-container-bleed: var(--padding-details);
+
+    //## dots
+    // a dot holds no text, so the current state shows through its ink color (--current-color), the strong one:
+    // --current-background, the pale one, would hardly stand out from a resting dot
+    --slides-dots-dot-background-active: var(--current-color);
+
+    //# OPTION
+    //## slidesShadowDesktop
+    // how wide the fade at the edges is
+    --slides-shadowDesktop-maskSize: 40px;
+}
+
+// the fade of slidesShadowDesktop at the two ends, written here and by nobody else;
 // registered so the fade width can be animated: a plain custom property would jump
-@property --slides-maskStart {
+@property --_slides-maskStart {
     syntax: "<length>";
     inherits: false;
     initial-value: 0px;
 }
 
-@property --slides-maskEnd {
+@property --_slides-maskEnd {
     syntax: "<length>";
     inherits: false;
     initial-value: 0px;
 }
 
-//# SLIDES
+//# COMPONENT
 :is([pgs~="slides"], [pgs*="slides\5B"]) {
     @include row(wrap);
     position: relative;
@@ -23,20 +56,8 @@
     isolation: isolate;
     height: max-content;
     justify-content: center;
-    --slides-maskSize: 40px;
-    --slides-width: calc(var(--page-width) /2.3);
-    --slides-width-tablet: 100%;
-    --slides-width-mobile: 100%;
-    // the generated arrows are btnMini, so the track keeps the height of a btnMini above it (plus the paragraph
-    // gap). Their size is the one of the button: change it on the button, not here
-    --slides-arrows-space: calc(var(--control-height-details) + var(--gap-paragraphs));
-    // the room round the slides inside the track: a track that scrolls on one axis clips the other too, so a
-    // shadow or a focus outline of a slide would be cut at its edge. A few px, enough for an outline and a
-    // light shadow; raise it for a larger shadow, 0 for slides flush with the track
-    --slides-container-bleed: var(--padding-details);
-    // a dot holds no text, so the current state shows through its ink color (--current-color), the strong one:
-    // --current-background, the pale one, would hardly stand out from a resting dot
-    --slides-dots-dot-background-active: var(--current-color);
+    // the width slidesFullWidth gives the slides, nothing without it
+    --_slides-fullWidth: initial;
 
     //## CONTAINER SLIDES
     :where([pgs~="slides-container"]) {
@@ -67,15 +88,17 @@
             scroll-snap-align: center !important;
             scroll-snap-stop: always;
             position: relative;
-            min-width: var(--slides-width);
+            // the values in use, on the slide, so a class can set the public ones on the slides or on what holds them
+            --_slides-width: var(--slides-width);
+            min-width: var(--_slides-fullWidth, var(--_slides-width));
             max-width: 100%;
             height: auto;
 
             //- tablet
-            @media (max-width: #{$tablet}) { min-width: var(--slides-width-tablet); }
+            @media (max-width: #{$tablet}) { --_slides-width: var(--slides-width-tablet); }
 
             //- mobile
-            @media (max-width: #{$mobile}) { min-width: var(--slides-width-mobile); }
+            @media (max-width: #{$mobile}) { --_slides-width: var(--slides-width-mobile); }
         }
     }
 
@@ -150,17 +173,19 @@
             border: var(--border-complete);
             border-color: var(--clickable-borderColor);
             cursor: pointer;
-            background-color: var(--clickable-background);
+            // the value in use: a state changes this, the property is written here
+            --_slides-dots-dot-background: var(--clickable-background);
+            background-color: var(--_slides-dots-dot-background);
             transition: var(--clickable-transition);
             margin-block: auto;
 
-            &[pgs-state~="active"] { background-color: var(--slides-dots-dot-background-active); }
+            &[pgs-state~="active"] { --_slides-dots-dot-background: var(--slides-dots-dot-background-active); }
 
             // unguarded, a tap on iOS/mobile Safari simulates a persistent :hover after release —
             // same specificity as the active rule above it, so the sticky hover would win by
             // source order and the dot would never look active on a touch device
             @media (hover: hover) and (pointer: fine) {
-                &:hover { background-color: var(--hover-background); }
+                &:hover { --_slides-dots-dot-background: var(--hover-background); }
             }
         }
     }
@@ -232,7 +257,8 @@
     &:where([pgs*="'slidesLoop'"]) {}
 
     //+ slidesFullWidth
-    &:where([pgs*="'slidesFullWidth'"]) { --slides-width: 100%; }
+    // one slide at a time, as wide as the track at every breakpoint
+    &:where([pgs*="'slidesFullWidth'"]) { --_slides-fullWidth: 100%; }
 
     //+ slidesAnimationScale
     &:where([pgs*="'slidesAnimationScale'"]) {
@@ -260,20 +286,20 @@
         //+( tablet
         @container (min-width: #{$tablet}) {
             :where([pgs~="slides-container"]) {
-                transition: --slides-maskStart 200ms, --slides-maskEnd 200ms;
-                -webkit-mask-image: linear-gradient(to right, transparent 0, black var(--slides-maskStart, 0px), black calc(100% - var(--slides-maskEnd)), transparent 100%);
-                mask-image: linear-gradient(to right, transparent 0, black var(--slides-maskStart, 0px), black calc(100% - var(--slides-maskEnd)), transparent 100%);
+                transition: --_slides-maskStart 200ms, --_slides-maskEnd 200ms;
+                -webkit-mask-image: linear-gradient(to right, transparent 0, black var(--_slides-maskStart, 0px), black calc(100% - var(--_slides-maskEnd)), transparent 100%);
+                mask-image: linear-gradient(to right, transparent 0, black var(--_slides-maskStart, 0px), black calc(100% - var(--_slides-maskEnd)), transparent 100%);
             }
 
             // the variable is set on the container itself, the element that reads it (@property
             // has inherits: false); the root only decides, through :has(), whether the edge slide is in view
             // fade on the left until the first slide is reached
             &:where(:not(:has([pgs~="slides-container-slide"]:first-child[pgs-state~="view"]))) :where([pgs~="slides-container"]) {
-                --slides-maskStart: var(--slides-maskSize);
+                --_slides-maskStart: var(--slides-shadowDesktop-maskSize);
             }
 
             // fade on the right until the last slide is reached
-            &:where(:not(:has([pgs~="slides-container-slide"]:last-child[pgs-state~="view"]))) :where([pgs~="slides-container"]) { --slides-maskEnd: var(--slides-maskSize); }
+            &:where(:not(:has([pgs~="slides-container-slide"]:last-child[pgs-state~="view"]))) :where([pgs~="slides-container"]) { --_slides-maskEnd: var(--slides-shadowDesktop-maskSize); }
         }
     }
 }

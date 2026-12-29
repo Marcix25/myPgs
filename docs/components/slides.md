@@ -2,7 +2,7 @@
 
 # Slides
 
-A horizontal, scroll-snapped track of slides with its own arrows and position dots. It is the browser doing the scrolling: the module only watches which slides are in view, through an IntersectionObserver, and moves the track by whole slides when an arrow is used. The arrows step from the slide the snap is resting on, so a track showing three at a time advances by the one in the middle, and the two ends scroll all the way out rather than centering, which is what lines the first and last card up with the page content. Arrows, dots and their states are generated at the end of the component unless the markup already carries them, so writing any of the three yourself is how you place it elsewhere. Using an arrow or a dot does not move the focus: a slide is focused (it needs a tabindex) only when the focus was already inside the track, so pressing an arrow again with the keyboard goes on from the arrow.
+A horizontal, scroll-snapped track of slides with its own arrows and position dots. It is the browser doing the scrolling: the module only watches which slides are in view, through an IntersectionObserver, and moves the track by whole slides when an arrow is used. The arrows step from the slide the snap is resting on, so a track showing three at a time advances by the one in the middle, and the two ends scroll all the way out rather than centering, which is what lines the first and last card up with the page content. Arrows, dots and their states are generated at the end of the component unless the markup already carries them, so writing any of the three yourself is how you place it elsewhere. Using an arrow or a dot does not move the focus: a slide is focused (it needs a tabindex) only when the focus was already inside the track, so pressing an arrow again with the keyboard goes on from the arrow. A slide is --slides-width wide, --slides-width-tablet and --slides-width-mobile up to those breakpoints. Every variable is on :root, at the top of the component file, so a project sets it in its own :root, or in a class for one element or for all the ones inside it.
 
 ## PGS
 
@@ -23,7 +23,7 @@ A horizontal, scroll-snapped track of slides with its own arrows and position do
 
 ## PGS Options (component brackets)
 
-- `slidesShadowDesktop`: fades the slides out at the edges from the tablet width up, only on the side that still has slides to reach.
+- `slidesShadowDesktop`: fades the slides out at the edges from the tablet width up, only on the side that still has slides to reach; the fade is --slides-shadowDesktop-maskSize wide.
 - `slidesAnimationScale`: scales the content of each slide by how much of the slide is in view, through the --_slides-visiblePercent custom property the module writes on the slide's first child (the card, in the examples), so a slide holds its content in one element; the content sits at 1 before the first pass of the observer.
 - `slidesSingleScroll`: an arrow advances by a single slide, counted from the one the snap is resting on, instead of jumping past every slide currently in view.
 - `slidesArrowsCenter`: puts the arrows the module builds over the slides again, one on each side at the middle of their height, instead of at the top right above them, where they are laid out of the flow with their room kept above the track from the first paint (the height of a btnMini, --control-height-details, plus the paragraph gap: --slides-arrows-space), so the page does not move when the module builds them. An arrow written by hand (slides-prev, slides-next) is not moved either way: only the generated ones are.
@@ -79,9 +79,7 @@ A horizontal, scroll-snapped track of slides with its own arrows and position do
 - `--slides-arrows-space`
 - `--slides-container-bleed`
 - `--slides-dots-dot-background-active`
-- `--slides-maskEnd`
-- `--slides-maskSize`
-- `--slides-maskStart`
+- `--slides-shadowDesktop-maskSize`
 - `--slides-width`
 - `--slides-width-mobile`
 - `--slides-width-tablet`

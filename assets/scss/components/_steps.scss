@@ -5,17 +5,49 @@
 // beside its first child (the title), the rest of the step under the title, and a line under the circle down to
 // the next step. --steps-step-circle-size decides the circle, the column it sits in and where the line runs
 
-// the defaults sit on the list, so a value set there reaches every step and one set on a step changes that
-// step only; in a :where() of their own they weigh nothing, so the list takes a value from any selector
-:where([pgs~="steps"], [pgs*="steps\5B"]) {
+//# VARIABLES
+// every public variable of the steps, at no specificity, so a project's own :root always wins; a class sets them on one
+// list, which reaches all its steps, or on one step. An option reads the variables that carry its name
+// (--steps-large-step-circle-size for stepsLarge), not the plain ones
+:where(:root) {
+    //## circle
     --steps-step-circle-size: var(--heading-size-h3);
     // the circle reads as the current state, as a current button does
     --steps-step-circle-background: var(--current-background);
     --steps-step-circle-color: var(--current-color);
+    //## line
     --steps-step-line-size: 2px;
     --steps-step-line-color: var(--border-color);
+
+    //# OPTION
+    //## stepsLarge
+    --steps-large-step-circle-size: var(--heading-size-h2);
+    //## stepsLastHighlight
+    --steps-lastHighlight-step-circle-background: var(--color-primary);
+    --steps-lastHighlight-step-circle-color: var(--color-primary-text);
 }
 
+//# STEPS OPTION
+//## LARGE
+// the circle one step up the heading scale (h2 instead of h3), the number and the icon half the circle, so they grow
+// with it. Only the steps of this list: a list inside a step keeps its own size
+@mixin _stepsLarge() {
+    > :where([pgs~="steps-step"]) { --_steps-step-circle-size: var(--steps-large-step-circle-size); }
+
+    :where([pgs~="steps-step"])::before,
+    :where([pgs~="steps-step"]) > :where([pgs~="steps-step-circle"]) { font-size: calc(var(--_steps-step-circle-size) / 2); }
+}
+
+//## LAST HIGHLIGHT
+// the circle of the last step in the primary color: the goal the steps lead to
+@mixin _stepsLastHighlight() {
+    :where([pgs~="steps-step"]):last-child {
+        --_steps-step-circle-background: var(--steps-lastHighlight-step-circle-background);
+        --_steps-step-circle-color: var(--steps-lastHighlight-step-circle-color);
+    }
+}
+
+//# COMPONENT
 :is([pgs~="steps"], [pgs*="steps\5B"]) {
     counter-reset: steps;
     display: flex;
@@ -31,10 +63,15 @@
     // a grid of two columns: the circle, then everything the step holds. The first child shares the row of the
     // circle, the others follow under it
     :where([pgs~="steps-step"]) {
+        // the values in use, on the step, so a class can set the public ones on the list or on one step: an option
+        // changes these, the properties are written here
+        --_steps-step-circle-size: var(--steps-step-circle-size);
+        --_steps-step-circle-background: var(--steps-step-circle-background);
+        --_steps-step-circle-color: var(--steps-step-circle-color);
         counter-increment: steps;
         position: relative;
         display: grid;
-        grid-template-columns: var(--steps-step-circle-size) minmax(0, 1fr);
+        grid-template-columns: var(--_steps-step-circle-size) minmax(0, 1fr);
         align-items: start;
         column-gap: var(--gap-paragraphs);
         row-gap: var(--gap-paragraphs);
@@ -48,7 +85,7 @@
         // the first line of the title centred on the circle, however many lines it takes: 1lh is its own line
         > :where(:first-child:not([pgs~="steps-step-circle"])),
         > :where([pgs~="steps-step-circle"] + *) {
-            margin-top: calc((var(--steps-step-circle-size) - 1lh) / 2);
+            margin-top: calc((var(--_steps-step-circle-size) - 1lh) / 2);
         }
 
         //## CIRCLE
@@ -59,15 +96,15 @@
             grid-column: 1;
             grid-row: 1;
             box-sizing: border-box;
-            inline-size: var(--steps-step-circle-size);
+            inline-size: var(--_steps-step-circle-size);
             aspect-ratio: 1;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0;
-            background: var(--steps-step-circle-background);
+            background: var(--_steps-step-circle-background);
             // the number and the icon take it alike: an icon draws itself in currentColor
-            color: var(--steps-step-circle-color);
+            color: var(--_steps-step-circle-color);
             border-radius: var(--borderRadius-elements);
             font-weight: var(--font-weight-bold);
             line-height: 1;
@@ -83,9 +120,9 @@
         &::after {
             content: "";
             position: absolute;
-            top: calc(var(--steps-step-circle-size) + var(--gap-details));
+            top: calc(var(--_steps-step-circle-size) + var(--gap-details));
             bottom: var(--gap-details);
-            left: calc((var(--steps-step-circle-size) - var(--steps-step-line-size)) / 2);
+            left: calc((var(--_steps-step-circle-size) - var(--steps-step-line-size)) / 2);
             width: var(--steps-step-line-size);
             border-radius: var(--steps-step-line-size);
             background: var(--steps-step-line-color);
@@ -104,28 +141,11 @@
     // a <ul> has no order: its steps take a dot in the circle in place of the number, a third of the circle wide
     &:is(ul) > :where([pgs~="steps-step"])::before {
         content: "";
-        background-image: radial-gradient(circle, currentColor 0 calc(var(--steps-step-circle-size) / 6), transparent calc(var(--steps-step-circle-size) / 6 + 0.5px));
+        background-image: radial-gradient(circle, currentColor 0 calc(var(--_steps-step-circle-size) / 6), transparent calc(var(--_steps-step-circle-size) / 6 + 0.5px));
     }
 
     //+ OPTION
-    //+ stepsLarge
-    // the circle one step up the heading scale (h2 instead of h3), the number and the icon half the circle, so
-    // they grow with it
-    &:where([pgs*="'stepsLarge'"]) {
-        --steps-step-circle-size: var(--heading-size-h2);
-
-        :where([pgs~="steps-step"])::before,
-        :where([pgs~="steps-step"]) > :where([pgs~="steps-step-circle"]) {
-            font-size: calc(var(--steps-step-circle-size) / 2);
-        }
-    }
-
-    //+ stepsLastHighlight
-    // the circle of the last step in the primary color: the goal the steps lead to
-    &:where([pgs*="'stepsLastHighlight'"]) {
-        :where([pgs~="steps-step"]):last-child {
-            --steps-step-circle-background: var(--color-primary);
-            --steps-step-circle-color: var(--color-primary-text);
-        }
-    }
+    //+ stepsLarge, stepsLastHighlight
+    &:where([pgs*="'stepsLarge'"]) { @include _stepsLarge(); }
+    &:where([pgs*="'stepsLastHighlight'"]) { @include _stepsLastHighlight(); }
 }

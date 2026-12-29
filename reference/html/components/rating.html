@@ -1,7 +1,7 @@
 <!--
 /**
  * @title Rating
- * @description A score drawn as a row of stars. Read only, it is one element: --rating-value sets the score, any fraction included, --rating-max the number of stars (5 by default), and role="img" with an aria-label gives assistive technology the score as text. With ratingInput it becomes the control that sets the score: a fieldset with one radio per star, which keeps the keyboard, the form value and required, and fills the stars up to the checked one, previewing under the pointer the score it would set. --rating-size, --rating-gap, --rating-color, --rating-color-empty and --rating-color-hover restyle both.
+ * @description A score drawn as a row of stars. Read only, it is one element: --rating-value sets the score, any fraction included, --rating-max the number of stars (5 by default), and role="img" with an aria-label gives assistive technology the score as text. With ratingInput it becomes the control that sets the score: a fieldset with one radio per star, which keeps the keyboard, the form value and required, and fills the stars up to the checked one, previewing under the pointer the score it would set. --rating-size, --rating-gap, --rating-color, --rating-color-empty and --rating-color-hover (--rating-color unless you set it) restyle both. Every variable is on :root, at the top of the component file, so a project sets it in its own :root, or in a class for one element or for all the ones inside it.
  *
  * @pgs
  * - rating: identifies the row of stars.

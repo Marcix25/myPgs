@@ -2,7 +2,7 @@
 
 # Steps
 
-A sequence of numbered steps drawn by the stylesheet alone, with no JavaScript: a counter numbers the steps (in a <ul> a dot takes the place of the number), the number sits in a circle beside the first child of the step (its title), what follows the title goes under it, and a line runs under the circle down to the next step. --steps-step-circle-size decides the circle, the column it sits in and where the line runs; --steps-step-line-size and --steps-step-line-color draw the line. The circle reads as the current state, as a current button does: --steps-step-circle-background (--current-background by default) behind it and --steps-step-circle-color (--current-color) on its number and its icon, which takes the color of the circle; set them on the list or on one step to change it. The first line of the title is centred on the circle however many lines it takes.
+A sequence of numbered steps drawn by the stylesheet alone, with no JavaScript: a counter numbers the steps (in a <ul> a dot takes the place of the number), the number sits in a circle beside the first child of the step (its title), what follows the title goes under it, and a line runs under the circle down to the next step. --steps-step-circle-size decides the circle, the column it sits in and where the line runs; --steps-step-line-size and --steps-step-line-color draw the line. The circle reads as the current state, as a current button does: --steps-step-circle-background (--current-background by default) behind it and --steps-step-circle-color (--current-color) on its number and its icon, which takes the color of the circle; set them on the list or on one step to change it. The first line of the title is centred on the circle however many lines it takes. Every variable is on :root, at the top of the component file, so a project sets it in its own :root, or in a class for one element or for all the ones inside it.
 
 ## PGS
 
@@ -12,8 +12,8 @@ A sequence of numbered steps drawn by the stylesheet alone, with no JavaScript: 
 
 ## PGS Options (component brackets)
 
-- `stepsLarge`: a larger circle, one step up the heading scale: --steps-step-circle-size is --heading-size-h2 instead of --heading-size-h3, and the number, the dot and the icon grow with it (the number and the icon are half the circle). The line and the title follow the circle as always.
-- `stepsLastHighlight`: the circle of the last step in the primary color, for the goal the steps lead to: --steps-step-circle-background is --color-primary and --steps-step-circle-color --color-primary-text, as btnPrimary does on a button.
+- `stepsLarge`: a larger circle, one step up the heading scale: --steps-large-step-circle-size (--heading-size-h2) in place of --steps-step-circle-size (--heading-size-h3), and the number, the dot and the icon grow with it (the number and the icon are half the circle). The line and the title follow the circle as always.
+- `stepsLastHighlight`: the circle of the last step in the primary color, for the goal the steps lead to: --steps-lastHighlight-step-circle-background (--color-primary) and --steps-lastHighlight-step-circle-color (--color-primary-text), as btnPrimary does on a button.
 
 ## Related elements
 
@@ -28,6 +28,9 @@ A sequence of numbered steps drawn by the stylesheet alone, with no JavaScript: 
 
 ## CSS Variables
 
+- `--steps-large-step-circle-size`
+- `--steps-lastHighlight-step-circle-background`
+- `--steps-lastHighlight-step-circle-color`
 - `--steps-step-circle-background`
 - `--steps-step-circle-color`
 - `--steps-step-circle-size`

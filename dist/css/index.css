@@ -3813,7 +3813,7 @@
   height: auto;
 }
 
-[pgs~=breadcrumb] {
+:where(:root) {
   --breadcrumb-fontSize: 1.4rem;
   --breadcrumb-color: var(--color-text);
   --breadcrumb-color-hover: var(--hover-color);
@@ -3821,6 +3821,9 @@
   --breadcrumb-separator-type: "/";
   --breadcrumb-separator-color: var(--color-gray);
   --breadcrumb-separator-gap: var(--gap-details);
+}
+
+[pgs~=breadcrumb] {
   font-size: var(--breadcrumb-fontSize);
   line-height: 1;
   list-style: none;
@@ -3902,14 +3905,16 @@
   user-select: none;
 }
 
-:is([pgs~=rating], [pgs*="rating["]) {
+:where(:root) {
   --rating-value: 0;
   --rating-max: 5;
   --rating-size: 1.2em;
   --rating-gap: 0.15em;
   --rating-color: var(--color-warning);
   --rating-color-empty: color-mix(in srgb, var(--color-gray) 40%, transparent);
-  --rating-color-hover: var(--rating-color);
+}
+
+:is([pgs~=rating], [pgs*="rating["]) {
   display: inline-block;
   flex-shrink: 0;
   vertical-align: -0.2em;
@@ -3937,12 +3942,13 @@
 }
 
 :is([pgs~=rating], [pgs*="rating["]):where([pgs*="'ratingInput'"]) :where([pgs~=rating-star]) {
+  --_rating-star-color: var(--rating-color-empty);
   position: relative;
   display: inline-block;
   width: var(--rating-size);
   height: var(--rating-size);
   cursor: pointer;
-  background-color: var(--rating-color-empty);
+  background-color: var(--_rating-star-color);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%271 1 22 22%27%3E %3Cpath d=%27M12.896 2.057 15.754 7.837 22.135 8.771Q22.332 8.799 22.502 8.901Q22.673 9.003 22.792 9.163Q22.911 9.322 22.96 9.515Q23.008 9.708 22.979 9.905Q22.93 10.241 22.687 10.477L18.065 14.97L19.156 21.321Q19.189 21.517 19.145 21.711Q19.101 21.905 18.987 22.067Q18.872 22.23 18.704 22.336Q18.535 22.442 18.339 22.476Q18.005 22.533 17.705 22.375L12 19.379L6.295 22.375Q6.119 22.468 5.921 22.486Q5.723 22.504 5.533 22.445Q5.343 22.386 5.19 22.258Q5.037 22.131 4.945 21.955Q4.787 21.655 4.844 21.321L5.935 14.97L1.313 10.477Q1.17 10.338 1.092 10.156Q1.013 9.973 1.01 9.774Q1.007 9.575 1.081 9.39Q1.154 9.206 1.293 9.063Q1.529 8.82 1.865 8.771L8.246 7.837L11.104 2.057Q11.192 1.878 11.341 1.747Q11.491 1.616 11.68 1.553Q11.868 1.489 12.066 1.502Q12.265 1.515 12.443 1.604Q12.746 1.754 12.896 2.057Z%27/%3E %3C/svg%3E") center/contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%271 1 22 22%27%3E %3Cpath d=%27M12.896 2.057 15.754 7.837 22.135 8.771Q22.332 8.799 22.502 8.901Q22.673 9.003 22.792 9.163Q22.911 9.322 22.96 9.515Q23.008 9.708 22.979 9.905Q22.93 10.241 22.687 10.477L18.065 14.97L19.156 21.321Q19.189 21.517 19.145 21.711Q19.101 21.905 18.987 22.067Q18.872 22.23 18.704 22.336Q18.535 22.442 18.339 22.476Q18.005 22.533 17.705 22.375L12 19.379L6.295 22.375Q6.119 22.468 5.921 22.486Q5.723 22.504 5.533 22.445Q5.343 22.386 5.19 22.258Q5.037 22.131 4.945 21.955Q4.787 21.655 4.844 21.321L5.935 14.97L1.313 10.477Q1.17 10.338 1.092 10.156Q1.013 9.973 1.01 9.774Q1.007 9.575 1.081 9.39Q1.154 9.206 1.293 9.063Q1.529 8.82 1.865 8.771L8.246 7.837L11.104 2.057Q11.192 1.878 11.341 1.747Q11.491 1.616 11.68 1.553Q11.868 1.489 12.066 1.502Q12.265 1.515 12.443 1.604Q12.746 1.754 12.896 2.057Z%27/%3E %3C/svg%3E") center/contain no-repeat;
 }
@@ -3961,19 +3967,19 @@
 }
 
 :is([pgs~=rating], [pgs*="rating["]):where([pgs*="'ratingInput'"]) :where([pgs~=rating-star]):where(:has(:checked), :has(~ [pgs~=rating-star] :checked)) {
-  background-color: var(--rating-color);
+  --_rating-star-color: var(--rating-color);
 }
 
 @media (hover: hover) and (pointer: fine) {
   :is([pgs~=rating], [pgs*="rating["]):where([pgs*="'ratingInput'"]):hover:where(:not(:has(:disabled))) :where([pgs~=rating-star]) {
-    background-color: var(--rating-color-empty);
+    --_rating-star-color: var(--rating-color-empty);
   }
   :is([pgs~=rating], [pgs*="rating["]):where([pgs*="'ratingInput'"]):hover:where(:not(:has(:disabled))) :where([pgs~=rating-star]):is(:hover, :has(~ [pgs~=rating-star]:hover)) {
-    background-color: var(--rating-color-hover);
+    --_rating-star-color: var(--rating-color-hover, var(--rating-color));
   }
 }
 :is([pgs~=rating], [pgs*="rating["]):where([pgs*="'ratingInput'"]) :where([pgs~=rating-star]):has(:focus-visible) {
-  background-color: var(--color-focus);
+  --_rating-star-color: var(--color-focus);
 }
 
 :is([pgs~=rating], [pgs*="rating["]):where([pgs*="'ratingInput'"]):has(:disabled) {
@@ -4580,12 +4586,22 @@
     display: none;
   }
 }
-@property --slides-maskStart {
+:where(:root) {
+  --slides-width: calc(var(--page-width) / 2.3);
+  --slides-width-tablet: 100%;
+  --slides-width-mobile: 100%;
+  --slides-arrows-space: calc(var(--control-height-details) + var(--gap-paragraphs));
+  --slides-container-bleed: var(--padding-details);
+  --slides-dots-dot-background-active: var(--current-color);
+  --slides-shadowDesktop-maskSize: 40px;
+}
+
+@property --_slides-maskStart {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
 }
-@property --slides-maskEnd {
+@property --_slides-maskEnd {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
@@ -4602,13 +4618,7 @@
   isolation: isolate;
   height: max-content;
   justify-content: center;
-  --slides-maskSize: 40px;
-  --slides-width: calc(var(--page-width) /2.3);
-  --slides-width-tablet: 100%;
-  --slides-width-mobile: 100%;
-  --slides-arrows-space: calc(var(--control-height-details) + var(--gap-paragraphs));
-  --slides-container-bleed: var(--padding-details);
-  --slides-dots-dot-background-active: var(--current-color);
+  --_slides-fullWidth: initial;
 }
 
 :is([pgs~=slides], [pgs*="slides["]) :where([pgs~=slides-container]) {
@@ -4642,19 +4652,20 @@
   scroll-snap-align: center !important;
   scroll-snap-stop: always;
   position: relative;
-  min-width: var(--slides-width);
+  --_slides-width: var(--slides-width);
+  min-width: var(--_slides-fullWidth, var(--_slides-width));
   max-width: 100%;
   height: auto;
 }
 
 @media (max-width: 800px) {
   :is([pgs~=slides], [pgs*="slides["]) :where([pgs~=slides-container]) :where([pgs~=slides-container-slide]) {
-    min-width: var(--slides-width-tablet);
+    --_slides-width: var(--slides-width-tablet);
   }
 }
 @media (max-width: 430px) {
   :is([pgs~=slides], [pgs*="slides["]) :where([pgs~=slides-container]) :where([pgs~=slides-container-slide]) {
-    min-width: var(--slides-width-mobile);
+    --_slides-width: var(--slides-width-mobile);
   }
 }
 :is([pgs~=slides], [pgs*="slides["]) :where([pgs~=_slides-arrows]) {
@@ -4716,20 +4727,21 @@
   border: var(--border-complete);
   border-color: var(--clickable-borderColor);
   cursor: pointer;
-  background-color: var(--clickable-background);
+  --_slides-dots-dot-background: var(--clickable-background);
+  background-color: var(--_slides-dots-dot-background);
   transition: var(--clickable-transition);
   margin-block: auto;
 }
 
 :is([pgs~=slides], [pgs*="slides["]) :where([pgs~=slides-dots]) :where([pgs~=_slides-dots-dot])[pgs-state~=active],
 :is([pgs~=slides], [pgs*="slides["]) :where([pgs~=_slides-dots]) :where([pgs~=_slides-dots-dot])[pgs-state~=active] {
-  background-color: var(--slides-dots-dot-background-active);
+  --_slides-dots-dot-background: var(--slides-dots-dot-background-active);
 }
 
 @media (hover: hover) and (pointer: fine) {
   :is([pgs~=slides], [pgs*="slides["]) :where([pgs~=slides-dots]) :where([pgs~=_slides-dots-dot]):hover,
   :is([pgs~=slides], [pgs*="slides["]) :where([pgs~=_slides-dots]) :where([pgs~=_slides-dots-dot]):hover {
-    background-color: var(--hover-background);
+    --_slides-dots-dot-background: var(--hover-background);
   }
 }
 :is([pgs~=slides], [pgs*="slides["]) :where([pgs~=_slides-dots]) {
@@ -4793,7 +4805,7 @@
 }
 
 :is([pgs~=slides], [pgs*="slides["]):where([pgs*="'slidesFullWidth'"]) {
-  --slides-width: 100%;
+  --_slides-fullWidth: 100%;
 }
 
 :is([pgs~=slides], [pgs*="slides["]):where([pgs*="'slidesAnimationScale'"]) :where([pgs~=slides-container]) :where([pgs~=slides-container-slide]) > * {
@@ -4811,23 +4823,26 @@
 
 @container (min-width: 800px) {
   :is([pgs~=slides], [pgs*="slides["]):where([pgs*="'slidesShadowDesktop'"]) :where([pgs~=slides-container]) {
-    transition: --slides-maskStart 200ms, --slides-maskEnd 200ms;
-    -webkit-mask-image: linear-gradient(to right, transparent 0, black var(--slides-maskStart, 0px), black calc(100% - var(--slides-maskEnd)), transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0, black var(--slides-maskStart, 0px), black calc(100% - var(--slides-maskEnd)), transparent 100%);
+    transition: --_slides-maskStart 200ms, --_slides-maskEnd 200ms;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, black var(--_slides-maskStart, 0px), black calc(100% - var(--_slides-maskEnd)), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, black var(--_slides-maskStart, 0px), black calc(100% - var(--_slides-maskEnd)), transparent 100%);
   }
   :is([pgs~=slides], [pgs*="slides["]):where([pgs*="'slidesShadowDesktop'"]):where(:not(:has([pgs~=slides-container-slide]:first-child[pgs-state~=view]))) :where([pgs~=slides-container]) {
-    --slides-maskStart: var(--slides-maskSize);
+    --_slides-maskStart: var(--slides-shadowDesktop-maskSize);
   }
   :is([pgs~=slides], [pgs*="slides["]):where([pgs*="'slidesShadowDesktop'"]):where(:not(:has([pgs~=slides-container-slide]:last-child[pgs-state~=view]))) :where([pgs~=slides-container]) {
-    --slides-maskEnd: var(--slides-maskSize);
+    --_slides-maskEnd: var(--slides-shadowDesktop-maskSize);
   }
 }
-:where([pgs~=steps], [pgs*="steps["]) {
+:where(:root) {
   --steps-step-circle-size: var(--heading-size-h3);
   --steps-step-circle-background: var(--current-background);
   --steps-step-circle-color: var(--current-color);
   --steps-step-line-size: 2px;
   --steps-step-line-color: var(--border-color);
+  --steps-large-step-circle-size: var(--heading-size-h2);
+  --steps-lastHighlight-step-circle-background: var(--color-primary);
+  --steps-lastHighlight-step-circle-color: var(--color-primary-text);
 }
 
 :is([pgs~=steps], [pgs*="steps["]) {
@@ -4842,10 +4857,13 @@
 }
 
 :is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]) {
+  --_steps-step-circle-size: var(--steps-step-circle-size);
+  --_steps-step-circle-background: var(--steps-step-circle-background);
+  --_steps-step-circle-color: var(--steps-step-circle-color);
   counter-increment: steps;
   position: relative;
   display: grid;
-  grid-template-columns: var(--steps-step-circle-size) minmax(0, 1fr);
+  grid-template-columns: var(--_steps-step-circle-size) minmax(0, 1fr);
   align-items: start;
   column-gap: var(--gap-paragraphs);
   row-gap: var(--gap-paragraphs);
@@ -4859,7 +4877,7 @@
 
 :is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]) > :where(:first-child:not([pgs~=steps-step-circle])),
 :is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step]) > :where([pgs~=steps-step-circle] + *) {
-  margin-top: calc((var(--steps-step-circle-size) - 1lh) / 2);
+  margin-top: calc((var(--_steps-step-circle-size) - 1lh) / 2);
 }
 
 :is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step])::before,
@@ -4867,14 +4885,14 @@
   grid-column: 1;
   grid-row: 1;
   box-sizing: border-box;
-  inline-size: var(--steps-step-circle-size);
+  inline-size: var(--_steps-step-circle-size);
   aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0;
-  background: var(--steps-step-circle-background);
-  color: var(--steps-step-circle-color);
+  background: var(--_steps-step-circle-background);
+  color: var(--_steps-step-circle-color);
   border-radius: var(--borderRadius-elements);
   font-weight: var(--font-weight-bold);
   line-height: 1;
@@ -4892,9 +4910,9 @@
 :is([pgs~=steps], [pgs*="steps["]) :where([pgs~=steps-step])::after {
   content: "";
   position: absolute;
-  top: calc(var(--steps-step-circle-size) + var(--gap-details));
+  top: calc(var(--_steps-step-circle-size) + var(--gap-details));
   bottom: var(--gap-details);
-  left: calc((var(--steps-step-circle-size) - var(--steps-step-line-size)) / 2);
+  left: calc((var(--_steps-step-circle-size) - var(--steps-step-line-size)) / 2);
   width: var(--steps-step-line-size);
   border-radius: var(--steps-step-line-size);
   background: var(--steps-step-line-color);
@@ -4911,33 +4929,36 @@
 
 :is([pgs~=steps], [pgs*="steps["]):is(ul) > :where([pgs~=steps-step])::before {
   content: "";
-  background-image: radial-gradient(circle, currentColor 0 calc(var(--steps-step-circle-size) / 6), transparent calc(var(--steps-step-circle-size) / 6 + 0.5px));
+  background-image: radial-gradient(circle, currentColor 0 calc(var(--_steps-step-circle-size) / 6), transparent calc(var(--_steps-step-circle-size) / 6 + 0.5px));
 }
 
-:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLarge'"]) {
-  --steps-step-circle-size: var(--heading-size-h2);
+:is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLarge'"]) > :where([pgs~=steps-step]) {
+  --_steps-step-circle-size: var(--steps-large-step-circle-size);
 }
 
 :is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLarge'"]) :where([pgs~=steps-step])::before,
 :is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLarge'"]) :where([pgs~=steps-step]) > :where([pgs~=steps-step-circle]) {
-  font-size: calc(var(--steps-step-circle-size) / 2);
+  font-size: calc(var(--_steps-step-circle-size) / 2);
 }
 
 :is([pgs~=steps], [pgs*="steps["]):where([pgs*="'stepsLastHighlight'"]) :where([pgs~=steps-step]):last-child {
-  --steps-step-circle-background: var(--color-primary);
-  --steps-step-circle-color: var(--color-primary-text);
+  --_steps-step-circle-background: var(--steps-lastHighlight-step-circle-background);
+  --_steps-step-circle-color: var(--steps-lastHighlight-step-circle-color);
+}
+
+:where(:root) {
+  --table-title-background: var(--border-color);
+  --table-title-color: var(--color-black);
+  --table-row-color: var(--color-text);
+  --table-striped-row-background-even: var(--color-box-transparent);
+  --table-striped-row-background-odd: var(--color-box);
+  --table-hover-row-background: var(--hover-background);
+  --table-hover-row-color: var(--hover-color);
+  --table-bordered-borderRadius: var(--borderRadius-paragraphs);
 }
 
 :is([pgs~=table], [pgs*="table["]):is(table),
 :is([pgs~=table], [pgs*="table["]) :where(table) {
-  --table-title-background: var(--border-color);
-  --table-title-color: var(--color-black);
-  --table-row-color: var(--color-text);
-  --table-row-background-even: var(--color-box-transparent);
-  --table-row-background-odd: var(--color-box);
-  --table-row-background-hover: var(--hover-background);
-  --table-row-color-hover: var(--hover-color);
-  --table-borderRadius: var(--borderRadius-paragraphs);
   width: 100%;
   max-width: 100%;
   table-layout: auto;
@@ -4962,7 +4983,8 @@
 
 :is([pgs~=table], [pgs*="table["]):is(table) :where(tr),
 :is([pgs~=table], [pgs*="table["]) :where(table) :where(tr) {
-  color: var(--table-row-color);
+  --_table-row-color: var(--table-row-color);
+  color: var(--_table-row-color);
 }
 
 :is([pgs~=table], [pgs*="table["]):is(table) :where(td),
@@ -4972,12 +4994,12 @@
 
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableStriped'"]):is(table) :where(tr):nth-child(even),
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableStriped'"]) :where(table) :where(tr):nth-child(even) {
-  background-color: var(--table-row-background-even);
+  background-color: var(--table-striped-row-background-even);
 }
 
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableStriped'"]):is(table) :where(tr):nth-child(odd),
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableStriped'"]) :where(table) :where(tr):nth-child(odd) {
-  background-color: var(--table-row-background-odd);
+  background-color: var(--table-striped-row-background-odd);
 }
 
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableHover'"]):is(table) :where(tr),
@@ -4988,15 +5010,15 @@
 @media (hover: hover) and (pointer: fine) {
   :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableHover'"]):is(table) :where(tr):hover,
   :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableHover'"]) :where(table) :where(tr):hover {
-    background-color: var(--table-row-background-hover);
-    color: var(--table-row-color-hover);
+    --_table-row-color: var(--table-hover-row-color);
+    background-color: var(--table-hover-row-background);
   }
 }
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableBordered'"]):is(table),
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableBordered'"]) :where(table) {
   border-collapse: separate;
   border-spacing: 0;
-  border-radius: var(--table-borderRadius);
+  border-radius: var(--table-bordered-borderRadius);
   border: var(--border-width) var(--border-color) var(--border-style);
   overflow: hidden;
 }
@@ -5020,22 +5042,22 @@
 
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableBordered'"]):is(table) > :where(thead, tbody, tfoot):not(:where(thead, tbody, tfoot) ~ *) > :where(tr:first-child) > :where(:first-child),
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableBordered'"]) :where(table) > :where(thead, tbody, tfoot):not(:where(thead, tbody, tfoot) ~ *) > :where(tr:first-child) > :where(:first-child) {
-  border-top-left-radius: var(--table-borderRadius);
+  border-top-left-radius: var(--table-bordered-borderRadius);
 }
 
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableBordered'"]):is(table) > :where(thead, tbody, tfoot):not(:where(thead, tbody, tfoot) ~ *) > :where(tr:first-child) > :where(:last-child),
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableBordered'"]) :where(table) > :where(thead, tbody, tfoot):not(:where(thead, tbody, tfoot) ~ *) > :where(tr:first-child) > :where(:last-child) {
-  border-top-right-radius: var(--table-borderRadius);
+  border-top-right-radius: var(--table-bordered-borderRadius);
 }
 
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableBordered'"]):is(table) > :where(:last-child) > :where(tr:last-child) > :where(:first-child),
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableBordered'"]) :where(table) > :where(:last-child) > :where(tr:last-child) > :where(:first-child) {
-  border-bottom-left-radius: var(--table-borderRadius);
+  border-bottom-left-radius: var(--table-bordered-borderRadius);
 }
 
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableBordered'"]):is(table) > :where(:last-child) > :where(tr:last-child) > :where(:last-child),
 :is([pgs~=table], [pgs*="table["]):where([pgs*="'tableBordered'"]) :where(table) > :where(:last-child) > :where(tr:last-child) > :where(:last-child) {
-  border-bottom-right-radius: var(--table-borderRadius);
+  border-bottom-right-radius: var(--table-bordered-borderRadius);
 }
 
 [pgs~=tabs] :where([pgs~=tabs-panels]) :where([pgs~=tabs-panels-content])[hidden] {

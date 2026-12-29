@@ -1,14 +1,24 @@
 //= BREADCRUMB
 // the path itself is a plain list: what the component owns is the spacing between the levels,
 // the separator and the color of the step the reader is on
-[pgs~="breadcrumb"] {
+
+//# VARIABLES
+// every public variable of the breadcrumb, at no specificity, so a project's own :root always wins; a class sets them on one
+// breadcrumb or on what holds it
+:where(:root) {
     --breadcrumb-fontSize: 1.4rem;
+    //## item
     --breadcrumb-color: var(--color-text);
     --breadcrumb-color-hover: var(--hover-color);
     --breadcrumb-color-current: var(--current-color);
+    //## separator
     --breadcrumb-separator-type: "/";
     --breadcrumb-separator-color: var(--color-gray);
     --breadcrumb-separator-gap: var(--gap-details);
+}
+
+//# COMPONENT
+[pgs~="breadcrumb"] {
     font-size: var(--breadcrumb-fontSize);
     line-height: 1;
     list-style: none;

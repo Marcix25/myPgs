@@ -7,15 +7,22 @@
 // fraction needs no markup of its own. ratingInput turns it into the control that sets the score,
 // one radio per star
 
-//# RATING
-:is([pgs~="rating"], [pgs*="rating\5B"]) {
+//# VARIABLES
+// every public variable of the rating, at no specificity, so a project's own :root always wins; a class sets them on one
+// rating or on what holds it, the score on the element itself (style="--rating-value: 4.5")
+:where(:root) {
     --rating-value: 0;
     --rating-max: 5;
     --rating-size: 1.2em;
     --rating-gap: 0.15em;
+    // --rating-color-hover, the stars under the pointer in ratingInput, is --rating-color: it has no value here, set one
+    // to change it
     --rating-color: var(--color-warning);
     --rating-color-empty: color-mix(in srgb, var(--color-gray) 40%, transparent);
-    --rating-color-hover: var(--rating-color);
+}
+
+//# COMPONENT
+:is([pgs~="rating"], [pgs*="rating\5B"]) {
     display: inline-block;
     flex-shrink: 0;
     vertical-align: -0.2em;
@@ -50,12 +57,14 @@
 
         //### STAR
         :where([pgs~="rating-star"]) {
+            // the value in use: the states below change this, the property is written here
+            --_rating-star-color: var(--rating-color-empty);
             position: relative;
             display: inline-block;
             width: var(--rating-size);
             height: var(--rating-size);
             cursor: pointer;
-            background-color: var(--rating-color-empty);
+            background-color: var(--_rating-star-color);
             -webkit-mask: $icon-star-mask center / contain no-repeat;
             mask: $icon-star-mask center / contain no-repeat;
 
@@ -76,19 +85,19 @@
         // the conditions stay in :where() on purpose: the hover rules below have to win over the
         // checked one with a single pseudo-class more
         :where([pgs~="rating-star"]):where(:has(:checked), :has(~ [pgs~="rating-star"] :checked)) {
-            background-color: var(--rating-color);
+            --_rating-star-color: var(--rating-color);
         }
 
         @media (hover: hover) and (pointer: fine) {
             &:hover:where(:not(:has(:disabled))) {
-                :where([pgs~="rating-star"]) { background-color: var(--rating-color-empty); }
-                :where([pgs~="rating-star"]):is(:hover, :has(~ [pgs~="rating-star"]:hover)) { background-color: var(--rating-color-hover); }
+                :where([pgs~="rating-star"]) { --_rating-star-color: var(--rating-color-empty); }
+                :where([pgs~="rating-star"]):is(:hover, :has(~ [pgs~="rating-star"]:hover)) { --_rating-star-color: var(--rating-color-hover, var(--rating-color)); }
             }
         }
 
         // the mask would cut an outline away, so the focused star shows it as its own color
         :where([pgs~="rating-star"]):has(:focus-visible) {
-            background-color: var(--color-focus);
+            --_rating-star-color: var(--color-focus);
         }
 
         &:has(:disabled) {
