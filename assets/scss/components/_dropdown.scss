@@ -2,7 +2,12 @@
 // behaviour only: the panel is placed by the JavaScript, shown and hidden here, and draws nothing of its own. Its
 // look is what is written on the dropdown-content (box, card, buttonGroup, a class), or drpTooltip, the one
 // complete look the dropdown has: a small panel with a border, a background and an arrow pointing at the trigger
-:is([pgs~="dropdown"], [pgs*="dropdown\5B"]) {
+
+//# VARIABLES
+// every public variable of the dropdown, at no specificity, so a project's own :root always wins; a class sets them on
+// one dropdown or on its dropdown-content. An option reads the variables that carry its name (--dropdown-small-* for
+// drpSmall, --dropdown-tooltip-* for drpTooltip), not the plain ones
+:where(:root) {
     // as wide as the content, up to a third of the page; drpSmall, drpMedium and drpFull give it a fixed width. On
     // a screen narrower than that it takes the screen, 8px clear of each side
     --dropdown-inlineSize: max-content;
@@ -10,178 +15,219 @@
     // taller than this, the content scrolls inside itself
     --dropdown-maxBlockSize: 75dvh;
     --dropdown-display: block;
+
+    //# OPTION
+    //## drpSmall, drpMedium, drpFull
+    // a fixed width, on the page scale as the sizes of a modal: a third of the page (the most the default takes),
+    // half the page, the whole page
+    --dropdown-small-inlineSize: calc(var(--page-width) / 3);
+    --dropdown-small-maxInlineSize: calc(100vw - 16px);
+    --dropdown-medium-inlineSize: calc(var(--page-width) / 2);
+    --dropdown-medium-maxInlineSize: calc(100vw - 16px);
+    --dropdown-full-inlineSize: var(--page-width);
+    --dropdown-full-maxInlineSize: calc(100vw - 16px);
+    //## drpTooltip
+    // --dropdown-tooltip-borderRadius is the inner radius plus the padding and --dropdown-tooltip-border puts together
+    // the width and the color below: they have no value here, set one to fix it
+    --dropdown-tooltip-background: var(--color-box);
+    --dropdown-tooltip-color: var(--color-black);
+    --dropdown-tooltip-borderWidth: var(--border-width);
+    --dropdown-tooltip-borderColor: var(--border-color);
+    --dropdown-tooltip-borderRadius-inner: var(--borderRadius-paragraphs);
+    --dropdown-tooltip-padding: var(--padding-paragraphs);
+    --dropdown-tooltip-arrow-size: 7px;
+}
+
+//# BASE
+@mixin _dropdown() {
+    // written by the JavaScript on the content
     --_dropdown-left: 0px;
     --_dropdown-top: 0px;
     position: relative;
+}
 
+//## CONTENT
+@mixin _dropdownContent() {
+    // the values in use, on the content, so a class can set the public ones there too: an option changes these, the
+    // properties are written here and nowhere else
+    --_dropdown-inlineSize: var(--dropdown-inlineSize);
+    --_dropdown-maxInlineSize: var(--dropdown-maxInlineSize);
+    // absolute, as the suggestions of a search: it scrolls with the page, with no script on the scroll, and
+    // goes under the header as the rest of the page does. The JavaScript works out where it goes when it opens
+    // and when the window is resized
+    position: absolute;
+    inset: var(--_dropdown-top) auto auto var(--_dropdown-left);
+    z-index: var(--zIndex-dropdown);
+    inline-size: var(--_dropdown-inlineSize);
+    max-inline-size: var(--_dropdown-maxInlineSize);
+    max-block-size: var(--dropdown-maxBlockSize);
+    overflow: auto;
+}
+
+//# OPTION
+//## SMALL
+@mixin _dropdownSmall() {
+    --_dropdown-inlineSize: var(--dropdown-small-inlineSize);
+    --_dropdown-maxInlineSize: var(--dropdown-small-maxInlineSize);
+}
+
+//## MEDIUM
+@mixin _dropdownMedium() {
+    --_dropdown-inlineSize: var(--dropdown-medium-inlineSize);
+    --_dropdown-maxInlineSize: var(--dropdown-medium-maxInlineSize);
+}
+
+//## FULL
+@mixin _dropdownFull() {
+    --_dropdown-inlineSize: var(--dropdown-full-inlineSize);
+    --_dropdown-maxInlineSize: var(--dropdown-full-maxInlineSize);
+}
+
+//## TOOLTIP
+// a small panel, complete: the paragraph padding (1.5rem) and, as box, the radius of what is inside plus the
+// padding, worked out on the panel so a padding written there counts too (--dropdown-tooltip-borderRadius wins over
+// the sum); a border, a background and an arrow pointing back at the trigger
+@mixin _dropdownTooltip() {
+    --_dropdown-borderRadius: var(--dropdown-tooltip-borderRadius, calc(var(--dropdown-tooltip-borderRadius-inner) + var(--dropdown-tooltip-padding)));
+    // the arrow keeps clear of the round corners, never past the middle of its side: on a panel shorter
+    // than two corners (a one-line tooltip beside its trigger) it stays in the middle
+    --_dropdown-arrow-inset: calc(var(--dropdown-tooltip-arrow-size) + var(--_dropdown-borderRadius));
+    // a tooltip is short and its arrow sticks out of it: it is not capped and does not scroll
+    max-block-size: none;
+    overflow: visible;
+    padding: var(--dropdown-tooltip-padding);
+    border: var(--dropdown-tooltip-border, var(--dropdown-tooltip-borderWidth) var(--dropdown-tooltip-borderColor) var(--border-style));
+    border-radius: var(--_dropdown-borderRadius);
+    background: var(--dropdown-tooltip-background);
+    color: var(--dropdown-tooltip-color);
+}
+
+//### arrow
+// two stacked triangles pointing at the trigger: the outer one in the border color, the inner
+// one in the background
+@mixin _dropdownTooltipArrow() {
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        inline-size: 0;
+        block-size: 0;
+        border: var(--dropdown-tooltip-arrow-size) solid transparent;
+    }
+
+    &[pgs-state~="sideBottom"] {
+
+        &::before,
+        &::after {
+            bottom: 100%;
+            left: clamp(min(var(--_dropdown-arrow-inset), 50%), calc(var(--_dropdown-arrowLeft, 50%) - var(--dropdown-tooltip-borderWidth)), max(calc(100% - var(--_dropdown-arrow-inset)), 50%));
+            translate: -50% 0;
+        }
+
+        &::before { border-bottom-color: var(--dropdown-tooltip-borderColor); }
+
+        &::after {
+            margin-bottom: calc(var(--dropdown-tooltip-borderWidth) * -1);
+            border-bottom-color: var(--dropdown-tooltip-background);
+        }
+    }
+
+    &[pgs-state~="sideTop"] {
+
+        &::before,
+        &::after {
+            top: 100%;
+            left: clamp(min(var(--_dropdown-arrow-inset), 50%), calc(var(--_dropdown-arrowLeft, 50%) - var(--dropdown-tooltip-borderWidth)), max(calc(100% - var(--_dropdown-arrow-inset)), 50%));
+            translate: -50% 0;
+        }
+
+        &::before { border-top-color: var(--dropdown-tooltip-borderColor); }
+
+        &::after {
+            margin-top: calc(var(--dropdown-tooltip-borderWidth) * -1);
+            border-top-color: var(--dropdown-tooltip-background);
+        }
+    }
+
+    &[pgs-state~="sideRight"] {
+
+        &::before,
+        &::after {
+            right: 100%;
+            top: clamp(min(var(--_dropdown-arrow-inset), 50%), calc(var(--_dropdown-arrowTop, 50%) - var(--dropdown-tooltip-borderWidth)), max(calc(100% - var(--_dropdown-arrow-inset)), 50%));
+            translate: 0 -50%;
+        }
+
+        &::before { border-right-color: var(--dropdown-tooltip-borderColor); }
+
+        &::after {
+            margin-right: calc(var(--dropdown-tooltip-borderWidth) * -1);
+            border-right-color: var(--dropdown-tooltip-background);
+        }
+    }
+
+    &[pgs-state~="sideLeft"] {
+
+        &::before,
+        &::after {
+            left: 100%;
+            top: clamp(min(var(--_dropdown-arrow-inset), 50%), calc(var(--_dropdown-arrowTop, 50%) - var(--dropdown-tooltip-borderWidth)), max(calc(100% - var(--_dropdown-arrow-inset)), 50%));
+            translate: 0 -50%;
+        }
+
+        &::before { border-left-color: var(--dropdown-tooltip-borderColor); }
+
+        &::after {
+            margin-left: calc(var(--dropdown-tooltip-borderWidth) * -1);
+            border-left-color: var(--dropdown-tooltip-background);
+        }
+    }
+}
+
+//# STATE
+//## CASCADE BESIDE
+// a panel with a submenu open beside it does not scroll: overflow auto would clip the submenu, which is
+// absolute inside it but drawn outside its edge, and leave it unclickable. Only while that submenu is open, so
+// a long panel with no submenu open still scrolls inside itself
+@mixin _dropdownBeside() { overflow: visible; }
+
+//## CASCADE IN PLACE
+// a dropdown inside the content of another (a cascade, a submenu) with no room on either side opens in the
+// flow, under its trigger, inside the panel it sits in
+@mixin _dropdownInPlace() {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    inline-size: auto;
+    max-inline-size: none;
+    max-block-size: none;
+    overflow: visible;
+}
+
+//# DROPDOWN
+:is([pgs~="dropdown"], [pgs*="dropdown\5B"]) {
+    @include _dropdown();
+
+    >:where([pgs~="dropdown-content"]) { @include _dropdownContent(); }
+
+    //## option
     // read by the JavaScript only: empty rules, never compiled, that scripts/generate-pgs-map.js
     // reads so the option and the data key are listed for the editor suggestions
     &:where([pgs*="'drpHover'"]) {}
-
-    //+ size
-    // a fixed width, on the page scale as the sizes of a modal: a third of the page (the most the default takes),
-    // half the page, the whole page
-    &:where([pgs*="'drpSmall'"]) {
-        --dropdown-inlineSize: calc(var(--page-width) / 3);
-        --dropdown-maxInlineSize: calc(100vw - 16px);
-    }
-
-    &:where([pgs*="'drpMedium'"]) {
-        --dropdown-inlineSize: calc(var(--page-width) / 2);
-        --dropdown-maxInlineSize: calc(100vw - 16px);
-    }
-
-    &:where([pgs*="'drpFull'"]) {
-        --dropdown-inlineSize: var(--page-width);
-        --dropdown-maxInlineSize: calc(100vw - 16px);
-    }
     &[pgs-data~="dropdownPosition[]"] {}
+
+    &:where([pgs*="'drpSmall'"])>:where([pgs~="dropdown-content"]) { @include _dropdownSmall(); }
+    &:where([pgs*="'drpMedium'"])>:where([pgs~="dropdown-content"]) { @include _dropdownMedium(); }
+    &:where([pgs*="'drpFull'"])>:where([pgs~="dropdown-content"]) { @include _dropdownFull(); }
+
+    &:where([pgs*="'drpTooltip'"])>:where([pgs~="dropdown-content"]:not([pgs-state~="inPlace"])) {
+        @include _dropdownTooltip();
+        @include _dropdownTooltipArrow();
+    }
+
+    //## state
     &:not([pgs-state~="open"])>:where([pgs~="dropdown-content"]) { display: none; }
     &[pgs-state~="open"]>:where([pgs~="dropdown-content"]) { display: var(--dropdown-display); }
-
-    >:where([pgs~="dropdown-content"]) {
-        // absolute, as the suggestions of a search: it scrolls with the page, with no script on the scroll, and
-        // goes under the header as the rest of the page does. The JavaScript works out where it goes when it opens
-        // and when the window is resized
-        position: absolute;
-        inset: var(--_dropdown-top) auto auto var(--_dropdown-left);
-        z-index: var(--zIndex-dropdown);
-        inline-size: var(--dropdown-inlineSize);
-        max-inline-size: var(--dropdown-maxInlineSize);
-        max-block-size: var(--dropdown-maxBlockSize);
-        overflow: auto;
-    }
-
-    //+ cascade beside
-    // a panel with a submenu open beside it does not scroll: overflow auto would clip the submenu, which is
-    // absolute inside it but drawn outside its edge, and leave it unclickable. Only while that submenu is open, so
-    // a long panel with no submenu open still scrolls inside itself
-    >:where([pgs~="dropdown-content"]:has([pgs-state~="open"]>[pgs~="dropdown-content"]:not([pgs-state~="inPlace"]))) {
-        overflow: visible;
-    }
-
-    //+ cascade in place
-    // a dropdown inside the content of another (a cascade, a submenu) with no room on either side opens in the
-    // flow, under its trigger, inside the panel it sits in
-    >:where([pgs~="dropdown-content"][pgs-state~="inPlace"]) {
-        position: static;
-        inset: auto;
-        z-index: auto;
-        inline-size: auto;
-        max-inline-size: none;
-        max-block-size: none;
-        overflow: visible;
-    }
-
-    //+ drpTooltip
-    // a small panel, complete: the paragraph padding (1.5rem) and, as box, the radius of what is inside plus the
-    // padding, worked out on the panel so a padding written there counts too (--dropdown-borderRadius wins over
-    // the sum); a border, a background and an arrow pointing back at the trigger
-    &:where([pgs*="'drpTooltip'"]) {
-        --dropdown-background: var(--color-box);
-        --dropdown-color: var(--color-black);
-        --dropdown-borderWidth: var(--border-width);
-        --dropdown-borderColor: var(--border-color);
-        --dropdown-border: var(--dropdown-borderWidth) var(--dropdown-borderColor) var(--border-style);
-        --dropdown-borderRadius-inner: var(--borderRadius-paragraphs);
-        --dropdown-padding: var(--padding-paragraphs);
-        --dropdown-arrow-size: 7px;
-
-        >:where([pgs~="dropdown-content"]:not([pgs-state~="inPlace"])) {
-            --_dropdown-borderRadius: var(--dropdown-borderRadius, calc(var(--dropdown-borderRadius-inner) + var(--dropdown-padding)));
-            // the arrow keeps clear of the round corners, never past the middle of its side: on a panel shorter
-            // than two corners (a one-line tooltip beside its trigger) it stays in the middle
-            --_dropdown-arrow-inset: calc(var(--dropdown-arrow-size) + var(--_dropdown-borderRadius));
-            // a tooltip is short and its arrow sticks out of it: it is not capped and does not scroll
-            max-block-size: none;
-            overflow: visible;
-            padding: var(--dropdown-padding);
-            border: var(--dropdown-border);
-            border-radius: var(--_dropdown-borderRadius);
-            background: var(--dropdown-background);
-            color: var(--dropdown-color);
-        }
-    }
-
-    //## drpTooltip arrow
-    // two stacked triangles pointing at the trigger: the outer one in the border color, the inner
-    // one in the background
-    &:where([pgs*="'drpTooltip'"])> :where([pgs~="dropdown-content"]:not([pgs-state~="inPlace"])) {
-        &::before,
-        &::after {
-            content: "";
-            position: absolute;
-            inline-size: 0;
-            block-size: 0;
-            border: var(--dropdown-arrow-size) solid transparent;
-        }
-
-        &[pgs-state~="sideBottom"] {
-
-            &::before,
-            &::after {
-                bottom: 100%;
-                left: clamp(min(var(--_dropdown-arrow-inset), 50%), calc(var(--_dropdown-arrowLeft, 50%) - var(--dropdown-borderWidth)), max(calc(100% - var(--_dropdown-arrow-inset)), 50%));
-                translate: -50% 0;
-            }
-
-            &::before { border-bottom-color: var(--dropdown-borderColor); }
-
-            &::after {
-                margin-bottom: calc(var(--dropdown-borderWidth) * -1);
-                border-bottom-color: var(--dropdown-background);
-            }
-        }
-
-        &[pgs-state~="sideTop"] {
-
-            &::before,
-            &::after {
-                top: 100%;
-                left: clamp(min(var(--_dropdown-arrow-inset), 50%), calc(var(--_dropdown-arrowLeft, 50%) - var(--dropdown-borderWidth)), max(calc(100% - var(--_dropdown-arrow-inset)), 50%));
-                translate: -50% 0;
-            }
-
-            &::before { border-top-color: var(--dropdown-borderColor); }
-
-            &::after {
-                margin-top: calc(var(--dropdown-borderWidth) * -1);
-                border-top-color: var(--dropdown-background);
-            }
-        }
-
-        &[pgs-state~="sideRight"] {
-
-            &::before,
-            &::after {
-                right: 100%;
-                top: clamp(min(var(--_dropdown-arrow-inset), 50%), calc(var(--_dropdown-arrowTop, 50%) - var(--dropdown-borderWidth)), max(calc(100% - var(--_dropdown-arrow-inset)), 50%));
-                translate: 0 -50%;
-            }
-
-            &::before { border-right-color: var(--dropdown-borderColor); }
-
-            &::after {
-                margin-right: calc(var(--dropdown-borderWidth) * -1);
-                border-right-color: var(--dropdown-background);
-            }
-        }
-
-        &[pgs-state~="sideLeft"] {
-
-            &::before,
-            &::after {
-                left: 100%;
-                top: clamp(min(var(--_dropdown-arrow-inset), 50%), calc(var(--_dropdown-arrowTop, 50%) - var(--dropdown-borderWidth)), max(calc(100% - var(--_dropdown-arrow-inset)), 50%));
-                translate: 0 -50%;
-            }
-
-            &::before { border-left-color: var(--dropdown-borderColor); }
-
-            &::after {
-                margin-left: calc(var(--dropdown-borderWidth) * -1);
-                border-left-color: var(--dropdown-background);
-            }
-        }
-    }
+    >:where([pgs~="dropdown-content"]:has([pgs-state~="open"]>[pgs~="dropdown-content"]:not([pgs-state~="inPlace"]))) { @include _dropdownBeside(); }
+    >:where([pgs~="dropdown-content"][pgs-state~="inPlace"]) { @include _dropdownInPlace(); }
 }

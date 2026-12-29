@@ -3919,29 +3919,137 @@
   cursor: not-allowed;
 }
 
-:is([pgs~=dropdown], [pgs*="dropdown["]) {
+:where(:root) {
   --dropdown-inlineSize: max-content;
   --dropdown-maxInlineSize: min(calc(var(--page-width) / 3), calc(100vw - 16px));
   --dropdown-maxBlockSize: 75dvh;
   --dropdown-display: block;
+  --dropdown-small-inlineSize: calc(var(--page-width) / 3);
+  --dropdown-small-maxInlineSize: calc(100vw - 16px);
+  --dropdown-medium-inlineSize: calc(var(--page-width) / 2);
+  --dropdown-medium-maxInlineSize: calc(100vw - 16px);
+  --dropdown-full-inlineSize: var(--page-width);
+  --dropdown-full-maxInlineSize: calc(100vw - 16px);
+  --dropdown-tooltip-background: var(--color-box);
+  --dropdown-tooltip-color: var(--color-black);
+  --dropdown-tooltip-borderWidth: var(--border-width);
+  --dropdown-tooltip-borderColor: var(--border-color);
+  --dropdown-tooltip-borderRadius-inner: var(--borderRadius-paragraphs);
+  --dropdown-tooltip-padding: var(--padding-paragraphs);
+  --dropdown-tooltip-arrow-size: 7px;
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]) {
   --_dropdown-left: 0px;
   --_dropdown-top: 0px;
   position: relative;
 }
 
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpSmall'"]) {
-  --dropdown-inlineSize: calc(var(--page-width) / 3);
-  --dropdown-maxInlineSize: calc(100vw - 16px);
+:is([pgs~=dropdown], [pgs*="dropdown["]) > :where([pgs~=dropdown-content]) {
+  --_dropdown-inlineSize: var(--dropdown-inlineSize);
+  --_dropdown-maxInlineSize: var(--dropdown-maxInlineSize);
+  position: absolute;
+  inset: var(--_dropdown-top) auto auto var(--_dropdown-left);
+  z-index: var(--zIndex-dropdown);
+  inline-size: var(--_dropdown-inlineSize);
+  max-inline-size: var(--_dropdown-maxInlineSize);
+  max-block-size: var(--dropdown-maxBlockSize);
+  overflow: auto;
 }
 
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpMedium'"]) {
-  --dropdown-inlineSize: calc(var(--page-width) / 2);
-  --dropdown-maxInlineSize: calc(100vw - 16px);
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpSmall'"]) > :where([pgs~=dropdown-content]) {
+  --_dropdown-inlineSize: var(--dropdown-small-inlineSize);
+  --_dropdown-maxInlineSize: var(--dropdown-small-maxInlineSize);
 }
 
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpFull'"]) {
-  --dropdown-inlineSize: var(--page-width);
-  --dropdown-maxInlineSize: calc(100vw - 16px);
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpMedium'"]) > :where([pgs~=dropdown-content]) {
+  --_dropdown-inlineSize: var(--dropdown-medium-inlineSize);
+  --_dropdown-maxInlineSize: var(--dropdown-medium-maxInlineSize);
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpFull'"]) > :where([pgs~=dropdown-content]) {
+  --_dropdown-inlineSize: var(--dropdown-full-inlineSize);
+  --_dropdown-maxInlineSize: var(--dropdown-full-maxInlineSize);
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace])) {
+  --_dropdown-borderRadius: var(--dropdown-tooltip-borderRadius, calc(var(--dropdown-tooltip-borderRadius-inner) + var(--dropdown-tooltip-padding)));
+  --_dropdown-arrow-inset: calc(var(--dropdown-tooltip-arrow-size) + var(--_dropdown-borderRadius));
+  max-block-size: none;
+  overflow: visible;
+  padding: var(--dropdown-tooltip-padding);
+  border: var(--dropdown-tooltip-border, var(--dropdown-tooltip-borderWidth) var(--dropdown-tooltip-borderColor) var(--border-style));
+  border-radius: var(--_dropdown-borderRadius);
+  background: var(--dropdown-tooltip-background);
+  color: var(--dropdown-tooltip-color);
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))::after {
+  content: "";
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  border: var(--dropdown-tooltip-arrow-size) solid transparent;
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideBottom]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideBottom]::after {
+  bottom: 100%;
+  left: clamp(min(var(--_dropdown-arrow-inset), 50%), var(--_dropdown-arrowLeft, 50%) - var(--dropdown-tooltip-borderWidth), max(100% - var(--_dropdown-arrow-inset), 50%));
+  translate: -50% 0;
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideBottom]::before {
+  border-bottom-color: var(--dropdown-tooltip-borderColor);
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideBottom]::after {
+  margin-bottom: calc(var(--dropdown-tooltip-borderWidth) * -1);
+  border-bottom-color: var(--dropdown-tooltip-background);
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideTop]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideTop]::after {
+  top: 100%;
+  left: clamp(min(var(--_dropdown-arrow-inset), 50%), var(--_dropdown-arrowLeft, 50%) - var(--dropdown-tooltip-borderWidth), max(100% - var(--_dropdown-arrow-inset), 50%));
+  translate: -50% 0;
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideTop]::before {
+  border-top-color: var(--dropdown-tooltip-borderColor);
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideTop]::after {
+  margin-top: calc(var(--dropdown-tooltip-borderWidth) * -1);
+  border-top-color: var(--dropdown-tooltip-background);
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideRight]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideRight]::after {
+  right: 100%;
+  top: clamp(min(var(--_dropdown-arrow-inset), 50%), var(--_dropdown-arrowTop, 50%) - var(--dropdown-tooltip-borderWidth), max(100% - var(--_dropdown-arrow-inset), 50%));
+  translate: 0 -50%;
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideRight]::before {
+  border-right-color: var(--dropdown-tooltip-borderColor);
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideRight]::after {
+  margin-right: calc(var(--dropdown-tooltip-borderWidth) * -1);
+  border-right-color: var(--dropdown-tooltip-background);
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideLeft]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideLeft]::after {
+  left: 100%;
+  top: clamp(min(var(--_dropdown-arrow-inset), 50%), var(--_dropdown-arrowTop, 50%) - var(--dropdown-tooltip-borderWidth), max(100% - var(--_dropdown-arrow-inset), 50%));
+  translate: 0 -50%;
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideLeft]::before {
+  border-left-color: var(--dropdown-tooltip-borderColor);
+}
+
+:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideLeft]::after {
+  margin-left: calc(var(--dropdown-tooltip-borderWidth) * -1);
+  border-left-color: var(--dropdown-tooltip-background);
 }
 
 :is([pgs~=dropdown], [pgs*="dropdown["]):not([pgs-state~=open]) > :where([pgs~=dropdown-content]) {
@@ -3950,16 +4058,6 @@
 
 :is([pgs~=dropdown], [pgs*="dropdown["])[pgs-state~=open] > :where([pgs~=dropdown-content]) {
   display: var(--dropdown-display);
-}
-
-:is([pgs~=dropdown], [pgs*="dropdown["]) > :where([pgs~=dropdown-content]) {
-  position: absolute;
-  inset: var(--_dropdown-top) auto auto var(--_dropdown-left);
-  z-index: var(--zIndex-dropdown);
-  inline-size: var(--dropdown-inlineSize);
-  max-inline-size: var(--dropdown-maxInlineSize);
-  max-block-size: var(--dropdown-maxBlockSize);
-  overflow: auto;
 }
 
 :is([pgs~=dropdown], [pgs*="dropdown["]) > :where([pgs~=dropdown-content]:has([pgs-state~=open] > [pgs~=dropdown-content]:not([pgs-state~=inPlace]))) {
@@ -3974,97 +4072,6 @@
   max-inline-size: none;
   max-block-size: none;
   overflow: visible;
-}
-
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) {
-  --dropdown-background: var(--color-box);
-  --dropdown-color: var(--color-black);
-  --dropdown-borderWidth: var(--border-width);
-  --dropdown-borderColor: var(--border-color);
-  --dropdown-border: var(--dropdown-borderWidth) var(--dropdown-borderColor) var(--border-style);
-  --dropdown-borderRadius-inner: var(--borderRadius-paragraphs);
-  --dropdown-padding: var(--padding-paragraphs);
-  --dropdown-arrow-size: 7px;
-}
-
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace])) {
-  --_dropdown-borderRadius: var(--dropdown-borderRadius, calc(var(--dropdown-borderRadius-inner) + var(--dropdown-padding)));
-  --_dropdown-arrow-inset: calc(var(--dropdown-arrow-size) + var(--_dropdown-borderRadius));
-  max-block-size: none;
-  overflow: visible;
-  padding: var(--dropdown-padding);
-  border: var(--dropdown-border);
-  border-radius: var(--_dropdown-borderRadius);
-  background: var(--dropdown-background);
-  color: var(--dropdown-color);
-}
-
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))::after {
-  content: "";
-  position: absolute;
-  inline-size: 0;
-  block-size: 0;
-  border: var(--dropdown-arrow-size) solid transparent;
-}
-
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideBottom]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideBottom]::after {
-  bottom: 100%;
-  left: clamp(min(var(--_dropdown-arrow-inset), 50%), var(--_dropdown-arrowLeft, 50%) - var(--dropdown-borderWidth), max(100% - var(--_dropdown-arrow-inset), 50%));
-  translate: -50% 0;
-}
-
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideBottom]::before {
-  border-bottom-color: var(--dropdown-borderColor);
-}
-
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideBottom]::after {
-  margin-bottom: calc(var(--dropdown-borderWidth) * -1);
-  border-bottom-color: var(--dropdown-background);
-}
-
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideTop]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideTop]::after {
-  top: 100%;
-  left: clamp(min(var(--_dropdown-arrow-inset), 50%), var(--_dropdown-arrowLeft, 50%) - var(--dropdown-borderWidth), max(100% - var(--_dropdown-arrow-inset), 50%));
-  translate: -50% 0;
-}
-
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideTop]::before {
-  border-top-color: var(--dropdown-borderColor);
-}
-
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideTop]::after {
-  margin-top: calc(var(--dropdown-borderWidth) * -1);
-  border-top-color: var(--dropdown-background);
-}
-
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideRight]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideRight]::after {
-  right: 100%;
-  top: clamp(min(var(--_dropdown-arrow-inset), 50%), var(--_dropdown-arrowTop, 50%) - var(--dropdown-borderWidth), max(100% - var(--_dropdown-arrow-inset), 50%));
-  translate: 0 -50%;
-}
-
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideRight]::before {
-  border-right-color: var(--dropdown-borderColor);
-}
-
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideRight]::after {
-  margin-right: calc(var(--dropdown-borderWidth) * -1);
-  border-right-color: var(--dropdown-background);
-}
-
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideLeft]::before, :is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideLeft]::after {
-  left: 100%;
-  top: clamp(min(var(--_dropdown-arrow-inset), 50%), var(--_dropdown-arrowTop, 50%) - var(--dropdown-borderWidth), max(100% - var(--_dropdown-arrow-inset), 50%));
-  translate: 0 -50%;
-}
-
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideLeft]::before {
-  border-left-color: var(--dropdown-borderColor);
-}
-
-:is([pgs~=dropdown], [pgs*="dropdown["]):where([pgs*="'drpTooltip'"]) > :where([pgs~=dropdown-content]:not([pgs-state~=inPlace]))[pgs-state~=sideLeft]::after {
-  margin-left: calc(var(--dropdown-borderWidth) * -1);
-  border-left-color: var(--dropdown-background);
 }
 
 :where([pgs~=htmlBase]):has([pgs~=modal-dialog][open]) {
