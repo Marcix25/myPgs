@@ -5268,99 +5268,27 @@
   display: none;
 }
 
-:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) {
-  --alert-accent: initial;
+:where(:root) {
   --alert-background: var(--color-white);
   --alert-color: var(--color-black);
-  --alert-description-color: color-mix(in srgb, var(--alert-color) 72%, transparent);
-  --alert-content-icon-color: var(--alert-accent);
-  --alert-icon-background: var(--color-box);
-  --alert-icon-boxSize: 4.4rem;
+  --alert-gap: var(--gap-details);
   --alert-padding: var(--padding-paragraphs);
   --alert-borderRadius-inner: var(--borderRadius-paragraphs);
-  --alert-borderRadius: calc(var(--alert-borderRadius-inner) + var(--alert-padding));
-  --alert-gap: var(--gap-details);
+  --alert-icon-background: var(--color-box);
+  --alert-icon-boxSize: 4.4rem;
   --alert-icon-size: 2rem;
-  --_alert-timeout: initial;
-  --_alert-timer: color-mix(in srgb, var(--alert-background) 95%, var(--color-black) 5%);
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-areas: "icon content dismiss" "buttons buttons buttons";
-  column-gap: var(--alert-gap);
-  row-gap: 0;
-  align-items: center;
-  width: 100%;
-  padding: var(--alert-padding);
-  border: var(--border-width) var(--border-color) var(--border-style);
-  border-radius: var(--alert-borderRadius);
-  background: var(--alert-background);
-  color: var(--alert-color);
-  overflow: hidden;
-  position: relative;
-  margin-block: calc(var(--gap-paragraphs) / 2);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) {
-    transition: opacity 300ms ease;
-  }
-}
-:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=alert-icon]),
-:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=_alert-icon]) {
-  grid-area: icon;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  align-self: start;
-  inline-size: var(--alert-icon-boxSize);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--alert-icon-background);
-  color: var(--alert-accent, var(--alert-color));
-  line-height: 1;
-  --icon-size: var(--alert-icon-size);
-}
-
-:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=alert-icon]) :where(img),
-:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=_alert-icon]) :where(img) {
-  width: var(--alert-icon-size);
-  aspect-ratio: 1;
-}
-
-:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=alert-content]),
-:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=_alert-content]) {
-  grid-area: content;
-  z-index: 1;
-  display: flex;
-  --gap: 0.2rem;
-  gap: var(--gap);
-  flex-direction: column;
-  min-width: 0;
-}
-
-:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=alert-content]) :where([pgs~=alert-content-title]),
-:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=alert-content]) :where([pgs~=_alert-content-title]),
-:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=_alert-content]) :where([pgs~=alert-content-title]),
-:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=_alert-content]) :where([pgs~=_alert-content-title]) {
-  font-weight: var(--font-weight-title);
-  line-height: 1.2;
-}
-
-:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=alert-content]) :where(p),
-:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=_alert-content]) :where(p) {
-  margin: 0;
-  color: var(--alert-description-color);
-}
-
-:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["])::before {
-  content: "";
-  width: 0%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  background-color: var(--_alert-timer);
-  animation: alertTimeline var(--_alert-timeout) linear;
+  --alert-info-accent: var(--color-info);
+  --alert-info-background: var(--color-info-soft);
+  --alert-info-icon-background: color-mix(in srgb, var(--color-info) 18%, var(--color-info-soft));
+  --alert-success-accent: var(--color-success);
+  --alert-success-background: var(--color-success-soft);
+  --alert-success-icon-background: color-mix(in srgb, var(--color-success) 18%, var(--color-success-soft));
+  --alert-warning-accent: var(--color-warning);
+  --alert-warning-background: var(--color-warning-soft);
+  --alert-warning-icon-background: color-mix(in srgb, var(--color-warning) 18%, var(--color-warning-soft));
+  --alert-error-accent: var(--color-error);
+  --alert-error-background: var(--color-error-soft);
+  --alert-error-icon-background: color-mix(in srgb, var(--color-error) 18%, var(--color-error-soft));
 }
 
 @keyframes alertTimeline {
@@ -5379,8 +5307,88 @@
     opacity: 0;
   }
 }
-:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=alert-dismiss]),
-:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=_alert-dismiss]) {
+:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) {
+  --_alert-accent: var(--alert-accent, var(--alert-color));
+  --_alert-background: var(--alert-background);
+  --_alert-icon-background: var(--alert-icon-background);
+  --_alert-borderRadius: var(--alert-borderRadius, calc(var(--alert-borderRadius-inner) + var(--alert-padding)));
+  --_alert-timeout: initial;
+  --_alert-timer: color-mix(in srgb, var(--_alert-background) 95%, var(--color-black) 5%);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "icon content dismiss" "buttons buttons buttons";
+  column-gap: var(--alert-gap);
+  row-gap: 0;
+  align-items: center;
+  width: 100%;
+  padding: var(--alert-padding);
+  border: var(--border-width) var(--border-color) var(--border-style);
+  border-radius: var(--_alert-borderRadius);
+  background: var(--_alert-background);
+  color: var(--alert-color);
+  overflow: hidden;
+  position: relative;
+  margin-block: calc(var(--gap-paragraphs) / 2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) {
+    transition: opacity 300ms ease;
+  }
+}
+:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["])::before {
+  content: "";
+  width: 0%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: var(--_alert-timer);
+  animation: alertTimeline var(--_alert-timeout) linear;
+}
+
+:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=alert-icon], [pgs~=_alert-icon]) {
+  grid-area: icon;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  align-self: start;
+  inline-size: var(--alert-icon-boxSize);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--_alert-icon-background);
+  color: var(--_alert-accent);
+  line-height: 1;
+  --icon-size: var(--alert-icon-size);
+}
+
+:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=alert-icon], [pgs~=_alert-icon]) :where(img) {
+  width: var(--alert-icon-size);
+  aspect-ratio: 1;
+}
+
+:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=alert-content], [pgs~=_alert-content]) {
+  grid-area: content;
+  z-index: 1;
+  display: flex;
+  --gap: 0.2rem;
+  gap: var(--gap);
+  flex-direction: column;
+  min-width: 0;
+}
+
+:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=alert-content], [pgs~=_alert-content]) :where([pgs~=alert-content-title]),
+:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=alert-content], [pgs~=_alert-content]) :where([pgs~=_alert-content-title]) {
+  font-weight: var(--font-weight-title);
+  line-height: 1.2;
+}
+
+:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=alert-content], [pgs~=_alert-content]) :where(p) {
+  margin: 0;
+  color: var(--alert-description-color, color-mix(in srgb, var(--alert-color) 72%, transparent));
+}
+
+:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=alert-dismiss], [pgs~=_alert-dismiss]) {
   grid-area: dismiss;
   z-index: 1;
   align-self: start;
@@ -5396,31 +5404,37 @@
 }
 
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]):where([pgs*="'alertInfo'"]) {
-  --alert-accent: var(--color-info);
-  --alert-background: var(--color-info-soft);
-  --alert-icon-background: color-mix(in srgb, var(--color-info) 18%, var(--color-info-soft));
-  --_alert-timer: color-mix(in srgb, var(--alert-icon-background) 40%, var(--alert-background));
+  --_alert-accent: var(--alert-info-accent);
+  --_alert-background: var(--alert-info-background);
+  --_alert-icon-background: var(--alert-info-icon-background);
+  --_alert-timer: color-mix(in srgb, var(--_alert-icon-background) 40%, var(--_alert-background));
 }
 
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]):where([pgs*="'alertSuccess'"]) {
-  --alert-accent: var(--color-success);
-  --alert-background: var(--color-success-soft);
-  --alert-icon-background: color-mix(in srgb, var(--color-success) 18%, var(--color-success-soft));
-  --_alert-timer: color-mix(in srgb, var(--alert-icon-background) 40%, var(--alert-background));
+  --_alert-accent: var(--alert-success-accent);
+  --_alert-background: var(--alert-success-background);
+  --_alert-icon-background: var(--alert-success-icon-background);
+  --_alert-timer: color-mix(in srgb, var(--_alert-icon-background) 40%, var(--_alert-background));
 }
 
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]):where([pgs*="'alertWarning'"]) {
-  --alert-accent: var(--color-warning);
-  --alert-background: var(--color-warning-soft);
-  --alert-icon-background: color-mix(in srgb, var(--color-warning) 18%, var(--color-warning-soft));
-  --_alert-timer: color-mix(in srgb, var(--alert-icon-background) 40%, var(--alert-background));
+  --_alert-accent: var(--alert-warning-accent);
+  --_alert-background: var(--alert-warning-background);
+  --_alert-icon-background: var(--alert-warning-icon-background);
+  --_alert-timer: color-mix(in srgb, var(--_alert-icon-background) 40%, var(--_alert-background));
 }
 
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]):where([pgs*="'alertError'"]) {
-  --alert-accent: var(--color-error);
-  --alert-background: var(--color-error-soft);
-  --alert-icon-background: color-mix(in srgb, var(--color-error) 18%, var(--color-error-soft));
-  --_alert-timer: color-mix(in srgb, var(--alert-icon-background) 40%, var(--alert-background));
+  --_alert-accent: var(--alert-error-accent);
+  --_alert-background: var(--alert-error-background);
+  --_alert-icon-background: var(--alert-error-icon-background);
+  --_alert-timer: color-mix(in srgb, var(--_alert-icon-background) 40%, var(--_alert-background));
+}
+
+:where(:root) {
+  --toast-maxWidth: 430px;
+  --toast-padding: var(--page-padding);
+  --toast-paddingBottom: 1rem;
 }
 
 :is([pgs~=toast], [pgs*="toast["], [pgs~=_toast], [pgs*="_toast["]) {
@@ -5432,9 +5446,9 @@
   inset: 0;
   z-index: var(--zIndex-toast);
   isolation: isolate;
-  padding: var(--page-padding);
-  padding-top: calc(var(--_header-heightScroll) + var(--page-padding));
-  padding-bottom: calc(var(--_navSmart-heightScroll) + 1rem);
+  padding: var(--toast-padding);
+  padding-top: calc(var(--_header-heightScroll) + var(--toast-padding));
+  padding-bottom: calc(var(--_navSmart-heightScroll) + var(--toast-paddingBottom));
   pointer-events: none;
 }
 
@@ -5443,7 +5457,7 @@
 }
 
 :is([pgs~=toast], [pgs*="toast["], [pgs~=_toast], [pgs*="_toast["]) :where([pgs*="_alert["]) {
-  max-width: 430px;
+  max-width: var(--toast-maxWidth);
   pointer-events: initial;
 }
 

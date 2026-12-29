@@ -4,12 +4,18 @@
 // the parts this one is built on (the requires of assets/modules.json): loaded once, see _loader.scss
 @include loader.load("components/alerts"); // the toast is the shared alert card, countdown bar included
 
-//# TOAST GROUP / TRIGGER
-// a hand-written container keeps the bare name; a generated one gets the underscore (see
-// _toast.js), so this needs both. The toast itself is the shared alert card, countdown bar
-// included (see _alerts.scss); this only stacks it fixed on screen
-:is([pgs~="toast"], [pgs*="toast\5B"], [pgs~="_toast"], [pgs*="_toast\5B"]) {
-    $size: 1.0rem;
+//# VARIABLES
+// every public variable of the toast, at no specificity, so a project's own :root always wins. The card is an alert: its
+// look is in the --alert-* ones
+:where(:root) {
+    --toast-maxWidth: #{$mobile};
+    // the room round the toast: over it the header is added, under it the navSmart bar
+    --toast-padding: var(--page-padding);
+    --toast-paddingBottom: 1rem;
+}
+
+//# BASE
+@mixin _toast() {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -18,23 +24,44 @@
     inset: 0;
     z-index: var(--zIndex-toast);
     isolation: isolate;
-    padding: var(--page-padding);
-    padding-top: calc(var(--_header-heightScroll) + var(--page-padding)) ;
-    padding-bottom: calc(var(--_navSmart-heightScroll) + $size);
+    padding: var(--toast-padding);
+    padding-top: calc(var(--_header-heightScroll) + var(--toast-padding));
+    padding-bottom: calc(var(--_navSmart-heightScroll) + var(--toast-paddingBottom));
     pointer-events: none;
 
     &:not(:has([pgs*="_alert\5B"])) { display: none; }
 
     :where([pgs*="_alert\5B"]) {
-        max-width: $mobile;
+        max-width: var(--toast-maxWidth);
         pointer-events: initial;
     }
+}
 
+//# OPTION
+//## CENTER
+@mixin _toastCenter() { justify-content: center; }
 
-    &:where([pgs*="'toastCenter'"]) { justify-content: center; }
-    &:where([pgs*="'toastBottom'"]) { justify-content: flex-end; }
-    &:where([pgs*="'toastLeft'"]) { align-items: flex-start; }
-    &:where([pgs*="'toastRight'"]) { align-items: flex-end; }
+//## BOTTOM
+@mixin _toastBottom() { justify-content: flex-end; }
+
+//## LEFT
+@mixin _toastLeft() { align-items: flex-start; }
+
+//## RIGHT
+@mixin _toastRight() { align-items: flex-end; }
+
+//# TOAST GROUP / TRIGGER
+// a hand-written container keeps the bare name; a generated one gets the underscore (see
+// _toast.js), so this needs both. The toast itself is the shared alert card, countdown bar
+// included (see _alerts.scss); this only stacks it fixed on screen
+:is([pgs~="toast"], [pgs*="toast\5B"], [pgs~="_toast"], [pgs*="_toast\5B"]) {
+    @include _toast();
+
+    //## option
+    &:where([pgs*="'toastCenter'"]) { @include _toastCenter(); }
+    &:where([pgs*="'toastBottom'"]) { @include _toastBottom(); }
+    &:where([pgs*="'toastLeft'"]) { @include _toastLeft(); }
+    &:where([pgs*="'toastRight'"]) { @include _toastRight(); }
 }
 
 :is([pgs~="toastLoad"], [pgs*="toastLoad\5B"]) {

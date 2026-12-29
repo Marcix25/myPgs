@@ -6,37 +6,59 @@
 // :has(*) and not :empty, so a hand-written container with only spaces or line breaks inside counts as empty too
 :where([pgs~="alertContainer"]):not(:has(*)) { display: none; }
 
-// the shared card skin for alerts and toasts: a hand-written alert keeps the bare names; one
-// built through the JS API (_toast.js) gets the underscore, so every child here needs both.
-// toast adds its own positioning on top of this (see _toast.scss) but never redeclares the
-// card's own look. The severity is a flag in this same bracket (alert['alertInfo'],
-// _alert['alertInfo']), so both the bare token and the bracketed form have to match
-:is([pgs~="alert"], [pgs*="alert\5B"], [pgs~="_alert"], [pgs*="_alert\5B"]) {
-    // initial, not unset: a custom property inherits, so unset would take the accent of an alert this one sits in
-    --alert-accent: initial;
-    // a white card on a plain alert; a severity tints the card with its soft shade, and the icon and the
-    // circle round it with its own color
+//# VARIABLES
+// every public variable of the alert, at no specificity, so a project's own :root always wins; a class sets them on
+// one alert. A severity reads the variables that carry its name (--alert-info-* for alertInfo), not the plain ones
+:where(:root) {
+    // a white card on a plain alert; a severity tints it with its soft shade
     --alert-background: var(--color-white);
+    // the title; --alert-description-color, the message under it, is this color a step softer and --alert-accent, the
+    // icon, is this color: they have no value here, set one to fix it
     --alert-color: var(--color-black);
-    // the message under the title, a step softer than the title
-    --alert-description-color: color-mix(in srgb, var(--alert-color) 72%, transparent);
-    --alert-content-icon-color: var(--alert-accent);
-    // the circle round the icon: a step stronger than the card on a severity, the box color on a plain alert
-    --alert-icon-background: var(--color-box);
-    --alert-icon-boxSize: 4.4rem;
+    --alert-gap: var(--gap-details);
     --alert-padding: var(--padding-paragraphs);
     // the radius of what is inside, as on box and card: the corner of the alert goes round it at the distance of the
-    // padding, so changing either keeps the two concentric (1.5rem + 1.5rem, the 3rem it always had)
+    // padding, so changing either keeps the two concentric (1.5rem + 1.5rem, the 3rem it always had).
+    // --alert-borderRadius is the sum: it has no value here, set one to fix it
     --alert-borderRadius-inner: var(--borderRadius-paragraphs);
-    --alert-borderRadius: calc(var(--alert-borderRadius-inner) + var(--alert-padding));
-    --alert-gap: var(--gap-details);
+    //## icon
+    // the circle round the icon: the box color on a plain alert, a step stronger than the card on a severity
+    --alert-icon-background: var(--color-box);
+    --alert-icon-boxSize: 4.4rem;
     --alert-icon-size: 2rem;
+
+    //# OPTION
+    //## alertInfo
+    --alert-info-accent: var(--color-info);
+    --alert-info-background: var(--color-info-soft);
+    --alert-info-icon-background: color-mix(in srgb, var(--color-info) 18%, var(--color-info-soft));
+    //## alertSuccess
+    --alert-success-accent: var(--color-success);
+    --alert-success-background: var(--color-success-soft);
+    --alert-success-icon-background: color-mix(in srgb, var(--color-success) 18%, var(--color-success-soft));
+    //## alertWarning
+    --alert-warning-accent: var(--color-warning);
+    --alert-warning-background: var(--color-warning-soft);
+    --alert-warning-icon-background: color-mix(in srgb, var(--color-warning) 18%, var(--color-warning-soft));
+    //## alertError
+    --alert-error-accent: var(--color-error);
+    --alert-error-background: var(--color-error-soft);
+    --alert-error-icon-background: color-mix(in srgb, var(--color-error) 18%, var(--color-error-soft));
+}
+
+//# BASE
+@mixin _alert() {
+    // the values in use: a severity changes these, the properties are written here and nowhere else
+    --_alert-accent: var(--alert-accent, var(--alert-color));
+    --_alert-background: var(--alert-background);
+    --_alert-icon-background: var(--alert-icon-background);
+    --_alert-borderRadius: var(--alert-borderRadius, calc(var(--alert-borderRadius-inner) + var(--alert-padding)));
     // the countdown bar is a dormant feature of the card itself, not something Toast draws on
     // top of it: it only switches on wherever the JS is given a timeout (see _alerts.js), which
     // sets --_alert-timeout itself — reset here (initial, so a timed alert around this one does
     // not hand it its own), so with no timeout the animation never starts and the bar stays at its own 0% width
     --_alert-timeout: initial;
-    --_alert-timer: color-mix(in srgb, var(--alert-background) 95%, var(--color-black) 5%);
+    --_alert-timer: color-mix(in srgb, var(--_alert-background) 95%, var(--color-black) 5%);
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas: "icon content dismiss" "buttons buttons buttons";
@@ -46,8 +68,8 @@
     width: 100%;
     padding: var(--alert-padding);
     border: var(--border-width) var(--border-color) var(--border-style);
-    border-radius: var(--alert-borderRadius);
-    background: var(--alert-background);
+    border-radius: var(--_alert-borderRadius);
+    background: var(--_alert-background);
     color: var(--alert-color);
     overflow: hidden;
     position: relative;
@@ -55,53 +77,56 @@
 
     // closing fades the card out: _alerts.js sets opacity 0 and removes it after 300ms
     @media (prefers-reduced-motion: no-preference) { transition: opacity 300ms ease; }
+}
 
-    // every real child sits above the card's own countdown bar (the ::before below), which has no
-    // z-index of its own so it stays behind these without needing to know about it
-    :where([pgs~="alert-icon"]),
-    :where([pgs~="_alert-icon"]) {
-        grid-area: icon;
-        z-index: 1;
-        display: grid;
-        place-items: center;
-        align-self: start;
-        inline-size: var(--alert-icon-boxSize);
+//## ICON
+// every real child sits above the card's own countdown bar (the ::before below), which has no
+// z-index of its own so it stays behind these without needing to know about it
+@mixin _alertIcon() {
+    grid-area: icon;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    align-self: start;
+    inline-size: var(--alert-icon-boxSize);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--_alert-icon-background);
+    color: var(--_alert-accent);
+    line-height: 1;
+    --icon-size: var(--alert-icon-size);
+
+    :where(img) {
+        width: var(--alert-icon-size);
         aspect-ratio: 1;
-        border-radius: 50%;
-        background: var(--alert-icon-background);
-        color: var(--alert-accent, var(--alert-color));
-        line-height: 1;
-        --icon-size: var(--alert-icon-size);
+    }
+}
 
-        :where(img) {
-            width: var(--alert-icon-size);
-            aspect-ratio: 1;
-        }
+//## CONTENT
+@mixin _alertContent() {
+    grid-area: content;
+    z-index: 1;
+    @include column(.2rem);
+    min-width: 0;
+
+    :where([pgs~="alert-content-title"]),
+    :where([pgs~="_alert-content-title"]) {
+        font-weight: var(--font-weight-title);
+        line-height: 1.2;
     }
 
-    :where([pgs~="alert-content"]),
-    :where([pgs~="_alert-content"]) {
-        grid-area: content;
-        z-index: 1;
-        @include column(.2rem);
-        min-width: 0;
-
-        :where([pgs~="alert-content-title"]),
-        :where([pgs~="_alert-content-title"]) {
-            // color: var(--alert-content-icon-color);
-            font-weight: var(--font-weight-title);
-            line-height: 1.2;
-        }
-
-        :where(p) {
-            margin: 0;
-            color: var(--alert-description-color);
-        }
+    :where(p) {
+        margin: 0;
+        // a step softer than the title
+        color: var(--alert-description-color, color-mix(in srgb, var(--alert-color) 72%, transparent));
     }
+}
 
-    // the countdown bar itself: sits behind every real child (they all carry z-index: 1), and
-    // with no timeout its animation-duration is invalid, so it never runs and the bar stays
-    // collapsed at 0% width — nothing to see on a plain alert or one that is not timed
+//## COUNTDOWN BAR
+// the countdown bar itself: sits behind every real child (they all carry z-index: 1), and
+// with no timeout its animation-duration is invalid, so it never runs and the bar stays
+// collapsed at 0% width — nothing to see on a plain alert or one that is not timed
+@mixin _alertTimer() {
     &::before {
         content: "";
         width: 0%;
@@ -112,78 +137,105 @@
         background-color: var(--_alert-timer);
         animation: alertTimeline var(--_alert-timeout) linear;
     }
+}
 
-    @keyframes alertTimeline {
-        0% {
-            width: 100%;
-            opacity: 0;
-        }
-
-        10% { opacity: 1; }
-        50% { opacity: 1; }
-
-        100% {
-            width: 0%;
-            opacity: 0;
-        }
+@keyframes alertTimeline {
+    0% {
+        width: 100%;
+        opacity: 0;
     }
 
-    // the close button: generated by the JavaScript on a toast or a dismissible alert, or written by
-    // hand inside a hand-written alert as alert-dismiss, which _alerts.js answers without an init
-    :where([pgs~="alert-dismiss"]),
-    :where([pgs~="_alert-dismiss"]) {
-        grid-area: dismiss;
-        z-index: 1;
-        // the icon alone in the corner, level with the title: written as button['btnIconOnly' 'btnTransparent']
-        align-self: start;
-    }
+    10% { opacity: 1; }
+    50% { opacity: 1; }
 
-    // generated by the JavaScript, declared here so editors suggest it: the row of action buttons under a
-    // toast or a dismissible alert, from the left edge of the card under the icon, each button as wide as its label. The
-    // JavaScript writes the first as button['btnStrong'], the main action, and the others as plain buttons; a
-    // hand-written alert never gets one
-    :where([pgs~="_alert-buttons"]) {
-        grid-area: buttons;
-        z-index: 1;
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--alert-gap);
-        margin-block-start: var(--alert-padding);
+    100% {
+        width: 0%;
+        opacity: 0;
     }
+}
 
-    // the severity is a style variant, not a runtime state, so it is a flag in the component's own
-    // bracket (alert['alertInfo'], _alert['alertInfo']) like any other option, not a pgs-state. A
-    // colored severity tints the card with its soft shade and colors the icon, the circle round it
-    // and its countdown bar; the plain default/neutral one has no color of its own, so its bar mixes toward black
-    // for contrast instead (see --_alert-timer above)
+//## DISMISS
+// the close button: generated by the JavaScript on a toast or a dismissible alert, or written by
+// hand inside a hand-written alert as alert-dismiss, which _alerts.js answers without an init
+@mixin _alertDismiss() {
+    grid-area: dismiss;
+    z-index: 1;
+    // the icon alone in the corner, level with the title: written as button['btnIconOnly' 'btnTransparent']
+    align-self: start;
+}
+
+//## BUTTONS
+// generated by the JavaScript, declared here so editors suggest it: the row of action buttons under a
+// toast or a dismissible alert, from the left edge of the card under the icon, each button as wide as its label. The
+// JavaScript writes the first as button['btnStrong'], the main action, and the others as plain buttons; a
+// hand-written alert never gets one
+@mixin _alertButtons() {
+    grid-area: buttons;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--alert-gap);
+    margin-block-start: var(--alert-padding);
+}
+
+//# OPTION
+// the severity is a style variant, not a runtime state, so it is a flag in the component's own
+// bracket (alert['alertInfo'], _alert['alertInfo']) like any other option, not a pgs-state. A
+// colored severity tints the card with its soft shade and colors the icon, the circle round it
+// and its countdown bar; the plain default/neutral one has no color of its own, so its bar mixes toward black
+// for contrast instead (see --_alert-timer in _alert())
+//## INFO
+@mixin _alertInfo() {
+    --_alert-accent: var(--alert-info-accent);
+    --_alert-background: var(--alert-info-background);
+    --_alert-icon-background: var(--alert-info-icon-background);
+    --_alert-timer: color-mix(in srgb, var(--_alert-icon-background) 40%, var(--_alert-background));
+}
+
+//## SUCCESS
+@mixin _alertSuccess() {
+    --_alert-accent: var(--alert-success-accent);
+    --_alert-background: var(--alert-success-background);
+    --_alert-icon-background: var(--alert-success-icon-background);
+    --_alert-timer: color-mix(in srgb, var(--_alert-icon-background) 40%, var(--_alert-background));
+}
+
+//## WARNING
+@mixin _alertWarning() {
+    --_alert-accent: var(--alert-warning-accent);
+    --_alert-background: var(--alert-warning-background);
+    --_alert-icon-background: var(--alert-warning-icon-background);
+    --_alert-timer: color-mix(in srgb, var(--_alert-icon-background) 40%, var(--_alert-background));
+}
+
+//## ERROR
+@mixin _alertError() {
+    --_alert-accent: var(--alert-error-accent);
+    --_alert-background: var(--alert-error-background);
+    --_alert-icon-background: var(--alert-error-icon-background);
+    --_alert-timer: color-mix(in srgb, var(--_alert-icon-background) 40%, var(--_alert-background));
+}
+
+//# ALERT
+// the shared card skin for alerts and toasts: a hand-written alert keeps the bare names; one
+// built through the JS API (_toast.js) gets the underscore, so every child here needs both.
+// toast adds its own positioning on top of this (see _toast.scss) but never redeclares the
+// card's own look. The severity is a flag in this same bracket (alert['alertInfo'],
+// _alert['alertInfo']), so both the bare token and the bracketed form have to match
+:is([pgs~="alert"], [pgs*="alert\5B"], [pgs~="_alert"], [pgs*="_alert\5B"]) {
+    @include _alert();
+    @include _alertTimer();
+
+    :where([pgs~="alert-icon"], [pgs~="_alert-icon"]) { @include _alertIcon(); }
+    :where([pgs~="alert-content"], [pgs~="_alert-content"]) { @include _alertContent(); }
+    :where([pgs~="alert-dismiss"], [pgs~="_alert-dismiss"]) { @include _alertDismiss(); }
+    :where([pgs~="_alert-buttons"]) { @include _alertButtons(); }
+
+    //## option
     // the plain one overrides nothing: declared so editors suggest it
     &:where([pgs*="'alertNeutral'"]) {}
-
-    &:where([pgs*="'alertInfo'"]) {
-        --alert-accent: var(--color-info);
-        --alert-background: var(--color-info-soft);
-        --alert-icon-background: color-mix(in srgb, var(--color-info) 18%, var(--color-info-soft));
-        --_alert-timer: color-mix(in srgb, var(--alert-icon-background) 40%, var(--alert-background));
-    }
-
-    &:where([pgs*="'alertSuccess'"]) {
-        --alert-accent: var(--color-success);
-        --alert-background: var(--color-success-soft);
-        --alert-icon-background: color-mix(in srgb, var(--color-success) 18%, var(--color-success-soft));
-        --_alert-timer: color-mix(in srgb, var(--alert-icon-background) 40%, var(--alert-background));
-    }
-
-    &:where([pgs*="'alertWarning'"]) {
-        --alert-accent: var(--color-warning);
-        --alert-background: var(--color-warning-soft);
-        --alert-icon-background: color-mix(in srgb, var(--color-warning) 18%, var(--color-warning-soft));
-        --_alert-timer: color-mix(in srgb, var(--alert-icon-background) 40%, var(--alert-background));
-    }
-
-    &:where([pgs*="'alertError'"]) {
-        --alert-accent: var(--color-error);
-        --alert-background: var(--color-error-soft);
-        --alert-icon-background: color-mix(in srgb, var(--color-error) 18%, var(--color-error-soft));
-        --_alert-timer: color-mix(in srgb, var(--alert-icon-background) 40%, var(--alert-background));
-    }
+    &:where([pgs*="'alertInfo'"]) { @include _alertInfo(); }
+    &:where([pgs*="'alertSuccess'"]) { @include _alertSuccess(); }
+    &:where([pgs*="'alertWarning'"]) { @include _alertWarning(); }
+    &:where([pgs*="'alertError'"]) { @include _alertError(); }
 }

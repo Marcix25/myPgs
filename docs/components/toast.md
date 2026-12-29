@@ -2,7 +2,7 @@
 
 # Toast
 
-Toast markup, configuration, behavior, and usage example. An ephemeral, auto-dismissing message shown one at a time (e.g. "saved", "error"). It is the shared alert card underneath (see Alerts), only one at a time and timed, in its own fixed container: this component only manages the single floating container; the countdown bar is the alert's own (see Alerts). Every JSON field is annotated in the PGS Data fields block, and every JS option in the JavaScript Usage example. The JSON form and the JS options now use the same names; the previous message, title-close and duration keys are still accepted as aliases. Two custom events are dispatched, owned by the shared alert engine, both bubbling: pgs:alert:buttonClick on a buttons[] element when clicked (detail: element, id, buttonId, type, title, description, link; cancelable — call event.preventDefault() to stop the navigation), and pgs:alert:close on the toast element right before it is removed, whether by the dismiss button or by its own timeout (detail: element, id, type, title, description), once however the two overlap.
+Toast markup, configuration, behavior, and usage example. An ephemeral, auto-dismissing message shown one at a time (e.g. "saved", "error"). It is the shared alert card underneath (see Alerts), only one at a time and timed, in its own fixed container: this component only manages the single floating container; the countdown bar is the alert's own (see Alerts). Tune it on :root with --toast-maxWidth (430px), --toast-padding (--page-padding, the room round it) and --toast-paddingBottom (1rem, over the navSmart bar); the look of the card is in the --alert-* variables. Every JSON field is annotated in the PGS Data fields block, and every JS option in the JavaScript Usage example. The JSON form and the JS options now use the same names; the previous message, title-close and duration keys are still accepted as aliases. Two custom events are dispatched, owned by the shared alert engine, both bubbling: pgs:alert:buttonClick on a buttons[] element when clicked (detail: element, id, buttonId, type, title, description, link; cancelable — call event.preventDefault() to stop the navigation), and pgs:alert:close on the toast element right before it is removed, whether by the dismiss button or by its own timeout (detail: element, id, type, title, description), once however the two overlap.
 
 ## PGS
 
@@ -57,6 +57,12 @@ Toast markup, configuration, behavior, and usage example. An ephemeral, auto-dis
 - `icon-triangleExclamation`: the glyph of the warning type.
 - `icon-close`: the cross the dismiss button draws.
 - `btnIconOnly`: shapes that dismiss button as an icon-only button; see Button.
+
+## CSS Variables
+
+- `--toast-maxWidth`
+- `--toast-padding`
+- `--toast-paddingBottom`
 
 ## Output
 
