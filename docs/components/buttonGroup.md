@@ -183,6 +183,20 @@ buttonGroup on the ul of a menu: the items are the li, each with its link. The m
 </nav>
 ```
 
+### A child page is open
+
+aria-current=&quot;page&quot; belongs to the link of the open page alone. The item that leads to it, when the open page is one of its children, carries aria-current=&quot;true&quot;: the button takes the same current look and the group fades the lines next to it.
+
+```html
+<nav aria-label="Main">
+    <ul pgs="buttonGroup">
+        <li><a pgs="button['btnForButtonGroup']" href="#">Home</a></li>
+        <li><a pgs="button['btnForButtonGroup']" href="#" aria-current="true">Services</a></li>
+        <li><a pgs="button['btnForButtonGroup']" href="#">Contact</a></li>
+    </ul>
+</nav>
+```
+
 ### Theme buttons
 
 The separate buttons of darkmodeButtons in a group: the script marks the button of the current theme aria-pressed=&quot;true&quot;, and the group fades the lines next to it.

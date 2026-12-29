@@ -92,8 +92,9 @@
     // (aria-pressed), open (aria-expanded), hovered or focused: the background its button draws takes the place of the hairlines that
     // would touch it. The item is that button, or holds it as a direct child (hovering the rest of a li, such as
     // its submenu toggle, does not count). The line above is the item's own, the line below is the next item's,
-    // or the item's own ::after before an inputForButtonGroup
-    $active: '[aria-current=page], [aria-selected=true], [aria-pressed=true], [aria-expanded=true], :focus-visible';
+    // or the item's own ::after before an inputForButtonGroup. Any aria-current but false counts, as in buttonCurrent():
+    // page on the current page, true on the item whose child page is open
+    $active: '[aria-current]:where(:not([aria-current="false"], [aria-current=""])), [aria-selected=true], [aria-pressed=true], [aria-expanded=true], :focus-visible';
     $button: 'a, button, [pgs~="button"], [pgs*="button\\5B"]';
 
     >:where(#{$button}):is(#{$active}),
