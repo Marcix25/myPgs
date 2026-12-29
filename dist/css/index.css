@@ -5406,14 +5406,20 @@
   align-items: flex-end;
 }
 
-:is([pgs~=search], [pgs*="search["]) {
-  --search-input-padding: 0px;
-  --search-borderRadius: var(--control-borderRadius);
+:where(:root) {
   --search-background: var(--color-box);
   --search-color: var(--color-black);
   --search-borderWidth: var(--border-width);
-  --_control-inset: var(--search-borderWidth);
   --search-borderColor: var(--border-color);
+  --search-borderRadius: var(--control-borderRadius);
+  --search-input-padding: 0px;
+  --search-input-padding-noSubmit: var(--SIZE-paragraphs);
+  --search-minWidth: 21.4rem;
+}
+
+:is([pgs~=search], [pgs*="search["]) {
+  --_search-input-padding: var(--search-input-padding);
+  --_control-inset: var(--search-borderWidth);
   position: relative;
   display: flex;
   flex-direction: row;
@@ -5430,26 +5436,13 @@
   color: var(--search-color);
 }
 
-:is([pgs~=search], [pgs*="search["])[pgs-state~=open] {
-  border-bottom-right-radius: 0;
-  border-bottom-left-radius: 0;
+:is([pgs~=search], [pgs*="search["]):not(:has(> :is(button:not([type]), button[type=submit], input[type=submit]))) {
+  --_search-input-padding: var(--search-input-padding-noSubmit);
 }
 
-:is([pgs~=search], [pgs*="search["])[pgs-state~=open][pgs-state~=openUp] {
-  border-radius: 0 0 var(--search-borderRadius) var(--search-borderRadius);
-}
-
-:is([pgs~=search], [pgs*="search["]):has(> [pgs~=search-input]:focus-visible) {
-  outline: var(--focus-visible);
-}
-
-:is([pgs~=search], [pgs*="search["]):has(> [pgs~=search-input]:focus-visible) :where([pgs~=search-suggestions]) {
-  outline: var(--focus-visible);
-  clip-path: inset(1px -10px -10px);
-}
-
-:is([pgs~=search], [pgs*="search["]):has(> [pgs~=search-input]:focus-visible)[pgs-state~=openUp] :where([pgs~=search-suggestions]) {
-  clip-path: inset(-10px -10px 0);
+:where([pgs~=modal-dialog]) :is([pgs~=search], [pgs*="search["]) {
+  height: max-content;
+  margin-inline: auto;
 }
 
 :is([pgs~=search], [pgs*="search["]) > :where([pgs~=search-input]) {
@@ -5483,7 +5476,7 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  padding: calc(var(--search-input-padding) / 2) var(--search-input-padding);
+  padding: calc(var(--_search-input-padding) / 2) var(--_search-input-padding);
   min-block-size: calc(var(--control-height) - var(--search-borderWidth) * 2);
   min-width: auto;
   color: var(--search-color);
@@ -5500,10 +5493,6 @@
   appearance: none;
 }
 
-:is([pgs~=search], [pgs*="search["]):not(:has(> :is(button:not([type]), button[type=submit], input[type=submit]))) {
-  --search-input-padding: var(--SIZE-paragraphs);
-}
-
 :is([pgs~=search], [pgs*="search["]) :where([pgs~=search-suggestions]) {
   display: none;
   position: absolute;
@@ -5511,24 +5500,43 @@
   z-index: var(--zIndex-dropdown);
 }
 
-:is([pgs~=search], [pgs*="search["])[pgs-state~=open] :where([pgs~=search-suggestions]) {
+@media (min-width: 430px) {
+  :is([pgs~=search], [pgs*="search["]):where([pgs*="'searchMinWidth'"]) {
+    min-width: var(--search-minWidth);
+  }
+}
+:is([pgs~=search], [pgs*="search["])[pgs-state~=open]:where(:not([pgs-state~=openUp])) {
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+:is([pgs~=search], [pgs*="search["])[pgs-state~=open]:where(:not([pgs-state~=openUp])) :where([pgs~=search-suggestions]) {
   display: flex;
 }
 
-:is([pgs~=search], [pgs*="search["])[pgs-state~=openUp] :where([pgs~=search-suggestions]) {
+:is([pgs~=search], [pgs*="search["])[pgs-state~=open][pgs-state~=openUp] {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+:is([pgs~=search], [pgs*="search["])[pgs-state~=open][pgs-state~=openUp] :where([pgs~=search-suggestions]) {
+  display: flex;
   inset: auto calc(var(--search-borderWidth) * -1) calc(100% + var(--listbox-offset));
 }
 
-:where([pgs~=modal-dialog]) :is([pgs~=search], [pgs*="search["]) {
-  height: max-content;
-  margin-inline: auto;
+:is([pgs~=search], [pgs*="search["]):has(> [pgs~=search-input]:focus-visible) {
+  outline: var(--focus-visible);
 }
 
-@media (min-width: 430px) {
-  :is([pgs~=search], [pgs*="search["]):where([pgs*="'searchMinWidth'"]) {
-    min-width: 21.4rem;
-  }
+:is([pgs~=search], [pgs*="search["]):has(> [pgs~=search-input]:focus-visible) :where([pgs~=search-suggestions]) {
+  outline: var(--focus-visible);
+  clip-path: inset(1px -10px -10px);
 }
+
+:is([pgs~=search], [pgs*="search["]):has(> [pgs~=search-input]:focus-visible)[pgs-state~=openUp] :where([pgs~=search-suggestions]) {
+  clip-path: inset(-10px -10px 0);
+}
+
 :is([pgs~=logo], [pgs*="logo["]) {
   display: flex;
   min-width: max-content;

@@ -4,17 +4,33 @@
 // the parts this one is built on (the requires of assets/modules.json): loaded once, see _loader.scss
 @include loader.load("components/listbox"); // the box of the suggestions
 
-:is([pgs~="search"], [pgs*="search\5B"]) {
-    // as tall as the other controls (--control-height): the field (search-input) fills it
-    --search-input-padding: 0px;
-    --search-borderRadius: var(--control-borderRadius);
+//# VARIABLES
+// every public variable of the search, at no specificity, so a project's own :root always wins; a class sets them on
+// one search. The height is --control-height, the one of every control
+:where(:root) {
     --search-background: var(--color-box);
     --search-color: var(--color-black);
     --search-borderWidth: var(--border-width);
+    --search-borderColor: var(--border-color);
+    --search-borderRadius: var(--control-borderRadius);
+    //## input
+    // the room on the sides of the field, half of it above and below: none beside a submit button, which has its own;
+    // -noSubmit is read when there is no such button, or the text would touch the edges of the form
+    --search-input-padding: 0px;
+    --search-input-padding-noSubmit: var(--SIZE-paragraphs);
+
+    //# OPTION
+    //## searchMinWidth
+    --search-minWidth: 21.4rem;
+}
+
+//# BASE
+@mixin _search() {
+    // the value in use: a form with no submit button changes it
+    --_search-input-padding: var(--search-input-padding);
     // the bar is a container of controls, as a buttonGroup: a button in it with btnForButtonGroup (the submit,
     // the close) takes twice this off its height, so the bar stays as tall as a control
     --_control-inset: var(--search-borderWidth);
-    --search-borderColor: var(--border-color);
     position: relative;
     display: flex;
     flex-direction: row;
@@ -31,88 +47,116 @@
     background-color: var(--search-background);
     color: var(--search-color);
 
-    // open (a state, written by the listbox while the suggestions show): the form squares its bottom corners
-    &[pgs-state~="open"] {
-        border-bottom-right-radius: 0;
-        border-bottom-left-radius: 0;
-    }
-
-    // openUp (a state): the list opens above the form, which squares its top corners instead
-    &[pgs-state~="open"][pgs-state~="openUp"] { border-radius: 0 0 var(--search-borderRadius) var(--search-borderRadius); }
-
-    // the field draws no outline of its own (it would be cut by the rounded corners), the form carries the ring
-    &:has(> [pgs~="search-input"]:focus-visible) {
-        @include focusRing();
-
-        // the list lies out of the form, so the ring of the form stops at its bottom edge: the list takes
-        // the same ring and the two read as one. The list paints over the bottom of the form's ring, and
-        // the clip-path trims the top of its own, which would otherwise draw a line across the seam
-        :where([pgs~="search-suggestions"]) {
-            @include focusRing();
-            clip-path: inset(1px -10px -10px);
-        }
-
-        &[pgs-state~="openUp"] :where([pgs~="search-suggestions"]) { clip-path: inset(-10px -10px 0); }
-    }
-
-    //## INPUT
-    // the field, search-input: a part of the search, not an input with a box of its own (any text control, an
-    // input or a textarea). The bar is the box: the field takes the text of the controls (inputBase) and fills
-    // the bar inside its border, with no border, background or radius of its own
-    >:where([pgs~="search-input"]) {
-        @include inputBase();
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        padding: calc(var(--search-input-padding) / 2) var(--search-input-padding);
-        min-block-size: calc(var(--control-height) - var(--search-borderWidth) * 2);
-        min-width: auto;
-        color: var(--search-color);
-        font-weight: var(--font-weight-bold);
-        cursor: text !important;
-
-        &:focus-visible { outline: unset; }
-
-        // the native reset the browser adds on its own to type="search" — Chrome/Safari draw an
-        // "x" over the field's own submit/suggestion icons unless this is turned off; Firefox
-        // never adds one, so it has no equivalent to reset
-        &::-webkit-search-cancel-button,
-        &::-webkit-search-decoration {
-            -webkit-appearance: none;
-            appearance: none;
-        }
-    }
-
-    // no submit button (a button with no type submits too): the text would touch the edges of the
-    // form, so the field takes room on its sides
-    &:not(:has(> :is(button:not([type]), button[type="submit"], input[type="submit"]))) { --search-input-padding: var(--SIZE-paragraphs); }
-
-    // the box of the suggestions, written by the author: the JavaScript gives it listbox, which draws it whole
-    // with the list it builds inside it (see Listbox): here it is only placed and shown while open. It is joined to the form: the form squares its corners on the side of
-    // the list, and the list, an absolute box placed inside the border of the form, is pulled out by that
-    // border on both sides and lies over the bottom one, so the two borders are one line. The JavaScript
-    // tells the list on which side it lies (below or above), and listbox squares its corners there
-    :where([pgs~="search-suggestions"]) {
-        display: none;
-        position: absolute;
-        inset: calc(100% + var(--listbox-offset)) calc(var(--search-borderWidth) * -1) auto;
-        z-index: var(--zIndex-dropdown);
-    }
-
-    &[pgs-state~="open"] :where([pgs~="search-suggestions"]) { display: flex; }
-
-    // openUp (a state): no room below the form and more above, the list lies over it, joined to its top
-    &[pgs-state~="openUp"] :where([pgs~="search-suggestions"]) { inset: auto calc(var(--search-borderWidth) * -1) calc(100% + var(--listbox-offset)); }
+    // no submit button (a button with no type submits too)
+    &:not(:has(> :is(button:not([type]), button[type="submit"], input[type="submit"]))) { --_search-input-padding: var(--search-input-padding-noSubmit); }
 
     @at-root :where([pgs~="modal-dialog"]) #{&} {
         height: max-content;
         margin-inline: auto;
     }
+}
 
-    //+ searchMinWidth
-    &:where([pgs*="'searchMinWidth'"]) {
+//# INPUT
+// the field, search-input: a part of the search, not an input with a box of its own (any text control, an
+// input or a textarea). The bar is the box: the field takes the text of the controls (inputBase) and fills
+// the bar inside its border, with no border, background or radius of its own
+@mixin _searchInput() {
+    @include inputBase();
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: calc(var(--_search-input-padding) / 2) var(--_search-input-padding);
+    min-block-size: calc(var(--control-height) - var(--search-borderWidth) * 2);
+    min-width: auto;
+    color: var(--search-color);
+    font-weight: var(--font-weight-bold);
+    cursor: text !important;
 
-        //+ mobile
-        @media (min-width: $mobile) { min-width: 21.4rem; }
+    // the form carries the ring, see STATE
+    &:focus-visible { outline: unset; }
+
+    // the native reset the browser adds on its own to type="search" — Chrome/Safari draw an
+    // "x" over the field's own submit/suggestion icons unless this is turned off; Firefox
+    // never adds one, so it has no equivalent to reset
+    &::-webkit-search-cancel-button,
+    &::-webkit-search-decoration {
+        -webkit-appearance: none;
+        appearance: none;
     }
+}
+
+//# SUGGESTIONS
+// the box of the suggestions, written by the author: the JavaScript gives it listbox, which draws it whole
+// with the list it builds inside it (see Listbox): here it is only placed and shown while open. It is joined to the
+// form: the form squares its corners on the side of the list, and the list, an absolute box placed inside the border
+// of the form, is pulled out by that border on both sides and lies over the bottom one, so the two borders are one
+// line. The JavaScript tells the list on which side it lies (below or above), and listbox squares its corners there
+@mixin _searchSuggestions() {
+    display: none;
+    position: absolute;
+    inset: calc(100% + var(--listbox-offset)) calc(var(--search-borderWidth) * -1) auto;
+    z-index: var(--zIndex-dropdown);
+}
+
+//# OPTION
+//## MIN WIDTH
+// a minimum width from the mobile breakpoint up, so the form does not shrink to fit a narrow container
+@mixin _searchMinWidth() {
+    //+ mobile
+    @media (min-width: $mobile) { min-width: var(--search-minWidth); }
+}
+
+//# STATE
+//## OPEN
+// written by the listbox while the suggestions show: the form squares its bottom corners
+@mixin _searchOpen() {
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+
+    :where([pgs~="search-suggestions"]) { display: flex; }
+}
+
+//## OPEN UP
+// no room below the form and more above: the list lies over it, joined to its top, and the form squares its top
+// corners instead
+@mixin _searchOpenUp() {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+
+    :where([pgs~="search-suggestions"]) {
+        display: flex;
+        inset: auto calc(var(--search-borderWidth) * -1) calc(100% + var(--listbox-offset));
+    }
+}
+
+//## FOCUS
+// the field draws no outline of its own (it would be cut by the rounded corners), the form carries the ring
+@mixin _searchFocus() {
+    @include focusRing();
+
+    // the list lies out of the form, so the ring of the form stops at its bottom edge: the list takes
+    // the same ring and the two read as one. The list paints over the bottom of the form's ring, and
+    // the clip-path trims the top of its own, which would otherwise draw a line across the seam
+    :where([pgs~="search-suggestions"]) {
+        @include focusRing();
+        clip-path: inset(1px -10px -10px);
+    }
+
+    &[pgs-state~="openUp"] :where([pgs~="search-suggestions"]) { clip-path: inset(-10px -10px 0); }
+}
+
+//# SEARCH
+:is([pgs~="search"], [pgs*="search\5B"]) {
+    @include _search();
+
+    >:where([pgs~="search-input"]) { @include _searchInput(); }
+    :where([pgs~="search-suggestions"]) { @include _searchSuggestions(); }
+
+    //## option
+    &:where([pgs*="'searchMinWidth'"]) { @include _searchMinWidth(); }
+
+    //## state
+    &[pgs-state~="open"]:where(:not([pgs-state~="openUp"])) { @include _searchOpen(); }
+    &[pgs-state~="open"][pgs-state~="openUp"] { @include _searchOpenUp(); }
+    &:has(> [pgs~="search-input"]:focus-visible) { @include _searchFocus(); }
 }
