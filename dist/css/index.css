@@ -486,34 +486,62 @@
   --icon-glyph-circle: "\e035";
 }
 
-:is([pgs~=card], [pgs*="card["]) {
+:where(:root) {
+  --card-background: var(--color-box-transparent);
   --card-padding: calc(var(--padding-paragraphs) + var(--padding-details));
   --card-borderRadius-inner: var(--borderRadius-paragraphs);
-  --card-borderRadius: calc(var(--card-borderRadius-inner) + var(--card-padding));
-  --card-child-borderRadius: var(--card-borderRadius);
-  --card-background: var(--color-box-transparent);
   --card-img-padding: 0;
   --card-img-grow-horizontal: 2;
   --card-img-minHeight-horizontal: 300px;
   --card-content-grow-horizontal: 3;
+  --card-mini-padding: var(--padding-paragraphs);
+  --card-large-padding: var(--padding-elements);
+  --card-link-background: var(--clickable-background);
+  --card-link-background-hover: var(--hover-background);
+  --card-link-color: var(--clickable-color);
+  --card-link-color-hover: var(--hover-color);
+  --card-link-borderColor: var(--clickable-borderColor);
+  --card-link-borderColor-hover: var(--hover-borderColor);
+}
+
+:where(:root) {
+  --box-background: var(--color-box-transparent);
+  --box-padding: calc(var(--padding-paragraphs) + var(--padding-details));
+  --box-borderRadius-inner: var(--borderRadius-paragraphs);
+  --box-mini-padding: var(--padding-paragraphs);
+  --box-large-padding: var(--padding-elements);
+  --box-link-background: var(--clickable-background);
+  --box-link-background-hover: var(--hover-background);
+  --box-link-color: var(--clickable-color);
+  --box-link-color-hover: var(--hover-color);
+  --box-link-borderColor: var(--clickable-borderColor);
+  --box-link-borderColor-hover: var(--hover-borderColor);
+}
+
+:is([pgs~=card], [pgs*="card["]) {
+  --_card-background: var(--card-background);
+  --_card-padding: var(--card-padding);
+  --_card-borderRadius: var(--card-borderRadius, calc(var(--card-borderRadius-inner) + var(--_card-padding)));
+  --_card-child-borderRadius: var(--card-child-borderRadius, var(--_card-borderRadius));
   display: flex;
   flex-direction: column;
-  background: var(--card-background);
-  border-radius: var(--card-borderRadius);
+  background: var(--_card-background);
+  border-radius: var(--_card-borderRadius);
   padding: 0;
   flex-basis: 100%;
 }
 
 :is([pgs~=card], [pgs*="card["]):where(:not(:has(> :is([pgs~=card-content], [pgs~=card-img], [pgs~=card-imgForChild])))) {
-  padding: var(--card-padding);
+  padding: var(--_card-padding);
 }
 
 :is([pgs~=card], [pgs*="card["]):where(a) {
+  --_card-background: var(--card-link-background);
+  --_card-color: var(--card-link-color);
+  --_card-borderColor: var(--card-link-borderColor);
   transition: var(--clickable-transition);
-  outline: var(--border-width) var(--border-color) var(--border-style);
-  outline-color: var(--clickable-borderColor);
-  color: var(--clickable-color);
-  --card-background: var(--clickable-background);
+  outline: var(--border-width) var(--border-style) var(--_card-borderColor);
+  color: var(--_card-color);
 }
 
 :is([pgs~=card], [pgs*="card["]):where(a) :where(h1, h2, h3, h4, h5, h6, p) {
@@ -522,9 +550,9 @@
 
 @media (hover: hover) and (pointer: fine) {
   :is([pgs~=card], [pgs*="card["]):where(a):hover {
-    --card-background: var(--hover-background);
-    outline-color: var(--hover-borderColor);
-    color: var(--hover-color);
+    --_card-background: var(--card-link-background-hover);
+    --_card-color: var(--card-link-color-hover);
+    --_card-borderColor: var(--card-link-borderColor-hover);
   }
 }
 :is([pgs~=card], [pgs*="card["]) :where([pgs~=card-img]),
@@ -546,15 +574,15 @@
 
 :is([pgs~=card], [pgs*="card["]) :where([pgs~=card-content]) {
   min-width: 0;
-  padding: var(--card-padding);
+  padding: var(--_card-padding);
 }
 
 :is([pgs~=card], [pgs*="card["]) :where([pgs~=card-content]):has(+ :where([pgs~=card-content])) {
-  padding-bottom: calc(var(--card-padding) / 2);
+  padding-bottom: calc(var(--_card-padding) / 2);
 }
 
 :is([pgs~=card], [pgs*="card["]) :where([pgs~=card-content]) + :where([pgs~=card-content]) {
-  padding-top: calc(var(--card-padding) / 2);
+  padding-top: calc(var(--_card-padding) / 2);
 }
 
 :is([pgs~=card], [pgs*="card["]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]),
@@ -564,14 +592,14 @@
 
 :is([pgs~=card], [pgs*="card["]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]):where(:not(:is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]) ~ *)),
 :is([pgs~=card], [pgs*="card["]) :where([pgs~=card-imgForChild]):where(:not(:is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]) ~ *)) > * {
-  border-start-start-radius: var(--card-child-borderRadius);
-  border-start-end-radius: var(--card-child-borderRadius);
+  border-start-start-radius: var(--_card-child-borderRadius);
+  border-start-end-radius: var(--_card-child-borderRadius);
 }
 
 :is([pgs~=card], [pgs*="card["]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]):where(:not(:has(~ :is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content])))),
 :is([pgs~=card], [pgs*="card["]) :where([pgs~=card-imgForChild]):where(:not(:has(~ :is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content])))) > * {
-  border-end-end-radius: var(--card-child-borderRadius);
-  border-end-start-radius: var(--card-child-borderRadius);
+  border-end-end-radius: var(--_card-child-borderRadius);
+  border-end-start-radius: var(--_card-child-borderRadius);
 }
 
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) {
@@ -592,13 +620,13 @@
   }
   :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]):where(:not(:is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]) ~ *)),
   :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-imgForChild]):where(:not(:is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]) ~ *)) > * {
-    border-start-start-radius: var(--card-child-borderRadius);
-    border-end-start-radius: var(--card-child-borderRadius);
+    border-start-start-radius: var(--_card-child-borderRadius);
+    border-end-start-radius: var(--_card-child-borderRadius);
   }
   :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]):where(:not(:has(~ :is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content])))),
   :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-imgForChild]):where(:not(:has(~ :is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content])))) > * {
-    border-end-end-radius: var(--card-child-borderRadius);
-    border-start-end-radius: var(--card-child-borderRadius);
+    border-end-end-radius: var(--_card-child-borderRadius);
+    border-start-end-radius: var(--_card-child-borderRadius);
   }
   :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontal'"]) :where([pgs~=card-content]) {
     flex-basis: 0;
@@ -625,14 +653,14 @@
 
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]):where(:not(:is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]) ~ *)),
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-imgForChild]):where(:not(:is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]) ~ *)) > * {
-  border-start-start-radius: var(--card-child-borderRadius);
-  border-end-start-radius: var(--card-child-borderRadius);
+  border-start-start-radius: var(--_card-child-borderRadius);
+  border-end-start-radius: var(--_card-child-borderRadius);
 }
 
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content]):where(:not(:has(~ :is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content])))),
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-imgForChild]):where(:not(:has(~ :is([pgs~=card-img], [pgs~=card-imgForChild], [pgs~=card-content])))) > * {
-  border-end-end-radius: var(--card-child-borderRadius);
-  border-start-end-radius: var(--card-child-borderRadius);
+  border-end-end-radius: var(--_card-child-borderRadius);
+  border-start-end-radius: var(--_card-child-borderRadius);
 }
 
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardHorizontalFixed'"]) :where([pgs~=card-content]) {
@@ -652,30 +680,29 @@
 }
 
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardMini'"]) {
-  --card-padding: var(--padding-paragraphs);
+  --_card-padding: var(--card-mini-padding);
 }
 
 :is([pgs~=card], [pgs*="card["]):where([pgs*="'cardLarge'"]) {
-  --card-padding: var(--padding-elements);
+  --_card-padding: var(--card-large-padding);
 }
 
 :is([pgs~=box], [pgs*="box["]) {
-  --box-padding: calc(var(--padding-paragraphs) + var(--padding-details));
-  --box-borderRadius-inner: var(--borderRadius-paragraphs);
-  --box-borderRadius: calc(var(--box-borderRadius-inner) + var(--box-padding));
-  --box-background: var(--color-box-transparent);
-  padding: var(--box-padding);
-  background: var(--box-background);
-  border-radius: var(--box-borderRadius);
+  --_box-background: var(--box-background);
+  --_box-padding: var(--box-padding);
+  padding: var(--_box-padding);
+  background: var(--_box-background);
+  border-radius: var(--box-borderRadius, calc(var(--box-borderRadius-inner) + var(--_box-padding)));
 }
 
 :is([pgs~=box], [pgs*="box["]):where(a) {
-  --box-background: var(--clickable-background);
+  --_box-background: var(--box-link-background);
+  --_box-color: var(--box-link-color);
+  --_box-borderColor: var(--box-link-borderColor);
   display: block;
-  outline: var(--border-width) var(--border-color) var(--border-style);
-  outline-color: var(--clickable-borderColor);
-  color: var(--clickable-color);
   transition: var(--clickable-transition);
+  outline: var(--border-width) var(--border-style) var(--_box-borderColor);
+  color: var(--_box-color);
 }
 
 :is([pgs~=box], [pgs*="box["]):where(a) :where(h1, h2, h3, h4, h5, h6, p) {
@@ -684,17 +711,17 @@
 
 @media (hover: hover) and (pointer: fine) {
   :is([pgs~=box], [pgs*="box["]):where(a):hover {
-    --box-background: var(--hover-background);
-    outline-color: var(--hover-borderColor);
-    color: var(--hover-color);
+    --_box-background: var(--box-link-background-hover);
+    --_box-color: var(--box-link-color-hover);
+    --_box-borderColor: var(--box-link-borderColor-hover);
   }
 }
 :is([pgs~=box], [pgs*="box["]):where([pgs*="'boxMini'"]) {
-  --box-padding: var(--padding-paragraphs);
+  --_box-padding: var(--box-mini-padding);
 }
 
 :is([pgs~=box], [pgs*="box["]):where([pgs*="'boxLarge'"]) {
-  --box-padding: var(--padding-elements);
+  --_box-padding: var(--box-large-padding);
 }
 
 [pgs~=textarea] {

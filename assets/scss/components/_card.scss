@@ -1,14 +1,130 @@
 @use "../mixin/mixin" as *;
 
 //= CARD, BOX
+//# VARIABLES
+//## CARD
+// every public variable of the card, at no specificity, so a project's own :root always wins; a class sets them on one
+// card. An option reads the variables that carry its name (--card-large-padding for cardLarge), not the plain ones, and so
+// does a card written on an <a> (--card-link-*)
+:where(:root) {
+    --card-background: var(--color-box-transparent);
+    // a paragraph and a detail (2.25rem): cardLarge is the element padding, cardMini the paragraph one
+    --card-padding: calc(var(--padding-paragraphs) + var(--padding-details));
+    // the radius of what is inside (a button, an image): the corner of the card goes round it at the distance of the
+    // padding, so changing either keeps the two concentric. --card-borderRadius is the sum: it has no value here, set
+    // one to fix it
+    --card-borderRadius-inner: var(--borderRadius-paragraphs);
+    // --card-child-borderRadius, the corner of a child of the card (card-img, card-imgForChild, card-content) where it
+    // meets a corner of the card, is the radius of the card: no value here, set one to fix it
+    //## img, content
+    --card-img-padding: 0;
+    --card-img-grow-horizontal: 2;
+    --card-img-minHeight-horizontal: 300px;
+    --card-content-grow-horizontal: 3;
+
+    //# OPTION
+    //## cardMini, cardLarge
+    // the padding only: the radius follows it
+    --card-mini-padding: var(--padding-paragraphs);
+    --card-large-padding: var(--padding-elements);
+    //## link
+    // a card written on an <a>
+    --card-link-background: var(--clickable-background);
+    --card-link-background-hover: var(--hover-background);
+    --card-link-color: var(--clickable-color);
+    --card-link-color-hover: var(--hover-color);
+    --card-link-borderColor: var(--clickable-borderColor);
+    --card-link-borderColor-hover: var(--hover-borderColor);
+}
+
+//## BOX
+// every public variable of the box, at no specificity, so a project's own :root always wins; a class sets them on one
+// box. An option reads the variables that carry its name (--box-large-padding for boxLarge), not the plain ones, and so
+// does a box written on an <a> (--box-link-*)
+:where(:root) {
+    --box-background: var(--color-box-transparent);
+    // a paragraph and a detail (2.25rem): boxLarge is the element padding, boxMini the paragraph one
+    --box-padding: calc(var(--padding-paragraphs) + var(--padding-details));
+    // the radius of what is inside (a button, an image): the corner of the box goes round it at the distance of the
+    // padding, so changing either keeps the two concentric. --box-borderRadius is the sum: it has no value here, set
+    // one to fix it
+    --box-borderRadius-inner: var(--borderRadius-paragraphs);
+
+    //# OPTION
+    //## boxMini, boxLarge
+    // the padding only: the radius follows it
+    --box-mini-padding: var(--padding-paragraphs);
+    --box-large-padding: var(--padding-elements);
+    //## link
+    // a box written on an <a>
+    --box-link-background: var(--clickable-background);
+    --box-link-background-hover: var(--hover-background);
+    --box-link-color: var(--clickable-color);
+    --box-link-color-hover: var(--hover-color);
+    --box-link-borderColor: var(--clickable-borderColor);
+    --box-link-borderColor-hover: var(--hover-borderColor);
+}
+
 //# CARD
+@mixin _card() {
+    // the values in use: an option changes these, the properties are written here and nowhere else
+    --_card-background: var(--card-background);
+    --_card-padding: var(--card-padding);
+    --_card-borderRadius: var(--card-borderRadius, calc(var(--card-borderRadius-inner) + var(--_card-padding)));
+    --_card-child-borderRadius: var(--card-child-borderRadius, var(--_card-borderRadius));
+    display: flex;
+    flex-direction: column;
+    background: var(--_card-background);
+    border-radius: var(--_card-borderRadius);
+    padding: 0;
+    flex-basis: 100%;
+
+    //## no content
+    // a card with no card-content of its own (the text written straight in it, a link with a label) gets the
+    // padding the content would have given it. Only the direct children count, so a card inside a card does not
+    // take it away from the outer one, and a card of just an image keeps it at the edge: card-img and
+    // card-imgForChild are drawn flush with the card
+    &:where(:not(:has(> :is([pgs~="card-content"], [pgs~="card-img"], [pgs~="card-imgForChild"])))) { padding: var(--_card-padding); }
+}
+
+//## IMG
+@mixin _cardImg() {
+    :where([pgs~="card-img"]),
+    :where([pgs~="card-imgForChild"])>* {
+        display: block;
+        padding: var(--card-img-padding);
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: auto;
+        margin: 0;
+        object-fit: cover;
+    }
+
+    :where([pgs~="card-imgForChild"]) {
+        // wrapper for external media: the rule above lands on its direct child
+        display: block;
+        min-width: 0;
+    }
+}
+
+//## CONTENT
+@mixin _cardContent() {
+    min-width: 0;
+    padding: var(--_card-padding);
+
+    &:has(+:where([pgs~="card-content"])) { padding-bottom: calc(var(--_card-padding) / 2); }
+    +:where([pgs~="card-content"]) { padding-top: calc(var(--_card-padding) / 2); }
+}
+
+//## CORNERS
 // the corners of the parts of a card, by their place among the parts: $axis column (first on top, last at the
 // bottom) or row (first on the left, last on the right). card-imgForChild rounds its child too, the media it wraps
 @mixin _cardCorners($axis) {
     $parts: '[pgs~="card-img"], [pgs~="card-imgForChild"], [pgs~="card-content"]';
     $first: ':not(:is(#{$parts}) ~ *)';
     $last: ':not(:has(~ :is(#{$parts})))';
-    $r: var(--card-child-borderRadius);
+    $r: var(--_card-child-borderRadius);
 
     :where(#{$parts}),
     :where([pgs~="card-imgForChild"])>* {
@@ -32,159 +148,117 @@
     }
 }
 
-:is([pgs~="card"], [pgs*="card\5B"]) {
-    // a paragraph and a detail (2.25rem): cardLarge is the element padding, cardMini the paragraph one
-    --card-padding: calc(var(--padding-paragraphs) + var(--padding-details));
-    // the radius of what is inside the content, as in box: the corner of the card goes round it at the distance of the padding
-    --card-borderRadius-inner: var(--borderRadius-paragraphs);
-    --card-borderRadius: calc(var(--card-borderRadius-inner) + var(--card-padding));
-    // the corner of a child of the card (card-img, card-imgForChild, card-content) where it meets a corner of the card: which corners
-    // depends on where the part is, see CORNERS
-    --card-child-borderRadius: var(--card-borderRadius);
-    --card-background: var(--color-box-transparent);
-    --card-img-padding: 0;
-    --card-img-grow-horizontal: 2;
-    --card-img-minHeight-horizontal: 300px;
-    --card-content-grow-horizontal: 3;
-    display: flex;
-    flex-direction: column;
-    background: var(--card-background);
-    border-radius: var(--card-borderRadius);
-    padding: 0;
-    flex-basis: 100%;
+//# CARD OPTION
+//## LINK
+// a card written on an <a> keeps the root's flex column: only the link look is added here. The edge is an
+// outline, as on a box: it takes no room, so the card keeps its size and an image flush with it fills the corner
+@mixin _cardLink() {
+    --_card-background: var(--card-link-background);
+    --_card-color: var(--card-link-color);
+    --_card-borderColor: var(--card-link-borderColor);
+    transition: var(--clickable-transition);
+    outline: var(--border-width) var(--border-style) var(--_card-borderColor);
+    color: var(--_card-color);
 
-    //## NO CONTENT
-    // a card with no card-content of its own (the text written straight in it, a link with a label) gets the
-    // padding the content would have given it. Only the direct children count, so a card inside a card does not
-    // take it away from the outer one, and a card of just an image keeps it at the edge: card-img and
-    // card-imgForChild are drawn flush with the card
-    &:where(:not(:has(> :is([pgs~="card-content"], [pgs~="card-img"], [pgs~="card-imgForChild"])))) { padding: var(--card-padding); }
+    // the headings and the paragraphs carry a color of their own: they take the card's, so a dark background does not
+    // leave black text on it
+    :where(h1, h2, h3, h4, h5, h6, p) { color: inherit; }
 
-    //## LINK
-    // a card written on an <a> keeps the root's flex column: only the link look is added here. The edge is an
-    // outline, as on a box: it takes no room, so the card keeps its size and an image flush with it fills the corner
-    &:where(a) {
-        transition: var(--clickable-transition);
-        outline: var(--border-width) var(--border-color) var(--border-style);
-        outline-color: var(--clickable-borderColor);
-        color: var(--clickable-color);
-        --card-background: var(--clickable-background);
-
-        // the headings and the paragraphs carry a color of their own: they take the card's, so a dark --clickable-background does not leave black text on it
-        :where(h1, h2, h3, h4, h5, h6, p) { color: inherit; }
-
-        //### HOVER
-        @media (hover: hover) and (pointer: fine) {
-            &:hover {
-                --card-background: var(--hover-background);
-                outline-color: var(--hover-borderColor);
-                color: var(--hover-color);
-            }
+    //### hover
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            --_card-background: var(--card-link-background-hover);
+            --_card-color: var(--card-link-color-hover);
+            --_card-borderColor: var(--card-link-borderColor-hover);
         }
     }
+}
 
-    //## IMG
-    :where([pgs~="card-img"]),
-    :where([pgs~="card-imgForChild"])>* {
-        display: block;
-        padding: var(--card-img-padding);
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        height: auto;
-        margin: 0;
-        object-fit: cover;
-    }
+//## HORIZONTAL
+// the children of the row layout shared by cardHorizontal and cardHorizontalFixed
+@mixin _cardHorizontalParts() {
+    @include _cardCorners(row);
 
-    :where([pgs~="card-imgForChild"]) {
-        // wrapper for external media: the rule above lands on its direct child
-        display: block;
-        min-width: 0;
-    }
-
-    //## card-content
     :where([pgs~="card-content"]) {
-        min-width: 0;
-        padding: var(--card-padding);
-
-        &:has(+:where([pgs~="card-content"])) { padding-bottom: calc(var(--card-padding)/ 2); }
-        +:where([pgs~="card-content"]) { padding-top: calc(var(--card-padding)/ 2); }
+        flex-basis: 0;
+        flex-grow: var(--card-content-grow-horizontal);
     }
 
-    //## CORNERS
+    :where([pgs~="card-img"]),
+    :where([pgs~="card-imgForChild"]) {
+        flex-basis: 0;
+        flex-grow: var(--card-img-grow-horizontal);
+        min-height: var(--card-img-minHeight-horizontal);
+    }
+
+    :where([pgs~="card-imgForChild"])>* { height: 100%; }
+}
+
+@mixin _cardHorizontal() {
+    container-type: inline-size;
+    // a rule on the card itself cannot sit inside its own @container (it would query an
+    // ancestor), so the card is always a row that wraps: below the breakpoint every child takes
+    // a whole line, which looks like the column, and above it the children share the line
+    flex-flow: row wrap;
+
+    :where([pgs~="card-content"]),
+    :where([pgs~="card-img"]),
+    :where([pgs~="card-imgForChild"]) {
+        flex-basis: 100%;
+    }
+
+    //+( mobile
+    @container (min-width: #{$mobile}) { @include _cardHorizontalParts(); }
+}
+
+//## HORIZONTAL FIXED
+@mixin _cardHorizontalFixed() {
+    flex-flow: row wrap;
+    @include _cardHorizontalParts();
+}
+
+//## MINI
+@mixin _cardMini() { --_card-padding: var(--card-mini-padding); }
+
+//## LARGE
+// the element padding (3rem), more room than the card
+@mixin _cardLarge() { --_card-padding: var(--card-large-padding); }
+
+:is([pgs~="card"], [pgs*="card\5B"]) {
+    @include _card();
+    &:where(a) { @include _cardLink(); }
+    @include _cardImg();
+    :where([pgs~="card-content"]) { @include _cardContent(); }
+
+    //## corners
     // a part rounds the corners of the card it touches, wherever it is written: the first part the ones at the start,
     // the last the ones at the end, a part in between none, a part alone all four. First and last count only the
     // parts (card-img, card-imgForChild, card-content): a badge or a link written before the image does not move them.
     // In a column the start is the top; in the row of cardHorizontal / cardHorizontalFixed it is the left
     @include _cardCorners(column);
 
-    //+ card Horizontal
-    //## Horizontal
-    // the children of the row layout shared by cardHorizontal and cardHorizontalFixed
-    @mixin _cardHorizontal() {
-        @include _cardCorners(row);
-
-        :where([pgs~="card-content"]) {
-            flex-basis: 0;
-            flex-grow: var(--card-content-grow-horizontal);
-        }
-
-        :where([pgs~="card-img"]),
-        :where([pgs~="card-imgForChild"]) {
-            flex-basis: 0;
-            flex-grow: var(--card-img-grow-horizontal);
-            min-height: var(--card-img-minHeight-horizontal);
-        }
-
-        :where([pgs~="card-imgForChild"])>* { height: 100%; }
-    }
-
-    &:where([pgs*="'cardHorizontal'"]) {
-        container-type: inline-size;
-        // a rule on the card itself cannot sit inside its own @container (it would query an
-        // ancestor), so the card is always a row that wraps: below the breakpoint every child takes
-        // a whole line, which looks like the column, and above it the children share the line
-        flex-flow: row wrap;
-
-        :where([pgs~="card-content"]),
-        :where([pgs~="card-img"]),
-        :where([pgs~="card-imgForChild"]) {
-            flex-basis: 100%;
-        }
-
-        //+( mobile
-        @container (min-width: #{$mobile}) { @include _cardHorizontal(); }
-    }
-
-    //+ card Horizontal - fixed
-    &:where([pgs*="'cardHorizontalFixed'"]) {
-        flex-flow: row wrap;
-        @include _cardHorizontal();
-    }
-
-    //+ card Mini
+    //## option
     // options are prefixed with the component name (cardMini) so they never clash
-    &:where([pgs*="'cardMini'"]) { --card-padding: var(--padding-paragraphs); }
-
-    //+ card Large
-    // the element padding (3rem), more room than the card; the radius follows the padding, as for every card
-    &:where([pgs*="'cardLarge'"]) {
-        --card-padding: var(--padding-elements);
-    }
+    &:where([pgs*="'cardHorizontal'"]) { @include _cardHorizontal(); }
+    &:where([pgs*="'cardHorizontalFixed'"]) { @include _cardHorizontalFixed(); }
+    &:where([pgs*="'cardMini'"]) { @include _cardMini(); }
+    &:where([pgs*="'cardLarge'"]) { @include _cardLarge(); }
 }
 
 //# BOX
+// the look is the mixin box() (_mx-box.scss), which a project can include in a class too
+//## MINI
+@mixin _boxMini() { --_box-padding: var(--box-mini-padding); }
+
+//## LARGE
+// the element padding (3rem), more room than the box
+@mixin _boxLarge() { --_box-padding: var(--box-large-padding); }
+
 :is([pgs~="box"], [pgs*="box\5B"]) {
     @include box();
 
-    //+ mini
+    //## option
     // options are prefixed with the component name (boxMini) so they never clash
-    // the padding only: the radius follows it
-    &:where([pgs*="'boxMini'"]) { --box-padding: var(--padding-paragraphs); }
-
-    //+ large
-    // the element padding (3rem), more room than the box; the radius follows it
-    &:where([pgs*="'boxLarge'"]) {
-        --box-padding: var(--padding-elements);
-    }
+    &:where([pgs*="'boxMini'"]) { @include _boxMini(); }
+    &:where([pgs*="'boxLarge'"]) { @include _boxLarge(); }
 }
