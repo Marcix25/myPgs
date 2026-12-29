@@ -384,6 +384,7 @@
             "btgFill",
             "btgForNavSmart",
             "btgJoined",
+            "btgNotLines",
             "btgVertical",
             "inputForButtonGroup"
         ],

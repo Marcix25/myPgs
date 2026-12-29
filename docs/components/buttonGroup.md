@@ -13,6 +13,7 @@ A set of buttons on a background of its own, with padding, rounded corners and a
 - `btgVertical`: stacks the buttons in a column, all as wide as the widest, their icon and label at the start as in a list, with horizontal lines between them.
 - `btgFill`: the group takes the whole width of its container and the buttons share it in equal parts.
 - `btgForNavSmart`: as round as the pill of a navSmart bar, whatever the height of its items; write it on the group of every pill of the bar, with btnForNavSmart on its buttons.
+- `btgNotLines`: no hairline between the items, the gap alone parts them.
 - `btgBorder`: a border round the group, as wide and as colored as every other border (--border-width, --border-color); the buttons inside lose its width from their height, so the group stays as tall as a control.
 - `btgJoined`: the buttons side by side with no room between them or around them: no padding, no gap and no background of the group. Each button keeps its own look (write them without btnForButtonGroup), squared where it meets the next, with the line between them; in a column (btgVertical) the same from top to bottom. For a button with two actions, a link and the arrow of its dropdown: the item is the button, or holds it as a direct child, as the dropdown around the arrow does.
 
@@ -122,6 +123,18 @@ btgFill makes the group as wide as its container, and the buttons share that wid
 <div pgs="buttonGroup['btgFill']" role="group" aria-label="View">
     <button pgs="button['btnForButtonGroup']" type="button"><i pgs="icon['icon-list']" aria-hidden="true"></i>List</button>
     <button pgs="button['btnForButtonGroup']" type="button"><i pgs="icon['icon-grid']" aria-hidden="true"></i>Grid</button>
+</div>
+```
+
+### Without lines (btgNotLines)
+
+btgNotLines leaves out the hairlines between the items: the gap alone parts them.
+
+```html
+<div pgs="buttonGroup['btgNotLines']" role="group" aria-label="View">
+    <button pgs="button['btnForButtonGroup']" type="button" aria-pressed="true">Day</button>
+    <button pgs="button['btnForButtonGroup']" type="button">Week</button>
+    <button pgs="button['btnForButtonGroup']" type="button">Month</button>
 </div>
 ```
 

@@ -207,4 +207,11 @@
     // a border round the group, the width and color of every other border (--border-width, --border-color). The
     // inset counts it, so btnForButtonGroup keeps the group as tall as a control and the corners stay concentric
     &:where([pgs*="'btgBorder'"]) { --buttonGroup-borderWidth: var(--border-width); }
+
+    //## no lines
+    // no hairline between the items: the gap alone parts them (the line before an inputForButtonGroup too)
+    &:where([pgs*="'btgNotLines'"]) {
+        >:where(*)+:where(*)::before,
+        >:where(*):has(+ [pgs*="'inputForButtonGroup'"])::after { content: none; }
+    }
 }

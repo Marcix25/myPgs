@@ -3289,6 +3289,11 @@
   --buttonGroup-borderWidth: var(--border-width);
 }
 
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgNotLines'"]) > :where(*) + :where(*)::before,
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgNotLines'"]) > :where(*):has(+ [pgs*="'inputForButtonGroup'"])::after {
+  content: none;
+}
+
 :is([pgs~=listGroup], [pgs*="listGroup["]) {
   --listGroup-background: var(--color-box);
   --listGroup-borderRadius: min(var(--borderRadius-elements), calc(var(--listGroup-item-minHeight) / 2));
