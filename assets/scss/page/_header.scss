@@ -1,12 +1,68 @@
 @use "../mixin/mixin" as *;
 
-:is([pgs~="header"], [pgs*="header\5B"]) {
+//= HEADER
+//# VARIABLES
+// every public variable of the header, at no specificity, so a project's own :root always wins; a class sets them on one
+// header or on what holds it. headerBottom reads the variables that carry its name (--header-bottom-*), not the
+// plain ones
+:where(:root) {
     --header-paddingInline: var(--padding-elements);
     --header-paddingBlock: var(--padding-details);
     --header-gap: var(--gap-elements);
     --header-background: var(--color-white-transparent);
     --header-color: var(--color-black);
+
+    //## compact
+    // --header-paddingInline-compact, the sides while the header is compact, is its block padding: it has no value
+    // here, set one to fix it
+    --header-gap-compact: var(--gap-paragraphs);
+    // the width at or below which the header is compact even when the content still fits
     --header-compact-breakpoint: 100px;
+
+    //# OPTION
+    //## headerBottom
+    --header-bottom-paddingBlock: var(--padding-paragraphs);
+    --header-bottom-paddingInline: var(--padding-paragraphs);
+    --header-bottom-gap: var(--gap-paragraphs);
+    --header-bottom-background: var(--color-box-transparent);
+    // the radius of what is inside: the corner of the box goes round it at the distance of the block padding
+    --header-bottom-borderRadius-inner: var(--borderRadius-elements);
+}
+
+//# HEADER OPTION
+//## BOTTOM
+// each header-element becomes a rounded box as wide as its content; its radius is the inner one plus the block padding
+@mixin _headerBottom() {
+    bottom: var(--margin-paragraphs);
+    top: unset;
+    align-items: center;
+
+    :where([pgs~="header-element"]) {
+        --_header-paddingBlock: var(--header-bottom-paddingBlock);
+        --_header-paddingInline: var(--header-bottom-paddingInline);
+        --_header-gap: var(--header-bottom-gap);
+        --_header-background: var(--header-bottom-background);
+        width: max-content;
+        border-radius: calc(var(--header-bottom-borderRadius-inner) + var(--_header-paddingBlock));
+    }
+}
+
+//# HEADER STATE
+//## COMPACT
+@mixin _headerCompact() {
+    :where([pgs~="header-element"]) {
+        --_header-gap: var(--header-gap-compact);
+        --_header-paddingInline: var(--header-paddingInline-compact, var(--_header-paddingBlock));
+
+        :where([pgs~="header-element-onlyFull"]) { display: none; }
+        :where([pgs~="header-element-onlyCompact"]) { display: contents; }
+    }
+}
+
+//# COMPONENT
+:is([pgs~="header"], [pgs*="header\5B"]) {
+    // the width below which the header is compact: the JavaScript reads it. An option changes it
+    --_header-compact-breakpoint: var(--header-compact-breakpoint);
     z-index: var(--zIndex-header);
     position: fixed;
     isolation: isolate;
@@ -17,16 +73,21 @@
 
     //# HEADER ELEMENT
     :where([pgs~="header-element"]) {
-        background: var(--header-background);
+        // the values in use: headerBottom and the compact state change these, the properties are written here
+        --_header-paddingInline: var(--header-paddingInline);
+        --_header-paddingBlock: var(--header-paddingBlock);
+        --_header-gap: var(--header-gap);
+        --_header-background: var(--header-background);
+        background: var(--_header-background);
         color: var(--header-color);
         @media (prefers-reduced-motion: no-preference) { transition: transform 300ms, background-color 1000ms; }
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: var(--header-gap);
+        gap: var(--_header-gap);
         width: 100%;
-        padding-block: var(--header-paddingBlock);
-        padding-inline: var(--header-paddingInline);
+        padding-block: var(--_header-paddingBlock);
+        padding-inline: var(--_header-paddingInline);
         pointer-events: auto;
 
         // option for suggestions: an empty rule that only names the three groups, so the pgs map
@@ -47,7 +108,7 @@
 
         :where([pgs~="header-element-onlyCompact"]) {
             display: none;
-            gap: var(--header-gap);
+            gap: var(--_header-gap);
         }
     }
 
@@ -57,31 +118,14 @@
     //+ OPTION
     // forces the compact layout at a breakpoint even when the content would still fit,
     // so a wide header can be compact on purpose. Only the value is declared here: the
-    // JavaScript reads --header-compact-breakpoint and adds the compact state below it.
+    // JavaScript reads --_header-compact-breakpoint and adds the compact state below it.
     // headerCompactFrom[600] takes over with its own pixel value
-    &[pgs*="'headerCompactWatch'"] {
-        --header-compact-breakpoint: #{$watch};
-    }
-
-    &[pgs*="'headerCompactMobile'"] {
-        --header-compact-breakpoint: #{$mobile};
-    }
-
-    &[pgs*="'headerCompactPhablet'"] {
-        --header-compact-breakpoint: #{$phablet};
-    }
-
-    &[pgs*="'headerCompactTablet'"] {
-        --header-compact-breakpoint: #{$tablet};
-    }
-
-    &[pgs*="'headerCompactNotebook'"] {
-        --header-compact-breakpoint: #{$notebook};
-    }
-
-    &[pgs*="'headerCompactLaptop'"] {
-        --header-compact-breakpoint: #{$laptop};
-    }
+    &[pgs*="'headerCompactWatch'"] { --_header-compact-breakpoint: #{$watch}; }
+    &[pgs*="'headerCompactMobile'"] { --_header-compact-breakpoint: #{$mobile}; }
+    &[pgs*="'headerCompactPhablet'"] { --_header-compact-breakpoint: #{$phablet}; }
+    &[pgs*="'headerCompactTablet'"] { --_header-compact-breakpoint: #{$tablet}; }
+    &[pgs*="'headerCompactNotebook'"] { --_header-compact-breakpoint: #{$notebook}; }
+    &[pgs*="'headerCompactLaptop'"] { --_header-compact-breakpoint: #{$laptop}; }
 
     // option for suggestions: headerMain and headerScroll are plain flags, read by the
     // JavaScript only
@@ -91,33 +135,9 @@
     // option for suggestions: headerCompactFrom[600] carries its own pixel value, read from pgs-data
     &[pgs-data~="headerCompactFrom[]"] {}
 
-    // each header-element becomes a rounded box as wide as its content: the option only changes the variables the
-    // element already reads, so they still tune it; its radius is the inner one plus the block padding
-    &[pgs*="'headerBottom'"] {
-        --header-paddingBlock: var(--padding-paragraphs);
-        --header-paddingInline: var(--padding-paragraphs);
-        --header-gap: var(--gap-paragraphs);
-        --header-background: var(--color-box-transparent);
-        --header-element-borderRadius-inner: var(--borderRadius-elements);
-        bottom: var(--margin-paragraphs);
-        top: unset;
-        align-items: center;
+    //## bottom
+    &[pgs*="'headerBottom'"] { @include _headerBottom(); }
 
-        :where([pgs~="header-element"]) {
-            width: max-content;
-            border-radius: calc(var(--header-element-borderRadius-inner) + var(--header-paddingBlock));
-        }
-    }
-
-    //## compact
-    &[pgs-state~="compact"] {
-        --header-gap: var(--gap-paragraphs);
-
-        :where([pgs~="header-element"]) {
-            padding-inline: var(--header-paddingBlock);
-
-            :where([pgs~="header-element-onlyFull"]) { display: none; }
-            :where([pgs~="header-element-onlyCompact"]) { display: contents; }
-        }
-    }
+    //# STATE
+    &[pgs-state~="compact"] { @include _headerCompact(); }
 }

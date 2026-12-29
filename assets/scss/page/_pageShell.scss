@@ -1,14 +1,34 @@
 @use "../mixin/mixin" as *;
 
 //= PAGE SHELL
+//# VARIABLES
+// every public variable of the shell, at no specificity, so a project's own :root always wins; a class sets them on one
+// shell or on what holds it
+:where(:root) {
+    // --pageShell-width, the most the shell can be, is the content, the sidebars it holds, the gaps and the padding:
+    // it has no value here, set one to fix it
+    --pageShell-paddingInline: var(--page-padding);
+    --pageShell-gap: var(--gap-elements);
+    //## content
+    --pageShell-content-width: var(--page-width);
+    //## aside
+    --pageShell-aside-width: 20rem;
+
+    //# OPTION
+    //## shellAsideShadow
+    // how tall the fades are
+    --pageShell-asideShadow-maskSize: var(--gap-elements);
+}
+
+//# FADES
 // registered so the fades of shellAsideShadow can follow the scroll of the sidebar: a plain custom property would jump
-@property --pageShell-asideShadow-maskStart {
+@property --_pageShell-asideShadow-maskStart {
     syntax: "<length>";
     inherits: false;
     initial-value: 0px;
 }
 
-@property --pageShell-asideShadow-maskEnd {
+@property --_pageShell-asideShadow-maskEnd {
     syntax: "<length>";
     inherits: false;
     initial-value: 0px;
@@ -16,13 +36,13 @@
 
 // the top fade grows over the first stretch of scroll, the bottom one shrinks over the last
 @keyframes pageShell-asideShadow-start {
-    from { --pageShell-asideShadow-maskStart: 0px; }
-    to { --pageShell-asideShadow-maskStart: var(--pageShell-asideShadow-maskSize); }
+    from { --_pageShell-asideShadow-maskStart: 0px; }
+    to { --_pageShell-asideShadow-maskStart: var(--pageShell-asideShadow-maskSize); }
 }
 
 @keyframes pageShell-asideShadow-end {
-    from { --pageShell-asideShadow-maskEnd: var(--pageShell-asideShadow-maskSize); }
-    to { --pageShell-asideShadow-maskEnd: 0px; }
+    from { --_pageShell-asideShadow-maskEnd: var(--pageShell-asideShadow-maskSize); }
+    to { --_pageShell-asideShadow-maskEnd: 0px; }
 }
 
 // takes a sidebar out of its own column so it fills the whole row it stacks on
@@ -43,15 +63,9 @@
 
 //# PAGE SHELL
 :is([pgs~="pageShell"], [pgs*="pageShell\5B"]) {
-    --pageShell-width: calc(var(--pageShell-content-width) + (var(--pageShell-paddingInline) * 2));
-    --pageShell-paddingInline: var(--page-padding);
-    --pageShell-gap: var(--gap-elements);
-    // content
-    --pageShell-content-width: var(--page-width);
-    // aside
-    --pageShell-aside-width: 20rem;
-    // shellAsideShadow
-    --pageShell-asideShadow-maskSize: var(--gap-elements);
+    // the values in use: the sidebars and the options change these, the properties are written here
+    --_pageShell-paddingInline: var(--pageShell-paddingInline);
+    --_pageShell-width: var(--pageShell-width, calc(var(--pageShell-content-width) + (var(--_pageShell-paddingInline) * 2)));
     display: grid;
     grid-template-columns: 1fr;
     grid-template-areas: "content";
@@ -62,10 +76,10 @@
     width: 100%;
     position: relative;
     // no room above or below of its own: main gives it, on the same element (main pageShell) or around the shell
-    padding-inline: var(--pageShell-paddingInline);
+    padding-inline: var(--_pageShell-paddingInline);
     // named, so pageNav['pageNavDrillDown'] can follow the shell from deeper down, past its children's containers
     container: pageShell / inline-size;
-    max-width: var(--pageShell-width);
+    max-width: var(--_pageShell-width);
 
     //## on main
     // pgs="main pageShell": the shell's grid wins over main's column whatever the order of the files, main keeps its padding
@@ -104,8 +118,8 @@
 
     //## width with sidebars
     // the shell grows by one sidebar and one gap for each sidebar it holds, so the content keeps its own width
-    &:where(:has(> :where([pgs~="pageShell-aside"]))) { --pageShell-width: calc(var(--pageShell-content-width) + var(--pageShell-aside-width) + var(--pageShell-gap) + (var(--pageShell-paddingInline) * 2)); }
-    &:where(:has(> :where([pgs~="pageShell-aside"]) ~ :where([pgs~="pageShell-aside"]))) { --pageShell-width: calc(var(--pageShell-content-width) + (var(--pageShell-aside-width) * 2) + (var(--pageShell-gap) * 2) + (var(--pageShell-paddingInline) * 2)); }
+    &:where(:has(> :where([pgs~="pageShell-aside"]))) { --_pageShell-width: var(--pageShell-width, calc(var(--pageShell-content-width) + var(--pageShell-aside-width) + var(--pageShell-gap) + (var(--_pageShell-paddingInline) * 2))); }
+    &:where(:has(> :where([pgs~="pageShell-aside"]) ~ :where([pgs~="pageShell-aside"]))) { --_pageShell-width: var(--pageShell-width, calc(var(--pageShell-content-width) + (var(--pageShell-aside-width) * 2) + (var(--pageShell-gap) * 2) + (var(--_pageShell-paddingInline) * 2))); }
 
     //## type of shell
     // columns: one track per area, so a sidebar that is not there leaves no track
@@ -206,7 +220,7 @@
     //## OPTION
     //+ shellFullPage
     &[pgs*="'shellFullPage'"] {
-        --pageShell-width: 100%;
+        --_pageShell-width: 100%;
 
         :where([pgs~="pageShell-content"]) { margin-inline: auto; }
     }
@@ -214,9 +228,7 @@
     //+ shellNested
     // inside an element that already has its own room on the sides (a section, a box, a card): no
     // padding of its own, and the width it may reach drops it too
-    &[pgs*="'shellNested'"] {
-        --pageShell-paddingInline: 0px;
-    }
+    &[pgs*="'shellNested'"] { --_pageShell-paddingInline: 0px; }
 
     //+ shellAsideScroll
     &[pgs*="'shellAsideScroll'"] {
@@ -250,14 +262,14 @@
         @container (min-width: #{$notebook}) {
             :where([pgs~="pageShell-aside"]) {
                 // with no scroll-driven animations (Firefox) only the bottom fade, which hides nothing at the top
-                --pageShell-asideShadow-maskEnd: var(--pageShell-asideShadow-maskSize);
-                -webkit-mask-image: linear-gradient(to bottom, transparent 0, black var(--pageShell-asideShadow-maskStart), black calc(100% - var(--pageShell-asideShadow-maskEnd)), transparent 100%);
-                mask-image: linear-gradient(to bottom, transparent 0, black var(--pageShell-asideShadow-maskStart), black calc(100% - var(--pageShell-asideShadow-maskEnd)), transparent 100%);
+                --_pageShell-asideShadow-maskEnd: var(--pageShell-asideShadow-maskSize);
+                -webkit-mask-image: linear-gradient(to bottom, transparent 0, black var(--_pageShell-asideShadow-maskStart), black calc(100% - var(--_pageShell-asideShadow-maskEnd)), transparent 100%);
+                mask-image: linear-gradient(to bottom, transparent 0, black var(--_pageShell-asideShadow-maskStart), black calc(100% - var(--_pageShell-asideShadow-maskEnd)), transparent 100%);
 
                 // a fade only where there is something to scroll to: none at the top before scrolling, none at the
                 // bottom once at the end, none at all on a sidebar that does not scroll (the timeline is inactive)
                 @supports (animation-timeline: scroll()) {
-                    --pageShell-asideShadow-maskEnd: 0px;
+                    --_pageShell-asideShadow-maskEnd: 0px;
                     animation: pageShell-asideShadow-start linear both, pageShell-asideShadow-end linear both;
                     animation-timeline: scroll(self), scroll(self);
                     animation-range: 0 var(--pageShell-asideShadow-maskSize), calc(100% - var(--pageShell-asideShadow-maskSize)) 100%;

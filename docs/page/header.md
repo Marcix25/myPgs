@@ -2,7 +2,7 @@
 
 # Header
 
-Responsive header that measures available space, switches between its full and compact content, and integrates menus, dark mode, and modal navigation.
+Responsive header that measures available space, switches between its full and compact content, and integrates menus, dark mode, and modal navigation. The look reads --header-paddingInline, --header-paddingBlock, --header-gap, --header-background and --header-color; while the header is compact the gap is --header-gap-compact and the sides are the block padding (--header-paddingInline-compact, worked out, set one to fix it); --header-compact-breakpoint (100px) is the width at or below which it is compact even when the content still fits. Every variable is on :root, at the top of the file of the part, so a project sets it in its own :root, or in a class for one element or for what holds it.
 
 ## PGS
 
@@ -20,7 +20,7 @@ Responsive header that measures available space, switches between its full and c
 - `headerCompactTablet`: forces the compact layout from the tablet width down, even when the content still fits.
 - `headerCompactNotebook`: forces the compact layout from the notebook width down, even when the content still fits.
 - `headerCompactLaptop`: forces the compact layout from the laptop width down, even when the content still fits.
-- `headerBottom`: pins the header to the bottom of the viewport instead of the top, at the paragraph margin from the edge. Each header-element becomes a frosted rounded box as wide as its content: the option sets --header-paddingBlock and --header-paddingInline to the paragraph padding, --header-gap to the paragraph gap and --header-background to --color-box-transparent, so those variables still tune it. Its radius is --header-element-borderRadius-inner (--borderRadius-elements) plus --header-paddingBlock: change either and the corners stay concentric.
+- `headerBottom`: pins the header to the bottom of the viewport instead of the top, at the paragraph margin from the edge. Each header-element becomes a frosted rounded box as wide as its content: it reads --header-bottom-paddingBlock and --header-bottom-paddingInline (the paragraph padding), --header-bottom-gap (the paragraph gap) and --header-bottom-background (--color-box-transparent) in place of the plain ones. Its radius is --header-bottom-borderRadius-inner (--borderRadius-elements) plus --header-bottom-paddingBlock: change either and the corners stay concentric.
 - `headerScroll`: hides the header while scrolling down and shows it again while scrolling up, only on a window up to 900px tall: on a taller one, where the header costs little of the page, it stays in place and comes back if the window grows past 900px while it is hidden.
 - `headerMain`: marks the header that owns --_header-height and --_header-heightScroll, the properties that push the page content down. Only needed on a page with more than one header; without it the first one keeps them.
 
@@ -92,12 +92,18 @@ Responsive header that measures available space, switches between its full and c
 ## CSS Variables
 
 - `--header-background`
+- `--header-bottom-background`
+- `--header-bottom-borderRadius-inner`
+- `--header-bottom-gap`
+- `--header-bottom-paddingBlock`
+- `--header-bottom-paddingInline`
 - `--header-color`
 - `--header-compact-breakpoint`
-- `--header-element-borderRadius-inner`
 - `--header-gap`
+- `--header-gap-compact`
 - `--header-paddingBlock`
 - `--header-paddingInline`
+- `--header-paddingInline-compact`
 
 ## Output
 

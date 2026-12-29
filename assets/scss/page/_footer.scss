@@ -3,21 +3,31 @@
 //= FOOTER
 // the footer of the page: an upper section with the brand and the columns of links, a legal section under
 // it. Every value it sets is a --footer-* variable, so a project tunes it without rewriting its rules
-[pgs~="footer"] {
+
+//# VARIABLES
+// every public variable of the footer, at no specificity, so a project's own :root always wins; a class sets them on one
+// footer or on what holds it
+:where(:root) {
     --footer-color: var(--color-black);
     // the links on hover and keyboard focus; their underline is a soft tint of it
     --footer-color-hover: var(--color-link);
     // a color, or an image: background-size cover fills the footer with it
     --footer-background: var(--color-box);
-    --footer-colorScheme: inherit;
+    // --footer-colorScheme, light or dark whatever the page is, has no value here: the footer follows the page
+    //## top
     --footer-paddingBlock: calc(var(--gap-sections) / 3);
     --footer-title-fontSize: 2rem;
+    //## legal
     --footer-borderColor: var(--color-boxDark-transparent);
     --footer-legal-fontSize: 1.3rem;
+}
+
+//# COMPONENT
+[pgs~="footer"] {
     background: var(--footer-background);
     background-size: cover;
     color: var(--footer-color);
-    color-scheme: var(--footer-colorScheme);
+    color-scheme: var(--footer-colorScheme, inherit);
     container-type: inline-size;
     // a child placed with position absolute (a control across the top edge) is placed against the
     // footer, and its z-index stays inside it

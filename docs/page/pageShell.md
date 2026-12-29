@@ -2,7 +2,7 @@
 
 # Page Shell
 
-Responsive page layout that combines main content with zero, one or two sidebars and adapts their width, position and scrolling behavior.
+Responsive page layout that combines main content with zero, one or two sidebars and adapts their width, position and scrolling behavior. The content is --pageShell-content-width wide (--page-width), a sidebar --pageShell-aside-width, with --pageShell-gap between them and --pageShell-paddingInline on the sides; --pageShell-width, the most the shell can be, is their sum: worked out, set one to fix it. Every variable is on :root, at the top of the file of the part, so a project sets it in its own :root, or in a class for one element or for what holds it.
 
 ## PGS
 
@@ -13,9 +13,9 @@ Responsive page layout that combines main content with zero, one or two sidebars
 ## PGS Options (component brackets)
 
 - `shellFullPage`: expands the shell to the full available width while keeping its content centered.
-- `shellNested`: for a shell inside an element that already has its own room on the sides, as a section: the shell drops its padding on the sides (--pageShell-paddingInline 0), and the width it may reach drops it too, so its content lines up with the rest of that element.
+- `shellNested`: for a shell inside an element that already has its own room on the sides, as a section: the shell drops its padding on the sides (it does not read --pageShell-paddingInline), and the width it may reach drops it too, so its content lines up with the rest of that element.
 - `shellAsideScroll`: makes every sidebar stick beside the content and scroll on its own, clamped to the viewport height, stuck right under the header (on `main pageShell` it reaches up to the header through main's top padding, its content still level with the content); it releases the sticky behavior once the sidebar stacks.
-- `shellAsideShadow`: fades the top and bottom edges of a sidebar instead of cutting its content abruptly; independent of shellAsideScroll, but only meaningful alongside it.
+- `shellAsideShadow`: fades the top and bottom edges of a sidebar instead of cutting its content abruptly, over --pageShell-asideShadow-maskSize; independent of shellAsideScroll, but only meaningful alongside it.
 
 ## Related elements
 
@@ -36,9 +36,7 @@ Responsive page layout that combines main content with zero, one or two sidebars
 ## CSS Variables
 
 - `--pageShell-aside-width`
-- `--pageShell-asideShadow-maskEnd`
 - `--pageShell-asideShadow-maskSize`
-- `--pageShell-asideShadow-maskStart`
 - `--pageShell-content-width`
 - `--pageShell-gap`
 - `--pageShell-paddingInline`

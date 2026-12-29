@@ -4,25 +4,41 @@
 // links and a lone button (a profile, a search) read as separate shapes. The surface of a pill is a buttonGroup
 // written in the markup; the items inside it are buttons of the button component with btnForButtonGroup,
 // btnIconTop and btnForNavSmart (the size of an item of the bar)
-//# NAVSMART
-:is([pgs~="navSmart"], [pgs*="navSmart\5B"]) {
+
+//# VARIABLES
+// every public variable of the bar, at no specificity, so a project's own :root always wins; a class sets them on one
+// bar or on what holds it
+:where(:root) {
     --navSmart-gap: var(--gap-details);
-    --navSmart-edge-pwa: 2.0rem;
+    --navSmart-boxShadow: 0 .8rem 3rem color-mix(in srgb, var(--color-blackFixed) 14%, transparent);
+
+    //## edge
+    // how far the bar stays from the edges of the screen, in an installed app (-pwa), and at most over the home
+    // indicator of a phone
     --navSmart-edge: calc(var(--page-padding) / 2);
+    --navSmart-edge-pwa: 2.0rem;
     --navSmart-edge-homeIndicator: 2.1rem;
+
+    //## item
+    // read by the buttons with btnForNavSmart inside a pill
     --navSmart-item-minWidth: 7.2rem;
     --navSmart-item-height: 5.5rem;
     --navSmart-icon-size: 2rem;
-    --navSmart-boxShadow: 0 .8rem 3rem color-mix(in srgb, var(--color-blackFixed) 14%, transparent);
+}
+
+//# COMPONENT
+:is([pgs~="navSmart"], [pgs*="navSmart\5B"]) {
+    // the value in use: an installed app changes this
+    --_navSmart-edge: var(--navSmart-edge);
     position: fixed;
     inset-inline: 0;
-    bottom: max(var(--navSmart-edge), min(env(safe-area-inset-bottom, 0px), var(--navSmart-edge-homeIndicator)));
+    bottom: max(var(--_navSmart-edge), min(env(safe-area-inset-bottom, 0px), var(--navSmart-edge-homeIndicator)));
     z-index: var(--zIndex-navSmart);
     display: flex;
     justify-content: center;
     align-items: stretch;
     gap: var(--navSmart-gap);
-    padding-inline: var(--navSmart-edge);
+    padding-inline: var(--_navSmart-edge);
     pointer-events: none;
 
     //## INSTALLED APP
@@ -31,14 +47,18 @@
     // viewport-fit=cover, so the bar keeps a fixed distance there instead. Safari on iOS does not
     // answer the display-mode media query for a site added to the Home Screen, so _navSmart.js
     // marks the bar with the installedApp state too
-    @media (display-mode: standalone) { --navSmart-edge: var(--navSmart-edge-pwa); }
-    &[pgs-state~="installedApp"] { --navSmart-edge: var(--navSmart-edge-pwa); }
+    @media (display-mode: standalone) { --_navSmart-edge: var(--navSmart-edge-pwa); }
+    &[pgs-state~="installedApp"] { --_navSmart-edge: var(--navSmart-edge-pwa); }
 
     //## ELEMENT
     // one pill. It only floats: round, with a soft shadow over the page. The surface is a buttonGroup with
     // btgForNavSmart written in the markup, the same as a group of buttons in the header: on the ul of a list of
     // links, or on the pill itself when it holds a lone button
     :where([pgs~="navSmart-element"]) {
+        // the size of an item, for btnForNavSmart: only inside a pill, so the same button outside a bar keeps its own
+        --_navSmart-item-minWidth: var(--navSmart-item-minWidth);
+        --_navSmart-item-height: var(--navSmart-item-height);
+        --_navSmart-icon-size: var(--navSmart-icon-size);
         display: flex;
         align-items: stretch;
         pointer-events: auto;

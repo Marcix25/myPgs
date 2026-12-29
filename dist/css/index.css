@@ -2210,20 +2210,20 @@
   --_button-paddingBlock: var(--_button-padding);
   --_button-paddingInline: calc(var(--_button-padding) * 4);
   --_button-minHeight: var(--button-navSmart-minHeight);
-  --_button-minBlockSize: var(--navSmart-item-height, auto);
-  --_button-minInlineSize: var(--navSmart-item-minWidth, 0px);
+  --_button-minBlockSize: var(--_navSmart-item-height, auto);
+  --_button-minInlineSize: var(--_navSmart-item-minWidth, 0px);
   --_button-fontSize: var(--button-navSmart-fontSize);
   --_button-fontWeight: var(--button-navSmart-fontWeight);
   --_button-borderRadius: var(--button-navSmart-borderRadius);
   --_button-gap: var(--button-navSmart-gap);
-  --icon-size: var(--navSmart-icon-size, 2rem);
+  --icon-size: var(--_navSmart-icon-size, 2rem);
   white-space: nowrap;
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForNavSmart'"]):where([pgs*="'btnIconOnly'"]) {
   --_button-paddingInline: var(--_button-padding);
   --_button-minInlineSize: 100%;
-  --_button-width: var(--navSmart-item-height, auto);
+  --_button-width: var(--_navSmart-item-height, auto);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnStrong'"]) {
@@ -7934,39 +7934,43 @@
   --heightMin-size: auto;
 }
 
-@property --pageShell-asideShadow-maskStart {
+:where(:root) {
+  --pageShell-paddingInline: var(--page-padding);
+  --pageShell-gap: var(--gap-elements);
+  --pageShell-content-width: var(--page-width);
+  --pageShell-aside-width: 20rem;
+  --pageShell-asideShadow-maskSize: var(--gap-elements);
+}
+
+@property --_pageShell-asideShadow-maskStart {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
 }
-@property --pageShell-asideShadow-maskEnd {
+@property --_pageShell-asideShadow-maskEnd {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
 }
 @keyframes pageShell-asideShadow-start {
   from {
-    --pageShell-asideShadow-maskStart: 0px;
+    --_pageShell-asideShadow-maskStart: 0px;
   }
   to {
-    --pageShell-asideShadow-maskStart: var(--pageShell-asideShadow-maskSize);
+    --_pageShell-asideShadow-maskStart: var(--pageShell-asideShadow-maskSize);
   }
 }
 @keyframes pageShell-asideShadow-end {
   from {
-    --pageShell-asideShadow-maskEnd: var(--pageShell-asideShadow-maskSize);
+    --_pageShell-asideShadow-maskEnd: var(--pageShell-asideShadow-maskSize);
   }
   to {
-    --pageShell-asideShadow-maskEnd: 0px;
+    --_pageShell-asideShadow-maskEnd: 0px;
   }
 }
 :is([pgs~=pageShell], [pgs*="pageShell["]) {
-  --pageShell-width: calc(var(--pageShell-content-width) + (var(--pageShell-paddingInline) * 2));
-  --pageShell-paddingInline: var(--page-padding);
-  --pageShell-gap: var(--gap-elements);
-  --pageShell-content-width: var(--page-width);
-  --pageShell-aside-width: 20rem;
-  --pageShell-asideShadow-maskSize: var(--gap-elements);
+  --_pageShell-paddingInline: var(--pageShell-paddingInline);
+  --_pageShell-width: var(--pageShell-width, calc(var(--pageShell-content-width) + (var(--_pageShell-paddingInline) * 2)));
   display: grid;
   grid-template-columns: 1fr;
   grid-template-areas: "content";
@@ -7976,9 +7980,9 @@
   justify-content: center;
   width: 100%;
   position: relative;
-  padding-inline: var(--pageShell-paddingInline);
+  padding-inline: var(--_pageShell-paddingInline);
   container: pageShell/inline-size;
-  max-width: var(--pageShell-width);
+  max-width: var(--_pageShell-width);
 }
 
 :is([pgs~=pageShell], [pgs*="pageShell["])[pgs~=main] {
@@ -8022,11 +8026,11 @@
 }
 
 :is([pgs~=pageShell], [pgs*="pageShell["]):where(:has(> :where([pgs~=pageShell-aside]))) {
-  --pageShell-width: calc(var(--pageShell-content-width) + var(--pageShell-aside-width) + var(--pageShell-gap) + (var(--pageShell-paddingInline) * 2));
+  --_pageShell-width: var(--pageShell-width, calc(var(--pageShell-content-width) + var(--pageShell-aside-width) + var(--pageShell-gap) + (var(--_pageShell-paddingInline) * 2)));
 }
 
 :is([pgs~=pageShell], [pgs*="pageShell["]):where(:has(> :where([pgs~=pageShell-aside]) ~ :where([pgs~=pageShell-aside]))) {
-  --pageShell-width: calc(var(--pageShell-content-width) + (var(--pageShell-aside-width) * 2) + (var(--pageShell-gap) * 2) + (var(--pageShell-paddingInline) * 2));
+  --_pageShell-width: var(--pageShell-width, calc(var(--pageShell-content-width) + (var(--pageShell-aside-width) * 2) + (var(--pageShell-gap) * 2) + (var(--_pageShell-paddingInline) * 2)));
 }
 
 :is([pgs~=pageShell], [pgs*="pageShell["]):where(:has(> :where([pgs~=pageShell-aside]) + :where([pgs~=pageShell-content]))) {
@@ -8124,7 +8128,7 @@
   }
 }
 :is([pgs~=pageShell], [pgs*="pageShell["])[pgs*="'shellFullPage'"] {
-  --pageShell-width: 100%;
+  --_pageShell-width: 100%;
 }
 
 :is([pgs~=pageShell], [pgs*="pageShell["])[pgs*="'shellFullPage'"] :where([pgs~=pageShell-content]) {
@@ -8132,7 +8136,7 @@
 }
 
 :is([pgs~=pageShell], [pgs*="pageShell["])[pgs*="'shellNested'"] {
-  --pageShell-paddingInline: 0px;
+  --_pageShell-paddingInline: 0px;
 }
 
 @container (min-width: 900px) {
@@ -8153,26 +8157,36 @@
 }
 @container (min-width: 900px) {
   :is([pgs~=pageShell], [pgs*="pageShell["])[pgs*="'shellAsideShadow'"] :where([pgs~=pageShell-aside]) {
-    --pageShell-asideShadow-maskEnd: var(--pageShell-asideShadow-maskSize);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, black var(--pageShell-asideShadow-maskStart), black calc(100% - var(--pageShell-asideShadow-maskEnd)), transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, black var(--pageShell-asideShadow-maskStart), black calc(100% - var(--pageShell-asideShadow-maskEnd)), transparent 100%);
+    --_pageShell-asideShadow-maskEnd: var(--pageShell-asideShadow-maskSize);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, black var(--_pageShell-asideShadow-maskStart), black calc(100% - var(--_pageShell-asideShadow-maskEnd)), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, black var(--_pageShell-asideShadow-maskStart), black calc(100% - var(--_pageShell-asideShadow-maskEnd)), transparent 100%);
   }
   @supports (animation-timeline: scroll()) {
     :is([pgs~=pageShell], [pgs*="pageShell["])[pgs*="'shellAsideShadow'"] :where([pgs~=pageShell-aside]) {
-      --pageShell-asideShadow-maskEnd: 0px;
+      --_pageShell-asideShadow-maskEnd: 0px;
       animation: pageShell-asideShadow-start linear both, pageShell-asideShadow-end linear both;
       animation-timeline: scroll(self), scroll(self);
       animation-range: 0 var(--pageShell-asideShadow-maskSize), calc(100% - var(--pageShell-asideShadow-maskSize)) 100%;
     }
   }
 }
-:is([pgs~=header], [pgs*="header["]) {
+:where(:root) {
   --header-paddingInline: var(--padding-elements);
   --header-paddingBlock: var(--padding-details);
   --header-gap: var(--gap-elements);
   --header-background: var(--color-white-transparent);
   --header-color: var(--color-black);
+  --header-gap-compact: var(--gap-paragraphs);
   --header-compact-breakpoint: 100px;
+  --header-bottom-paddingBlock: var(--padding-paragraphs);
+  --header-bottom-paddingInline: var(--padding-paragraphs);
+  --header-bottom-gap: var(--gap-paragraphs);
+  --header-bottom-background: var(--color-box-transparent);
+  --header-bottom-borderRadius-inner: var(--borderRadius-elements);
+}
+
+:is([pgs~=header], [pgs*="header["]) {
+  --_header-compact-breakpoint: var(--header-compact-breakpoint);
   z-index: var(--zIndex-header);
   position: fixed;
   isolation: isolate;
@@ -8183,7 +8197,11 @@
 }
 
 :is([pgs~=header], [pgs*="header["]) :where([pgs~=header-element]) {
-  background: var(--header-background);
+  --_header-paddingInline: var(--header-paddingInline);
+  --_header-paddingBlock: var(--header-paddingBlock);
+  --_header-gap: var(--header-gap);
+  --_header-background: var(--header-background);
+  background: var(--_header-background);
   color: var(--header-color);
 }
 
@@ -8196,10 +8214,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--header-gap);
+  gap: var(--_header-gap);
   width: 100%;
-  padding-block: var(--header-paddingBlock);
-  padding-inline: var(--header-paddingInline);
+  padding-block: var(--_header-paddingBlock);
+  padding-inline: var(--_header-paddingInline);
   pointer-events: auto;
 }
 
@@ -8213,7 +8231,7 @@
 
 :is([pgs~=header], [pgs*="header["]) :where([pgs~=header-element]) :where([pgs~=header-element-onlyCompact]) {
   display: none;
-  gap: var(--header-gap);
+  gap: var(--_header-gap);
 }
 
 :is([pgs~=header], [pgs*="header["]) dialog[pgs~=modal-dialog][open] {
@@ -8221,51 +8239,47 @@
 }
 
 :is([pgs~=header], [pgs*="header["])[pgs*="'headerCompactWatch'"] {
-  --header-compact-breakpoint: 320px;
+  --_header-compact-breakpoint: 320px;
 }
 
 :is([pgs~=header], [pgs*="header["])[pgs*="'headerCompactMobile'"] {
-  --header-compact-breakpoint: 430px;
+  --_header-compact-breakpoint: 430px;
 }
 
 :is([pgs~=header], [pgs*="header["])[pgs*="'headerCompactPhablet'"] {
-  --header-compact-breakpoint: 600px;
+  --_header-compact-breakpoint: 600px;
 }
 
 :is([pgs~=header], [pgs*="header["])[pgs*="'headerCompactTablet'"] {
-  --header-compact-breakpoint: 800px;
+  --_header-compact-breakpoint: 800px;
 }
 
 :is([pgs~=header], [pgs*="header["])[pgs*="'headerCompactNotebook'"] {
-  --header-compact-breakpoint: 900px;
+  --_header-compact-breakpoint: 900px;
 }
 
 :is([pgs~=header], [pgs*="header["])[pgs*="'headerCompactLaptop'"] {
-  --header-compact-breakpoint: 1100px;
+  --_header-compact-breakpoint: 1100px;
 }
 
 :is([pgs~=header], [pgs*="header["])[pgs*="'headerBottom'"] {
-  --header-paddingBlock: var(--padding-paragraphs);
-  --header-paddingInline: var(--padding-paragraphs);
-  --header-gap: var(--gap-paragraphs);
-  --header-background: var(--color-box-transparent);
-  --header-element-borderRadius-inner: var(--borderRadius-elements);
   bottom: var(--margin-paragraphs);
   top: unset;
   align-items: center;
 }
 
 :is([pgs~=header], [pgs*="header["])[pgs*="'headerBottom'"] :where([pgs~=header-element]) {
+  --_header-paddingBlock: var(--header-bottom-paddingBlock);
+  --_header-paddingInline: var(--header-bottom-paddingInline);
+  --_header-gap: var(--header-bottom-gap);
+  --_header-background: var(--header-bottom-background);
   width: max-content;
-  border-radius: calc(var(--header-element-borderRadius-inner) + var(--header-paddingBlock));
-}
-
-:is([pgs~=header], [pgs*="header["])[pgs-state~=compact] {
-  --header-gap: var(--gap-paragraphs);
+  border-radius: calc(var(--header-bottom-borderRadius-inner) + var(--_header-paddingBlock));
 }
 
 :is([pgs~=header], [pgs*="header["])[pgs-state~=compact] :where([pgs~=header-element]) {
-  padding-inline: var(--header-paddingBlock);
+  --_header-gap: var(--header-gap-compact);
+  --_header-paddingInline: var(--header-paddingInline-compact, var(--_header-paddingBlock));
 }
 
 :is([pgs~=header], [pgs*="header["])[pgs-state~=compact] :where([pgs~=header-element]) :where([pgs~=header-element-onlyFull]) {
@@ -8276,37 +8290,44 @@
   display: contents;
 }
 
-:is([pgs~=navSmart], [pgs*="navSmart["]) {
+:where(:root) {
   --navSmart-gap: var(--gap-details);
-  --navSmart-edge-pwa: 2.0rem;
+  --navSmart-boxShadow: 0 .8rem 3rem color-mix(in srgb, var(--color-blackFixed) 14%, transparent);
   --navSmart-edge: calc(var(--page-padding) / 2);
+  --navSmart-edge-pwa: 2.0rem;
   --navSmart-edge-homeIndicator: 2.1rem;
   --navSmart-item-minWidth: 7.2rem;
   --navSmart-item-height: 5.5rem;
   --navSmart-icon-size: 2rem;
-  --navSmart-boxShadow: 0 .8rem 3rem color-mix(in srgb, var(--color-blackFixed) 14%, transparent);
+}
+
+:is([pgs~=navSmart], [pgs*="navSmart["]) {
+  --_navSmart-edge: var(--navSmart-edge);
   position: fixed;
   inset-inline: 0;
-  bottom: max(var(--navSmart-edge), min(env(safe-area-inset-bottom, 0px), var(--navSmart-edge-homeIndicator)));
+  bottom: max(var(--_navSmart-edge), min(env(safe-area-inset-bottom, 0px), var(--navSmart-edge-homeIndicator)));
   z-index: var(--zIndex-navSmart);
   display: flex;
   justify-content: center;
   align-items: stretch;
   gap: var(--navSmart-gap);
-  padding-inline: var(--navSmart-edge);
+  padding-inline: var(--_navSmart-edge);
   pointer-events: none;
 }
 
 @media (display-mode: standalone) {
   :is([pgs~=navSmart], [pgs*="navSmart["]) {
-    --navSmart-edge: var(--navSmart-edge-pwa);
+    --_navSmart-edge: var(--navSmart-edge-pwa);
   }
 }
 :is([pgs~=navSmart], [pgs*="navSmart["])[pgs-state~=installedApp] {
-  --navSmart-edge: var(--navSmart-edge-pwa);
+  --_navSmart-edge: var(--navSmart-edge-pwa);
 }
 
 :is([pgs~=navSmart], [pgs*="navSmart["]) :where([pgs~=navSmart-element]) {
+  --_navSmart-item-minWidth: var(--navSmart-item-minWidth);
+  --_navSmart-item-height: var(--navSmart-item-height);
+  --_navSmart-icon-size: var(--navSmart-icon-size);
   display: flex;
   align-items: stretch;
   pointer-events: auto;
@@ -8315,19 +8336,21 @@
   min-width: 0;
 }
 
-[pgs~=footer] {
+:where(:root) {
   --footer-color: var(--color-black);
   --footer-color-hover: var(--color-link);
   --footer-background: var(--color-box);
-  --footer-colorScheme: inherit;
   --footer-paddingBlock: calc(var(--gap-sections) / 3);
   --footer-title-fontSize: 2rem;
   --footer-borderColor: var(--color-boxDark-transparent);
   --footer-legal-fontSize: 1.3rem;
+}
+
+[pgs~=footer] {
   background: var(--footer-background);
   background-size: cover;
   color: var(--footer-color);
-  color-scheme: var(--footer-colorScheme);
+  color-scheme: var(--footer-colorScheme, inherit);
   container-type: inline-size;
   position: relative;
   isolation: isolate;

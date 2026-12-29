@@ -347,26 +347,26 @@
 //## NAV SMART
 // the size of an item of the floating navSmart bar, and only that: no height of the controls, a small label on one
 // line, the icon at the bar's --navSmart-icon-size, at least --navSmart-item-minWidth wide and --navSmart-item-height
-// tall, pill-shaped. The shape is btnIconTop, the transparency and the open item btnForButtonGroup. The bar's properties have a fallback, so the
-// button still draws outside a bar. With btnIconOnly it is a square as wide as the bar is tall
+// tall, pill-shaped. The shape is btnIconTop, the transparency and the open item btnForButtonGroup. The bar hands its properties to
+// the pills as --_navSmart-*: outside one the fallback draws the button. With btnIconOnly it is a square as wide as the bar is tall
 @mixin buttonForNavSmart() {
     --_button-padding: var(--button-navSmart-padding);
     --_button-paddingBlock: var(--_button-padding);
     --_button-paddingInline: calc(var(--_button-padding) * 4);
     --_button-minHeight: var(--button-navSmart-minHeight);
-    --_button-minBlockSize: var(--navSmart-item-height, auto);
+    --_button-minBlockSize: var(--_navSmart-item-height, auto);
     // as wide as the bar's --navSmart-item-minWidth, or as the label when that is wider
-    --_button-minInlineSize: var(--navSmart-item-minWidth, 0px);
+    --_button-minInlineSize: var(--_navSmart-item-minWidth, 0px);
     --_button-fontSize: var(--button-navSmart-fontSize);
     --_button-fontWeight: var(--button-navSmart-fontWeight);
     --_button-borderRadius: var(--button-navSmart-borderRadius);
     --_button-gap: var(--button-navSmart-gap);
-    --icon-size: var(--navSmart-icon-size, 2rem);
+    --icon-size: var(--_navSmart-icon-size, 2rem);
     white-space: nowrap;
 
     &:where([pgs*="'btnIconOnly'"]) {
         --_button-paddingInline: var(--_button-padding);
         --_button-minInlineSize: 100%;
-        --_button-width: var(--navSmart-item-height, auto);
+        --_button-width: var(--_navSmart-item-height, auto);
     }
 }
