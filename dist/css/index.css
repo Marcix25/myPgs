@@ -3655,8 +3655,17 @@
   border-block-end: var(--border-complete);
 }
 
-:is([pgs~=accordionContainer], [pgs*="accordionContainer["]) {
+:where(:root) {
   --accordionContainer-gap: 1rem;
+  --accordion-icon: var(--icon-glyph-chevronDown);
+  --accordion-timing: 300ms;
+  --accordion-background: transparent;
+  --accordion-borderRadius: var(--borderRadius-elements);
+  --accordion-nested-paddingInline: var(--padding-details);
+  --accordion-openBox-background: var(--color-box-transparent);
+}
+
+:is([pgs~=accordionContainer], [pgs*="accordionContainer["]) {
   display: flex;
   --gap: var(--accordionContainer-gap);
   gap: var(--gap);
@@ -3664,12 +3673,9 @@
 }
 
 :is([pgs~=accordion], [pgs*="accordion["]) {
-  --accordion-icon: var(--icon-glyph-chevronDown);
-  --accordion-borderRadius: var(--borderRadius-elements);
-  --accordion-padding: calc(var(--accordion-borderRadius)/1.5);
-  --accordion-timing: 300ms;
-  --accordion-background: transparent;
-  --accordion-background-open: var(--color-box-transparent);
+  --_accordion-background: var(--accordion-background);
+  --_accordion-padding: var(--accordion-padding, calc(var(--accordion-borderRadius) / 1.5));
+  --_accordion-paddingInline: var(--_accordion-padding);
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -3677,8 +3683,8 @@
   position: relative;
   -webkit-user-select: unset;
   user-select: unset;
-  padding: var(--accordion-padding);
-  background: var(--accordion-background);
+  padding: var(--_accordion-padding) var(--_accordion-paddingInline);
+  background: var(--_accordion-background);
 }
 
 :is([pgs~=accordion], [pgs*="accordion["])::after {
@@ -3686,7 +3692,7 @@
   width: 100%;
   border-bottom: var(--border-width) var(--border-color) var(--border-style);
   position: absolute;
-  top: calc(var(--accordionContainer-gap, 1rem) / 2 * -1);
+  top: calc(var(--accordionContainer-gap) / 2 * -1);
   left: 0;
 }
 
@@ -3710,8 +3716,8 @@
   align-items: center;
   width: 100%;
   font-weight: var(--font-weight-title);
-  padding-block: var(--accordion-padding);
-  margin-block: calc(var(--accordion-padding) * -1);
+  padding-block: var(--_accordion-padding);
+  margin-block: calc(var(--_accordion-padding) * -1);
   --icon: var(--accordion-icon);
 }
 
@@ -3769,7 +3775,7 @@
   }
 }
 :is([pgs~=accordion], [pgs*="accordion["]) :where([pgs~=accordion], [pgs*="accordion["]) {
-  padding-inline: var(--padding-details);
+  --_accordion-paddingInline: var(--accordion-nested-paddingInline);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -3778,7 +3784,7 @@
   }
 }
 :is([pgs~=accordion], [pgs*="accordion["]):is([pgs*="'accOpenBox'"], :is([pgs~=accordionContainer], [pgs*="accordionContainer["])[pgs*="'accOpenBox'"] > *)[pgs-state~=open] {
-  background: var(--accordion-background-open);
+  --_accordion-background: var(--accordion-openBox-background);
   border-radius: var(--accordion-borderRadius);
 }
 
@@ -3787,7 +3793,7 @@
 }
 
 :is([pgs~=accordion], [pgs*="accordion["]):where([pgs*="'accPaddingInlineUnset'"], :is([pgs~=accordionContainer], [pgs*="accordionContainer["])[pgs*="'accPaddingInlineUnset'"] > *) {
-  padding-inline: 0;
+  --_accordion-paddingInline: 0px;
 }
 
 :is([pgs~=accordion], [pgs*="accordion["])[pgs-state~=open] {

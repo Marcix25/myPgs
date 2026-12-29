@@ -2,12 +2,12 @@
 
 # Accordion
 
-Expandable panels with synchronized visibility, ARIA attributes and keyboard activation: Enter and Space toggle the focused panel's button (there is no arrow-key movement between panels). An accordion on its own answers for itself: opening it leaves every other panel on the page alone. Wrap a set of them in an accordionContainer to get the one-at-a-time behavior, scoped to that group. When opening one closes a taller panel above it, the page scrolls with the change, so the button just clicked stays where it was on screen instead of the page jumping below it.
+Expandable panels with synchronized visibility, ARIA attributes and keyboard activation: Enter and Space toggle the focused panel's button (there is no arrow-key movement between panels). An accordion on its own answers for itself: opening it leaves every other panel on the page alone. Wrap a set of them in an accordionContainer to get the one-at-a-time behavior, scoped to that group. When opening one closes a taller panel above it, the page scrolls with the change, so the button just clicked stays where it was on screen instead of the page jumping below it. Every variable is on :root, at the top of the component file, so a project sets it in its own :root, or in a class for one accordion or for all the ones inside an element.
 
 ## PGS
 
-- `accordionContainer`: groups the accordions inside it, so opening one closes the others of the same group. The group is the nearest container above each accordion, so a nested container keeps its own panels to itself. (Optional)
-- `accordion`: identifies each expandable element initialized by the JavaScript module.
+- `accordionContainer`: groups the accordions inside it, so opening one closes the others of the same group. The group is the nearest container above each accordion, so a nested container keeps its own panels to itself. --accordionContainer-gap is the space between them, with the divider line in the middle. (Optional)
+- `accordion`: identifies each expandable element initialized by the JavaScript module. The look reads --accordion-background, --accordion-icon and --accordion-timing; --accordion-padding is 2/3 of --accordion-borderRadius: worked out, set one to fix it. An accordion inside another one has --accordion-nested-paddingInline at its sides.
 - `accordion-button`: identifies the control that opens or closes the associated panel.
 - `accordion-content`: identifies the content panel managed through the hidden attribute.
 
@@ -15,7 +15,7 @@ Expandable panels with synchronized visibility, ARIA attributes and keyboard act
 
 - `accAutoOpen`: written on an accordion, the module opens that panel by itself on load and leaves it open while the rest of its group is used, so opening a sibling does not take it down. That protection lasts until the reader works that panel themselves: the first time it is opened or closed by hand the module drops the token, and from there it is an ordinary panel of the group. It is the authored form of the open state: pgs-state belongs to the runtime, and the module writes it from here.
 - `accMultiOpen`: written on an accordionContainer, it lifts the one-at-a-time rule for that group, so its panels can be open together. Without a container this is already the behavior, so the option only means something on the container.
-- `accOpenBox`: an open accordion becomes a box, with the open background (--accordion-background-open) and rounded corners (--accordion-borderRadius), and the divider lines above and below it fade out, so the box is not cut by a line. Written on an accordion it applies to that one; written on an accordionContainer it applies to every accordion of the group. Without it an open accordion keeps the lines and has no background.
+- `accOpenBox`: an open accordion becomes a box, with the open background (--accordion-openBox-background) and rounded corners (--accordion-borderRadius), and the divider lines above and below it fade out, so the box is not cut by a line. Written on an accordion it applies to that one; written on an accordionContainer it applies to every accordion of the group. Without it an open accordion keeps the lines and has no background.
 - `accPaddingInlineUnset`: drops the padding at the sides of an accordion, so its button, its panel and the divider line start and end where the text around it does, as inside a box or a column of its own; the padding above and below stays. Written on an accordion it applies to that one; written on an accordionContainer it applies to every accordion of the group. With accOpenBox the open box then has no inner space at the sides, so the two are meant for different places.
 
 ## PGS States
@@ -36,9 +36,10 @@ Expandable panels with synchronized visibility, ARIA attributes and keyboard act
 ## CSS Variables
 
 - `--accordion-background`
-- `--accordion-background-open`
 - `--accordion-borderRadius`
 - `--accordion-icon`
+- `--accordion-nested-paddingInline`
+- `--accordion-openBox-background`
 - `--accordion-padding`
 - `--accordion-timing`
 
