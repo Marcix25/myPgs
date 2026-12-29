@@ -417,6 +417,7 @@ Silent changes and new features of `search`:
 | `badge` | weight `--font-weight-title` (800) | 600 |
 | `modal` page lock | `overflow: clip` on an `<html>` with `htmlBase` while a modal is open | `overflow: hidden` on the html while a modal is open, and the width of its scrollbar as `padding-right` (`--_modal-scrollbarWidth`, measured by the JavaScript), so the page does not move and the backdrop covers the whole screen |
 | `modal` look | (none) | the scrollbar of `modal-dialog-content-scroll` runs along the right edge of the panel; `--modal-borderRadius` is `--borderRadius-details` + `--modal-dialog-content-padding`; the generated close button has `background['bgBackground']` |
+| `modal` on a phone | the page padding beside the panel (`--modal-offset` with `dialogLeft` and `dialogRight`) | none: the panel is as wide as the screen. `:root { --modal-paddingInline-mobile: var(--page-padding); }` puts the room back |
 | `modal-close` | only the first one closed the modal | every `modal-close` of the modal closes it; a button that is both `modal-button` and `modal-close` toggles |
 | `slides` dots | (none) | spaced by `--gap-details`, pointer cursor |
 | `slides-dots` written by hand | its children took the layout of the row but no dot shape and no active color | every child of the row is drawn as the dots of the generated row |

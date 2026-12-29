@@ -34,6 +34,8 @@
     --modal-offset: var(--gap-paragraphs);
     // the room beside the panel
     --modal-paddingInline: var(--page-padding);
+    // on a phone the panel takes the whole width, wherever a position option puts it
+    --modal-paddingInline-mobile: 0px;
     // dialogAnimation*: duration and curve of every opening and closing animation (PhotoSwipe's own defaults)
     --modal-animation-timing: 333ms;
     --modal-animation-easing: cubic-bezier(0.4, 0, 0.22, 1);
@@ -332,6 +334,12 @@
     justify-content: safe flex-end;
 }
 
+//## MOBILE
+// after the position options, which have a room of their own beside the panel
+@mixin _modalMobile() {
+    @media (max-width: $mobile) { --_modal-paddingInline: var(--modal-paddingInline-mobile); }
+}
+
 //## TOP
 @mixin _modalTop() {
     align-items: safe flex-start;
@@ -514,6 +522,7 @@
     &:where([pgs*="'dialogRight'"]) { @include _modalRight(); }
     &:where([pgs*="'dialogTop'"]) { @include _modalTop(); }
     &:where([pgs*="'dialogBottom'"]) { @include _modalBottom(); }
+    @include _modalMobile();
     // after dialogDragClose, dialogBottom and the sizes, which _modal.js adds to it
     &:where([pgs*="'modalSheet'"]) { @include _modalSheet(); }
 

@@ -4169,6 +4169,7 @@
   --modal-backdrop: var(--backdrop);
   --modal-offset: var(--gap-paragraphs);
   --modal-paddingInline: var(--page-padding);
+  --modal-paddingInline-mobile: 0px;
   --modal-animation-timing: 333ms;
   --modal-animation-easing: cubic-bezier(0.4, 0, 0.22, 1);
   --modal-background: var(--color-background);
@@ -4466,6 +4467,11 @@
   align-items: safe flex-end;
 }
 
+@media (max-width: 430px) {
+  :where(dialog[pgs~=modal-dialog]) {
+    --_modal-paddingInline: var(--modal-paddingInline-mobile);
+  }
+}
 :where(dialog[pgs~=modal-dialog]):where([pgs*="'modalSheet'"]) {
   --_modal-paddingInline: 0px;
   z-index: calc(max(var(--zIndex-navSmart), var(--zIndex-header)) + 1);
