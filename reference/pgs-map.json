@@ -17,30 +17,6 @@
         "pgs-options": [],
         "pgs-data": []
     },
-    "_notification": {
-        "pgs": [],
-        "pgs-generated": [],
-        "pgs-options": [],
-        "pgs-data": []
-    },
-    "_notification-close": {
-        "pgs": [],
-        "pgs-generated": [],
-        "pgs-options": [],
-        "pgs-data": []
-    },
-    "_notification-dialog": {
-        "pgs": [],
-        "pgs-generated": [],
-        "pgs-options": [],
-        "pgs-data": []
-    },
-    "_notification-empty": {
-        "pgs": [],
-        "pgs-generated": [],
-        "pgs-options": [],
-        "pgs-data": []
-    },
     "_toast": {
         "pgs": [],
         "pgs-generated": [],
@@ -79,6 +55,7 @@
         "pgs": [
             "alert-content",
             "alert-content-title",
+            "alert-dismiss",
             "alert-icon"
         ],
         "pgs-generated": [
@@ -1151,30 +1128,6 @@
         "pgs-generated": [],
         "pgs-options": [],
         "pgs-data": []
-    },
-    "notificationBell": {
-        "pgs": [
-            "notificationBell-counter"
-        ],
-        "pgs-generated": [
-            "_notificationBell-counter"
-        ],
-        "pgs-options": [
-            "dialogBottom",
-            "dialogCenter",
-            "dialogLeft",
-            "dialogRight",
-            "dialogTop"
-        ],
-        "pgs-data": []
-    },
-    "notificationLoad": {
-        "pgs": [],
-        "pgs-generated": [],
-        "pgs-options": [],
-        "pgs-data": [
-            "notification"
-        ]
     },
     "outline": {
         "pgs": [],

@@ -48,7 +48,6 @@ Responsive header that measures available space, switches between its full and c
 - `logo-text`: uses the text variant of the logo.
 - `menu`: provides both the full and the compact navigation.
 - `blur`: applies a backdrop blur behind header-element for a frosted-glass effect.
-- `notificationBell`: a plain button that opens and closes the notification panel from the header; the panel itself is built by pgs.notification, not written here.
 - `darkmodeToggle`: connects the control to the global theme handler.
 - `darkmodeToggle-light`: inside the control, the icon of the light theme, shown while the page is light; see Darkmode.
 - `darkmodeToggle-dark`: inside the control, the icon of the dark theme, shown while the page is dark; see Darkmode.
@@ -56,7 +55,7 @@ Responsive header that measures available space, switches between its full and c
 - `modal-button`: opens the compact panel.
 - `modal-close`: closes the compact panel and shares the hamburger control.
 - `modal-dialog`: identifies the compact navigation dialog.
-- `modal-dialog-content`: identifies the inner compact navigation panel; also identifies the JS-generated content area wrapping notifications inside the notification dialog.
+- `modal-dialog-content`: identifies the inner compact navigation panel.
 - `modal-dialog-content-scroll`: the part of the compact panel that scrolls, a flex column that holds the menu; see Modal.
 - `padding`: the root of pdDetails; see Spacing.
 - `buttonGroup`: on the ul of the compact menu, puts the links on a background of their own with a hairline between them; see Button group.
@@ -78,7 +77,6 @@ Responsive header that measures available space, switches between its full and c
 - `column`: stacks what the compact panel holds; see Flex.
 - `btgVertical`: the horizontal hairlines of the stacked links; see Button group.
 - `btgFill`: makes the list as wide as the panel; see Button group.
-- `icon-bell`: the glyph on the control that opens the panel.
 - `icon-moon`: the glyph of the light theme on the theme control; belongs to the icon component.
 - `icon-sun`: the glyph of the dark theme on the theme control; belongs to the icon component.
 - `icon-hamburgerTwo`: draws the hamburger glyph, swapped for icon-close via CSS while the compact navigation is open.
@@ -89,7 +87,6 @@ Responsive header that measures available space, switches between its full and c
 
 ### Other
 
-- `notificationBell-counter`: generated automatically inside notificationBell; not written by hand in this example.
 - `icon-close`: drawn in place of icon-hamburgerTwo via CSS while the compact navigation is open; not written in this markup.
 
 ## CSS Variables
@@ -130,9 +127,6 @@ Full navigation on the left, always-visible controls on the right, and the same 
                 </ul>
             </nav>
             <div pgs="flex['row' 'nowrap']">
-                <button type="button" pgs="button['btnIconOnly' 'btnForHeader'] notificationBell" aria-label="Open notifications">
-                    <i pgs="icon['icon-bell']"></i>
-                </button>
                 <button pgs="button['btnIconOnly' 'btnForHeader'] darkmodeToggle" type="button" aria-label="Change theme">
                     <i pgs="darkmodeToggle-light icon['icon-moon']" aria-hidden="true"></i>
                     <i pgs="darkmodeToggle-dark icon['icon-sun']" aria-hidden="true"></i>
@@ -142,9 +136,6 @@ Full navigation on the left, always-visible controls on the right, and the same 
 
         <div pgs="header-element-onlyCompact">
             <div pgs="flex['row' 'nowrap']">
-                <button type="button" pgs="button['btnIconOnly' 'btnForHeader'] notificationBell" aria-label="Open notifications">
-                    <i pgs="icon['icon-bell']"></i>
-                </button>
                 <button pgs="button['btnIconOnly' 'btnForHeader'] darkmodeToggle" type="button" aria-label="Change theme">
                     <i pgs="darkmodeToggle-light icon['icon-moon']" aria-hidden="true"></i>
                     <i pgs="darkmodeToggle-dark icon['icon-sun']" aria-hidden="true"></i>

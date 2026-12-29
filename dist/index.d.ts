@@ -93,7 +93,7 @@ declare global {
     isOpen(): boolean;
   }
 
-  //== alert, toast and notification
+  //== alert and toast
   interface PgsAlertButton {
     id?: string;
     title?: string;
@@ -149,19 +149,9 @@ declare global {
     deleteAll(): void;
   }
 
-  interface PgsNotificationModule {
-    init(root?: Document | Element): void;
-    trigger(root?: Document | Element): void;
-    error(options?: PgsAlertInput): void;
-    success(options?: PgsAlertInput): void;
-    info(options?: PgsAlertInput): void;
-    warning(options?: PgsAlertInput): void;
-    neutral(options?: PgsAlertInput): void;
-    deleteAll(): void;
-  }
-
   interface PgsAlertCloseDetail extends PgsEventDetail {
-    id: string;
+    /** The id of the card; null for a hand-written alert closed by its alert-dismiss when it has no id attribute. */
+    id: string | null;
     type: string;
     title?: string;
     description?: string;
@@ -570,7 +560,6 @@ declare global {
     pageNav?: PgsModule<PgsPageNavInstance>;
     header?: PgsModule<PgsHeaderInstance>;
     navSmart?: PgsModule<PgsNavSmartInstance>;
-    notification?: PgsNotificationModule;
     toast?: PgsToastModule;
     listbox?: PgsListboxModule;
     search?: PgsSearchModule;

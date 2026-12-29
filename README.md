@@ -2,7 +2,7 @@
 
 `mypgs` is a shared frontend library for building consistent interfaces through `pgs` attributes, SCSS sources, UI components, and reusable JavaScript behaviors.
 
-The library provides a design-system foundation: layouts, spacing, colors, buttons, forms, alerts, menus, modals, dropdowns, suggestion search, slides, and notifications are defined once and reused across projects.
+The library provides a design-system foundation: layouts, spacing, colors, buttons, forms, alerts, menus, modals, dropdowns, suggestion search, slides, and toasts are defined once and reused across projects.
 
 ## What it includes
 
@@ -205,7 +205,6 @@ Always loaded: a project cannot leave them out.
 - [logo](docs/components/logo.md)
 - [menu](docs/components/menu.md)
 - [modal](docs/components/modal.md)
-- [notification](docs/components/notification.md)
 - [pageNav](docs/components/pageNav.md)
 - [pagination](docs/components/pagination.md)
 - [rating](docs/components/rating.md)

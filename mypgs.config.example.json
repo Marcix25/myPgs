@@ -18,7 +18,6 @@
         "logo": true,
         "menu": true,
         "modal": true,
-        "notification": true,
         "slides": true,
         "steps": true,
         "table": true,

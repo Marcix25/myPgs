@@ -122,7 +122,7 @@ class PgsMapIndex {
     //+ (modal-dialog, per reference/html/components/modal.html). An underscore-prefixed token is
     //+ never hand-written, whether it is listed as a root's own pgs-generated child
     //+ (_slides-dots-dot, ...) or is itself a root in the map (_dialog, _toast,
-    //+ _notification-close, ... — the modal-dialog exception documented in
+    //+ _modal-close, ... — the modal-dialog exception documented in
     //+ AGENTS-DEVELOPMENT.md, generated-only components that still need their own bracket), so
     //+ both forms are excluded here rather than offered with a note — neither should show up in
     //+ suggestions at all.

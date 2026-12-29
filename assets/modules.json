@@ -22,7 +22,6 @@
         "logo": { "scss": "components/logo" },
         "menu": { "scss": "components/menu" },
         "modal": { "scss": "components/modal", "js": "modal" },
-        "notification": { "scss": "components/notification", "js": "notification", "requires": ["alerts", "modal"] },
         "slides": { "scss": "components/slides", "js": "slides" },
         "steps": { "scss": "components/steps" },
         "table": { "scss": "components/table" },

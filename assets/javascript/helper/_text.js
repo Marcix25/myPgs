@@ -1,6 +1,6 @@
 // escapes text that gets interpolated into innerHTML, shared by the components that build their own
 // markup from supplied strings: the alert card (the titles and descriptions of alerts, and of
-// the notifications and toasts built on it) and the search suggestions (their labels)
+// the toasts built on it) and the search suggestions (their labels)
 export function PGS_escapeHtml(value) {
     return String(value ?? "")
         .replaceAll("&", "&amp;")

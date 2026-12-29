@@ -5114,20 +5114,23 @@
 
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) {
   --alert-accent: initial;
-  --alert-background: var(--color-box);
+  --alert-background: var(--color-white);
   --alert-color: var(--color-black);
+  --alert-description-color: color-mix(in srgb, var(--alert-color) 72%, transparent);
   --alert-content-icon-color: var(--alert-accent);
+  --alert-icon-background: var(--color-box);
+  --alert-icon-boxSize: 4.4rem;
   --alert-padding: var(--padding-paragraphs);
   --alert-borderRadius-inner: var(--borderRadius-paragraphs);
   --alert-borderRadius: calc(var(--alert-borderRadius-inner) + var(--alert-padding));
-  --alert-gap: 0;
-  --alert-icon-size: 3.5rem;
+  --alert-gap: var(--gap-details);
+  --alert-icon-size: 2rem;
   --_alert-timeout: initial;
   --_alert-timer: color-mix(in srgb, var(--alert-background) 95%, var(--color-black) 5%);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas: "icon content dismiss" "buttons buttons buttons";
-  column-gap: var(--alert-padding);
+  column-gap: var(--alert-gap);
   row-gap: 0;
   align-items: center;
   width: 100%;
@@ -5152,9 +5155,12 @@
   z-index: 1;
   display: grid;
   place-items: center;
-  min-inline-size: 2.4rem;
-  min-block-size: 2.4rem;
-  color: var(--alert-accent);
+  align-self: start;
+  inline-size: var(--alert-icon-boxSize);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--alert-icon-background);
+  color: var(--alert-accent, var(--alert-color));
   line-height: 1;
   --icon-size: var(--alert-icon-size);
 }
@@ -5170,7 +5176,7 @@
   grid-area: content;
   z-index: 1;
   display: flex;
-  --gap: calc(var(--alert-gap) / 2);
+  --gap: 0.2rem;
   gap: var(--gap);
   flex-direction: column;
   min-width: 0;
@@ -5187,10 +5193,7 @@
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=alert-content]) :where(p),
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=_alert-content]) :where(p) {
   margin: 0;
-}
-
-:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where(p) {
-  color: var(--alert-color);
+  color: var(--alert-description-color);
 }
 
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["])::before {
@@ -5220,6 +5223,7 @@
     opacity: 0;
   }
 }
+:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=alert-dismiss]),
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=_alert-dismiss]) {
   grid-area: dismiss;
   z-index: 1;
@@ -5232,97 +5236,35 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--alert-gap);
-  margin: var(--alert-gap) calc(var(--alert-padding) * -1) calc(var(--alert-padding) * -1);
-  padding: calc(var(--alert-padding) / 2) var(--alert-padding);
-  background: color-mix(in srgb, var(--alert-background) 50%, var(--color-white) 50%);
-}
-
-:is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]) :where([pgs~=_alert-buttons]) :where(a, button, input) {
-  flex: 1;
-  justify-content: center;
-  font-size: small;
-  min-width: max-content;
+  margin-block-start: var(--alert-padding);
 }
 
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]):where([pgs*="'alertInfo'"]) {
   --alert-accent: var(--color-info);
   --alert-background: var(--color-info-soft);
-  --_alert-timer: color-mix(in srgb, var(--alert-background) 70%, var(--color-white) 30%);
+  --alert-icon-background: color-mix(in srgb, var(--color-info) 18%, var(--color-info-soft));
+  --_alert-timer: color-mix(in srgb, var(--alert-icon-background) 40%, var(--alert-background));
 }
 
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]):where([pgs*="'alertSuccess'"]) {
   --alert-accent: var(--color-success);
   --alert-background: var(--color-success-soft);
-  --_alert-timer: color-mix(in srgb, var(--alert-background) 70%, var(--color-white) 30%);
+  --alert-icon-background: color-mix(in srgb, var(--color-success) 18%, var(--color-success-soft));
+  --_alert-timer: color-mix(in srgb, var(--alert-icon-background) 40%, var(--alert-background));
 }
 
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]):where([pgs*="'alertWarning'"]) {
   --alert-accent: var(--color-warning);
   --alert-background: var(--color-warning-soft);
-  --_alert-timer: color-mix(in srgb, var(--alert-background) 70%, var(--color-white) 30%);
+  --alert-icon-background: color-mix(in srgb, var(--color-warning) 18%, var(--color-warning-soft));
+  --_alert-timer: color-mix(in srgb, var(--alert-icon-background) 40%, var(--alert-background));
 }
 
 :is([pgs~=alert], [pgs*="alert["], [pgs~=_alert], [pgs*="_alert["]):where([pgs*="'alertError'"]) {
   --alert-accent: var(--color-error);
   --alert-background: var(--color-error-soft);
-  --_alert-timer: color-mix(in srgb, var(--alert-background) 70%, var(--color-white) 30%);
-}
-
-:is([pgs~=notificationBell], [pgs*="notificationBell["]) {
-  position: relative;
-}
-
-:is([pgs~=notificationBell], [pgs*="notificationBell["]) :where([pgs~=notificationBell-counter]),
-:is([pgs~=notificationBell], [pgs*="notificationBell["]) :where([pgs~=_notificationBell-counter]) {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1px;
-  min-width: 20px;
-  aspect-ratio: 1;
-  font-size: 1rem;
-  font-weight: var(--font-weight-title);
-  line-height: 1;
-  color: var(--color-error-soft);
-  background: var(--color-error);
-  border-radius: 50%;
-  position: absolute;
-  right: -5px;
-  top: -5px;
-}
-
-:is([pgs~=notificationBell], [pgs*="notificationBell["]) :where([pgs~=notificationBell-counter]):empty,
-:is([pgs~=notificationBell], [pgs*="notificationBell["]) :where([pgs~=_notificationBell-counter]):empty {
-  display: none;
-}
-
-[pgs~=_notification-dialog] {
-  --modal-dialog-content-padding: 0;
-  --modal-background: transparent;
-}
-
-[pgs~=_notification] {
-  display: flex;
-  flex-direction: column;
-  scrollbar-color: var(--color-black) transparent;
-}
-
-[pgs~=_notification]::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-[pgs~=_notification] :where([pgs~=_notification-close]) {
-  align-self: flex-end;
-}
-
-[pgs~=_notification] :where([pgs~=_notification-empty]) {
-  margin: 0;
-  padding: var(--padding-paragraphs);
-  color: var(--color-white);
-  border-radius: var(--borderRadius-paragraphs);
-  font-size: small;
-  text-align: center;
-  background-color: var(--color-black-transparent);
+  --alert-icon-background: color-mix(in srgb, var(--color-error) 18%, var(--color-error-soft));
+  --_alert-timer: color-mix(in srgb, var(--alert-icon-background) 40%, var(--alert-background));
 }
 
 :is([pgs~=toast], [pgs*="toast["], [pgs~=_toast], [pgs*="_toast["]) {

@@ -23,7 +23,7 @@
 //   spliced into its placeholder, plus demo.js. Every page in site/page/ gets one; for demo.html
 //   the content is first merged with the nav and panels rendered from reference/html, in memory, and
 //   never written back to page/. Every page opens instantly,
-//   no fetch, no per-file parsing. Components built entirely by JS at runtime (notification, toast,
+//   no fetch, no per-file parsing. Components built entirely by JS at runtime (toast,
 //   modal, accordion, ...) are untouched: their source markup is baked in like everything else,
 //   and pgs.helper.init() still builds them for real when the page loads.
 //

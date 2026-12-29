@@ -2,27 +2,28 @@
 
 # Alerts
 
-Feedback messages for information, success, warnings and errors. It is one component that does several things, and which of them are on depends on where it is used. Written by hand in markup it is a static message. Created through pgs.alert.* it can also be dismissed, carry action buttons and close itself after a timeout — all off until asked for. Notification and Toast are this same alert with those features switched on and their own container around it: a scrollable panel for Notification, a single floating card for Toast. Nothing about the card itself is redone there. Two custom events come from the card whenever it has a dismiss button, buttons or a timeout, both bubbling and both with the element they were raised on as detail.element: pgs:alert:buttonClick on a buttons[] element when clicked (detail: element, id, buttonId, type, title, description, link; cancelable — call event.preventDefault() to stop a link's navigation and finish async work first), and pgs:alert:close on the card right before it is removed, whether by its own dismiss button, by its timeout, by a button that closes, or by a host closing it programmatically with its pgsAlertClose() method (detail: element, id, type, title, description). A card closes once: a second way of closing it while it fades out, such as a dismiss with the timeout still counting, changes nothing and raises nothing, and the timeout is cleared. An invalid argument to a pgs.alert.* method throws a TypeError that starts with pgs.alert.<severity>().
+Feedback messages for information, success, warnings and errors. It is one component that does several things, and which of them are on depends on where it is used. Written by hand in markup it is a static message, which an alert-dismiss button written inside it lets the visitor close. Created through pgs.alert.* it can also be dismissed, carry action buttons and close itself after a timeout — all off until asked for. Toast is this same alert with those features switched on and a single floating container around it; nothing about the card itself is redone there. A panel of messages, such as the one behind a bell, is a Modal holding alert cards the page renders itself: what was read, kept or sent is the app's, not the library's. Two custom events come from the card whenever it has a dismiss button, buttons or a timeout, both bubbling and both with the element they were raised on as detail.element: pgs:alert:buttonClick on a buttons[] element when clicked (detail: element, id, buttonId, type, title, description, link; cancelable — call event.preventDefault() to stop a link's navigation and finish async work first), and pgs:alert:close on the card right before it is removed, whether by its own dismiss button, by its timeout, by a button that closes, or by a host closing it programmatically with its pgsAlertClose() method (detail: element, id, type, title, description). A card closes once: a second way of closing it while it fades out, such as a dismiss with the timeout still counting, changes nothing and raises nothing, and the timeout is cleared. An invalid argument to a pgs.alert.* method throws a TypeError that starts with pgs.alert.<severity>().
 
 ## PGS
 
 - `alertContainer`: marks the element that receives the alerts created through JavaScript with root or container; with none present the JavaScript creates one before the submit button, or at the start of root.
-- `alert`: identifies the card, written by hand like this or built by the JS API. Its severity is a flag in its own bracket, as in alert['alertInfo']. Its radius is --alert-borderRadius-inner (the radius of what is inside, --borderRadius-paragraphs) plus --alert-padding: change either and the corners stay concentric.
+- `alert`: identifies the card, written by hand like this or built by the JS API: white with no severity. Its severity is a flag in its own bracket, as in alert['alertInfo']: it tints the card with its soft shade, and the icon and the circle drawn round it, a step stronger, with its own color. Its radius is --alert-borderRadius-inner (the radius of what is inside, --borderRadius-paragraphs) plus --alert-padding: change either and the corners stay concentric.
 - `alert-icon`: write it yourself, bare like this, when authoring the alert in markup: the status icon. It is optional; without it the text takes the whole card.
 - `alert-content`: the same, for the element that groups the title and the descriptive message.
 - `alert-content-title`: the same, for the heading. It is optional too.
+- `alert-dismiss`: the close button of a hand-written alert, written as button['btnIconOnly' 'btnTransparent'] alert-dismiss with an aria-label. A click raises pgs:alert:close on the card (detail: element, id, type, title, description), cancelable: call event.preventDefault() when a framework renders the card and takes it out of its own list; otherwise the card fades out and is removed. One listener on the document answers it, so a card added later needs no init.
 
 ## PGS generated by JavaScript
 
 - `_alert-icon`: the icon, with this token instead when the card is built through the JS API.
 - `_alert-content`: the same, for the content wrapper.
 - `_alert-content-title`: the same, for the heading.
-- `_alert-dismiss`: the close button, built only when the dismissible option is set. It draws dismissIcon, a cross by default, and closeTitle is its accessible name. A hand-written alert has no JavaScript to answer a click, so it never has one.
-- `_alert-buttons`: the row of action buttons, built only when the buttons option carries something; marked hidden otherwise.
+- `_alert-dismiss`: the close button, built only when the dismissible option is set; a hand-written alert writes alert-dismiss instead (see @pgs). It draws dismissIcon, a cross by default, and closeTitle is its accessible name. A hand-written alert has no JavaScript to answer a click, so it never has one.
+- `_alert-buttons`: the row of action buttons under the card, each as wide as its label and small (btnMini): the first is the main action, filled (btnStrong), the others plain buttons. Built only when the buttons option carries something; marked hidden otherwise.
 
 ## PGS Options (component brackets)
 
-- `alertNeutral`: no severity of its own, so it keeps a plain box surface; the same look a bare alert has with no option at all.
+- `alertNeutral`: no severity of its own, so the circle round the icon keeps the box color; the same look a bare alert has with no option at all.
 - `alertInfo`: presents neutral informational feedback.
 - `alertSuccess`: presents confirmation of a successful operation.
 - `alertWarning`: presents a condition that requires attention.
@@ -47,23 +48,23 @@ Feedback messages for information, success, warnings and errors. It is one compo
 ### PGS Options (component brackets)
 
 - `column`: stacks a trigger button above the alert it creates in the live examples.
+- `btnIconOnly`: shapes the generated close button as an icon-only button; see Button.
+- `btnTransparent`: the look the JavaScript gives the close button, the icon alone on the card; see Button.
 - `icon-circleXmark`: the glyph of the error type.
 - `icon-circleCheck`: the glyph of the success type.
 - `icon-circleInfo`: the glyph of the info type.
 - `icon-triangleExclamation`: the glyph of the warning type.
+- `icon-close`: the cross the close button draws.
 
 ### Other
 
-- `btnIconOnly`: shapes the generated close button as an icon-only button; see Button.
-- `btnTransparent`: the look the JavaScript gives the buttons passed in buttons; see Button.
-- `btnMini`: the size the JavaScript gives the close button and the buttons passed in buttons, small controls; see Button.
-- `notification`: a persistent, manually-dismissed panel of alerts, always dismissible, never timed by default.
+- `btnStrong`: the look the JavaScript gives the first of the buttons passed in buttons, the main action; see Button.
+- `btnMini`: the size the JavaScript gives the buttons passed in buttons, small controls; see Button.
 - `toast`: a single floating alert, always dismissible and timed.
-- `icon-close`: the cross the close button draws.
 
 ## Output
 
-Accessible HTML examples of the alert with no option, of the five severities and of a card without icon or title, plus live examples of what the JavaScript adds: a close button, a countdown to closing, and action buttons with the events they raise. The JavaScript methods return the alert's HTMLElement.
+Accessible HTML examples of the alert with no option, of the five severities, of a card without icon or title and of one with a close button written by hand, plus live examples of what the JavaScript adds: a close button, a countdown to closing, and action buttons with the events they raise. The JavaScript methods return the alert's HTMLElement.
 
 ## JavaScript Usage
 
@@ -109,7 +110,7 @@ document.addEventListener("pgs:alert:buttonClick", event => {
 
 ### Alert
 
-The alert with no option: a plain box surface, an icon, a title and the message.
+The alert with no option: a white card, the icon in a circle of the box color, a title and the message.
 
 ```html
 <div pgs="alert" role="status">
@@ -200,6 +201,23 @@ Both are optional. Leave them out and the text simply takes the whole card.
     <div pgs="alert-content">
         <p>A short note that needs neither a glyph nor a heading.</p>
     </div>
+</div>
+```
+
+### With a close button
+
+alert-dismiss, written inside the card, lets the visitor close it: the card fades out and is removed, and pgs:alert:close goes out first. A framework that renders the card calls preventDefault() on that event and takes the card out of its own list instead.
+
+```html
+<div pgs="alert['alertInfo']" role="status">
+    <i pgs="icon['icon-circleInfo'] alert-icon" aria-hidden="true"></i>
+    <div pgs="alert-content">
+        <strong pgs="alert-content-title">New version available</strong>
+        <p>Reload the page to use it.</p>
+    </div>
+    <button type="button" pgs="button['btnIconOnly' 'btnTransparent'] alert-dismiss" aria-label="Close">
+        <i pgs="icon['icon-close']" aria-hidden="true"></i>
+    </button>
 </div>
 ```
 

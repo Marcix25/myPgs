@@ -62,7 +62,7 @@ Do not edit generated `dist/` files as the source of truth; `dist/index.d.ts` is
   | `btg` | `buttonGroup` | `btgVertical`, `btgFill` |
   | `bxs` | `boxShadow` | `bxsUnset` |
   | `cnt` | `container` | `cntNone` |
-  | `dialog` | `modal`, `notificationBell` | `dialogRight`, `dialogAnimationZoom` (they act on the `<dialog>`, not on the wrapper) |
+  | `dialog` | `modal` | `dialogRight`, `dialogAnimationZoom` (they act on the `<dialog>`, not on the wrapper) |
   | `drp` | `dropdown` | `drpHover`, `drpTooltip` |
   | `lsg` | `listGroup` | `lsgPlain` |
   | `mg` | `margin`, `marginTop` and the other sides | `mgAuto`, `mgElements`, `mgTpElements` |
@@ -267,7 +267,7 @@ The `demo` attribute is a space-separated token list, the same convention as `pg
 | `demo="component"` | one independent example — the outer boundary of a group, or (nested inside another `component`) one variant/entry within it |
 | `demo="wrapper"` | a purely nested grouping element inside a `component`'s own markup: its tag never reaches the copied code, only its children do — repeatable at any depth or side by side (see `base/border.html`'s several rows) |
 | `demo="disabled"` | keeps the element in the live preview, hides it from the code |
-| `demo="previewNone"` | keeps the element in the code, hides the preview — for markup that only carries a payload and is consumed on init, such as `notificationLoad` |
+| `demo="previewNone"` | keeps the element in the code, hides the preview — for markup that only carries a payload and is consumed on init, such as `toastLoad` |
 | `demo="codeNone"` | keeps the title and description, drops the code block entirely — for markup with nothing worth copying |
 
 `component` marks structure — every independent example is one, whether it's the only one in the

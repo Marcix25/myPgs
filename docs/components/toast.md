@@ -2,7 +2,7 @@
 
 # Toast
 
-Toast markup, configuration, behavior, and usage example. An ephemeral, auto-dismissing message shown one at a time (e.g. "saved", "error"). Split from Notification, which is a persistent, manually-dismissed panel: the toast is the same card, only one at a time and timed, in its own fixed container. Both are the shared alert card underneath (see Alerts): this component only manages the single floating container; the countdown bar is the alert's own (see Alerts). Every JSON field is annotated in the PGS Data fields block, and every JS option in the JavaScript Usage example. The JSON form and the JS options now use the same names; the previous message, title-close and duration keys are still accepted as aliases. Two custom events are dispatched, owned by the shared alert engine, both bubbling: pgs:alert:buttonClick on a buttons[] element when clicked (detail: element, id, buttonId, type, title, description, link; cancelable — call event.preventDefault() to stop the navigation), and pgs:alert:close on the toast element right before it is removed, whether by the dismiss button or by its own timeout (detail: element, id, type, title, description), once however the two overlap.
+Toast markup, configuration, behavior, and usage example. An ephemeral, auto-dismissing message shown one at a time (e.g. "saved", "error"). It is the shared alert card underneath (see Alerts), only one at a time and timed, in its own fixed container: this component only manages the single floating container; the countdown bar is the alert's own (see Alerts). Every JSON field is annotated in the PGS Data fields block, and every JS option in the JavaScript Usage example. The JSON form and the JS options now use the same names; the previous message, title-close and duration keys are still accepted as aliases. Two custom events are dispatched, owned by the shared alert engine, both bubbling: pgs:alert:buttonClick on a buttons[] element when clicked (detail: element, id, buttonId, type, title, description, link; cancelable — call event.preventDefault() to stop the navigation), and pgs:alert:close on the toast element right before it is removed, whether by the dismiss button or by its own timeout (detail: element, id, type, title, description), once however the two overlap.
 
 ## PGS
 
@@ -45,7 +45,7 @@ Toast markup, configuration, behavior, and usage example. An ephemeral, auto-dis
 ### Other
 
 - `alerts`: owns the card itself and the engine that builds it (icon, content, dismiss button, action buttons, timeout, countdown bar, events — see its own @pgs-generated for every _alert* token); this component only manages the fixed container.
-- `alertNeutral`: the plain severity option owned by Alerts, carried by a card of type neutral; no colour, no glyph and no title of its own, so the card stays on the box surface.
+- `alertNeutral`: the plain severity option owned by Alerts, carried by a card of type neutral; no colour, no glyph and no title of its own.
 - `alertSuccess`: the success severity option owned by Alerts, carried by a card of type success.
 - `alertError`: the error severity option owned by Alerts, carried by a card of type error.
 - `alertWarning`: the warning severity option owned by Alerts, carried by a card of type warning.
@@ -75,7 +75,7 @@ pgs-data='toast[{
     "dismissIcon": null,            // HTML string for the dismiss button, from any icon set; null draws a cross (icon-close)
     "closeTitle": "Close toast",    // accessible name of the dismiss button
     "position": [],                 // toastLeft | toastRight | toastCenter | toastBottom, alone or together, e.g. ["toastLeft", "toastBottom"]; for this toast only
-    "buttons": [                    // omitted or empty leaves only the dismiss button; same shape as Notification
+    "buttons": [                    // omitted or empty leaves only the dismiss button
         {  
             "id": null,             // reported as buttonId by pgs:alert:buttonClick
             "title": "",            // label of the button

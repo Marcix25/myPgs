@@ -52,7 +52,6 @@ $pgs-exclude: () !default;
 @if pgs-module("summary") { @include loader.load("components/summary"); }
 @if pgs-module("badges") { @include loader.load("components/badges"); }
 @if pgs-module("alerts") { @include loader.load("components/alerts"); }
-@if pgs-module("notification") { @include loader.load("components/notification"); }
 @if pgs-module("toast") { @include loader.load("components/toast"); }
 @if pgs-module("search") { @include loader.load("components/search"); }
 @if pgs-module("logo") { @include loader.load("components/logo"); }

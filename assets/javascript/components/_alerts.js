@@ -1,12 +1,12 @@
 import { pgs } from "../_pgs.js";
 
 //# PGS_alert
-// the shared engine behind Alerts, Notification and Toast: builds the card (icon, title,
-// description), and optionally a dismiss button, a row of action buttons, and an auto-dismiss
-// timeout — all off by default, since a bare alert is a static message. Notification turns on
-// dismissible + buttons and appends every card into its own managed panel; Toast turns on
-// dismissible + buttons + timeout and replaces its own single floating card. Either way, the
-// card itself, its close animation and its pgs:alert:* events live here, once.
+// the shared engine behind Alerts and Toast: builds the card (icon, title, description), and
+// optionally a dismiss button, a row of action buttons, and an auto-dismiss timeout — all off by
+// default, since a bare alert is a static message. Toast turns on dismissible + buttons + timeout
+// and replaces its own single floating card. The card itself, its close animation and its
+// pgs:alert:* events live here, once. A hand-written alert gets its close from an alert-dismiss
+// button written inside it (see the listener at the end).
 const fn_alert = {
     _defaults: {
         description: "",
@@ -114,7 +114,7 @@ const fn_alert = {
         return name in this._defaults.type ? name : "info";
     },
 
-    // what a host component (Notification, Toast) hands over: a title string, or an options
+    // what a host component (Toast) hands over: a title string, or an options
     // object. null is not a value here, it is "leave it to the type" (icon: null keeps the icon
     // of the type), so it is dropped together with undefined
     _toOptions(options, scope = "alert.show") {
@@ -129,8 +129,8 @@ const fn_alert = {
         );
     },
 
-    // reads the pgs-data of one host element — notificationLoad carries pgs-data="notification[...]",
-    // so name is "notification" — as a list of comma-separated JSON objects
+    // reads the pgs-data of one host element — toastLoad carries pgs-data="toast[...]", so name is
+    // "toast" — as a list of comma-separated JSON objects
     _getData(root, name) {
         const rawData = pgs(root).data.getValueBrackets(name) || "{}";
         let items;
@@ -182,7 +182,7 @@ const fn_alert = {
 
     // builds the card and wires its own behavior (dismiss, buttons, timeout); does not attach it
     // anywhere. The returned element carries a .pgsAlertClose() so a host container (e.g.
-    // notification's deleteAll) can trigger the same close animation and event from the outside
+    // toast's deleteAll) can trigger the same close animation and event from the outside
     create(type, options = {}) {
         const typeDefaults = this._defaults.type[type] || this._defaults.type.info;
         const definedOptions = Object.fromEntries(
@@ -196,7 +196,7 @@ const fn_alert = {
             timeout: this._defaults.timeout,
             buttons: this._defaults.buttons,
             // a hand-written alert keeps the bare name even when the JS API builds it (see
-            // alerts.html); notification/toast are never hand-authored this way, so they pass
+            // alerts.html); a toast is never hand-authored this way, so they pass
             // "_alert" instead — every child token below always gets the underscore regardless
             component: "alert",
             ...typeDefaults,
@@ -212,11 +212,11 @@ const fn_alert = {
         alert.setAttribute("role", type === "error" || type === "warning" ? "alert" : "status");
 
         // config.icon and config.dismissIcon are trusted markup, written into the card as given and not sanitized: they come
-        // from the code that builds the alert (or from a notificationLoad / toastLoad the page's
+        // from the code that builds the alert (or from a toastLoad the page's
         // own author wrote), never from text a visitor typed. title and description, which can be,
         // go through formatText and are escaped
         const iconHtml = config.icon ? `<div pgs="_alert-icon" aria-hidden="true">${config.icon}</div>` : "";
-        const dismissHtml = config.dismissible ? `<button type="button" pgs="button['btnIconOnly' 'btnMini'] _alert-dismiss">${config.dismissIcon}</button>` : "";
+        const dismissHtml = config.dismissible ? `<button type="button" pgs="button['btnIconOnly' 'btnTransparent'] _alert-dismiss">${config.dismissIcon}</button>` : "";
 
         // generated from scratch, so every child token here gets the underscore; the same
         // markup written by hand in the page instead keeps the bare names (see alerts.html)
@@ -291,7 +291,9 @@ const fn_alert = {
             if (link) buttonElement.href = link;
             else buttonElement.type = "button";
 
-            pgs(buttonElement).add("button").option("button").add("btnTransparent", "btnMini");
+            // small controls; the first is the main action, filled, the others plain buttons beside it
+            pgs(buttonElement).add("button").option("button").add("btnMini");
+            if (index === 0) pgs(buttonElement).option("button").add("btnStrong");
             if (optionButton) pgs(buttonElement).option("button").add(optionButton);
 
             buttonElement.addEventListener("click", (e) => {
@@ -306,8 +308,8 @@ const fn_alert = {
             buttonsRow.appendChild(buttonElement);
         });
 
-        // the row carries a padding and a tinted strip of its own, so an empty one is not
-        // invisible: it has to be taken out of the layout. The default is [], never a falsy value
+        // the row has a margin of its own, so an empty one would still take room: it is taken out of the
+        // layout. The default is [], never a falsy value
         if (!config.buttons?.length) pgs(buttonsRow).add("hidden");
 
         // the countdown bar is dormant by default (see _alerts.scss); setting its own duration is
@@ -339,6 +341,28 @@ const fn_alert = {
         return alert;
     }
 };
+
+// the close button written by hand inside a hand-written alert (alert-dismiss). One listener on the
+// document answers every one of them, so a card added later, or rendered by a framework, needs no
+// init. pgs:alert:close goes out first and can be cancelled: a framework that owns the card calls
+// preventDefault() and takes it out of its own list; otherwise the card fades out and is removed
+function onDismissClick(e) {
+    const button = e.target instanceof Element ? pgs(e.target).closest("alert-dismiss") : null;
+    const alert = button ? pgs(button).closest("alert") : null;
+    if (!alert || alert.dataset.pgsAlertClosing) return;
+
+    e.preventDefault();
+    const type = Object.keys(fn_alert._defaults.type).find(name => pgs(alert).option("alert").contains(fn_alert._defaults.type[name].flag)) || "neutral";
+    const title = pgs(alert).querySelector("alert-content-title")?.textContent.trim() || "";
+    const event = pgs.helper.dispatch(alert, "pgs:alert:close", { id: alert.id || null, type, title, description: "" }, { cancelable: true });
+    if (event.defaultPrevented) return;
+
+    alert.dataset.pgsAlertClosing = "true";
+    alert.style.opacity = "0";
+    setTimeout(() => alert.remove(), 300);
+}
+
+document.addEventListener("click", onDismissClick);
 
 export { fn_alert };
 

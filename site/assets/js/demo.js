@@ -1,7 +1,7 @@
 //= DEMO (browser-only runtime, shared by every generated site/*.html page)
 // Every page built by scripts/build-site-static.js loads this file — nothing here fetches or
 // parses a reference file, whatever it runs against. It wires up the parts that must run in a
-// real browser: the actual pgs component library (notification, modal, accordion, ...), and the
+// real browser: the actual pgs component library (toast, modal, accordion, ...), and the
 // "copy to clipboard" buttons. Nav click / hash navigation between reference panels is pgs.pageNav's
 // own job now (pgs="pageNav" on <body>, see site/index.html + page/demo.html), not this
 // file's. Most of what is left here only matters on the page that actually carries the reference
@@ -217,23 +217,6 @@ function configureFormDemo() {
     }, "submit");
 }
 
-//# Notification Demo
-function configureNotificationDemo() {
-    const pgsApi = globalThis.pgs;
-    const section = document.querySelector('[data-reference="components/notification.html"]');
-    if (!pgsApi?.notification || !section) return;
-
-    document.addEventListener("pgs:alert:buttonClick", (event) => {
-        console.log("pgs:alert:buttonClick", event.detail);
-
-        if (event.detail.buttonId === "yes" || event.detail.buttonId === "no") {
-            console.log("Sending the poll answer to the server:", event.detail.buttonId);
-        }
-
-        setTimeout(() => console.log("Async work finished for", event.detail.buttonId), 1000);
-    });
-}
-
 //# Toast Demo
 function configureToastDemo() {
     const pgsApi = globalThis.pgs;
@@ -320,7 +303,6 @@ function boot() {
         configureSearchDemo();
         configureNavSearchDemo();
         configureFormDemo();
-        configureNotificationDemo();
         configureToastDemo();
         configureInitDemo();
         configureFormValidateHelperDemo();

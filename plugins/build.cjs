@@ -29,6 +29,10 @@ const ESSENTIAL = MANIFEST.essential;
 // every part a project can leave out, features first, then page, each in the order it was added
 const MODULES = Object.assign({}, ...SECTIONS.map(section => MANIFEST[section]));
 const PREFIX = "[mypgs]";
+// parts taken out of the library: a config that still names one is told what replaces it
+const REMOVED = {
+    notification: "notification was removed: a message that goes away is a toast, a panel of messages is a modal with alert cards (see migration.md)"
+};
 
 // the parts set to true, or null for all of them
 function readConfig(file, { warn = true } = {}) {
@@ -63,6 +67,7 @@ function readConfig(file, { warn = true } = {}) {
                 if (warn) console.warn(`${PREFIX} "${name}" is essential: it is always in, whatever ${file} says`);
                 continue;
             }
+            if (REMOVED[name]) throw new Error(`${PREFIX} ${file}: ${REMOVED[name]}. Delete "${name}" from "${section}"`);
             if (!MANIFEST[section][name]) {
                 const other = SECTIONS.find(other => MANIFEST[other][name]);
                 throw new Error(other

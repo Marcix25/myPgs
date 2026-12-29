@@ -30,18 +30,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _modules_pageNav_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./modules/pageNav.js */ "./assets/javascript/modules/pageNav.js");
 /* harmony import */ var _modules_header_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./modules/header.js */ "./assets/javascript/modules/header.js");
 /* harmony import */ var _modules_navSmart_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./modules/navSmart.js */ "./assets/javascript/modules/navSmart.js");
-/* harmony import */ var _modules_notification_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./modules/notification.js */ "./assets/javascript/modules/notification.js");
-/* harmony import */ var _modules_toast_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./modules/toast.js */ "./assets/javascript/modules/toast.js");
-/* harmony import */ var _modules_listbox_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./modules/listbox.js */ "./assets/javascript/modules/listbox.js");
-/* harmony import */ var _modules_search_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./modules/search.js */ "./assets/javascript/modules/search.js");
-/* harmony import */ var _modules_formControls_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./modules/formControls.js */ "./assets/javascript/modules/formControls.js");
-/* harmony import */ var _modules_formAddon_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./modules/formAddon.js */ "./assets/javascript/modules/formAddon.js");
-/* harmony import */ var _modules_slides_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./modules/slides.js */ "./assets/javascript/modules/slides.js");
-/* harmony import */ var _modules_stepTabs_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./modules/stepTabs.js */ "./assets/javascript/modules/stepTabs.js");
-/* harmony import */ var _modules_summary_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./modules/summary.js */ "./assets/javascript/modules/summary.js");
-/* harmony import */ var _modules_tabs_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./modules/tabs.js */ "./assets/javascript/modules/tabs.js");
-/* harmony import */ var _modules_position_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./modules/position.js */ "./assets/javascript/modules/position.js");
-/* harmony import */ var _modules_formValidate_js__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./modules/formValidate.js */ "./assets/javascript/modules/formValidate.js");
+/* harmony import */ var _modules_toast_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./modules/toast.js */ "./assets/javascript/modules/toast.js");
+/* harmony import */ var _modules_listbox_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./modules/listbox.js */ "./assets/javascript/modules/listbox.js");
+/* harmony import */ var _modules_search_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./modules/search.js */ "./assets/javascript/modules/search.js");
+/* harmony import */ var _modules_formControls_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./modules/formControls.js */ "./assets/javascript/modules/formControls.js");
+/* harmony import */ var _modules_formAddon_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./modules/formAddon.js */ "./assets/javascript/modules/formAddon.js");
+/* harmony import */ var _modules_slides_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./modules/slides.js */ "./assets/javascript/modules/slides.js");
+/* harmony import */ var _modules_stepTabs_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./modules/stepTabs.js */ "./assets/javascript/modules/stepTabs.js");
+/* harmony import */ var _modules_summary_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./modules/summary.js */ "./assets/javascript/modules/summary.js");
+/* harmony import */ var _modules_tabs_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./modules/tabs.js */ "./assets/javascript/modules/tabs.js");
+/* harmony import */ var _modules_position_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./modules/position.js */ "./assets/javascript/modules/position.js");
+/* harmony import */ var _modules_formValidate_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./modules/formValidate.js */ "./assets/javascript/modules/formValidate.js");
 
 
 
@@ -51,7 +50,6 @@ __webpack_require__.r(__webpack_exports__);
 // its build (mypgs/build) resolves the others to an empty module. The order is the order the modules are
 // published in, which pgs.helper.init walks: the features first, so every page reads the theme before
 // the components start
-
 
 
 
@@ -819,12 +817,12 @@ __webpack_require__.r(__webpack_exports__);
 
 
 //# PGS_alert
-// the shared engine behind Alerts, Notification and Toast: builds the card (icon, title,
-// description), and optionally a dismiss button, a row of action buttons, and an auto-dismiss
-// timeout — all off by default, since a bare alert is a static message. Notification turns on
-// dismissible + buttons and appends every card into its own managed panel; Toast turns on
-// dismissible + buttons + timeout and replaces its own single floating card. Either way, the
-// card itself, its close animation and its pgs:alert:* events live here, once.
+// the shared engine behind Alerts and Toast: builds the card (icon, title, description), and
+// optionally a dismiss button, a row of action buttons, and an auto-dismiss timeout — all off by
+// default, since a bare alert is a static message. Toast turns on dismissible + buttons + timeout
+// and replaces its own single floating card. The card itself, its close animation and its
+// pgs:alert:* events live here, once. A hand-written alert gets its close from an alert-dismiss
+// button written inside it (see the listener at the end).
 const fn_alert = {
     _defaults: {
         description: "",
@@ -932,7 +930,7 @@ const fn_alert = {
         return name in this._defaults.type ? name : "info";
     },
 
-    // what a host component (Notification, Toast) hands over: a title string, or an options
+    // what a host component (Toast) hands over: a title string, or an options
     // object. null is not a value here, it is "leave it to the type" (icon: null keeps the icon
     // of the type), so it is dropped together with undefined
     _toOptions(options, scope = "alert.show") {
@@ -947,8 +945,8 @@ const fn_alert = {
         );
     },
 
-    // reads the pgs-data of one host element — notificationLoad carries pgs-data="notification[...]",
-    // so name is "notification" — as a list of comma-separated JSON objects
+    // reads the pgs-data of one host element — toastLoad carries pgs-data="toast[...]", so name is
+    // "toast" — as a list of comma-separated JSON objects
     _getData(root, name) {
         const rawData = (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(root).data.getValueBrackets(name) || "{}";
         let items;
@@ -1000,7 +998,7 @@ const fn_alert = {
 
     // builds the card and wires its own behavior (dismiss, buttons, timeout); does not attach it
     // anywhere. The returned element carries a .pgsAlertClose() so a host container (e.g.
-    // notification's deleteAll) can trigger the same close animation and event from the outside
+    // toast's deleteAll) can trigger the same close animation and event from the outside
     create(type, options = {}) {
         const typeDefaults = this._defaults.type[type] || this._defaults.type.info;
         const definedOptions = Object.fromEntries(
@@ -1014,7 +1012,7 @@ const fn_alert = {
             timeout: this._defaults.timeout,
             buttons: this._defaults.buttons,
             // a hand-written alert keeps the bare name even when the JS API builds it (see
-            // alerts.html); notification/toast are never hand-authored this way, so they pass
+            // alerts.html); a toast is never hand-authored this way, so they pass
             // "_alert" instead — every child token below always gets the underscore regardless
             component: "alert",
             ...typeDefaults,
@@ -1030,11 +1028,11 @@ const fn_alert = {
         alert.setAttribute("role", type === "error" || type === "warning" ? "alert" : "status");
 
         // config.icon and config.dismissIcon are trusted markup, written into the card as given and not sanitized: they come
-        // from the code that builds the alert (or from a notificationLoad / toastLoad the page's
+        // from the code that builds the alert (or from a toastLoad the page's
         // own author wrote), never from text a visitor typed. title and description, which can be,
         // go through formatText and are escaped
         const iconHtml = config.icon ? `<div pgs="_alert-icon" aria-hidden="true">${config.icon}</div>` : "";
-        const dismissHtml = config.dismissible ? `<button type="button" pgs="button['btnIconOnly' 'btnMini'] _alert-dismiss">${config.dismissIcon}</button>` : "";
+        const dismissHtml = config.dismissible ? `<button type="button" pgs="button['btnIconOnly' 'btnTransparent'] _alert-dismiss">${config.dismissIcon}</button>` : "";
 
         // generated from scratch, so every child token here gets the underscore; the same
         // markup written by hand in the page instead keeps the bare names (see alerts.html)
@@ -1109,7 +1107,9 @@ const fn_alert = {
             if (link) buttonElement.href = link;
             else buttonElement.type = "button";
 
-            (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(buttonElement).add("button").option("button").add("btnTransparent", "btnMini");
+            // small controls; the first is the main action, filled, the others plain buttons beside it
+            (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(buttonElement).add("button").option("button").add("btnMini");
+            if (index === 0) (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(buttonElement).option("button").add("btnStrong");
             if (optionButton) (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(buttonElement).option("button").add(optionButton);
 
             buttonElement.addEventListener("click", (e) => {
@@ -1124,8 +1124,8 @@ const fn_alert = {
             buttonsRow.appendChild(buttonElement);
         });
 
-        // the row carries a padding and a tinted strip of its own, so an empty one is not
-        // invisible: it has to be taken out of the layout. The default is [], never a falsy value
+        // the row has a margin of its own, so an empty one would still take room: it is taken out of the
+        // layout. The default is [], never a falsy value
         if (!config.buttons?.length) (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(buttonsRow).add("hidden");
 
         // the countdown bar is dormant by default (see _alerts.scss); setting its own duration is
@@ -1157,6 +1157,28 @@ const fn_alert = {
         return alert;
     }
 };
+
+// the close button written by hand inside a hand-written alert (alert-dismiss). One listener on the
+// document answers every one of them, so a card added later, or rendered by a framework, needs no
+// init. pgs:alert:close goes out first and can be cancelled: a framework that owns the card calls
+// preventDefault() and takes it out of its own list; otherwise the card fades out and is removed
+function onDismissClick(e) {
+    const button = e.target instanceof Element ? (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(e.target).closest("alert-dismiss") : null;
+    const alert = button ? (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(button).closest("alert") : null;
+    if (!alert || alert.dataset.pgsAlertClosing) return;
+
+    e.preventDefault();
+    const type = Object.keys(fn_alert._defaults.type).find(name => (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(alert).option("alert").contains(fn_alert._defaults.type[name].flag)) || "neutral";
+    const title = (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(alert).querySelector("alert-content-title")?.textContent.trim() || "";
+    const event = _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.dispatch(alert, "pgs:alert:close", { id: alert.id || null, type, title, description: "" }, { cancelable: true });
+    if (event.defaultPrevented) return;
+
+    alert.dataset.pgsAlertClosing = "true";
+    alert.style.opacity = "0";
+    setTimeout(() => alert.remove(), 300);
+}
+
+document.addEventListener("click", onDismissClick);
 
 
 
@@ -2547,260 +2569,6 @@ const PGS_modal = {
     init: PGS_modal_init,
     api: PGS_modal_api
 };
-
-
-/***/ },
-
-/***/ "./assets/javascript/components/_notification.js"
-/*!*******************************************************!*\
-  !*** ./assets/javascript/components/_notification.js ***!
-  \*******************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   PGS_notification: () => (/* binding */ PGS_notification)
-/* harmony export */ });
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _alerts_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./_alerts.js */ "./assets/javascript/components/_alerts.js");
-/* harmony import */ var _modal_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./_modal.js */ "./assets/javascript/components/_modal.js");
-
-
-
-
-// the bells already bound (their listener lives as long as the bell), and the notificationLoad
-// elements already read
-const BELLS = new WeakSet();
-const LOADED = new WeakSet();
-
-//# PGS_notification
-// the group manager: one modal that holds the scrollable panel, every notificationBell that opens
-// it, and the counter and empty state. It only reads its data and hands it to the shared alert
-// engine (see _alerts.js): every message inside the panel is that alert card, built dismissible,
-// with its buttons, never timed by default.
-const fn_notification = {
-    _defaults: {
-        emptyMessage: "No notifications",
-        panelCloseTitle: "Close"
-    },
-    // a bell can say where the panel opens: a side (dialogLeft, dialogRight), a height (dialogTop,
-    // dialogBottom), or dialogCenter for the middle. Each axis it leaves out keeps the default,
-    // and the size is never a bell's business
-    _positions: ["dialogLeft", "dialogRight", "dialogTop", "dialogBottom", "dialogCenter"],
-    _animations: ["dialogAnimationLeft", "dialogAnimationRight"],
-    _modal: null,
-    _panelController: null,
-    _missingBellReported: false,
-
-    _getContainer() {
-        return (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(document).querySelector("_notification");
-    },
-
-    // the count only ever changes through a card's own close animation (dismiss click, a button
-    // that closes, or deleteAll below), so this one listener covers every case.
-    // Deferred a tick: the event fires before the card is actually removed from the DOM
-    _bindContainer(container, signal) {
-        container.addEventListener("pgs:alert:close", () => {
-            setTimeout(() => fn_notification._updateBellCounter(), 0);
-        }, { signal });
-    },
-
-    // the one modal every bell opens, built the first time anything needs it: the first
-    // notification, or the first click on a bell. It is not authored anywhere on the page
-    _ensureModal() {
-        if (this._modal?.isConnected) return this._modal;
-
-        // a panel that left the page takes its listeners with it
-        this._panelController?.abort();
-        this._panelController = new AbortController();
-        const { signal } = this._panelController;
-
-        const modal = document.createElement("div");
-        (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(modal).add("modal").option("modal").add("dialogRight", "dialogTop", "dialogSmall", "dialogAnimationRight");
-
-        const dialog = document.createElement("dialog");
-        (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(dialog).add("modal-dialog", "_notification-dialog");
-
-        const content = document.createElement("div");
-        (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(content).add("modal-dialog-content", "_notification");
-        content.setAttribute("aria-live", "polite");
-        content.setAttribute("aria-relevant", "additions");
-        this._bindContainer(content, signal);
-
-        // the panel closes from its own button, the one pgs.modal picks up inside the dialog. Written
-        // first, it sits above the first notification
-        const closeButton = document.createElement("button");
-        closeButton.type = "button";
-        closeButton.textContent = this._defaults.panelCloseTitle;
-        (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(closeButton).add("button", "_modal-close", "_notification-close").option("button").add("btnMini");
-        content.appendChild(closeButton);
-
-        dialog.appendChild(content);
-        modal.appendChild(dialog);
-        document.body.appendChild(modal);
-        _modal_js__WEBPACK_IMPORTED_MODULE_2__.PGS_modal.init(modal);
-
-        // the bells say whether the panel is open, whichever way it got opened or closed
-        modal.addEventListener("pgs:modal:open", () => this._setBellsExpanded(true), { signal });
-        modal.addEventListener("pgs:modal:close", () => this._setBellsExpanded(false), { signal });
-
-        this._modal = modal;
-        this._updateBellCounter();
-        return modal;
-    },
-
-    _getBells(root = document) {
-        return _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.roots(root, "notificationBell");
-    },
-
-    _setBellsExpanded(expanded) {
-        this._getBells().forEach(bell => bell.setAttribute("aria-expanded", String(expanded)));
-    },
-
-    // puts the position this bell asks for on the one modal. Only ever called while the panel is
-    // closed: moving an open panel would make it jump. The slide comes in from the side it ends up on
-    _applyPosition(bell) {
-        const wanted = this._positions.filter(key => (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(bell).option("notificationBell").contains(key));
-        const side = wanted.find(key => key === "dialogLeft" || key === "dialogRight") ?? "dialogRight";
-        const height = wanted.find(key => key === "dialogTop" || key === "dialogBottom") ?? "dialogTop";
-        const flags = wanted.includes("dialogCenter")
-            ? ["dialogCenter"]
-            : [side, height, side === "dialogLeft" ? "dialogAnimationLeft" : "dialogAnimationRight"];
-
-        // pgs.modal moves the dialog out of its wrapper, so it is asked for rather than searched for
-        const dialog = _modal_js__WEBPACK_IMPORTED_MODULE_2__.PGS_modal.api(this._modal).dialog;
-        [[this._modal, "modal"], [dialog, "_dialog"]].forEach(([element, token]) => {
-            (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(element).option(token).remove(...this._positions, ...this._animations).add(...flags);
-        });
-    },
-
-    // a bell is a plain button: it only asks the one modal to toggle
-    _bindBells(root = document) {
-        this._getBells(root).forEach(bell => {
-            if (BELLS.has(bell)) return;
-
-            BELLS.add(bell);
-            this._missingBellReported = false;
-
-            // a hand-written counter keeps the bare name; a generated one gets the underscore,
-            // so this is the one place that has to check for either
-            if (!(0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(bell).querySelector(["notificationBell-counter", "_notificationBell-counter"])) {
-                const counter = document.createElement("span");
-                (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(counter).add("_notificationBell-counter");
-                bell.appendChild(counter);
-            }
-
-            bell.setAttribute("aria-haspopup", "dialog");
-            bell.setAttribute("aria-expanded", String(Boolean(this._modal?.isConnected && _modal_js__WEBPACK_IMPORTED_MODULE_2__.PGS_modal.api(this._modal)?.isOpen())));
-            bell.addEventListener("click", () => {
-                const modal = this._ensureModal();
-                const api = _modal_js__WEBPACK_IMPORTED_MODULE_2__.PGS_modal.api(modal);
-
-                // open already: this click closes it, and nothing moves
-                if (!api.isOpen()) this._applyPosition(bell);
-                api.toggle();
-            });
-        });
-    },
-
-    _add(type, options) {
-        const scope = `notification.${type}`;
-
-        // a notification fired from a script in the head, before the body is parsed, has no panel
-        // to go in yet: it is added once the document is ready
-        if (!document.body) {
-            if (document.readyState === "loading") _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.onDocumentReady(() => this._add(type, options));
-            else _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.warn(scope, "the document has no <body>, so the notification was not added");
-            return;
-        }
-
-        const config = _alerts_js__WEBPACK_IMPORTED_MODULE_1__.fn_alert._toOptions(options, scope);
-        const notification = _alerts_js__WEBPACK_IMPORTED_MODULE_1__.fn_alert.create(type, {
-            ...config,
-            component: "_alert",
-            dismissible: true,
-            // the dismiss button draws dismissIcon (a cross by default), so closeTitle is its accessible name
-            closeTitle: config.closeTitle ?? "Close notification"
-        });
-
-        // the notification is kept either way, so a bell added later still shows it; but with no
-        // bell there is nothing to open the panel from, and that is worth saying out loud
-        if (!this._getBells().length && !this._missingBellReported) {
-            this._missingBellReported = true;
-            _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.warn(scope, "no notificationBell on the page, so nothing can open the panel that holds this notification");
-        }
-
-        this._ensureModal();
-        this._getContainer().appendChild(notification);
-        this._updateBellCounter();
-    },
-
-    // only loops and asks each card to close itself the same way its own dismiss button would;
-    // the close animation and the pgs:alert:close event are the engine's job, not this one's
-    deleteAll() {
-        const containerNotification = this._getContainer();
-        if (!containerNotification) return;
-
-        (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(containerNotification).querySelectorAll("_alert").forEach(element => element.pgsAlertClose());
-    },
-
-    _updateBellCounter() {
-        const container = this._getContainer();
-        const count = container ? (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(container).querySelectorAll("_alert").length : 0;
-
-        (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(document).querySelectorAll(["notificationBell-counter", "_notificationBell-counter"]).forEach(counter => {
-            counter.textContent = count > 0 ? count : "";
-        });
-
-        if (!container) return;
-
-        let emptyMessage = (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(container).querySelector("_notification-empty");
-
-        if (count === 0) {
-            if (!emptyMessage) {
-                emptyMessage = document.createElement("p");
-                (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(emptyMessage).add("_notification-empty");
-                container.appendChild(emptyMessage);
-            }
-            emptyMessage.textContent = this._defaults.emptyMessage;
-        } else {
-            emptyMessage?.remove();
-        }
-    },
-
-    load(root = document) {
-        _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.roots(root, "notificationLoad").forEach(element => {
-            if (LOADED.has(element)) return;
-
-            LOADED.add(element);
-            _alerts_js__WEBPACK_IMPORTED_MODULE_1__.fn_alert.fromData(element, "notification").forEach(({ type, options }) => this._add(type, options));
-            element.remove();
-        });
-    }
-};
-
-//# TRIGGER
-// opening/closing the panel is the one modal's job; every notificationBell just asks it to toggle
-function PGS_notificationLoad_init(root = document) {
-    fn_notification._bindBells(root);
-    fn_notification.load(root);
-    fn_notification._updateBellCounter();
-}
-
-const PGS_notification = {
-    init: PGS_notificationLoad_init,
-    trigger: PGS_notificationLoad_init,
-    error: (options = {}) => fn_notification._add("error", options),
-    success: (options = {}) => fn_notification._add("success", options),
-    info: (options = {}) => fn_notification._add("info", options),
-    warning: (options = {}) => fn_notification._add("warning", options),
-    neutral: (options = {}) => fn_notification._add("neutral", options),
-    deleteAll: () => fn_notification.deleteAll()
-};
-
-
-//# EXECUTE
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.onDocumentReady(PGS_notificationLoad_init);
 
 
 /***/ },
@@ -6529,7 +6297,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 // escapes text that gets interpolated into innerHTML, shared by the components that build their own
 // markup from supplied strings: the alert card (the titles and descriptions of alerts, and of
-// the notifications and toasts built on it) and the search suggestions (their labels)
+// the toasts built on it) and the search suggestions (their labels)
 function PGS_escapeHtml(value) {
     return String(value ?? "")
         .replaceAll("&", "&amp;")
@@ -6855,25 +6623,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ navSmart: _page_navSmart_js__WEBPACK_IMPORTED_MODULE_1__.PGS_navSmart });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/notification.js"
-/*!***************************************************!*\
-  !*** ./assets/javascript/modules/notification.js ***!
-  \***************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _components_notification_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_notification.js */ "./assets/javascript/components/_notification.js");
-// notification: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ notification: _components_notification_js__WEBPACK_IMPORTED_MODULE_1__.PGS_notification });
 
 
 /***/ },

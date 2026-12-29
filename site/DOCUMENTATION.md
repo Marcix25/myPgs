@@ -196,10 +196,10 @@ Details and cross-references, past what the table already says:
   example's own markup, never treated as a block boundary.
 - `demo="disabled"` — use it for something the reader needs to see working but that would be noise
   in copy-pasted code.
-- `demo="previewNone"` — the opposite kind of split from `disabled`: think `notificationLoad`/
+- `demo="previewNone"` — the opposite kind of split from `disabled`: think
   `toastLoad`, whose whole purpose is to be consumed and removed on init, since rendering an
   empty/consumed box would be confusing. Combine it with `component` on the same element, e.g.
-  `demo="component previewNone"` (see `notification.html`'s payload-only examples).
+  `demo="component previewNone"`.
 - `demo="codeNone"` — the live preview still renders, there's just nothing worth copying (a more
   direct alternative to putting `demo="disabled"` on the item's own root for the same effect).
   Combine it with `component`, e.g. `demo="component codeNone"` (see `svg.html`'s `<object>`
@@ -237,7 +237,7 @@ function configureFormDemo() {
 ```
 
 Every such function is called once from `boot()`. Search `demo.js` for `configure` to see the
-current set (`configureFormDemo`, `configureSearchDemo`, `configureNotificationDemo`,
+current set (`configureFormDemo`, `configureSearchDemo`, `configureToastDemo`,
 `configureInitDemo`, `configureFormValidateHelperDemo`, ...) — copy
 that pattern for a new interactive example, always scoping queries to the element's own
 `data-reference` section (never to `document` directly), since every reference file's markup is
@@ -263,7 +263,7 @@ Then rebuild with `npm run sitebuild`, and only if the example needs real intera
 ## Naming conventions worth knowing
 
 - **Markup the library builds at runtime gets an `_` prefix** (`_slides-dots-dot`,
-  `_notification-close`, ...) and is documented under `@pgs-generated`, never `@pgs`. An
+  `_alert-dismiss`, ...) and is documented under `@pgs-generated`, never `@pgs`. An
   exception: a token merely *added* to an element the author already wrote (`formValidate` added to
   an existing `<form>`, `dialog`/`modal-dialog` added to an existing `<dialog>`) stays unprefixed
   and still goes under `@pgs-generated` — the prefix marks a whole new element, not an added token.
@@ -366,7 +366,7 @@ related, CSS variables) and its example markup. It is the only renderer — a li
 page used to exist alongside it (`demo-fetch.html` plus `assets/demo-fetch.js`) and was removed, so
 there is no second implementation to keep in step any more.
 
-Components built entirely by JS at runtime (notification, toast, modal, accordion, ...) are
+Components built entirely by JS at runtime (toast, modal, accordion, ...) are
 untouched by any of this: their source markup is baked in like everything else, and `pgs.helper.init()`
 still builds them for real when the page loads.
 
