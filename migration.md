@@ -62,6 +62,8 @@ Reading the tables: a flag is written inside the bracket of the component that o
 | 38 | the `--badge-*` variables were set on every badge, so a project's `:root { --badge-*: ... }` did nothing, and a class that set `--badge-background` won over a color option too | as for the button (37): they are on `:root` and each option has its own, `--badge-large-*`, `--badge-dot-size`, `--badge-primary-*`, `--badge-strong-*`, `--badge-soft-*`, `--badge-secondary-*`, `--badge-secondarySoft-*`, `--badge-success-*`, `--badge-warning-*`, `--badge-error-*`, `--badge-info-*`, `--badge-neutral-*`. A class that recolors a badge with a color option sets the one of the option: `--badge-soft-background` on a `badgeSoft`. `--badge-size` is `--badge-padding` |
 | 39 | the `--buttonGroup-*` variables were set on every group, so a project's `:root { --buttonGroup-*: ... }` did nothing, and a class that set `--buttonGroup-borderWidth` won over `btgBorder` too | as for the button (37): they are on `:root` and each option has its own, `--buttonGroup-joined-*` (`btgJoined`), `--buttonGroup-navSmart-borderRadius` (`btgForNavSmart`), `--buttonGroup-border-borderWidth` (`btgBorder`). `--buttonGroup-borderRadius` and `--buttonGroup-borderRadius-inner` are still worked out from the others and still replace the result when set, but have no value to read: do not use them in a `var()` without a fallback. A variable set on a container now reaches the groups inside it |
 | 40 | the `--search-*` variables were set on every search, so a project's `:root { --search-*: ... }` did nothing; a search with no submit button wrote `--search-input-padding` itself, and the width of `searchMinWidth` was fixed | as for the button (37): they are on `:root`. The padding of the field with no submit button is `--search-input-padding-noSubmit`, the width of `searchMinWidth` is `--search-minWidth` (`21.4rem`). A variable set on a container now reaches the searches inside it |
+| 41 | the `--listbox-*` variables were set on every listbox, so a project's `:root { --listbox-*: ... }` did nothing | as for the button (37): they are on `:root`; a rule on `[pgs~="listbox"]` works as before. An option also has its own `--listbox-list-option-background` (`transparent`) and `--listbox-list-option-color` (`--listbox-color`) at rest. A variable set on a container now reaches the lists inside it |
+| 42 | a global token set on an element or on a container (`--clickable-background`, `--clickable-onlyText-color`, `--color-box`, `--border-color`, also through `borderColor[...]`) changed the button, badge, buttonGroup, search and listbox there | with their variables on `:root` (37-41) these components read the global tokens from `:root` only: set the variable of the component on that element (`--button-background`, `--button-transparent-color`, `--buttonGroup-borderColor`) |
 
 ## Renamed custom properties
 
@@ -298,7 +300,7 @@ token string too, as `roots` does.
 The suggestions of `search` and the options of `selectBox` are a `listbox`, also usable by hand, always with the
 same shape: the box `listbox`, the list in it `listbox-list` (role listbox, the part that scrolls) with
 `listbox-list-option` and `listbox-list-group`, and `listbox-message` in the box under the list. `--listbox-*` set
-once on `[pgs~="listbox"]` change every list. One behavior too: `pgs.listbox.attach(list, settings)`, which search
+on `:root` change every list. One behavior too: `pgs.listbox.attach(list, settings)`, which search
 and selectBox use (keys, pointer, opening, placing, closing).
 
 | 5.0.8 | now |

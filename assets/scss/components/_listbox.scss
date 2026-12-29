@@ -8,8 +8,12 @@
 // stands in for the options (nothing found, type more); a component lays its own field in the box too (the
 // search of a selectBox). The whole look is here, and only here: the components that open one (search,
 // selectBox) draw their own field and decide where the box lies and when it shows, never how it looks. Every
-// rule is under :where, so a project changes the look by setting these tokens, on every list or on one alone
-:where([pgs~="listbox"]) {
+// rule is under :where, so a class of the project always wins
+
+//# VARIABLES
+// every public variable of the listbox, at no specificity, so a project's own :root always wins; a class sets them on
+// one list
+:where(:root) {
     --listbox-background: var(--color-box);
     // the color of the text, the one bodyBase gives a <ul> too: the list reads the same as a <ul> or as any other tag
     --listbox-color: var(--color-text);
@@ -20,24 +24,33 @@
     // read by the component that lays the list under its control: the space between the two
     --listbox-offset: 0rem;
     --listbox-maxHeight: 30rem;
+    --listbox-timing: 300ms;
+    //## option
     --listbox-list-option-padding: var(--padding-details) var(--padding-paragraphs);
     // an option is at least as tall as a small control with a mouse, as tall as a control on a touch screen,
-    // where a finger needs the room (see below)
+    // where a finger needs the room
     --listbox-list-option-minHeight: var(--control-height-details);
+    @media (pointer: coarse) { --listbox-list-option-minHeight: var(--control-height); }
     // the options are rows with square corners: the box is rounded, not the rows in it
     --listbox-list-option-borderRadius: 0px;
+    // --listbox-list-option-color, the text of an option, is --listbox-color: it has no value here, set one to fix it
+    --listbox-list-option-background: transparent;
     --listbox-list-option-background-active: var(--hover-background);
     --listbox-list-option-color-active: var(--hover-color);
     --listbox-list-option-background-selected: var(--current-background);
     --listbox-list-option-color-selected: var(--current-color);
     // the box every icon of an option takes, so the texts line up whatever the glyph
     --listbox-list-option-icon-size: 1.25em;
-    // the chevron of a group that opens and closes, and how long it takes to turn
+    //## group
+    // the chevron of a group that opens and closes (it turns in --listbox-timing)
     --listbox-list-group-icon: var(--icon-glyph-chevronDown);
     // the options of a group stand in from its heading, with a line on their left under the start of its text
     --listbox-list-group-line: var(--border-width) var(--border-style) var(--border-color);
     --listbox-list-group-indent: var(--padding-paragraphs);
-    --listbox-timing: 300ms;
+}
+
+//# BASE
+@mixin _listbox() {
     // the box: what it holds (a field, the list, a message) in a column the gap apart. It keeps its height
     // and does not scroll, the list does (a ring round a field in the box would be cut)
     display: flex;
@@ -56,150 +69,169 @@
     font-weight: var(--font-weight-text);
     line-height: 1.5;
     text-align: left;
+}
 
-    //- touch
-    @media (pointer: coarse) { --listbox-list-option-minHeight: var(--control-height); }
+//# LIST
+// the options and the headings of their groups, the gap of the box between them: it takes the room the box
+// leaves and scrolls alone. With nothing to show (no option, or every one hidden by a filter) it takes no
+// room, and no gap, in the box: a message stands in for it
+@mixin _listboxList() {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: var(--listbox-gap);
+    // a flex item does not shrink under its content unless told: the list would overflow the box
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 
-    //## attached
-    // a list joined to the field that opened it (search, selectBox): the component writes on it where it lies,
-    // and the list squares its corners on the side of the field. The field squares its own on its side
-    &[pgs-state~="below"] {
-        border-top-left-radius: 0;
-        border-top-right-radius: 0;
+    &:not(:has(> :not([hidden]))) { display: none; }
+}
+
+//# OPTION OF THE LIST
+// one option of the list; what an option holds before its text (an icon, an svg) sits the gap apart
+@mixin _listboxOption() {
+    // the values in use: a state changes these, the properties are written here and nowhere else
+    --_listbox-list-option-background: var(--listbox-list-option-background);
+    --_listbox-list-option-color: var(--listbox-list-option-color, var(--listbox-color));
+    display: flex;
+    align-items: center;
+    gap: var(--gap-details);
+    min-block-size: var(--listbox-list-option-minHeight);
+    padding: var(--listbox-list-option-padding);
+    border-radius: var(--listbox-list-option-borderRadius);
+    background: var(--_listbox-list-option-background);
+    color: var(--_listbox-list-option-color);
+    cursor: pointer;
+    transition: var(--clickable-transition);
+
+    // an icon before the text (an icon of any pack, an svg, an image) sits in a box of its own
+    // the size is the flex basis, not the width: a width an icon pack or a theme gives its icons (Font
+    // Awesome from a class, --fa-width) would win over this rule, the basis of a flex item does not care
+    >:where(i, svg, img, [pgs~="icon"]) {
+        flex: 0 0 var(--listbox-list-option-icon-size);
+        text-align: center;
     }
 
-    &[pgs-state~="above"] {
-        border-bottom-left-radius: 0;
-        border-bottom-right-radius: 0;
+    //## state
+    // the option the keys are on (active) and the one under the pointer, a CSS hover
+    &[pgs-state~="active"] {
+        --_listbox-list-option-background: var(--listbox-list-option-background-active);
+        --_listbox-list-option-color: var(--listbox-list-option-color-active);
     }
 
-    //## list
-    // the options and the headings of their groups, the gap of the box between them: it takes the room the box
-    // leaves and scrolls alone. With nothing to show (no option, or every one hidden by a filter) it takes no
-    // room, and no gap, in the box: a message stands in for it
-    :where([pgs~="listbox-list"]) {
-        display: flex;
-        flex-direction: column;
-        flex: 1 1 auto;
-        gap: var(--listbox-gap);
-        // a flex item does not shrink under its content unless told: the list would overflow the box
-        min-height: 0;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-
-        &:not(:has(> :not([hidden]))) { display: none; }
-    }
-
-    //## option
-    // one option of the list; what an option holds before its text (an icon, an svg) sits the gap apart
-    :where([pgs~="listbox-list-option"]) {
-        display: flex;
-        align-items: center;
-        gap: var(--gap-details);
-        min-block-size: var(--listbox-list-option-minHeight);
-        padding: var(--listbox-list-option-padding);
-        border-radius: var(--listbox-list-option-borderRadius);
-        cursor: pointer;
-        transition: var(--clickable-transition);
-
-        // the option the keys are on (active) and the one under the pointer, a CSS hover
-        &[pgs-state~="active"] {
-            background: var(--listbox-list-option-background-active);
-            color: var(--listbox-list-option-color-active);
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            // not on the selected one: once clicked, an option reads as chosen at once, under the pointer too
-            &:not([aria-disabled="true"], [aria-selected="true"]):hover {
-                background: var(--listbox-list-option-background-active);
-                color: var(--listbox-list-option-color-active);
-            }
-        }
-
-        // after the active one, which it wins over (the same weight, written later), and the hover leaves it
-        // alone: the selected option keeps its look under the keys and under the pointer
-        &[aria-selected="true"] {
-            background: var(--listbox-list-option-background-selected);
-            color: var(--listbox-list-option-color-selected);
-            // its glyph turns solid, as on a current button
-            --icon-fill: 1;
-        }
-
-        &[aria-disabled="true"] { @include disabled(); }
-
-        // an icon before the text (an icon of any pack, an svg, an image) sits in a box of its own
-        // the size is the flex basis, not the width: a width an icon pack or a theme gives its icons (Font
-        // Awesome from a class, --fa-width) would win over this rule, the basis of a flex item does not care
-        >:where(i, svg, img, [pgs~="icon"]) {
-            flex: 0 0 var(--listbox-list-option-icon-size);
-            text-align: center;
+    @media (hover: hover) and (pointer: fine) {
+        // not on the selected one: once clicked, an option reads as chosen at once, under the pointer too
+        &:not([aria-disabled="true"], [aria-selected="true"]):hover {
+            --_listbox-list-option-background: var(--listbox-list-option-background-active);
+            --_listbox-list-option-color: var(--listbox-list-option-color-active);
         }
     }
 
-    //## option of a group
-    // the options after the heading of a group belong to it (the list is flat: the heading, then its options):
-    // they stand in by the indent and the gap, and a line runs down their left under the start of the text of
-    // the heading, unbroken through the gaps between them. An option written after the last group, outside any
-    // optgroup, would take it too: write those before the first group, as a select lists them
-    :where([pgs~="listbox-list-group"])~:where([pgs~="listbox-list-option"]) {
-        position: relative;
-        margin-inline-start: calc(var(--listbox-list-group-indent) + var(--gap-details));
-
-        &::before {
-            content: "";
-            position: absolute;
-            inset-block: calc(var(--listbox-gap) / -2);
-            inset-inline-start: calc(var(--gap-details) * -1);
-            border-inline-start: var(--listbox-list-group-line);
-            pointer-events: none;
-        }
+    // after the active one, which it wins over (the same weight, written later), and the hover leaves it
+    // alone: the selected option keeps its look under the keys and under the pointer
+    &[aria-selected="true"] {
+        --_listbox-list-option-background: var(--listbox-list-option-background-selected);
+        --_listbox-list-option-color: var(--listbox-list-option-color-selected);
+        // its glyph turns solid, as on a current button
+        --icon-fill: 1;
     }
 
-    //## group
-    // the heading of a group of options, which the keys skip
-    :where([pgs~="listbox-list-group"]) {
-        padding: var(--listbox-list-option-padding);
-        font-size: .85em;
-        font-weight: var(--font-weight-bold);
-        opacity: .6;
+    &[aria-disabled="true"] { @include disabled(); }
+}
+
+//## IN A GROUP
+// the options after the heading of a group belong to it (the list is flat: the heading, then its options):
+// they stand in by the indent and the gap, and a line runs down their left under the start of the text of
+// the heading, unbroken through the gaps between them. An option written after the last group, outside any
+// optgroup, would take it too: write those before the first group, as a select lists them
+@mixin _listboxOptionInGroup() {
+    position: relative;
+    margin-inline-start: calc(var(--listbox-list-group-indent) + var(--gap-details));
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset-block: calc(var(--listbox-gap) / -2);
+        inset-inline-start: calc(var(--gap-details) * -1);
+        border-inline-start: var(--listbox-list-group-line);
+        pointer-events: none;
+    }
+}
+
+//# GROUP
+// the heading of a group of options, which the keys skip
+@mixin _listboxGroup() {
+    padding: var(--listbox-list-option-padding);
+    font-size: .85em;
+    font-weight: var(--font-weight-bold);
+    opacity: .6;
+}
+
+//## THAT OPENS AND CLOSES
+// a heading with the state open or closed (written by the component that opens and closes it) takes the
+// pointer and the chevron, turned while closed. Not on a hidden heading: its display would win over [hidden]
+@mixin _listboxGroupToggle() {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-details);
+    cursor: pointer;
+    @include icon(var(--listbox-list-group-icon), "::after");
+
+    &::after {
+        flex-shrink: 0;
+
+        @media (prefers-reduced-motion: no-preference) { transition: rotate var(--listbox-timing) ease; }
     }
 
-    //## group that opens and closes
-    // a heading with the state open or closed (written by the component that opens and closes it) takes the
-    // pointer and the chevron, turned while closed. Not on a hidden heading: its display would win over [hidden]
-    :where([pgs~="listbox-list-group"]:not([hidden])):is([pgs-state~="open"], [pgs-state~="closed"]) {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--gap-details);
-        cursor: pointer;
-        @include icon(var(--listbox-list-group-icon), "::after");
+    &[pgs-state~="closed"]::after { rotate: -90deg; }
+}
 
-        &::after {
-            flex-shrink: 0;
+//# MESSAGE
+// in the box under the list, in place of the options (nothing found, type more): it reads like the
+// heading of a group, without the bold
+@mixin _listboxMessage() {
+    margin: 0;
+    padding: var(--listbox-list-option-padding);
+    cursor: default;
+    opacity: .6;
 
-            @media (prefers-reduced-motion: no-preference) { transition: rotate var(--listbox-timing) ease; }
-        }
+    &[hidden] { display: none; }
+}
 
-        &[pgs-state~="closed"]::after { rotate: -90deg; }
-    }
+//# STATE
+// a list joined to the field that opened it (search, selectBox): the component writes on it where it lies,
+// and the list squares its corners on the side of the field. The field squares its own on its side
+//## BELOW
+@mixin _listboxBelow() {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
 
-    //## hidden
+//## ABOVE
+@mixin _listboxAbove() {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+//# LISTBOX
+:where([pgs~="listbox"]) {
+    @include _listbox();
+
+    :where([pgs~="listbox-list"]) { @include _listboxList(); }
+    :where([pgs~="listbox-list-option"]) { @include _listboxOption(); }
+    :where([pgs~="listbox-list-group"])~:where([pgs~="listbox-list-option"]) { @include _listboxOptionInGroup(); }
+    :where([pgs~="listbox-list-group"]) { @include _listboxGroup(); }
+    :where([pgs~="listbox-list-group"]:not([hidden])):is([pgs-state~="open"], [pgs-state~="closed"]) { @include _listboxGroupToggle(); }
+    :where([pgs~="listbox-message"]) { @include _listboxMessage(); }
+
+    //## state
+    &[pgs-state~="below"] { @include _listboxBelow(); }
+    &[pgs-state~="above"] { @include _listboxAbove(); }
     // an option or a heading its component hides (a filter, a closed group): the display above would show it
     :where([pgs~="listbox-list-option"], [pgs~="listbox-list-group"])[hidden] { display: none; }
-
-    //## message
-    // in the box under the list, in place of the options (nothing found, type more): it reads like the
-    // heading of a group, without the bold
-    :where([pgs~="listbox-message"]) {
-        margin: 0;
-        padding: var(--listbox-list-option-padding);
-        cursor: default;
-        opacity: .6;
-
-        &[hidden] { display: none; }
-    }
 }
