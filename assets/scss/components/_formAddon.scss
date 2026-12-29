@@ -6,7 +6,62 @@
 @include loader.load("components/listbox"); // the list of a select box
 
 //= FORM ADDON
-[pgs~="checkboxBackground"] { @include checkboxBackground(); }
+//# VARIABLES
+// every public variable of these components, at no specificity, so a project's own :root always wins; a class sets them
+// on one element or on what holds it
+:where(:root) {
+    //## checkboxBackground
+    --checkboxBackground-padding: calc(var(--padding-paragraphs) / 2);
+    --checkboxBackground-paddingRight: var(--padding-paragraphs);
+    --checkboxBackground-borderRadius: var(--borderRadius-paragraphs);
+    --checkboxBackground-background: var(--clickable-background);
+    --checkboxBackground-background-hover: var(--hover-background);
+    --checkboxBackground-background-checked: var(--twoState-background);
+    --checkboxBackground-color: var(--clickable-color);
+    --checkboxBackground-color-hover: var(--hover-color);
+    --checkboxBackground-color-checked: var(--twoState-color);
+    --checkboxBackground-borderColor: var(--clickable-borderColor);
+    --checkboxBackground-borderColor-hover: var(--hover-borderColor);
+    --checkboxBackground-borderColor-checked: var(--twoState-borderColor);
+
+    //## toggle
+    // --toggle-borderRadius is half the height of the rail with its border, so rail and thumb stay pills at any size: it
+    // has no value here, set one to fix it
+    --toggle-size: var(--control-mark-size);
+    --toggle-border: var(--border-style) var(--border-width);
+    --toggle-label-color: var(--color-black);
+    --toggle-rail-background: var(--clickable-background);
+    --toggle-rail-background-hover: var(--hover-background);
+    --toggle-rail-background-checked: var(--twoState-color);
+    --toggle-rail-borderColor: var(--clickable-borderColor);
+    --toggle-rail-borderColor-hover: var(--hover-borderColor);
+    --toggle-rail-borderColor-checked: var(--twoState-borderColor);
+    --toggle-thumb-background: var(--clickable-color);
+    --toggle-thumb-background-hover: var(--hover-color);
+    --toggle-thumb-background-checked: var(--twoState-background);
+
+    //## selectBox
+    --selectBox-icon: var(--icon-glyph-chevronDown);
+    --selectBox-timing: 300ms;
+    // the room between what the button holds (the value, the chevron) and between the chips of selectBoxChips
+    --selectBox-gap: var(--gap-details);
+    // the room round the search field of selectBoxSearch, the same on every side: the side padding of the
+    // options, so it starts where their text starts
+    --selectBox-panel-search-margin: var(--padding-paragraphs);
+
+    //## field
+    // --field-paddingTop, the room above the control for its label, and --field-label-paddingTop, where the label stands
+    // while the control is empty, are worked out from these: they have no value here, set one to fix it
+    --field-gap: var(--gap-details);
+    --field-padding: var(--padding-paragraphs);
+    --field-borderRadius: var(--control-borderRadius);
+    --field-background: var(--color-white);
+    // the gray of the palette is 2.5:1 on white: light takes a darker one (5.1:1), dark keeps it (8.4:1)
+    --field-label-color: light-dark(#6e6e6e, var(--color-gray));
+}
+
+// before checkboxBackground, as checkbox and radio are: a toggle in a checkboxBackground takes the color of the box it is in
 [pgs~="toggle"] { @include toggle(); }
+[pgs~="checkboxBackground"] { @include checkboxBackground(); }
 :is([pgs~="selectBox"], [pgs*="selectBox\5B"]) { @include selectBox(); }
 :is([pgs~="field"], [pgs*="field\5B"]) { @include field(); }

@@ -1,6 +1,90 @@
 @use "../mixin/mixin" as *;
 
 //= FORM
+//# VARIABLES
+// every public variable of the form, at no specificity, so a project's own :root always wins; a class sets them on one
+// control or on what holds it. An option reads the variables that carry its name (--input-mini-* for inputMini), not the
+// plain ones
+:where(:root) {
+    //## form, fieldset
+    --form-gap: var(--gap-paragraphs);
+    //## formValidate
+    --formValidate-outline: var(--border-width) var(--border-style);
+    --formValidate-outlineColor: var(--color-error);
+
+    //## label, legend
+    --label-color: var(--color-black);
+    --label-fontSize: 1.1em;
+    --label-weight: var(--font-weight-bold);
+    // the room between the label and its control, the same inside a wrapper and next to the control
+    --label-gap: var(--gap-details);
+    --label-paddingInline: var(--padding-details);
+    --label-paddingBlock: 0px;
+    --label-borderRadius: var(--borderRadius-paragraphs);
+    //### labelBox, labelTab
+    --label-box-background: var(--color-white);
+    --label-box-border: var(--border-color) var(--border-style);
+    --label-box-borderWidth: var(--border-width);
+    --label-box-paddingInline: var(--padding-paragraphs);
+    --label-box-paddingBlock: calc(var(--padding-paragraphs) / 2);
+    //### labelTab
+    // --label-tab-offsetInline, how far the tab stands from the edges of the control, is the radius of the label: it has
+    // no value here, set one to fix it
+    --label-tab-gap: 0px;
+
+    //## input
+    // read by every text-like control (controlBox()): the input, the textarea, the select, the file, the select box.
+    // --input-paddingBlock, the least room above and below the text, is half of --input-padding (all of it on a textarea
+    // and on a list): it has no value here, set one to fix it
+    --input-padding: var(--padding-paragraphs);
+    --input-minHeight: var(--control-height);
+    --input-border: var(--border-width) var(--border-color) var(--border-style);
+    --input-borderRadius: var(--control-borderRadius);
+    --input-background: var(--color-white);
+    //### inputMini
+    --input-mini-padding: .9rem;
+    --input-mini-minHeight: var(--control-height-details);
+    //### inputForButtonGroup
+    --input-buttonGroup-border: var(--border-width) var(--border-style) transparent;
+    --input-buttonGroup-background: transparent;
+    //## textarea
+    --textarea-lines: 5;
+    --textarea-lines-min: 3;
+
+    //## checkbox
+    // --checkbox-icon-size and --checkbox-borderRadius follow the size: they have no value here, set one to fix it
+    --checkbox-size: var(--control-mark-size);
+    --checkbox-icon: var(--icon-glyph-check);
+    --checkbox-gap: calc(var(--gap-paragraphs) / 2);
+    --checkbox-border: var(--border-style) var(--border-width);
+    --checkbox-label-color: var(--color-black);
+    --checkbox-background: var(--clickable-background);
+    --checkbox-background-hover: var(--hover-background);
+    --checkbox-background-checked: var(--twoState-background);
+    --checkbox-color: var(--clickable-color);
+    --checkbox-color-hover: var(--hover-color);
+    --checkbox-color-checked: var(--twoState-color);
+    --checkbox-borderColor: var(--clickable-borderColor);
+    --checkbox-borderColor-hover: var(--hover-borderColor);
+    --checkbox-borderColor-checked: var(--twoState-borderColor);
+
+    //## radio
+    // --radio-dot-size follows the size: it has no value here, set one to fix it
+    --radio-size: var(--control-mark-size);
+    --radio-gap: calc(var(--gap-paragraphs) / 2);
+    --radio-border: var(--border-style) var(--border-width);
+    --radio-label-color: var(--color-black);
+    --radio-background: var(--clickable-background);
+    --radio-background-hover: var(--hover-background);
+    --radio-background-checked: var(--twoState-background);
+    --radio-color: var(--clickable-color);
+    --radio-color-hover: var(--hover-color);
+    --radio-color-checked: var(--twoState-color);
+    --radio-borderColor: var(--clickable-borderColor);
+    --radio-borderColor-hover: var(--hover-borderColor);
+    --radio-borderColor-checked: var(--twoState-borderColor);
+}
+
 [pgs~="textarea"] { @include textarea(); }
 
 :is([pgs~="input"], [pgs*="input\5B"]) {
@@ -8,11 +92,7 @@
     @include inputPicker();
 
     //+ inputMini
-    // a small control, as tall as a btnMini (--control-height-details), with the sides of a btnMini
-    &:where([pgs*="'inputMini'"]) {
-        --input-padding: .9rem;
-        --input-minHeight: var(--control-height-details);
-    }
+    &:where([pgs*="'inputMini'"]) { @include inputMini(); }
 
     //+ inputForButtonGroup
     &:where([pgs*="'inputForButtonGroup'"]) { @include inputForButtonGroup(); }
@@ -20,16 +100,8 @@
 
 // legend is the label of a fieldset: the same rules and options, under its own token
 :where([pgs~="label"], [pgs*="label\5B"], [pgs~="legend"], [pgs*="legend\5B"]) { @include label(); }
-[pgs~="radio"] {
-    @include radio();
-    @include labelCheckboxAndRadio(radio);
-}
-
-[pgs~="checkbox"] {
-    @include checkbox();
-    @include labelCheckboxAndRadio(checkbox);
-}
-
+[pgs~="radio"] { @include radio(); }
+[pgs~="checkbox"] { @include checkbox(); }
 [pgs~="fieldset"] { @include fieldset(); }
 [pgs~="form"] { @include form(); }
 [pgs~="formValidate"] { @include formValidate(); }

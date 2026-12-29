@@ -7,17 +7,15 @@
 //= FORM CONTROLS
 // The secondary tokens of a form, each one with its own: range, file, inputColor and select.
 // The form, the label, the legend, the input, the textarea, the checkbox, the radio and the fieldset are in form.
-//# RANGE
-// the thumb is the one of toggle (formThumb), in the color of the slider, which the states set; the track under
-// it is half as tall as the thumb, centered on it, so the thumb stands out above and below. The track is drawn on
-// the track pseudo-elements: the input itself is only the box, as tall as the thumb
-:is([pgs~="range"], [pgs*="range\5B"]) {
-    $space: 2px;
+//# VARIABLES
+// every public variable of these controls, at no specificity, so a project's own :root always wins; a class sets them on
+// one control. The box of file and select is the one of input (--input-*)
+:where(:root) {
+    //## range
+    // these follow the others and have no value here, set one to fix it: --range-thumb-width and --range-thumb-height
+    // the size, --range-track-height half the height of the thumb, --range-thumb-borderColor the painted part,
+    // --range-thumb-background-hover the thumb at rest, --range-buffered-background a mix of the painted part and the rest
     --range-size: var(--control-mark-size);
-    // the whole size of the thumb, its border included (formThumb draws the border outside its size)
-    --range-thumb-width: calc(var(--range-size) + #{$space} + var(--border-width) * 2);
-    --range-thumb-height: calc(var(--range-size) - #{$space} * 2 + var(--border-width) * 2);
-    --range-track-height: calc(var(--range-thumb-height) / 2);
     // the part still to travel is the rail of a toggle that is off, with its hover colors
     --range-background: var(--clickable-background);
     --range-background-hover: var(--hover-background);
@@ -26,16 +24,41 @@
     // the same colors as a checked toggle: the painted part is its rail (--twoState-color), the thumb its thumb
     --range-progress-background: var(--twoState-color);
     --range-thumb-background: var(--twoState-background);
+    //### rangePlayer
+    // how much of the media is loaded, from 0 to 1: written by the player, from video.buffered
+    --range-buffered: 0;
+
+    //## inputColor
+    // as tall as the other controls (--control-height), so the knob of the height moves it too. --inputColor-width is
+    // twice the height: it has no value here, set one to fix it
+    --inputColor-height: var(--control-height);
+
+    //## select
+    // --select-padding, the room round an option of a list, is half the padding of the box, and --select-chevron-inset is
+    // the same: they have no value here, set one to fix it
+    --select-chevron-size: .5rem;
+}
+
+//# RANGE
+// the thumb is the one of toggle (formThumb), in the color of the slider, which the states set; the track under
+// it is half as tall as the thumb, centered on it, so the thumb stands out above and below. The track is drawn on
+// the track pseudo-elements: the input itself is only the box, as tall as the thumb
+:is([pgs~="range"], [pgs*="range\5B"]) {
+    $space: 2px;
+    // the values worked out from the others, and the ones the states change
+    // the whole size of the thumb, its border included (formThumb draws the border outside its size)
+    --_range-thumb-width: var(--range-thumb-width, calc(var(--range-size) + #{$space} + var(--border-width) * 2));
+    --_range-thumb-height: var(--range-thumb-height, calc(var(--range-size) - #{$space} * 2 + var(--border-width) * 2));
+    --_range-track-height: var(--range-track-height, calc(var(--_range-thumb-height) / 2));
+    --_range-thumb-background: var(--range-thumb-background);
     // the light thumb would fade into the light part of the track it always borders: it is framed as the thumb
     // of a checked toggle is by its rail, a ring as thick as the space and the border of the rail, in the
     // color of the painted part
-    --range-thumb-borderColor: var(--range-progress-background);
+    --_range-thumb-borderColor: var(--range-thumb-borderColor, var(--range-progress-background));
     --_range-ring: calc(#{$space} + var(--border-width));
-    // a checked toggle keeps its thumb color under the pointer, and so does the thumb here: it only grows
-    --range-thumb-background-hover: var(--range-thumb-background);
     // where the thumb is, from 0 to 1: written on the slider by pgs.range (components/_range.js) as the value moves, 0 until it has run. The thumb travels the track less its own width, and the painted part stops at its middle
     --_range-progress: 0;
-    --_range-fill: calc(var(--_range-progress) * (100% - var(--range-thumb-width)) + var(--range-thumb-width) / 2);
+    --_range-fill: calc(var(--_range-progress) * (100% - var(--_range-thumb-width)) + var(--_range-thumb-width) / 2);
     // what the track paints now: the resting colors, or the hover ones below
     --_range-background: var(--range-background);
     --_range-borderColor: var(--range-borderColor);
@@ -44,10 +67,10 @@
     appearance: none;
     width: 100%;
     // the thumb and its ring
-    height: calc(var(--range-thumb-height) + var(--_range-ring) * 2);
+    height: calc(var(--_range-thumb-height) + var(--_range-ring) * 2);
     // the track starts one ring in, so the ring of the thumb at either end stays inside the input
     padding: 0 var(--_range-ring);
-    color: var(--range-thumb-background);
+    color: var(--_range-thumb-background);
     background: transparent;
     border: 0;
     outline: none;
@@ -60,7 +83,8 @@
     // travel and the border take the hover colors, the painted part keeps its own, the thumb grows (below)
     @media (hover: hover) and (pointer: fine) {
         &:is(:hover, :where(label):hover *):where(:not(:disabled)) {
-            color: var(--range-thumb-background-hover);
+            // a checked toggle keeps its thumb color under the pointer, and so does the thumb here: it only grows
+            --_range-thumb-background: var(--range-thumb-background-hover, var(--range-thumb-background));
             --_range-background: var(--range-background-hover);
             --_range-borderColor: var(--range-borderColor-hover);
         }
@@ -70,12 +94,12 @@
     // the two prefixed pseudo-elements are written apart: a browser drops a whole rule with one it does not know
     @mixin _rangeTrack() {
         box-sizing: border-box;
-        height: var(--range-track-height);
+        height: var(--_range-track-height);
         background: linear-gradient(to right, var(--range-progress-background) var(--_range-fill), var(--_range-background) var(--_range-fill));
         // only inside the border: under it the gradient, laid out on the inner box, would show a sliver of the wrong color
         background-clip: padding-box;
         border: var(--border-width) var(--border-style) var(--_range-borderColor);
-        border-radius: var(--range-track-height);
+        border-radius: var(--_range-track-height);
     }
 
     &::-webkit-slider-runnable-track { @include _rangeTrack(); }
@@ -86,10 +110,10 @@
         -webkit-appearance: none;
         appearance: none;
         @include formThumb(var(--range-size), $space);
-        box-shadow: 0 0 0 var(--_range-ring) var(--range-thumb-borderColor);
+        box-shadow: 0 0 0 var(--_range-ring) var(--_range-thumb-borderColor);
         // WebKit lays the thumb at the top of the track's content box: it is moved up to stand centered on it.
         // Firefox centers it by itself
-        margin-top: calc((var(--range-track-height) - var(--border-width) * 2 - var(--range-thumb-height)) / 2);
+        margin-top: calc((var(--_range-track-height) - var(--border-width) * 2 - var(--_range-thumb-height)) / 2);
 
         @media (prefers-reduced-motion: no-preference) { transition: all 250ms; }
     }
@@ -97,7 +121,7 @@
     &::-moz-range-thumb {
         appearance: none;
         @include formThumb(var(--range-size), $space);
-        box-shadow: 0 0 0 var(--_range-ring) var(--range-thumb-borderColor);
+        box-shadow: 0 0 0 var(--_range-ring) var(--_range-thumb-borderColor);
 
         @media (prefers-reduced-motion: no-preference) { transition: all 250ms; }
     }
@@ -122,20 +146,18 @@
     // with the keyboard focus or while it is dragged. The value is the slider's as always: the player writes it as
     // the media plays, and pgs.range follows the write
     &:where([pgs*="'rangePlayer'"]) {
-        // how much of the media is loaded, from 0 to 1: written by the player, from video.buffered
-        --range-buffered: 0;
-        --range-buffered-background: color-mix(in srgb, var(--range-progress-background) 30%, var(--range-background));
-        --_range-start: calc(var(--range-thumb-width) / 2);
-        --_range-end: calc(100% - var(--range-thumb-width) / 2);
-        --_range-loaded: calc(var(--range-buffered) * (100% - var(--range-thumb-width)) + var(--range-thumb-width) / 2);
+        --_range-buffered-background: var(--range-buffered-background, color-mix(in srgb, var(--range-progress-background) 30%, var(--range-background)));
+        --_range-start: calc(var(--_range-thumb-width) / 2);
+        --_range-end: calc(100% - var(--_range-thumb-width) / 2);
+        --_range-loaded: calc(var(--range-buffered) * (100% - var(--_range-thumb-width)) + var(--_range-thumb-width) / 2);
         // the round ends: a half circle past each end of the bar, in the color the bar has at that end. The start one is
         // the progress color as soon as the value leaves 0, else the loaded color as soon as anything is loaded; the end
         // one the progress color at the end, else the loaded color once all is loaded (each a step: the value times a
         // large number, clamped to 0..1)
-        --_range-cap: calc(var(--range-track-height) / 2);
-        --_range-capStartLoaded: color-mix(in srgb, var(--range-buffered-background) calc(clamp(0, var(--range-buffered) * 10000, 1) * 100%), var(--_range-background));
+        --_range-cap: calc(var(--_range-track-height) / 2);
+        --_range-capStartLoaded: color-mix(in srgb, var(--_range-buffered-background) calc(clamp(0, var(--range-buffered) * 10000, 1) * 100%), var(--_range-background));
         --_range-capStart: color-mix(in srgb, var(--range-progress-background) calc(clamp(0, var(--_range-progress) * 10000, 1) * 100%), var(--_range-capStartLoaded));
-        --_range-capLoaded: color-mix(in srgb, var(--range-buffered-background) calc(clamp(0, (var(--range-buffered) - 0.9999) * 10000, 1) * 100%), var(--_range-background));
+        --_range-capLoaded: color-mix(in srgb, var(--_range-buffered-background) calc(clamp(0, (var(--range-buffered) - 0.9999) * 10000, 1) * 100%), var(--_range-background));
         --_range-capEnd: color-mix(in srgb, var(--range-progress-background) calc(clamp(0, (var(--_range-progress) - 0.9999) * 10000, 1) * 100%), var(--_range-capLoaded));
 
         @mixin _rangePlayerTrack() {
@@ -147,7 +169,7 @@
                 linear-gradient(to right,
                 transparent var(--_range-start),
                 var(--range-progress-background) var(--_range-start) var(--_range-fill),
-                var(--range-buffered-background) var(--_range-fill) var(--_range-loaded),
+                var(--_range-buffered-background) var(--_range-fill) var(--_range-loaded),
                 var(--_range-background) var(--_range-loaded) var(--_range-end),
                 transparent var(--_range-end));
         }
@@ -184,10 +206,10 @@
 
     &::file-selector-button {
         margin: 0;
-        margin-inline-end: var(--input-padding);
-        padding: 0 var(--input-padding);
+        margin-inline-end: var(--_input-padding);
+        padding: 0 var(--_input-padding);
         // the box is --input-minHeight tall: the band fills it inside the border
-        block-size: max(0px, calc(var(--input-minHeight) - var(--border-width) * 2));
+        block-size: max(0px, calc(var(--_input-minHeight) - var(--border-width) * 2));
         font-family: var(--font);
         font-size: var(--font-size-text);
         font-weight: var(--font-weight-bold);
@@ -221,12 +243,9 @@
 
 //# COLOR
 [pgs~="inputColor"] {
-    // as tall as the other controls (--control-height), and twice as wide, so the knob of the height moves it too
-    --inputColor-height: var(--control-height);
-    --inputColor-width: calc(var(--inputColor-height) * 2);
     margin-right: auto;
     display: flex;
-    width: var(--inputColor-width);
+    width: var(--inputColor-width, calc(var(--inputColor-height) * 2));
     height: var(--inputColor-height);
     border: var(--border-width) var(--border-color) var(--border-style);
     border-radius: var(--borderRadius-paragraphs);
@@ -239,8 +258,9 @@
 //# SELECT
 // the select itself: the look of an input. In a field the field is the box, and the rules below add the chevron
 :is([pgs~="select"], [pgs*="select\5B"]) {
-    --select-padding: calc(var(--field-padding, var(--input-padding)) / 2);
     @include controlBox();
+    // half the padding of the box, the one of the field in a field
+    --_select-padding: var(--select-padding, calc(var(--_input-padding) / 2));
     overflow: auto;
     appearance: none;
     cursor: pointer;
@@ -251,11 +271,10 @@
     // (size="1"): it opens as a drop-down then
     &:not([multiple]),
     &[size="1"] {
-        --select-chevron-inset: var(--select-padding);
-        --select-chevron-size: .5rem;
-        padding-right: calc(var(--select-chevron-inset) * 2 + var(--select-chevron-size) * 2);
+        --_select-chevron-inset: var(--select-chevron-inset, var(--_select-padding));
+        padding-right: calc(var(--_select-chevron-inset) * 2 + var(--select-chevron-size) * 2);
         background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
-        background-position: calc(100% - var(--select-chevron-inset) - var(--select-chevron-size)) 50%, calc(100% - var(--select-chevron-inset)) 50%;
+        background-position: calc(100% - var(--_select-chevron-inset) - var(--select-chevron-size)) 50%, calc(100% - var(--_select-chevron-inset)) 50%;
         background-size: var(--select-chevron-size) var(--select-chevron-size);
         background-repeat: no-repeat;
     }
@@ -268,8 +287,8 @@
         }
 
         option {
-            padding: var(--select-padding);
-            border-radius: calc(var(--input-borderRadius) - var(--select-padding));
+            padding: var(--_select-padding);
+            border-radius: calc(var(--_input-borderRadius) - var(--_select-padding));
             background-color: transparent;
             font-weight: var(--font-weight-text);
             color: var(--color-black);

@@ -28,18 +28,35 @@
 
 //# LABEL
 //## LABEL BOX
-// the box of labelBox and labelTab: a background, a border and rounded corners. --label-color,
-// --label-background and --label-border (color and style, the width is --label-borderWidth) are the ones
-// formValidate changes when the field fails; without the box only the color is read
+// the box of labelBox and labelTab: a background, a border and rounded corners. The border is color and style, the
+// width is --label-box-borderWidth. A failing form (formValidate) changes the values in use; without the box only the
+// color is read
 @mixin _labelBox() {
-    --label-paddingInline: var(--padding-paragraphs);
-    --label-paddingBlock: calc(var(--padding-paragraphs)/2);
-    --label-background: var(--color-white);
-    --label-border: var(--border-color) var(--border-style);
-    --label-borderWidth: var(--border-width);
-    background-color: var(--label-background);
-    border: var(--label-border) var(--label-borderWidth);
-    border-radius: var(--label-borderRadius);
+    --_label-paddingInline: var(--label-box-paddingInline);
+    --_label-paddingBlock: var(--label-box-paddingBlock);
+    --_label-background: var(--label-box-background);
+    --_label-border: var(--label-box-border);
+    background-color: var(--_label-background);
+    border: var(--_label-border) var(--label-box-borderWidth);
+    isolation: isolate;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-wrap: nowrap;
+    z-index: 1;
+}
+
+//## LABEL TAB
+// the top corners only, and no bottom border: the label opens into the control it sits on, wherever the two
+// are written
+@mixin _labelTab() {
+    --_label-gap: var(--label-tab-gap);
+    --_label-offsetInline: var(--label-tab-offsetInline, var(--label-borderRadius));
+    max-width: calc(100% - (var(--_label-offsetInline)*2));
+    transform: translateX(var(--_label-offsetInline)) translateY(calc(var(--label-box-borderWidth) + 0.2px));
+    padding-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom: unset;
 }
 
 //### LABEL - input
@@ -47,27 +64,23 @@
 // the control; with labelBox a box, with labelTab a tab joined to the control. The legend of a fieldset is
 // the same label written with its own token (legend), options included: legend['labelBox']
 @mixin label() {
-    --label-borderRadius: var(--borderRadius-paragraphs);
-    --label-offsetInline: var(--label-borderRadius);
-    // the padding is read here too: a field sets it on its label, which has no box
-    --label-paddingInline: var(--padding-details);
-    --label-paddingBlock: 0px;
-    --label-color: var(--color-black);
-    --label-fontSize: 1.1em;
-    --label-weight: var(--font-weight-bold);
-    // the room between the label and its control, the same inside a wrapper and next to the control
-    --label-gap: var(--gap-details);
+    // the values in use: an option, a field and a failing form change these, the properties are written here
+    --_label-color: var(--label-color);
+    --_label-fontSize: var(--label-fontSize);
+    --_label-gap: var(--label-gap);
+    --_label-paddingInline: var(--label-paddingInline);
+    --_label-paddingBlock: var(--label-paddingBlock);
     cursor: pointer;
     display: inline-block;
     vertical-align: top;
-    color: var(--label-color);
-    padding-block: var(--label-paddingBlock);
-    padding-inline: var(--label-paddingInline);
+    color: var(--_label-color);
+    padding-block: var(--_label-paddingBlock);
+    padding-inline: var(--_label-paddingInline);
     position: relative;
     width: fit-content;
     max-width: 100%;
-    margin-bottom: var(--label-gap);
-    font-size: var(--label-fontSize);
+    margin-bottom: var(--_label-gap);
+    font-size: var(--_label-fontSize);
     font-weight: var(--label-weight);
     border-radius: var(--label-borderRadius);
 
@@ -75,7 +88,7 @@
     // a label written next to its control, in a column with a gap (form, fieldset, flex['column']), gives that
     // gap back: the two stay --label-gap apart, as inside a wrapper. Only a direct child: --gap is inherited,
     // and inside any other container there is no gap to give back
-    :where([pgs~="form"], [pgs~="fieldset"], :is([pgs~="flex"], [pgs*="flex\5B"])[pgs*="'column'"])>&:where(:not(legend):has(+ *)) { margin-bottom: calc(var(--label-gap) - var(--gap, 0px)); }
+    :where([pgs~="form"], [pgs~="fieldset"], :is([pgs~="flex"], [pgs*="flex\5B"])[pgs*="'column'"])>&:where(:not(legend):has(+ *)) { margin-bottom: calc(var(--_label-gap) - var(--gap, 0px)); }
 
     //## disabled
     &:where(:has(+ [disabled], > [disabled])) { @include disabled(); }
@@ -102,43 +115,25 @@
     //+ labelBox
     // the label in a box of its own, on one line: a text too long for it ends with an ellipsis. labelTab
     // is the same box
-    &:where([pgs*="'labelBox'"], [pgs*="'labelTab'"]) {
-        @include _labelBox();
-        isolation: isolate;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        text-wrap: nowrap;
-        z-index: 1;
-    }
+    &:where([pgs*="'labelBox'"], [pgs*="'labelTab'"]) { @include _labelBox(); }
 
     //+ labelTab
-    // the top corners only, and no bottom border: the label opens into the control it sits on, wherever the two
-    // are written
-    &:where([pgs*="'labelTab'"]) {
-        --label-gap: 0px;
-        max-width: calc(100% - (var(--label-offsetInline)*2));
-        transform: translateX(var(--label-offsetInline)) translateY(calc(var(--label-borderWidth) + 0.2px));
-        padding-bottom: 0;
-        border-bottom-left-radius: 0;
-        border-bottom-right-radius: 0;
-        border-bottom: unset;
-    }
+    &:where([pgs*="'labelTab'"]) { @include _labelTab(); }
 }
 
 //### LABEL - checkbox radio
-// the label of a checkbox or a radio, for the one that holds the control and for the ones inside a group
-// $name is the token that includes it (checkbox, radio, toggle), so the color is --checkbox-label-color and so on
-@mixin labelCheckboxAndRadio($name) {
-    --#{$name}-label-color: var(--color-black);
-
+// the label of a checkbox or a radio, for the one that holds the control and for the ones inside a group.
+// $color and $size are the ones of the component that includes it (checkbox, radio, toggle): the color of the text, and
+// the size of its box, which the text lines up with
+@mixin labelCheckboxAndRadio($color, $size) {
     &:where(label),
     :where(label) {
         -webkit-user-select: none;
         user-select: none;
-        color: var(--#{$name}-label-color);
+        color: $color;
         position: relative;
         text-align: left;
-        line-height: var(--checkbox-size, var(--radio-size));
+        line-height: $size;
         width: fit-content;
         cursor: pointer;
 
@@ -213,38 +208,48 @@
 //## CONTROL BOX
 // the box every text-like control shares, as buttonBase is for the buttons: the input, the textarea, the select,
 // the file input and the button and the box of the select box include it, and none of them includes another
-// component. It reads the --input-* properties, the names it had as the box of the input.
+// component. It reads the --input-* properties, the names it had as the box of the input, which are on :root in
+// components/_form.scss.
 // Two settings, as a button: the height is --input-minHeight (--control-height), the sides --input-padding.
 // The block padding, half of the sides as on a button, is only the least room round the text: the height
 // decides, the browser centres the text in it. A text on several lines, or a list, has no line to centre: it
 // takes the side padding above and below
 @mixin controlBox() {
-    --input-padding: var(--padding-paragraphs);
-    --input-paddingBlock: calc(var(--input-padding) / 2);
-    --input-minHeight: var(--control-height);
-    --input-border: var(--border-width) var(--border-color) var(--border-style);
-    --input-borderRadius: var(--control-borderRadius);
-    --input-background: var(--color-white);
+    // the values in use: an option, a field or the component that includes the box changes these, the properties are
+    // written here
+    --_input-padding: var(--input-padding);
+    --_input-paddingBlock: var(--input-paddingBlock, calc(var(--_input-padding) / 2));
+    --_input-minHeight: var(--input-minHeight);
+    --_input-border: var(--input-border);
+    --_input-borderRadius: var(--input-borderRadius);
+    --_input-background: var(--input-background);
+    // what a container of controls takes off the height, above and below (inputForButtonGroup)
+    --_input-inset: 0px;
     @include inputBase();
-    border: var(--input-border);
-    background-color: var(--input-background);
-    border-radius: var(--input-borderRadius);
-    padding: var(--input-paddingBlock) var(--input-padding);
-    min-block-size: var(--input-minHeight);
+    border: var(--_input-border);
+    background-color: var(--_input-background);
+    border-radius: var(--_input-borderRadius);
+    padding: var(--_input-paddingBlock) var(--_input-padding);
+    min-block-size: max(0px, calc(var(--_input-minHeight) - var(--_input-inset) * 2));
 
     // the one exception: a text on several lines, or a list, takes the side padding above and below as well
-    &:where(textarea, select[multiple]) { --input-paddingBlock: var(--input-padding); }
+    &:where(textarea, select[multiple]) { --_input-paddingBlock: var(--input-paddingBlock, var(--_input-padding)); }
 
     // a textarea is measured in lines of its own text, plus its padding and border, so it follows the font and
     // the padding as an input does: --textarea-lines (5) to start, --textarea-lines-min (3) at least when it is
     // resized. Here and not in textarea(), so a textarea that also takes the token input (in a field) keeps it.
     // The rows attribute does not decide the height (a form plugin writes rows="10" on every textarea)
     &:where(textarea) {
-        --textarea-lines: 5;
-        --textarea-lines-min: 3;
-        --input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
-        block-size: calc(var(--textarea-lines) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+        --_input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--_input-paddingBlock) * 2 + var(--border-width) * 2);
+        block-size: calc(var(--textarea-lines) * 1lh + var(--_input-paddingBlock) * 2 + var(--border-width) * 2);
     }
+}
+
+//## INPUT MINI
+// a small control, as tall as a btnMini (--control-height-details), with the sides of a btnMini
+@mixin inputMini() {
+    --_input-padding: var(--input-mini-padding);
+    --_input-minHeight: var(--input-mini-minHeight);
 }
 
 //## INPUT FOR BUTTON GROUP
@@ -252,14 +257,14 @@
 // on hover), the radius of the buttons of the group, and as much shorter as the group is padded and bordered,
 // so the group with it is as tall as a control outside it. Outside a group only the transparent box is left
 @mixin inputForButtonGroup() {
-    --input-border: var(--border-width) var(--border-style) transparent;
-    --input-background: transparent;
-    --input-borderRadius: var(--_buttonGroup-borderRadius-inner, var(--borderRadius-paragraphs));
+    --_input-border: var(--input-buttonGroup-border);
+    --_input-background: var(--input-buttonGroup-background);
+    --_input-borderRadius: var(--_buttonGroup-borderRadius-inner, var(--borderRadius-paragraphs));
     // --_control-inset comes from the group (padding + border), 0 outside one. The height and the least room
     // round the text both lose it, as on btnForButtonGroup: the room alone would push a small group past a small
     // control (a btnMini group with a border of 1px, say)
-    --input-paddingBlock: max(0px, calc(var(--input-padding) / 2 - var(--_control-inset, 0px)));
-    min-block-size: max(0px, calc(var(--input-minHeight) - var(--_control-inset, 0px) * 2));
+    --_input-inset: var(--_control-inset, 0px);
+    --_input-paddingBlock: var(--input-paddingBlock, max(0px, calc(var(--_input-padding) / 2 - var(--_input-inset))));
     width: auto;
 }
 
@@ -294,32 +299,23 @@
 //# CHECKBOX & RADIO
 //## CHECKBOX
 @mixin checkbox() {
-    --checkbox-size: var(--control-mark-size);
-    --checkbox-isChecked: 0;
-    --checkbox-icon: var(--icon-glyph-check);
-    --checkbox-icon-size: calc(var(--checkbox-size) * 1.6);
-    --checkbox-borderRadius: calc(var(--checkbox-size) / 4);
-    --checkbox-gap: calc(var(--gap-paragraphs) /2);
-    --checkbox-border: var(--border-style) var(--border-width);
-    //
-    --checkbox-background: var(--clickable-background);
-    --checkbox-background-hover: var(--hover-background);
-    --checkbox-background-checked: var(--twoState-background);
-    //
-    --checkbox-color: var(--clickable-color);
-    --checkbox-color-hover: var(--hover-color);
-    --checkbox-color-checked: var(--twoState-color);
-    //
-    --checkbox-borderColor: var(--clickable-borderColor);
-    --checkbox-borderColor-hover: var(--hover-borderColor);
-    --checkbox-borderColor-checked: var(--twoState-borderColor);
     position: relative;
     display: flex;
     gap: var(--checkbox-gap);
 
+    //## TEXT
+    // the private color is written only by a failing form (formValidate), on the label or on the group that holds it
+    @include labelCheckboxAndRadio(var(--_checkbox-label-color, var(--checkbox-label-color)), var(--checkbox-size));
+
     //## ICON & BOX
     &:where(input[type=checkbox]),
     :where(input[type=checkbox]) {
+        // the values in use, on the box itself, so a class can set the public ones on the group, the label or the box: a
+        // state changes these, the properties are written here
+        --_checkbox-background: var(--checkbox-background);
+        --_checkbox-color: var(--checkbox-color);
+        --_checkbox-borderColor: var(--checkbox-borderColor);
+        --_checkbox-isChecked: 0;
         //### BOX SQUARE
         appearance: none;
         position: relative;
@@ -331,20 +327,20 @@
         @include center();
         display: inline-flex;
         vertical-align: top;
-        background: var(--checkbox-background);
-        color: var(--checkbox-color);
+        background: var(--_checkbox-background);
+        color: var(--_checkbox-color);
         border: var(--checkbox-border);
-        border-color: var(--checkbox-borderColor);
-        border-radius: var(--checkbox-borderRadius);
+        border-color: var(--_checkbox-borderColor);
+        border-radius: var(--checkbox-borderRadius, calc(var(--checkbox-size) / 4));
         transition: var(--clickable-transition);
-        --icon-size: var(--checkbox-icon-size);
+        --icon-size: var(--checkbox-icon-size, calc(var(--checkbox-size) * 1.6));
 
         //### ICON CHECK
         &::after {
             position: absolute;
             line-height: var(--checkbox-size);
             text-align: center;
-            opacity: var(--checkbox-isChecked);
+            opacity: var(--_checkbox-isChecked);
             inset: auto;
             top: 50%;
             left: 50%;
@@ -363,18 +359,18 @@
         // checked look below, which comes later and wins
         @media (hover: hover) and (pointer: fine) {
             &:is(:hover, :where(label):hover *):where(:not(:disabled)) {
-                background: var(--checkbox-background-hover);
-                border-color: var(--checkbox-borderColor-hover);
-                color: var(--checkbox-color-hover);
+                --_checkbox-background: var(--checkbox-background-hover);
+                --_checkbox-borderColor: var(--checkbox-borderColor-hover);
+                --_checkbox-color: var(--checkbox-color-hover);
             }
         }
 
         //### Checked
         &:checked {
-            background: var(--checkbox-background-checked);
-            border-color: var(--checkbox-borderColor-checked);
-            color: var(--checkbox-color-checked);
-            --checkbox-isChecked: 1;
+            --_checkbox-background: var(--checkbox-background-checked);
+            --_checkbox-borderColor: var(--checkbox-borderColor-checked);
+            --_checkbox-color: var(--checkbox-color-checked);
+            --_checkbox-isChecked: 1;
         }
 
         //### Disabled
@@ -394,30 +390,23 @@
 
 //## RADIO
 @mixin radio() {
-    --radio-size: var(--control-mark-size);
-    --radio-isChecked: 0;
-    --radio-dot-size: calc(var(--radio-size) / 1.5);
-    --radio-gap: calc(var(--gap-paragraphs) /2);
-    --radio-border: var(--border-style) var(--border-width);
-    //
-    --radio-background: var(--clickable-background);
-    --radio-background-hover: var(--hover-background);
-    --radio-background-checked: var(--twoState-background);
-    //
-    --radio-color: var(--clickable-color);
-    --radio-color-hover: var(--hover-color);
-    --radio-color-checked: var(--twoState-color);
-    //
-    --radio-borderColor: var(--clickable-borderColor);
-    --radio-borderColor-hover: var(--hover-borderColor);
-    --radio-borderColor-checked: var(--twoState-borderColor);
     position: relative;
     display: flex;
     gap: var(--radio-gap);
 
+    //## TEXT
+    // the private color is written only by a failing form (formValidate), on the label or on the group that holds it
+    @include labelCheckboxAndRadio(var(--_radio-label-color, var(--radio-label-color)), var(--radio-size));
+
     //## BOX ROUND
     &:where(input[type=radio]),
     :where(input[type=radio]) {
+        // the values in use, on the box itself, so a class can set the public ones on the group, the label or the box: a
+        // state changes these, the properties are written here
+        --_radio-background: var(--radio-background);
+        --_radio-color: var(--radio-color);
+        --_radio-borderColor: var(--radio-borderColor);
+        --_radio-isChecked: 0;
         appearance: none;
         position: relative;
         width: var(--radio-size);
@@ -428,10 +417,10 @@
         @include center();
         display: inline-flex;
         vertical-align: top;
-        background: var(--radio-background);
-        color: var(--radio-color);
+        background: var(--_radio-background);
+        color: var(--_radio-color);
         border: var(--radio-border);
-        border-color: var(--radio-borderColor);
+        border-color: var(--_radio-borderColor);
         transition: var(--clickable-transition);
         border-radius: 50%;
 
@@ -440,11 +429,11 @@
         &::after {
             content: "";
             position: absolute;
-            width: var(--radio-dot-size);
-            height: var(--radio-dot-size);
+            width: var(--radio-dot-size, calc(var(--radio-size) / 1.5));
+            height: var(--radio-dot-size, calc(var(--radio-size) / 1.5));
             color: inherit;
             background-color: currentColor;
-            opacity: var(--radio-isChecked);
+            opacity: var(--_radio-isChecked);
             transition: var(--clickable-transition);
             border-radius: 50%;
         }
@@ -454,18 +443,18 @@
         // checked look below, which comes later and wins
         @media (hover: hover) and (pointer: fine) {
             &:is(:hover, :where(label):hover *):where(:not(:disabled)) {
-                background: var(--radio-background-hover);
-                border-color: var(--radio-borderColor-hover);
-                color: var(--radio-color-hover);
+                --_radio-background: var(--radio-background-hover);
+                --_radio-borderColor: var(--radio-borderColor-hover);
+                --_radio-color: var(--radio-color-hover);
             }
         }
 
         //### Checked
         &:checked {
-            background: var(--radio-background-checked);
-            border-color: var(--radio-borderColor-checked);
-            color: var(--radio-color-checked);
-            --radio-isChecked: 1;
+            --_radio-background: var(--radio-background-checked);
+            --_radio-borderColor: var(--radio-borderColor-checked);
+            --_radio-color: var(--radio-color-checked);
+            --_radio-isChecked: 1;
         }
 
         //### Disabled
@@ -489,22 +478,18 @@
 // no legend starts where it is
 @mixin fieldset() {
     border: unset;
-    @include column(var(--form-gap, var(--gap-paragraphs)));
+    @include column(var(--form-gap));
 }
 
 //# FORM & FORM VALIDATE
 //## FORM
 // a column, spaced by --form-gap: the form styles none of its controls
 @mixin form() {
-    --form-gap: var(--gap-paragraphs);
     @include column(var(--form-gap));
 }
 
 //## FORM VALIDATE
 @mixin formValidate() {
-    --formValidate-outline: var(--border-width) var(--border-style);
-    --formValidate-outlineColor: var(--color-error);
-
     &[pgs-state~=errorForm] {
 
         //## input & fieldset
@@ -519,25 +504,28 @@
         //### fieldset
         :where(fieldset[pgs-state~=errorFieldset]) {
             :where(legend) {
-                --label-color: var(--color-error);
-                --label-background: var(--color-error-soft);
-                --label-border: var(--color-error) var(--border-style);
+                --_label-color: var(--color-error);
+                --_label-background: var(--color-error-soft);
+                --_label-border: var(--color-error) var(--border-style);
             }
         }
 
         //## label
         //### label - input
         :where([pgs-state~=errorLabel]) {
-            --label-color: var(--color-error);
-            --label-background: var(--color-error-soft);
-            --label-border: var(--color-error) var(--border-style);
-            --checkbox-background: var(--color-error-soft);
-            --radio-background: var(--color-error-soft);
-            --checkbox-label-color: var(--color-error);
-            --radio-label-color: var(--color-error);
-            --toggle-label-color: var(--color-error);
+            --_label-color: var(--color-error);
+            --_label-background: var(--color-error-soft);
+            --_label-border: var(--color-error) var(--border-style);
+            --_checkbox-label-color: var(--color-error);
+            --_radio-label-color: var(--color-error);
+            --_toggle-label-color: var(--color-error);
         }
     }
+
+    //### box of a checkbox, a radio
+    // the weight of the box at rest, written after it: the hover and the checked colors still win
+    :where(&[pgs-state~=errorForm]) :is([pgs-state~=errorLabel], [pgs-state~=errorLabel] *):where(input[type=checkbox]) { --_checkbox-background: var(--color-error-soft); }
+    :where(&[pgs-state~=errorForm]) :is([pgs-state~=errorLabel], [pgs-state~=errorLabel] *):where(input[type=radio]) { --_radio-background: var(--color-error-soft); }
 
     // read by the JavaScript only: empty rules, never compiled, that scripts/generate-pgs-map.js reads so
     // the data keys are listed for the editor suggestions. Set on the field that fails, or on a descendant

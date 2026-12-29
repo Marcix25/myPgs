@@ -724,15 +724,73 @@
   --_box-padding: var(--box-large-padding);
 }
 
-[pgs~=textarea] {
-  resize: vertical;
-  overflow-x: hidden;
+:where(:root) {
+  --form-gap: var(--gap-paragraphs);
+  --formValidate-outline: var(--border-width) var(--border-style);
+  --formValidate-outlineColor: var(--color-error);
+  --label-color: var(--color-black);
+  --label-fontSize: 1.1em;
+  --label-weight: var(--font-weight-bold);
+  --label-gap: var(--gap-details);
+  --label-paddingInline: var(--padding-details);
+  --label-paddingBlock: 0px;
+  --label-borderRadius: var(--borderRadius-paragraphs);
+  --label-box-background: var(--color-white);
+  --label-box-border: var(--border-color) var(--border-style);
+  --label-box-borderWidth: var(--border-width);
+  --label-box-paddingInline: var(--padding-paragraphs);
+  --label-box-paddingBlock: calc(var(--padding-paragraphs) / 2);
+  --label-tab-gap: 0px;
   --input-padding: var(--padding-paragraphs);
-  --input-paddingBlock: calc(var(--input-padding) / 2);
   --input-minHeight: var(--control-height);
   --input-border: var(--border-width) var(--border-color) var(--border-style);
   --input-borderRadius: var(--control-borderRadius);
   --input-background: var(--color-white);
+  --input-mini-padding: .9rem;
+  --input-mini-minHeight: var(--control-height-details);
+  --input-buttonGroup-border: var(--border-width) var(--border-style) transparent;
+  --input-buttonGroup-background: transparent;
+  --textarea-lines: 5;
+  --textarea-lines-min: 3;
+  --checkbox-size: var(--control-mark-size);
+  --checkbox-icon: var(--icon-glyph-check);
+  --checkbox-gap: calc(var(--gap-paragraphs) / 2);
+  --checkbox-border: var(--border-style) var(--border-width);
+  --checkbox-label-color: var(--color-black);
+  --checkbox-background: var(--clickable-background);
+  --checkbox-background-hover: var(--hover-background);
+  --checkbox-background-checked: var(--twoState-background);
+  --checkbox-color: var(--clickable-color);
+  --checkbox-color-hover: var(--hover-color);
+  --checkbox-color-checked: var(--twoState-color);
+  --checkbox-borderColor: var(--clickable-borderColor);
+  --checkbox-borderColor-hover: var(--hover-borderColor);
+  --checkbox-borderColor-checked: var(--twoState-borderColor);
+  --radio-size: var(--control-mark-size);
+  --radio-gap: calc(var(--gap-paragraphs) / 2);
+  --radio-border: var(--border-style) var(--border-width);
+  --radio-label-color: var(--color-black);
+  --radio-background: var(--clickable-background);
+  --radio-background-hover: var(--hover-background);
+  --radio-background-checked: var(--twoState-background);
+  --radio-color: var(--clickable-color);
+  --radio-color-hover: var(--hover-color);
+  --radio-color-checked: var(--twoState-color);
+  --radio-borderColor: var(--clickable-borderColor);
+  --radio-borderColor-hover: var(--hover-borderColor);
+  --radio-borderColor-checked: var(--twoState-borderColor);
+}
+
+[pgs~=textarea] {
+  resize: vertical;
+  overflow-x: hidden;
+  --_input-padding: var(--input-padding);
+  --_input-paddingBlock: var(--input-paddingBlock, calc(var(--_input-padding) / 2));
+  --_input-minHeight: var(--input-minHeight);
+  --_input-border: var(--input-border);
+  --_input-borderRadius: var(--input-borderRadius);
+  --_input-background: var(--input-background);
+  --_input-inset: 0px;
   appearance: none;
   width: 100%;
   letter-spacing: 0.03em;
@@ -760,22 +818,20 @@
 }
 
 [pgs~=textarea] {
-  border: var(--input-border);
-  background-color: var(--input-background);
-  border-radius: var(--input-borderRadius);
-  padding: var(--input-paddingBlock) var(--input-padding);
-  min-block-size: var(--input-minHeight);
+  border: var(--_input-border);
+  background-color: var(--_input-background);
+  border-radius: var(--_input-borderRadius);
+  padding: var(--_input-paddingBlock) var(--_input-padding);
+  min-block-size: max(0px, var(--_input-minHeight) - var(--_input-inset) * 2);
 }
 
 [pgs~=textarea]:where(textarea, select[multiple]) {
-  --input-paddingBlock: var(--input-padding);
+  --_input-paddingBlock: var(--input-paddingBlock, var(--_input-padding));
 }
 
 [pgs~=textarea]:where(textarea) {
-  --textarea-lines: 5;
-  --textarea-lines-min: 3;
-  --input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
-  block-size: calc(var(--textarea-lines) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+  --_input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--_input-paddingBlock) * 2 + var(--border-width) * 2);
+  block-size: calc(var(--textarea-lines) * 1lh + var(--_input-paddingBlock) * 2 + var(--border-width) * 2);
 }
 
 [pgs~=textarea] {
@@ -783,12 +839,13 @@
 }
 
 :is([pgs~=input], [pgs*="input["]) {
-  --input-padding: var(--padding-paragraphs);
-  --input-paddingBlock: calc(var(--input-padding) / 2);
-  --input-minHeight: var(--control-height);
-  --input-border: var(--border-width) var(--border-color) var(--border-style);
-  --input-borderRadius: var(--control-borderRadius);
-  --input-background: var(--color-white);
+  --_input-padding: var(--input-padding);
+  --_input-paddingBlock: var(--input-paddingBlock, calc(var(--_input-padding) / 2));
+  --_input-minHeight: var(--input-minHeight);
+  --_input-border: var(--input-border);
+  --_input-borderRadius: var(--input-borderRadius);
+  --_input-background: var(--input-background);
+  --_input-inset: 0px;
   appearance: none;
   width: 100%;
   letter-spacing: 0.03em;
@@ -816,22 +873,20 @@
 }
 
 :is([pgs~=input], [pgs*="input["]) {
-  border: var(--input-border);
-  background-color: var(--input-background);
-  border-radius: var(--input-borderRadius);
-  padding: var(--input-paddingBlock) var(--input-padding);
-  min-block-size: var(--input-minHeight);
+  border: var(--_input-border);
+  background-color: var(--_input-background);
+  border-radius: var(--_input-borderRadius);
+  padding: var(--_input-paddingBlock) var(--_input-padding);
+  min-block-size: max(0px, var(--_input-minHeight) - var(--_input-inset) * 2);
 }
 
 :is([pgs~=input], [pgs*="input["]):where(textarea, select[multiple]) {
-  --input-paddingBlock: var(--input-padding);
+  --_input-paddingBlock: var(--input-paddingBlock, var(--_input-padding));
 }
 
 :is([pgs~=input], [pgs*="input["]):where(textarea) {
-  --textarea-lines: 5;
-  --textarea-lines-min: 3;
-  --input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
-  block-size: calc(var(--textarea-lines) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+  --_input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--_input-paddingBlock) * 2 + var(--border-width) * 2);
+  block-size: calc(var(--textarea-lines) * 1lh + var(--_input-paddingBlock) * 2 + var(--border-width) * 2);
 }
 
 :is([pgs~=input], [pgs*="input["]):where([type=password]) {
@@ -851,45 +906,42 @@
 }
 
 :is([pgs~=input], [pgs*="input["]):where([pgs*="'inputMini'"]) {
-  --input-padding: .9rem;
-  --input-minHeight: var(--control-height-details);
+  --_input-padding: var(--input-mini-padding);
+  --_input-minHeight: var(--input-mini-minHeight);
 }
 
 :is([pgs~=input], [pgs*="input["]):where([pgs*="'inputForButtonGroup'"]) {
-  --input-border: var(--border-width) var(--border-style) transparent;
-  --input-background: transparent;
-  --input-borderRadius: var(--_buttonGroup-borderRadius-inner, var(--borderRadius-paragraphs));
-  --input-paddingBlock: max(0px, calc(var(--input-padding) / 2 - var(--_control-inset, 0px)));
-  min-block-size: max(0px, var(--input-minHeight) - var(--_control-inset, 0px) * 2);
+  --_input-border: var(--input-buttonGroup-border);
+  --_input-background: var(--input-buttonGroup-background);
+  --_input-borderRadius: var(--_buttonGroup-borderRadius-inner, var(--borderRadius-paragraphs));
+  --_input-inset: var(--_control-inset, 0px);
+  --_input-paddingBlock: var(--input-paddingBlock, max(0px, calc(var(--_input-padding) / 2 - var(--_input-inset))));
   width: auto;
 }
 
 :where([pgs~=label], [pgs*="label["], [pgs~=legend], [pgs*="legend["]) {
-  --label-borderRadius: var(--borderRadius-paragraphs);
-  --label-offsetInline: var(--label-borderRadius);
-  --label-paddingInline: var(--padding-details);
-  --label-paddingBlock: 0px;
-  --label-color: var(--color-black);
-  --label-fontSize: 1.1em;
-  --label-weight: var(--font-weight-bold);
-  --label-gap: var(--gap-details);
+  --_label-color: var(--label-color);
+  --_label-fontSize: var(--label-fontSize);
+  --_label-gap: var(--label-gap);
+  --_label-paddingInline: var(--label-paddingInline);
+  --_label-paddingBlock: var(--label-paddingBlock);
   cursor: pointer;
   display: inline-block;
   vertical-align: top;
-  color: var(--label-color);
-  padding-block: var(--label-paddingBlock);
-  padding-inline: var(--label-paddingInline);
+  color: var(--_label-color);
+  padding-block: var(--_label-paddingBlock);
+  padding-inline: var(--_label-paddingInline);
   position: relative;
   width: fit-content;
   max-width: 100%;
-  margin-bottom: var(--label-gap);
-  font-size: var(--label-fontSize);
+  margin-bottom: var(--_label-gap);
+  font-size: var(--_label-fontSize);
   font-weight: var(--label-weight);
   border-radius: var(--label-borderRadius);
 }
 
 :where([pgs~=form], [pgs~=fieldset], :is([pgs~=flex], [pgs*="flex["])[pgs*="'column'"]) > :where([pgs~=label], [pgs*="label["], [pgs~=legend], [pgs*="legend["]):where(:not(legend):has(+ *)) {
-  margin-bottom: calc(var(--label-gap) - var(--gap, 0px));
+  margin-bottom: calc(var(--_label-gap) - var(--gap, 0px));
 }
 
 :where([pgs~=label], [pgs*="label["], [pgs~=legend], [pgs*="legend["]):where(:has(+ [disabled], > [disabled])) {
@@ -924,14 +976,12 @@
 }
 
 :where([pgs~=label], [pgs*="label["], [pgs~=legend], [pgs*="legend["]):where([pgs*="'labelBox'"], [pgs*="'labelTab'"]) {
-  --label-paddingInline: var(--padding-paragraphs);
-  --label-paddingBlock: calc(var(--padding-paragraphs)/2);
-  --label-background: var(--color-white);
-  --label-border: var(--border-color) var(--border-style);
-  --label-borderWidth: var(--border-width);
-  background-color: var(--label-background);
-  border: var(--label-border) var(--label-borderWidth);
-  border-radius: var(--label-borderRadius);
+  --_label-paddingInline: var(--label-box-paddingInline);
+  --_label-paddingBlock: var(--label-box-paddingBlock);
+  --_label-background: var(--label-box-background);
+  --_label-border: var(--label-box-border);
+  background-color: var(--_label-background);
+  border: var(--_label-border) var(--label-box-borderWidth);
   isolation: isolate;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -940,9 +990,10 @@
 }
 
 :where([pgs~=label], [pgs*="label["], [pgs~=legend], [pgs*="legend["]):where([pgs*="'labelTab'"]) {
-  --label-gap: 0px;
-  max-width: calc(100% - var(--label-offsetInline) * 2);
-  transform: translateX(var(--label-offsetInline)) translateY(calc(var(--label-borderWidth) + 0.2px));
+  --_label-gap: var(--label-tab-gap);
+  --_label-offsetInline: var(--label-tab-offsetInline, var(--label-borderRadius));
+  max-width: calc(100% - var(--_label-offsetInline) * 2);
+  transform: translateX(var(--_label-offsetInline)) translateY(calc(var(--label-box-borderWidth) + 0.2px));
   padding-bottom: 0;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
@@ -950,105 +1001,19 @@
 }
 
 [pgs~=radio] {
-  --radio-size: var(--control-mark-size);
-  --radio-isChecked: 0;
-  --radio-dot-size: calc(var(--radio-size) / 1.5);
-  --radio-gap: calc(var(--gap-paragraphs) /2);
-  --radio-border: var(--border-style) var(--border-width);
-  --radio-background: var(--clickable-background);
-  --radio-background-hover: var(--hover-background);
-  --radio-background-checked: var(--twoState-background);
-  --radio-color: var(--clickable-color);
-  --radio-color-hover: var(--hover-color);
-  --radio-color-checked: var(--twoState-color);
-  --radio-borderColor: var(--clickable-borderColor);
-  --radio-borderColor-hover: var(--hover-borderColor);
-  --radio-borderColor-checked: var(--twoState-borderColor);
   position: relative;
   display: flex;
   gap: var(--radio-gap);
-}
-
-[pgs~=radio]:where(input[type=radio]),
-[pgs~=radio] :where(input[type=radio]) {
-  appearance: none;
-  position: relative;
-  width: var(--radio-size);
-  min-width: var(--radio-size);
-  flex-shrink: 0;
-  height: var(--radio-size);
-  cursor: pointer;
-  display: flex;
-  --gap: var(--gap-paragraphs);
-  gap: var(--gap);
-  align-items: center;
-  justify-content: center;
-  display: inline-flex;
-  vertical-align: top;
-  background: var(--radio-background);
-  color: var(--radio-color);
-  border: var(--radio-border);
-  border-color: var(--radio-borderColor);
-  transition: var(--clickable-transition);
-  border-radius: 50%;
-}
-
-[pgs~=radio]:where(input[type=radio])::after,
-[pgs~=radio] :where(input[type=radio])::after {
-  content: "";
-  position: absolute;
-  width: var(--radio-dot-size);
-  height: var(--radio-dot-size);
-  color: inherit;
-  background-color: currentColor;
-  opacity: var(--radio-isChecked);
-  transition: var(--clickable-transition);
-  border-radius: 50%;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  [pgs~=radio]:where(input[type=radio]):is(:hover, :where(label):hover *):where(:not(:disabled)),
-  [pgs~=radio] :where(input[type=radio]):is(:hover, :where(label):hover *):where(:not(:disabled)) {
-    background: var(--radio-background-hover);
-    border-color: var(--radio-borderColor-hover);
-    color: var(--radio-color-hover);
-  }
-}
-[pgs~=radio]:where(input[type=radio]):checked,
-[pgs~=radio] :where(input[type=radio]):checked {
-  background: var(--radio-background-checked);
-  border-color: var(--radio-borderColor-checked);
-  color: var(--radio-color-checked);
-  --radio-isChecked: 1;
-}
-
-[pgs~=radio]:where(input[type=radio]):disabled,
-[pgs~=radio] :where(input[type=radio]):disabled {
-  cursor: not-allowed !important;
-}
-
-[pgs~=radio]:where(input[type=radio]):disabled:not(:where(label) *),
-[pgs~=radio] :where(input[type=radio]):disabled:not(:where(label) *) {
-  opacity: 0.5;
-}
-
-[pgs~=radio]:where(input[type=radio]):focus-visible,
-[pgs~=radio] :where(input[type=radio]):focus-visible {
-  outline: var(--focus-visible);
-}
-
-[pgs~=radio] {
-  --radio-label-color: var(--color-black);
 }
 
 [pgs~=radio]:where(label),
 [pgs~=radio] :where(label) {
   -webkit-user-select: none;
   user-select: none;
-  color: var(--radio-label-color);
+  color: var(--_radio-label-color, var(--radio-label-color));
   position: relative;
   text-align: left;
-  line-height: var(--checkbox-size, var(--radio-size));
+  line-height: var(--radio-size);
   width: fit-content;
   cursor: pointer;
 }
@@ -1084,36 +1049,18 @@
   cursor: not-allowed !important;
 }
 
-[pgs~=checkbox] {
-  --checkbox-size: var(--control-mark-size);
-  --checkbox-isChecked: 0;
-  --checkbox-icon: var(--icon-glyph-check);
-  --checkbox-icon-size: calc(var(--checkbox-size) * 1.6);
-  --checkbox-borderRadius: calc(var(--checkbox-size) / 4);
-  --checkbox-gap: calc(var(--gap-paragraphs) /2);
-  --checkbox-border: var(--border-style) var(--border-width);
-  --checkbox-background: var(--clickable-background);
-  --checkbox-background-hover: var(--hover-background);
-  --checkbox-background-checked: var(--twoState-background);
-  --checkbox-color: var(--clickable-color);
-  --checkbox-color-hover: var(--hover-color);
-  --checkbox-color-checked: var(--twoState-color);
-  --checkbox-borderColor: var(--clickable-borderColor);
-  --checkbox-borderColor-hover: var(--hover-borderColor);
-  --checkbox-borderColor-checked: var(--twoState-borderColor);
-  position: relative;
-  display: flex;
-  gap: var(--checkbox-gap);
-}
-
-[pgs~=checkbox]:where(input[type=checkbox]),
-[pgs~=checkbox] :where(input[type=checkbox]) {
+[pgs~=radio]:where(input[type=radio]),
+[pgs~=radio] :where(input[type=radio]) {
+  --_radio-background: var(--radio-background);
+  --_radio-color: var(--radio-color);
+  --_radio-borderColor: var(--radio-borderColor);
+  --_radio-isChecked: 0;
   appearance: none;
   position: relative;
-  width: var(--checkbox-size);
-  min-width: var(--checkbox-size);
+  width: var(--radio-size);
+  min-width: var(--radio-size);
   flex-shrink: 0;
-  height: var(--checkbox-size);
+  height: var(--radio-size);
   cursor: pointer;
   display: flex;
   --gap: var(--gap-paragraphs);
@@ -1122,92 +1069,72 @@
   justify-content: center;
   display: inline-flex;
   vertical-align: top;
-  background: var(--checkbox-background);
-  color: var(--checkbox-color);
-  border: var(--checkbox-border);
-  border-color: var(--checkbox-borderColor);
-  border-radius: var(--checkbox-borderRadius);
+  background: var(--_radio-background);
+  color: var(--_radio-color);
+  border: var(--radio-border);
+  border-color: var(--_radio-borderColor);
   transition: var(--clickable-transition);
-  --icon-size: var(--checkbox-icon-size);
+  border-radius: 50%;
 }
 
-[pgs~=checkbox]:where(input[type=checkbox])::after,
-[pgs~=checkbox] :where(input[type=checkbox])::after {
-  position: absolute;
-  line-height: var(--checkbox-size);
-  text-align: center;
-  opacity: var(--checkbox-isChecked);
-  inset: auto;
-  top: 50%;
-  left: 50%;
-  translate: -40.6% calc(-76.9% + var(--checkbox-size) * 0.318);
-  transition: var(--clickable-transition);
-  --icon: var(--checkbox-icon);
-  line-height: 1;
-  font-size: var(--icon-size, 1.25em);
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  vertical-align: -0.125em;
+[pgs~=radio]:where(input[type=radio])::after,
+[pgs~=radio] :where(input[type=radio])::after {
   content: "";
-  content: var(--icon);
-  font-family: var(--icon-font, myIcons), sans-serif;
-  font-style: normal;
-  font-weight: var(--icon-weight, 500);
-  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
-  font-synthesis: none;
-  letter-spacing: normal;
-  text-indent: 0;
-  text-shadow: none;
-  text-transform: none;
-  text-align: center;
-  color: var(--icon-color, inherit);
+  position: absolute;
+  width: var(--radio-dot-size, calc(var(--radio-size) / 1.5));
+  height: var(--radio-dot-size, calc(var(--radio-size) / 1.5));
   color: inherit;
+  background-color: currentColor;
+  opacity: var(--_radio-isChecked);
+  transition: var(--clickable-transition);
+  border-radius: 50%;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  [pgs~=checkbox]:where(input[type=checkbox]):is(:hover, :where(label):hover *):where(:not(:disabled)),
-  [pgs~=checkbox] :where(input[type=checkbox]):is(:hover, :where(label):hover *):where(:not(:disabled)) {
-    background: var(--checkbox-background-hover);
-    border-color: var(--checkbox-borderColor-hover);
-    color: var(--checkbox-color-hover);
+  [pgs~=radio]:where(input[type=radio]):is(:hover, :where(label):hover *):where(:not(:disabled)),
+  [pgs~=radio] :where(input[type=radio]):is(:hover, :where(label):hover *):where(:not(:disabled)) {
+    --_radio-background: var(--radio-background-hover);
+    --_radio-borderColor: var(--radio-borderColor-hover);
+    --_radio-color: var(--radio-color-hover);
   }
 }
-[pgs~=checkbox]:where(input[type=checkbox]):checked,
-[pgs~=checkbox] :where(input[type=checkbox]):checked {
-  background: var(--checkbox-background-checked);
-  border-color: var(--checkbox-borderColor-checked);
-  color: var(--checkbox-color-checked);
-  --checkbox-isChecked: 1;
+[pgs~=radio]:where(input[type=radio]):checked,
+[pgs~=radio] :where(input[type=radio]):checked {
+  --_radio-background: var(--radio-background-checked);
+  --_radio-borderColor: var(--radio-borderColor-checked);
+  --_radio-color: var(--radio-color-checked);
+  --_radio-isChecked: 1;
 }
 
-[pgs~=checkbox]:where(input[type=checkbox]):disabled,
-[pgs~=checkbox] :where(input[type=checkbox]):disabled {
+[pgs~=radio]:where(input[type=radio]):disabled,
+[pgs~=radio] :where(input[type=radio]):disabled {
   cursor: not-allowed !important;
 }
 
-[pgs~=checkbox]:where(input[type=checkbox]):disabled:not(:where(label) *),
-[pgs~=checkbox] :where(input[type=checkbox]):disabled:not(:where(label) *) {
+[pgs~=radio]:where(input[type=radio]):disabled:not(:where(label) *),
+[pgs~=radio] :where(input[type=radio]):disabled:not(:where(label) *) {
   opacity: 0.5;
 }
 
-[pgs~=checkbox]:where(input[type=checkbox]):focus-visible,
-[pgs~=checkbox] :where(input[type=checkbox]):focus-visible {
+[pgs~=radio]:where(input[type=radio]):focus-visible,
+[pgs~=radio] :where(input[type=radio]):focus-visible {
   outline: var(--focus-visible);
 }
 
 [pgs~=checkbox] {
-  --checkbox-label-color: var(--color-black);
+  position: relative;
+  display: flex;
+  gap: var(--checkbox-gap);
 }
 
 [pgs~=checkbox]:where(label),
 [pgs~=checkbox] :where(label) {
   -webkit-user-select: none;
   user-select: none;
-  color: var(--checkbox-label-color);
+  color: var(--_checkbox-label-color, var(--checkbox-label-color));
   position: relative;
   text-align: left;
-  line-height: var(--checkbox-size, var(--radio-size));
+  line-height: var(--checkbox-size);
   width: fit-content;
   cursor: pointer;
 }
@@ -1243,25 +1170,113 @@
   cursor: not-allowed !important;
 }
 
-[pgs~=fieldset] {
-  border: unset;
+[pgs~=checkbox]:where(input[type=checkbox]),
+[pgs~=checkbox] :where(input[type=checkbox]) {
+  --_checkbox-background: var(--checkbox-background);
+  --_checkbox-color: var(--checkbox-color);
+  --_checkbox-borderColor: var(--checkbox-borderColor);
+  --_checkbox-isChecked: 0;
+  appearance: none;
+  position: relative;
+  width: var(--checkbox-size);
+  min-width: var(--checkbox-size);
+  flex-shrink: 0;
+  height: var(--checkbox-size);
+  cursor: pointer;
   display: flex;
-  --gap: var(--form-gap, var(--gap-paragraphs));
+  --gap: var(--gap-paragraphs);
   gap: var(--gap);
-  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  display: inline-flex;
+  vertical-align: top;
+  background: var(--_checkbox-background);
+  color: var(--_checkbox-color);
+  border: var(--checkbox-border);
+  border-color: var(--_checkbox-borderColor);
+  border-radius: var(--checkbox-borderRadius, calc(var(--checkbox-size) / 4));
+  transition: var(--clickable-transition);
+  --icon-size: var(--checkbox-icon-size, calc(var(--checkbox-size) * 1.6));
 }
 
-[pgs~=form] {
-  --form-gap: var(--gap-paragraphs);
+[pgs~=checkbox]:where(input[type=checkbox])::after,
+[pgs~=checkbox] :where(input[type=checkbox])::after {
+  position: absolute;
+  line-height: var(--checkbox-size);
+  text-align: center;
+  opacity: var(--_checkbox-isChecked);
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  translate: -40.6% calc(-76.9% + var(--checkbox-size) * 0.318);
+  transition: var(--clickable-transition);
+  --icon: var(--checkbox-icon);
+  line-height: 1;
+  font-size: var(--icon-size, 1.25em);
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  content: "";
+  content: var(--icon);
+  font-family: var(--icon-font, myIcons), sans-serif;
+  font-style: normal;
+  font-weight: var(--icon-weight, 500);
+  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-synthesis: none;
+  letter-spacing: normal;
+  text-indent: 0;
+  text-shadow: none;
+  text-transform: none;
+  text-align: center;
+  color: var(--icon-color, inherit);
+  color: inherit;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [pgs~=checkbox]:where(input[type=checkbox]):is(:hover, :where(label):hover *):where(:not(:disabled)),
+  [pgs~=checkbox] :where(input[type=checkbox]):is(:hover, :where(label):hover *):where(:not(:disabled)) {
+    --_checkbox-background: var(--checkbox-background-hover);
+    --_checkbox-borderColor: var(--checkbox-borderColor-hover);
+    --_checkbox-color: var(--checkbox-color-hover);
+  }
+}
+[pgs~=checkbox]:where(input[type=checkbox]):checked,
+[pgs~=checkbox] :where(input[type=checkbox]):checked {
+  --_checkbox-background: var(--checkbox-background-checked);
+  --_checkbox-borderColor: var(--checkbox-borderColor-checked);
+  --_checkbox-color: var(--checkbox-color-checked);
+  --_checkbox-isChecked: 1;
+}
+
+[pgs~=checkbox]:where(input[type=checkbox]):disabled,
+[pgs~=checkbox] :where(input[type=checkbox]):disabled {
+  cursor: not-allowed !important;
+}
+
+[pgs~=checkbox]:where(input[type=checkbox]):disabled:not(:where(label) *),
+[pgs~=checkbox] :where(input[type=checkbox]):disabled:not(:where(label) *) {
+  opacity: 0.5;
+}
+
+[pgs~=checkbox]:where(input[type=checkbox]):focus-visible,
+[pgs~=checkbox] :where(input[type=checkbox]):focus-visible {
+  outline: var(--focus-visible);
+}
+
+[pgs~=fieldset] {
+  border: unset;
   display: flex;
   --gap: var(--form-gap);
   gap: var(--gap);
   flex-direction: column;
 }
 
-[pgs~=formValidate] {
-  --formValidate-outline: var(--border-width) var(--border-style);
-  --formValidate-outlineColor: var(--color-error);
+[pgs~=form] {
+  display: flex;
+  --gap: var(--form-gap);
+  gap: var(--gap);
+  flex-direction: column;
 }
 
 [pgs~=formValidate][pgs-state~=errorForm] :where([pgs-state~=errorField]:not([type=checkbox], [type=radio])) {
@@ -1272,47 +1287,59 @@
 }
 
 [pgs~=formValidate][pgs-state~=errorForm] :where(fieldset[pgs-state~=errorFieldset]) :where(legend) {
-  --label-color: var(--color-error);
-  --label-background: var(--color-error-soft);
-  --label-border: var(--color-error) var(--border-style);
+  --_label-color: var(--color-error);
+  --_label-background: var(--color-error-soft);
+  --_label-border: var(--color-error) var(--border-style);
 }
 
 [pgs~=formValidate][pgs-state~=errorForm] :where([pgs-state~=errorLabel]) {
-  --label-color: var(--color-error);
-  --label-background: var(--color-error-soft);
-  --label-border: var(--color-error) var(--border-style);
-  --checkbox-background: var(--color-error-soft);
-  --radio-background: var(--color-error-soft);
-  --checkbox-label-color: var(--color-error);
-  --radio-label-color: var(--color-error);
-  --toggle-label-color: var(--color-error);
+  --_label-color: var(--color-error);
+  --_label-background: var(--color-error-soft);
+  --_label-border: var(--color-error) var(--border-style);
+  --_checkbox-label-color: var(--color-error);
+  --_radio-label-color: var(--color-error);
+  --_toggle-label-color: var(--color-error);
 }
 
-:is([pgs~=range], [pgs*="range["]) {
+:where([pgs~=formValidate][pgs-state~=errorForm]) :is([pgs-state~=errorLabel], [pgs-state~=errorLabel] *):where(input[type=checkbox]) {
+  --_checkbox-background: var(--color-error-soft);
+}
+
+:where([pgs~=formValidate][pgs-state~=errorForm]) :is([pgs-state~=errorLabel], [pgs-state~=errorLabel] *):where(input[type=radio]) {
+  --_radio-background: var(--color-error-soft);
+}
+
+:where(:root) {
   --range-size: var(--control-mark-size);
-  --range-thumb-width: calc(var(--range-size) + 2px + var(--border-width) * 2);
-  --range-thumb-height: calc(var(--range-size) - 2px * 2 + var(--border-width) * 2);
-  --range-track-height: calc(var(--range-thumb-height) / 2);
   --range-background: var(--clickable-background);
   --range-background-hover: var(--hover-background);
   --range-borderColor: var(--clickable-borderColor);
   --range-borderColor-hover: var(--hover-borderColor);
   --range-progress-background: var(--twoState-color);
   --range-thumb-background: var(--twoState-background);
-  --range-thumb-borderColor: var(--range-progress-background);
+  --range-buffered: 0;
+  --inputColor-height: var(--control-height);
+  --select-chevron-size: .5rem;
+}
+
+:is([pgs~=range], [pgs*="range["]) {
+  --_range-thumb-width: var(--range-thumb-width, calc(var(--range-size) + 2px + var(--border-width) * 2));
+  --_range-thumb-height: var(--range-thumb-height, calc(var(--range-size) - 2px * 2 + var(--border-width) * 2));
+  --_range-track-height: var(--range-track-height, calc(var(--_range-thumb-height) / 2));
+  --_range-thumb-background: var(--range-thumb-background);
+  --_range-thumb-borderColor: var(--range-thumb-borderColor, var(--range-progress-background));
   --_range-ring: calc(2px + var(--border-width));
-  --range-thumb-background-hover: var(--range-thumb-background);
   --_range-progress: 0;
-  --_range-fill: calc(var(--_range-progress) * (100% - var(--range-thumb-width)) + var(--range-thumb-width) / 2);
+  --_range-fill: calc(var(--_range-progress) * (100% - var(--_range-thumb-width)) + var(--_range-thumb-width) / 2);
   --_range-background: var(--range-background);
   --_range-borderColor: var(--range-borderColor);
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
   width: 100%;
-  height: calc(var(--range-thumb-height) + var(--_range-ring) * 2);
+  height: calc(var(--_range-thumb-height) + var(--_range-ring) * 2);
   padding: 0 var(--_range-ring);
-  color: var(--range-thumb-background);
+  color: var(--_range-thumb-background);
   background: transparent;
   border: 0;
   outline: none;
@@ -1323,27 +1350,27 @@
 
 @media (hover: hover) and (pointer: fine) {
   :is([pgs~=range], [pgs*="range["]):is(:hover, :where(label):hover *):where(:not(:disabled)) {
-    color: var(--range-thumb-background-hover);
+    --_range-thumb-background: var(--range-thumb-background-hover, var(--range-thumb-background));
     --_range-background: var(--range-background-hover);
     --_range-borderColor: var(--range-borderColor-hover);
   }
 }
 :is([pgs~=range], [pgs*="range["])::-webkit-slider-runnable-track {
   box-sizing: border-box;
-  height: var(--range-track-height);
+  height: var(--_range-track-height);
   background: linear-gradient(to right, var(--range-progress-background) var(--_range-fill), var(--_range-background) var(--_range-fill));
   background-clip: padding-box;
   border: var(--border-width) var(--border-style) var(--_range-borderColor);
-  border-radius: var(--range-track-height);
+  border-radius: var(--_range-track-height);
 }
 
 :is([pgs~=range], [pgs*="range["])::-moz-range-track {
   box-sizing: border-box;
-  height: var(--range-track-height);
+  height: var(--_range-track-height);
   background: linear-gradient(to right, var(--range-progress-background) var(--_range-fill), var(--_range-background) var(--_range-fill));
   background-clip: padding-box;
   border: var(--border-width) var(--border-style) var(--_range-borderColor);
-  border-radius: var(--range-track-height);
+  border-radius: var(--_range-track-height);
 }
 
 :is([pgs~=range], [pgs*="range["])::-webkit-slider-thumb {
@@ -1355,8 +1382,8 @@
   border-radius: calc(var(--range-size) / 2 - 2px + var(--border-width));
   background-color: currentColor;
   border: var(--border-width) var(--border-style) currentColor;
-  box-shadow: 0 0 0 var(--_range-ring) var(--range-thumb-borderColor);
-  margin-top: calc((var(--range-track-height) - var(--border-width) * 2 - var(--range-thumb-height)) / 2);
+  box-shadow: 0 0 0 var(--_range-ring) var(--_range-thumb-borderColor);
+  margin-top: calc((var(--_range-track-height) - var(--border-width) * 2 - var(--_range-thumb-height)) / 2);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1372,7 +1399,7 @@
   border-radius: calc(var(--range-size) / 2 - 2px + var(--border-width));
   background-color: currentColor;
   border: var(--border-width) var(--border-style) currentColor;
-  box-shadow: 0 0 0 var(--_range-ring) var(--range-thumb-borderColor);
+  box-shadow: 0 0 0 var(--_range-ring) var(--_range-thumb-borderColor);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1404,28 +1431,27 @@
 }
 
 :is([pgs~=range], [pgs*="range["]):where([pgs*="'rangePlayer'"]) {
-  --range-buffered: 0;
-  --range-buffered-background: color-mix(in srgb, var(--range-progress-background) 30%, var(--range-background));
-  --_range-start: calc(var(--range-thumb-width) / 2);
-  --_range-end: calc(100% - var(--range-thumb-width) / 2);
-  --_range-loaded: calc(var(--range-buffered) * (100% - var(--range-thumb-width)) + var(--range-thumb-width) / 2);
-  --_range-cap: calc(var(--range-track-height) / 2);
-  --_range-capStartLoaded: color-mix(in srgb, var(--range-buffered-background) calc(clamp(0, var(--range-buffered) * 10000, 1) * 100%), var(--_range-background));
+  --_range-buffered-background: var(--range-buffered-background, color-mix(in srgb, var(--range-progress-background) 30%, var(--range-background)));
+  --_range-start: calc(var(--_range-thumb-width) / 2);
+  --_range-end: calc(100% - var(--_range-thumb-width) / 2);
+  --_range-loaded: calc(var(--range-buffered) * (100% - var(--_range-thumb-width)) + var(--_range-thumb-width) / 2);
+  --_range-cap: calc(var(--_range-track-height) / 2);
+  --_range-capStartLoaded: color-mix(in srgb, var(--_range-buffered-background) calc(clamp(0, var(--range-buffered) * 10000, 1) * 100%), var(--_range-background));
   --_range-capStart: color-mix(in srgb, var(--range-progress-background) calc(clamp(0, var(--_range-progress) * 10000, 1) * 100%), var(--_range-capStartLoaded));
-  --_range-capLoaded: color-mix(in srgb, var(--range-buffered-background) calc(clamp(0, (var(--range-buffered) - 0.9999) * 10000, 1) * 100%), var(--_range-background));
+  --_range-capLoaded: color-mix(in srgb, var(--_range-buffered-background) calc(clamp(0, (var(--range-buffered) - 0.9999) * 10000, 1) * 100%), var(--_range-background));
   --_range-capEnd: color-mix(in srgb, var(--range-progress-background) calc(clamp(0, (var(--_range-progress) - 0.9999) * 10000, 1) * 100%), var(--_range-capLoaded));
 }
 
 :is([pgs~=range], [pgs*="range["]):where([pgs*="'rangePlayer'"])::-webkit-slider-runnable-track {
   border: 0;
   border-radius: 0;
-  background: radial-gradient(circle closest-side, var(--_range-capStart) 94%, transparent) left calc(var(--_range-start) - var(--_range-cap)) top 0/calc(var(--_range-cap) * 2) 100% no-repeat, radial-gradient(circle closest-side, var(--_range-capEnd) 94%, transparent) right calc(var(--_range-start) - var(--_range-cap)) top 0/calc(var(--_range-cap) * 2) 100% no-repeat, linear-gradient(to right, transparent var(--_range-start), var(--range-progress-background) var(--_range-start) var(--_range-fill), var(--range-buffered-background) var(--_range-fill) var(--_range-loaded), var(--_range-background) var(--_range-loaded) var(--_range-end), transparent var(--_range-end));
+  background: radial-gradient(circle closest-side, var(--_range-capStart) 94%, transparent) left calc(var(--_range-start) - var(--_range-cap)) top 0/calc(var(--_range-cap) * 2) 100% no-repeat, radial-gradient(circle closest-side, var(--_range-capEnd) 94%, transparent) right calc(var(--_range-start) - var(--_range-cap)) top 0/calc(var(--_range-cap) * 2) 100% no-repeat, linear-gradient(to right, transparent var(--_range-start), var(--range-progress-background) var(--_range-start) var(--_range-fill), var(--_range-buffered-background) var(--_range-fill) var(--_range-loaded), var(--_range-background) var(--_range-loaded) var(--_range-end), transparent var(--_range-end));
 }
 
 :is([pgs~=range], [pgs*="range["]):where([pgs*="'rangePlayer'"])::-moz-range-track {
   border: 0;
   border-radius: 0;
-  background: radial-gradient(circle closest-side, var(--_range-capStart) 94%, transparent) left calc(var(--_range-start) - var(--_range-cap)) top 0/calc(var(--_range-cap) * 2) 100% no-repeat, radial-gradient(circle closest-side, var(--_range-capEnd) 94%, transparent) right calc(var(--_range-start) - var(--_range-cap)) top 0/calc(var(--_range-cap) * 2) 100% no-repeat, linear-gradient(to right, transparent var(--_range-start), var(--range-progress-background) var(--_range-start) var(--_range-fill), var(--range-buffered-background) var(--_range-fill) var(--_range-loaded), var(--_range-background) var(--_range-loaded) var(--_range-end), transparent var(--_range-end));
+  background: radial-gradient(circle closest-side, var(--_range-capStart) 94%, transparent) left calc(var(--_range-start) - var(--_range-cap)) top 0/calc(var(--_range-cap) * 2) 100% no-repeat, radial-gradient(circle closest-side, var(--_range-capEnd) 94%, transparent) right calc(var(--_range-start) - var(--_range-cap)) top 0/calc(var(--_range-cap) * 2) 100% no-repeat, linear-gradient(to right, transparent var(--_range-start), var(--range-progress-background) var(--_range-start) var(--_range-fill), var(--_range-buffered-background) var(--_range-fill) var(--_range-loaded), var(--_range-background) var(--_range-loaded) var(--_range-end), transparent var(--_range-end));
 }
 
 :is([pgs~=range], [pgs*="range["]):where([pgs*="'rangePlayer'"])::-webkit-slider-thumb {
@@ -1453,12 +1479,13 @@
   }
 }
 [pgs~=file] {
-  --input-padding: var(--padding-paragraphs);
-  --input-paddingBlock: calc(var(--input-padding) / 2);
-  --input-minHeight: var(--control-height);
-  --input-border: var(--border-width) var(--border-color) var(--border-style);
-  --input-borderRadius: var(--control-borderRadius);
-  --input-background: var(--color-white);
+  --_input-padding: var(--input-padding);
+  --_input-paddingBlock: var(--input-paddingBlock, calc(var(--_input-padding) / 2));
+  --_input-minHeight: var(--input-minHeight);
+  --_input-border: var(--input-border);
+  --_input-borderRadius: var(--input-borderRadius);
+  --_input-background: var(--input-background);
+  --_input-inset: 0px;
   appearance: none;
   width: 100%;
   letter-spacing: 0.03em;
@@ -1486,22 +1513,20 @@
 }
 
 [pgs~=file] {
-  border: var(--input-border);
-  background-color: var(--input-background);
-  border-radius: var(--input-borderRadius);
-  padding: var(--input-paddingBlock) var(--input-padding);
-  min-block-size: var(--input-minHeight);
+  border: var(--_input-border);
+  background-color: var(--_input-background);
+  border-radius: var(--_input-borderRadius);
+  padding: var(--_input-paddingBlock) var(--_input-padding);
+  min-block-size: max(0px, var(--_input-minHeight) - var(--_input-inset) * 2);
 }
 
 [pgs~=file]:where(textarea, select[multiple]) {
-  --input-paddingBlock: var(--input-padding);
+  --_input-paddingBlock: var(--input-paddingBlock, var(--_input-padding));
 }
 
 [pgs~=file]:where(textarea) {
-  --textarea-lines: 5;
-  --textarea-lines-min: 3;
-  --input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
-  block-size: calc(var(--textarea-lines) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+  --_input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--_input-paddingBlock) * 2 + var(--border-width) * 2);
+  block-size: calc(var(--textarea-lines) * 1lh + var(--_input-paddingBlock) * 2 + var(--border-width) * 2);
 }
 
 [pgs~=file] {
@@ -1515,9 +1540,9 @@
 
 [pgs~=file]::file-selector-button {
   margin: 0;
-  margin-inline-end: var(--input-padding);
-  padding: 0 var(--input-padding);
-  block-size: max(0px, var(--input-minHeight) - var(--border-width) * 2);
+  margin-inline-end: var(--_input-padding);
+  padding: 0 var(--_input-padding);
+  block-size: max(0px, var(--_input-minHeight) - var(--border-width) * 2);
   font-family: var(--font);
   font-size: var(--font-size-text);
   font-weight: var(--font-weight-bold);
@@ -1550,11 +1575,9 @@
 }
 
 [pgs~=inputColor] {
-  --inputColor-height: var(--control-height);
-  --inputColor-width: calc(var(--inputColor-height) * 2);
   margin-right: auto;
   display: flex;
-  width: var(--inputColor-width);
+  width: var(--inputColor-width, calc(var(--inputColor-height) * 2));
   height: var(--inputColor-height);
   border: var(--border-width) var(--border-color) var(--border-style);
   border-radius: var(--borderRadius-paragraphs);
@@ -1570,13 +1593,13 @@
 }
 
 :is([pgs~=select], [pgs*="select["]) {
-  --select-padding: calc(var(--field-padding, var(--input-padding)) / 2);
-  --input-padding: var(--padding-paragraphs);
-  --input-paddingBlock: calc(var(--input-padding) / 2);
-  --input-minHeight: var(--control-height);
-  --input-border: var(--border-width) var(--border-color) var(--border-style);
-  --input-borderRadius: var(--control-borderRadius);
-  --input-background: var(--color-white);
+  --_input-padding: var(--input-padding);
+  --_input-paddingBlock: var(--input-paddingBlock, calc(var(--_input-padding) / 2));
+  --_input-minHeight: var(--input-minHeight);
+  --_input-border: var(--input-border);
+  --_input-borderRadius: var(--input-borderRadius);
+  --_input-background: var(--input-background);
+  --_input-inset: 0px;
   appearance: none;
   width: 100%;
   letter-spacing: 0.03em;
@@ -1604,36 +1627,34 @@
 }
 
 :is([pgs~=select], [pgs*="select["]) {
-  border: var(--input-border);
-  background-color: var(--input-background);
-  border-radius: var(--input-borderRadius);
-  padding: var(--input-paddingBlock) var(--input-padding);
-  min-block-size: var(--input-minHeight);
+  border: var(--_input-border);
+  background-color: var(--_input-background);
+  border-radius: var(--_input-borderRadius);
+  padding: var(--_input-paddingBlock) var(--_input-padding);
+  min-block-size: max(0px, var(--_input-minHeight) - var(--_input-inset) * 2);
 }
 
 :is([pgs~=select], [pgs*="select["]):where(textarea, select[multiple]) {
-  --input-paddingBlock: var(--input-padding);
+  --_input-paddingBlock: var(--input-paddingBlock, var(--_input-padding));
 }
 
 :is([pgs~=select], [pgs*="select["]):where(textarea) {
-  --textarea-lines: 5;
-  --textarea-lines-min: 3;
-  --input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
-  block-size: calc(var(--textarea-lines) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+  --_input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--_input-paddingBlock) * 2 + var(--border-width) * 2);
+  block-size: calc(var(--textarea-lines) * 1lh + var(--_input-paddingBlock) * 2 + var(--border-width) * 2);
 }
 
 :is([pgs~=select], [pgs*="select["]) {
+  --_select-padding: var(--select-padding, calc(var(--_input-padding) / 2));
   overflow: auto;
   appearance: none;
   cursor: pointer;
 }
 
 :is([pgs~=select], [pgs*="select["]):not([multiple]), :is([pgs~=select], [pgs*="select["])[size="1"] {
-  --select-chevron-inset: var(--select-padding);
-  --select-chevron-size: .5rem;
-  padding-right: calc(var(--select-chevron-inset) * 2 + var(--select-chevron-size) * 2);
+  --_select-chevron-inset: var(--select-chevron-inset, var(--_select-padding));
+  padding-right: calc(var(--_select-chevron-inset) * 2 + var(--select-chevron-size) * 2);
   background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
-  background-position: calc(100% - var(--select-chevron-inset) - var(--select-chevron-size)) 50%, calc(100% - var(--select-chevron-inset)) 50%;
+  background-position: calc(100% - var(--_select-chevron-inset) - var(--select-chevron-size)) 50%, calc(100% - var(--_select-chevron-inset)) 50%;
   background-size: var(--select-chevron-size) var(--select-chevron-size);
   background-repeat: no-repeat;
 }
@@ -1647,8 +1668,8 @@
 }
 
 :is([pgs~=select], [pgs*="select["])[multiple] option {
-  padding: var(--select-padding);
-  border-radius: calc(var(--input-borderRadius) - var(--select-padding));
+  padding: var(--_select-padding);
+  border-radius: calc(var(--_input-borderRadius) - var(--_select-padding));
   background-color: transparent;
   font-weight: var(--font-weight-text);
   color: var(--color-black);
@@ -2511,7 +2532,7 @@
   --icon-size: 2.25em;
 }
 
-[pgs~=checkboxBackground] {
+:where(:root) {
   --checkboxBackground-padding: calc(var(--padding-paragraphs) / 2);
   --checkboxBackground-paddingRight: var(--padding-paragraphs);
   --checkboxBackground-borderRadius: var(--borderRadius-paragraphs);
@@ -2524,44 +2545,9 @@
   --checkboxBackground-borderColor: var(--clickable-borderColor);
   --checkboxBackground-borderColor-hover: var(--hover-borderColor);
   --checkboxBackground-borderColor-checked: var(--twoState-borderColor);
-  position: relative;
-  isolation: isolate;
-  color: var(--checkboxBackground-color);
-  padding: var(--checkboxBackground-padding);
-  padding-right: var(--checkboxBackground-paddingRight);
-  border-radius: var(--checkboxBackground-borderRadius);
-  background-color: var(--checkboxBackground-background);
-  border: var(--border-width) var(--border-color) var(--border-style);
-  border-color: var(--checkboxBackground-borderColor);
-  margin-bottom: 0;
-  transition: var(--clickable-transition);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  [pgs~=checkboxBackground]:hover:not(:has(input:checked, input:disabled)) {
-    background-color: var(--checkboxBackground-background-hover);
-    border-color: var(--checkboxBackground-borderColor-hover);
-    color: var(--checkboxBackground-color-hover);
-  }
-}
-[pgs~=checkboxBackground]:has(input:checked) {
-  background-color: var(--checkboxBackground-background-checked);
-  border-color: var(--checkboxBackground-borderColor-checked);
-  color: var(--checkboxBackground-color-checked);
-  --icon-fill: 1;
-}
-
-[pgs~=checkboxBackground][pgs-state~=errorLabel] {
-  background-color: var(--color-error-soft);
-  border-color: var(--color-error);
-  color: var(--color-error);
-  --checkbox-borderColor: var(--color-error);
-}
-
-[pgs~=toggle] {
   --toggle-size: var(--control-mark-size);
   --toggle-border: var(--border-style) var(--border-width);
-  --toggle-borderRadius: calc(var(--toggle-size) / 2 + var(--border-width));
+  --toggle-label-color: var(--color-black);
   --toggle-rail-background: var(--clickable-background);
   --toggle-rail-background-hover: var(--hover-background);
   --toggle-rail-background-checked: var(--twoState-color);
@@ -2571,23 +2557,34 @@
   --toggle-thumb-background: var(--clickable-color);
   --toggle-thumb-background-hover: var(--hover-color);
   --toggle-thumb-background-checked: var(--twoState-background);
+  --selectBox-icon: var(--icon-glyph-chevronDown);
+  --selectBox-timing: 300ms;
+  --selectBox-gap: var(--gap-details);
+  --selectBox-panel-search-margin: var(--padding-paragraphs);
+  --field-gap: var(--gap-details);
+  --field-padding: var(--padding-paragraphs);
+  --field-borderRadius: var(--control-borderRadius);
+  --field-background: var(--color-white);
+  --field-label-color: light-dark(#6e6e6e, var(--color-gray));
+}
+
+[pgs~=toggle] {
   isolation: isolate;
   display: flex;
   --gap: var(--gap-paragraphs);
   gap: var(--gap);
   flex-direction: row;
   flex-wrap: nowrap;
-  --toggle-label-color: var(--color-black);
 }
 
 [pgs~=toggle]:where(label),
 [pgs~=toggle] :where(label) {
   -webkit-user-select: none;
   user-select: none;
-  color: var(--toggle-label-color);
+  color: var(--_toggle-label-color, var(--toggle-label-color));
   position: relative;
   text-align: left;
-  line-height: var(--checkbox-size, var(--radio-size));
+  line-height: var(--toggle-size);
   width: fit-content;
   cursor: pointer;
 }
@@ -2626,11 +2623,13 @@
 [pgs~=toggle]:where(label),
 [pgs~=toggle] :where(label) {
   cursor: pointer;
-  line-height: var(--toggle-size);
   width: 100%;
 }
 
 [pgs~=toggle] :where(input) {
+  --_toggle-rail-background: var(--toggle-rail-background);
+  --_toggle-rail-borderColor: var(--toggle-rail-borderColor);
+  --_toggle-thumb-background: var(--toggle-thumb-background);
   position: relative;
   appearance: none;
   margin-left: auto;
@@ -2638,10 +2637,10 @@
   min-width: calc(var(--toggle-size) * 2);
   flex-shrink: 0;
   order: 1;
-  background: var(--toggle-rail-background);
-  color: var(--toggle-thumb-background);
-  border-color: var(--toggle-rail-borderColor);
-  border-radius: var(--toggle-borderRadius);
+  background: var(--_toggle-rail-background);
+  color: var(--_toggle-thumb-background);
+  border-color: var(--_toggle-rail-borderColor);
+  border-radius: var(--toggle-borderRadius, calc(var(--toggle-size) / 2 + var(--border-width)));
   border-width: 0;
   padding: 0;
 }
@@ -2684,9 +2683,9 @@
 
 @media (hover: hover) and (pointer: fine) {
   [pgs~=toggle] :where(input):is(:hover, :where(label):hover *):where(:not(:disabled)) {
-    background: var(--toggle-rail-background-hover);
-    border-color: var(--toggle-rail-borderColor-hover);
-    color: var(--toggle-thumb-background-hover);
+    --_toggle-rail-background: var(--toggle-rail-background-hover);
+    --_toggle-rail-borderColor: var(--toggle-rail-borderColor-hover);
+    --_toggle-thumb-background: var(--toggle-thumb-background-hover);
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -2695,9 +2694,9 @@
   }
 }
 [pgs~=toggle] :where(input):checked {
-  background: var(--toggle-rail-background-checked);
-  border-color: var(--toggle-rail-borderColor-checked);
-  color: var(--toggle-thumb-background-checked);
+  --_toggle-rail-background: var(--toggle-rail-background-checked);
+  --_toggle-rail-borderColor: var(--toggle-rail-borderColor-checked);
+  --_toggle-thumb-background: var(--toggle-thumb-background-checked);
 }
 
 [pgs~=toggle] :where(input):checked::after {
@@ -2716,11 +2715,48 @@
   outline: var(--focus-visible) !important;
 }
 
+[pgs~=checkboxBackground] {
+  --_checkboxBackground-background: var(--checkboxBackground-background);
+  --_checkboxBackground-color: var(--checkboxBackground-color);
+  --_checkboxBackground-borderColor: var(--checkboxBackground-borderColor);
+  position: relative;
+  isolation: isolate;
+  color: var(--_checkboxBackground-color);
+  padding: var(--checkboxBackground-padding);
+  padding-right: var(--checkboxBackground-paddingRight);
+  border-radius: var(--checkboxBackground-borderRadius);
+  background-color: var(--_checkboxBackground-background);
+  border: var(--border-width) var(--border-color) var(--border-style);
+  border-color: var(--_checkboxBackground-borderColor);
+  margin-bottom: 0;
+  transition: var(--clickable-transition);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [pgs~=checkboxBackground]:hover:not(:has(input:checked, input:disabled)) {
+    --_checkboxBackground-background: var(--checkboxBackground-background-hover);
+    --_checkboxBackground-borderColor: var(--checkboxBackground-borderColor-hover);
+    --_checkboxBackground-color: var(--checkboxBackground-color-hover);
+  }
+}
+[pgs~=checkboxBackground]:has(input:checked) {
+  --_checkboxBackground-background: var(--checkboxBackground-background-checked);
+  --_checkboxBackground-borderColor: var(--checkboxBackground-borderColor-checked);
+  --_checkboxBackground-color: var(--checkboxBackground-color-checked);
+  --icon-fill: 1;
+}
+
+[pgs~=checkboxBackground][pgs-state~=errorLabel] {
+  --_checkboxBackground-background: var(--color-error-soft);
+  --_checkboxBackground-borderColor: var(--color-error);
+  --_checkboxBackground-color: var(--color-error);
+}
+
+:where([pgs~=checkboxBackground])[pgs-state~=errorLabel] :where(input[type=checkbox]) {
+  --_checkbox-borderColor: var(--color-error);
+}
+
 :is([pgs~=selectBox], [pgs*="selectBox["]) {
-  --selectBox-icon: var(--icon-glyph-chevronDown);
-  --selectBox-timing: 300ms;
-  --selectBox-gap: var(--gap-details);
-  --selectBox-panel-search-margin: var(--padding-paragraphs);
   position: relative;
   display: block;
   width: 100%;
@@ -2743,12 +2779,13 @@
 
 @media (scripting: enabled) {
   :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(:is([pgs~=select], [pgs*="select["])[multiple]) {
-    --input-padding: var(--padding-paragraphs);
-    --input-paddingBlock: calc(var(--input-padding) / 2);
-    --input-minHeight: var(--control-height);
-    --input-border: var(--border-width) var(--border-color) var(--border-style);
-    --input-borderRadius: var(--control-borderRadius);
-    --input-background: var(--color-white);
+    --_input-padding: var(--input-padding);
+    --_input-paddingBlock: var(--input-paddingBlock, calc(var(--_input-padding) / 2));
+    --_input-minHeight: var(--input-minHeight);
+    --_input-border: var(--input-border);
+    --_input-borderRadius: var(--input-borderRadius);
+    --_input-background: var(--input-background);
+    --_input-inset: 0px;
     appearance: none;
     width: 100%;
     letter-spacing: 0.03em;
@@ -2764,15 +2801,15 @@
     font-weight: var(--font-weight-text);
   }
   :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(:is([pgs~=select], [pgs*="select["])[multiple]) {
-    border: var(--input-border);
-    background-color: var(--input-background);
-    border-radius: var(--input-borderRadius);
-    padding: var(--input-paddingBlock) var(--input-padding);
-    min-block-size: var(--input-minHeight);
+    border: var(--_input-border);
+    background-color: var(--_input-background);
+    border-radius: var(--_input-borderRadius);
+    padding: var(--_input-paddingBlock) var(--_input-padding);
+    min-block-size: max(0px, var(--_input-minHeight) - var(--_input-inset) * 2);
     display: block;
     width: 100%;
-    --input-paddingBlock: 0px;
-    height: var(--input-minHeight);
+    --_input-paddingBlock: 0px;
+    height: var(--_input-minHeight);
     overflow: hidden;
     scrollbar-width: none;
     color: transparent;
@@ -2790,25 +2827,24 @@
     cursor: not-allowed !important;
   }
   :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(:is([pgs~=select], [pgs*="select["])[multiple]):where(textarea, select[multiple]) {
-    --input-paddingBlock: var(--input-padding);
+    --_input-paddingBlock: var(--input-paddingBlock, var(--_input-padding));
   }
   :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(:is([pgs~=select], [pgs*="select["])[multiple]):where(textarea) {
-    --textarea-lines: 5;
-    --textarea-lines-min: 3;
-    --input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
-    block-size: calc(var(--textarea-lines) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+    --_input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--_input-paddingBlock) * 2 + var(--border-width) * 2);
+    block-size: calc(var(--textarea-lines) * 1lh + var(--_input-paddingBlock) * 2 + var(--border-width) * 2);
   }
   :is([pgs~=selectBox], [pgs*="selectBox["]):not(:has(> [pgs~=_selectBox-button])) > :where(:is([pgs~=select], [pgs*="select["])[multiple]) > :where(option, optgroup) {
     visibility: hidden;
   }
 }
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button]) {
-  --input-padding: var(--padding-paragraphs);
-  --input-paddingBlock: calc(var(--input-padding) / 2);
-  --input-minHeight: var(--control-height);
-  --input-border: var(--border-width) var(--border-color) var(--border-style);
-  --input-borderRadius: var(--control-borderRadius);
-  --input-background: var(--color-white);
+  --_input-padding: var(--input-padding);
+  --_input-paddingBlock: var(--input-paddingBlock, calc(var(--_input-padding) / 2));
+  --_input-minHeight: var(--input-minHeight);
+  --_input-border: var(--input-border);
+  --_input-borderRadius: var(--input-borderRadius);
+  --_input-background: var(--input-background);
+  --_input-inset: 0px;
   appearance: none;
   width: 100%;
   letter-spacing: 0.03em;
@@ -2836,22 +2872,20 @@
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button]) {
-  border: var(--input-border);
-  background-color: var(--input-background);
-  border-radius: var(--input-borderRadius);
-  padding: var(--input-paddingBlock) var(--input-padding);
-  min-block-size: var(--input-minHeight);
+  border: var(--_input-border);
+  background-color: var(--_input-background);
+  border-radius: var(--_input-borderRadius);
+  padding: var(--_input-paddingBlock) var(--_input-padding);
+  min-block-size: max(0px, var(--_input-minHeight) - var(--_input-inset) * 2);
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button]):where(textarea, select[multiple]) {
-  --input-paddingBlock: var(--input-padding);
+  --_input-paddingBlock: var(--input-paddingBlock, var(--_input-padding));
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button]):where(textarea) {
-  --textarea-lines: 5;
-  --textarea-lines-min: 3;
-  --input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
-  block-size: calc(var(--textarea-lines) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+  --_input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--_input-paddingBlock) * 2 + var(--border-width) * 2);
+  block-size: calc(var(--textarea-lines) * 1lh + var(--_input-paddingBlock) * 2 + var(--border-width) * 2);
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button]) {
@@ -2961,12 +2995,13 @@
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> [pgs~=_selectBox-chips]) {
-  --input-padding: var(--padding-paragraphs);
-  --input-paddingBlock: calc(var(--input-padding) / 2);
-  --input-minHeight: var(--control-height);
-  --input-border: var(--border-width) var(--border-color) var(--border-style);
-  --input-borderRadius: var(--control-borderRadius);
-  --input-background: var(--color-white);
+  --_input-padding: var(--input-padding);
+  --_input-paddingBlock: var(--input-paddingBlock, calc(var(--_input-padding) / 2));
+  --_input-minHeight: var(--input-minHeight);
+  --_input-border: var(--input-border);
+  --_input-borderRadius: var(--input-borderRadius);
+  --_input-background: var(--input-background);
+  --_input-inset: 0px;
   appearance: none;
   width: 100%;
   letter-spacing: 0.03em;
@@ -2994,26 +3029,24 @@
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> [pgs~=_selectBox-chips]) {
-  border: var(--input-border);
-  background-color: var(--input-background);
-  border-radius: var(--input-borderRadius);
-  padding: var(--input-paddingBlock) var(--input-padding);
-  min-block-size: var(--input-minHeight);
+  border: var(--_input-border);
+  background-color: var(--_input-background);
+  border-radius: var(--_input-borderRadius);
+  padding: var(--_input-paddingBlock) var(--_input-padding);
+  min-block-size: max(0px, var(--_input-minHeight) - var(--_input-inset) * 2);
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> [pgs~=_selectBox-chips]):where(textarea, select[multiple]) {
-  --input-paddingBlock: var(--input-padding);
+  --_input-paddingBlock: var(--input-paddingBlock, var(--_input-padding));
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> [pgs~=_selectBox-chips]):where(textarea) {
-  --textarea-lines: 5;
-  --textarea-lines-min: 3;
-  --input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
-  block-size: calc(var(--textarea-lines) * 1lh + var(--input-paddingBlock) * 2 + var(--border-width) * 2);
+  --_input-minHeight: calc(var(--textarea-lines-min) * 1lh + var(--_input-paddingBlock) * 2 + var(--border-width) * 2);
+  block-size: calc(var(--textarea-lines) * 1lh + var(--_input-paddingBlock) * 2 + var(--border-width) * 2);
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> [pgs~=_selectBox-chips]) {
-  --input-paddingBlock: calc((var(--control-height) - var(--control-height-details)) / 2 - var(--border-width));
+  --_input-paddingBlock: calc((var(--control-height) - var(--control-height-details)) / 2 - var(--border-width));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -3062,8 +3095,8 @@
 }
 
 :is([pgs~=selectBox], [pgs*="selectBox["]):has(> :is([pgs~=select], [pgs*="select["])[pgs-state~=errorField]) > :where([pgs~=_selectBox-button]), :is([pgs~=selectBox], [pgs*="selectBox["]):where([pgs*="'selectBoxChips'"]):has(> :is([pgs~=select], [pgs*="select["])[pgs-state~=errorField]):has(> [pgs~=_selectBox-chips]) {
-  outline: var(--formValidate-outline, var(--border-width) var(--border-style));
-  outline-color: var(--formValidate-outlineColor, var(--color-error));
+  outline: var(--formValidate-outline);
+  outline-color: var(--formValidate-outlineColor);
   background-color: var(--color-error-soft);
   color: var(--color-error);
 }
@@ -3074,24 +3107,21 @@
 }
 
 :is([pgs~=field], [pgs*="field["]) {
-  --field-gap: var(--gap-details);
-  --field-padding: var(--padding-paragraphs);
-  --field-borderRadius: var(--control-borderRadius);
-  --field-paddingTop: calc(var(--field-padding) + var(--font-size-text) + var(--field-gap));
-  --field-label-paddingTop: calc(var(--border-width) + var(--field-padding) + (var(--font-size-text) + var(--field-gap)) / 2);
-  --field-background: var(--color-white);
-  background-color: var(--field-background);
+  --_field-paddingTop: var(--field-paddingTop, calc(var(--field-padding) + var(--font-size-text) + var(--field-gap)));
+  --_field-label-paddingTop: var(--field-label-paddingTop, calc(var(--border-width) + var(--field-padding) + (var(--font-size-text) + var(--field-gap)) / 2));
+  --_field-background: var(--field-background);
+  background-color: var(--_field-background);
   position: relative;
   border-radius: var(--field-borderRadius);
 }
 
 :is([pgs~=field], [pgs*="field["]) :where([pgs~=label], [pgs*="label["], [pgs~=legend], [pgs*="legend["]) {
-  --label-color: light-dark(#6e6e6e, var(--color-gray));
-  --label-border: unset;
-  --label-paddingBlock: var(--field-padding) .25em;
-  --label-paddingInline: var(--field-padding);
-  --label-background: transparent;
-  --label-fontSize: 1em;
+  --_label-color: var(--field-label-color);
+  --_label-border: initial;
+  --_label-paddingBlock: var(--field-padding) .25em;
+  --_label-paddingInline: var(--field-padding);
+  --_label-background: transparent;
+  --_label-fontSize: 1em;
   position: absolute;
   top: 0;
   left: 0;
@@ -3109,7 +3139,7 @@
 }
 
 :is([pgs~=field], [pgs*="field["]) :where([pgs~=label], [pgs*="label["], [pgs~=legend], [pgs*="legend["]):where(:has(+ :is([pgs~=input], [pgs*="input["]):not(:focus, :not(:placeholder-shown)))) {
-  padding-top: var(--field-label-paddingTop);
+  padding-top: var(--_field-label-paddingTop);
 }
 
 :is([pgs~=field], [pgs*="field["]) :is([pgs~=checkbox], [pgs~=radio]):has(input:required)::after,
@@ -3118,34 +3148,34 @@
 }
 
 :is([pgs~=field], [pgs*="field["]) :where([pgs~=input], [pgs*="input["], [pgs~=select], [pgs*="select["], [pgs~=_selectBox-button]) {
-  --input-padding: var(--field-padding);
-  --input-paddingBlock: var(--field-padding);
-  --input-borderRadius: var(--field-borderRadius);
-  padding-top: var(--field-paddingTop);
+  --_input-padding: var(--field-padding);
+  --_input-paddingBlock: var(--field-padding);
+  --_input-borderRadius: var(--field-borderRadius);
+  padding-top: var(--_field-paddingTop);
 }
 
 :is([pgs~=field], [pgs*="field["])[pgs-state~=errorFieldset] {
-  background: var(--color-error-soft);
+  --_field-background: var(--color-error-soft);
   border-color: var(--color-error);
 }
 
 :is([pgs~=field], [pgs*="field["])[pgs-state~=errorFieldset] :where(legend) {
-  --label-color: var(--color-error);
-  --label-border: unset;
+  --_label-color: var(--color-error);
+  --_label-border: initial;
 }
 
 :is([pgs~=field], [pgs*="field["]):has([pgs-state~=errorLabel]) {
-  background: var(--color-error-soft);
+  --_field-background: var(--color-error-soft);
   border-color: var(--color-error);
 }
 
 :is([pgs~=field], [pgs*="field["]):has([pgs-state~=errorLabel]) :where([pgs-state~=errorLabel]) {
-  --label-border: unset;
+  --_label-border: initial;
 }
 
 :is([pgs~=field], [pgs*="field["]):where([pgs*="'noInput'"]) {
   padding: var(--field-padding);
-  padding-top: var(--field-paddingTop);
+  padding-top: var(--_field-paddingTop);
   border: var(--border-width) var(--border-color) var(--border-style);
 }
 

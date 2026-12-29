@@ -5,47 +5,36 @@
 
 //# checkboxBackground
 @mixin checkboxBackground() {
-    --checkboxBackground-padding: calc(var(--padding-paragraphs) / 2);
-    --checkboxBackground-paddingRight: var(--padding-paragraphs);
-    --checkboxBackground-borderRadius: var(--borderRadius-paragraphs);
-    //
-    --checkboxBackground-background: var(--clickable-background);
-    --checkboxBackground-background-hover: var(--hover-background);
-    --checkboxBackground-background-checked: var(--twoState-background);
-    //
-    --checkboxBackground-color: var(--clickable-color);
-    --checkboxBackground-color-hover: var(--hover-color);
-    --checkboxBackground-color-checked: var(--twoState-color);
-    //
-    --checkboxBackground-borderColor: var(--clickable-borderColor);
-    --checkboxBackground-borderColor-hover: var(--hover-borderColor);
-    --checkboxBackground-borderColor-checked: var(--twoState-borderColor);
+    // the values in use: a state changes these, the properties are written here
+    --_checkboxBackground-background: var(--checkboxBackground-background);
+    --_checkboxBackground-color: var(--checkboxBackground-color);
+    --_checkboxBackground-borderColor: var(--checkboxBackground-borderColor);
     position: relative;
     isolation: isolate;
-    color: var(--checkboxBackground-color);
+    color: var(--_checkboxBackground-color);
     padding: var(--checkboxBackground-padding);
     padding-right: var(--checkboxBackground-paddingRight);
     border-radius: var(--checkboxBackground-borderRadius);
-    background-color: var(--checkboxBackground-background);
+    background-color: var(--_checkboxBackground-background);
     border: var(--border-width) var(--border-color) var(--border-style);
-    border-color: var(--checkboxBackground-borderColor);
+    border-color: var(--_checkboxBackground-borderColor);
     margin-bottom: 0;
     transition: var(--clickable-transition);
 
     //## hover
     @media (hover: hover) and (pointer: fine) {
         &:hover:not(:has(input:checked, input:disabled)) {
-            background-color: var(--checkboxBackground-background-hover);
-            border-color: var(--checkboxBackground-borderColor-hover);
-            color: var(--checkboxBackground-color-hover);
+            --_checkboxBackground-background: var(--checkboxBackground-background-hover);
+            --_checkboxBackground-borderColor: var(--checkboxBackground-borderColor-hover);
+            --_checkboxBackground-color: var(--checkboxBackground-color-hover);
         }
     }
 
     //## checked
     &:has(input:checked) {
-        background-color: var(--checkboxBackground-background-checked);
-        border-color: var(--checkboxBackground-borderColor-checked);
-        color: var(--checkboxBackground-color-checked);
+        --_checkboxBackground-background: var(--checkboxBackground-background-checked);
+        --_checkboxBackground-borderColor: var(--checkboxBackground-borderColor-checked);
+        --_checkboxBackground-color: var(--checkboxBackground-color-checked);
         // its glyph turns solid, as on a checked two-state button
         --icon-fill: 1;
     }
@@ -53,45 +42,38 @@
     //## label
     //### errorLabel
     &[pgs-state~=errorLabel] {
-        background-color: var(--color-error-soft);
-        border-color: var(--color-error);
-        color: var(--color-error);
-        --checkbox-borderColor: var(--color-error);
+        --_checkboxBackground-background: var(--color-error-soft);
+        --_checkboxBackground-borderColor: var(--color-error);
+        --_checkboxBackground-color: var(--color-error);
     }
+
+    // the weight of the box at rest, written after it: its hover and checked colors still win
+    :where(&)[pgs-state~=errorLabel] :where(input[type=checkbox]) { --_checkbox-borderColor: var(--color-error); }
 }
 
 //# TOGGLE
 @mixin toggle() {
-    --toggle-size: var(--control-mark-size);
-    --toggle-border: var(--border-style) var(--border-width);
-    // half the height of the rail with its border, so rail and thumb stay pills at any --toggle-size
-    --toggle-borderRadius: calc(var(--toggle-size) / 2 + var(--border-width));
-    // the rail
-    --toggle-rail-background: var(--clickable-background);
-    --toggle-rail-background-hover: var(--hover-background);
-    --toggle-rail-background-checked: var(--twoState-color);
-    --toggle-rail-borderColor: var(--clickable-borderColor);
-    --toggle-rail-borderColor-hover: var(--hover-borderColor);
-    --toggle-rail-borderColor-checked: var(--twoState-borderColor);
-    // the thumb
-    --toggle-thumb-background: var(--clickable-color);
-    --toggle-thumb-background-hover: var(--hover-color);
-    --toggle-thumb-background-checked: var(--twoState-background);
     $space: 2px;
     isolation: isolate;
     @include row(nowrap);
-    @include labelCheckboxAndRadio(toggle);
 
-    // the text of the switch lines up with the rail, as checkbox() and radio() line it up with their box
+    //## TEXT
+    // the private color is written only by a failing form (formValidate), on the label or on the group that holds it
+    @include labelCheckboxAndRadio(var(--_toggle-label-color, var(--toggle-label-color)), var(--toggle-size));
+
     &:where(label),
     :where(label) {
         cursor: pointer;
-        line-height: var(--toggle-size);
         width: 100%;
     }
 
     // rail & thumb
     :where(input) {
+        // the values in use, on the switch itself, so a class can set the public ones on the toggle or on its label: a
+        // state changes these, the properties are written here
+        --_toggle-rail-background: var(--toggle-rail-background);
+        --_toggle-rail-borderColor: var(--toggle-rail-borderColor);
+        --_toggle-thumb-background: var(--toggle-thumb-background);
         position: relative;
         appearance: none;
         margin-left: auto;
@@ -103,10 +85,10 @@
         order: 1;
         // the states are written on the input and the rail and the thumb take them: the rail is the
         // background and the border color, the thumb is the color
-        background: var(--toggle-rail-background);
-        color: var(--toggle-thumb-background);
-        border-color: var(--toggle-rail-borderColor);
-        border-radius: var(--toggle-borderRadius);
+        background: var(--_toggle-rail-background);
+        color: var(--_toggle-thumb-background);
+        border-color: var(--_toggle-rail-borderColor);
+        border-radius: var(--toggle-borderRadius, calc(var(--toggle-size) / 2 + var(--border-width)));
         // the rail (::before) is the whole box: a border or a padding of the input from elsewhere would make
         // the input a second shape round it, offset by that much
         border-width: 0;
@@ -151,9 +133,9 @@
         // the checked ones below come after and win. The thumb grows as the one of range does
         @media (hover: hover) and (pointer: fine) {
             &:is(:hover, :where(label):hover *):where(:not(:disabled)) {
-                background: var(--toggle-rail-background-hover);
-                border-color: var(--toggle-rail-borderColor-hover);
-                color: var(--toggle-thumb-background-hover);
+                --_toggle-rail-background: var(--toggle-rail-background-hover);
+                --_toggle-rail-borderColor: var(--toggle-rail-borderColor-hover);
+                --_toggle-thumb-background: var(--toggle-thumb-background-hover);
 
                 &::after { @include formThumbHover(); }
             }
@@ -162,9 +144,9 @@
         //## CHECKED
         // set on the input itself, so a checked toggle keeps its look under the pointer
         &:checked {
-            background: var(--toggle-rail-background-checked);
-            border-color: var(--toggle-rail-borderColor-checked);
-            color: var(--toggle-thumb-background-checked);
+            --_toggle-rail-background: var(--toggle-rail-background-checked);
+            --_toggle-rail-borderColor: var(--toggle-rail-borderColor-checked);
+            --_toggle-thumb-background: var(--toggle-thumb-background-checked);
 
             &::after { left: calc(100% - (var(--toggle-size) + $space + var(--border-width) * 2) - $space); }
         }
@@ -188,13 +170,6 @@
 // form out of sight. The button is an input with a chevron; the list is a listbox (its look is there),
 // laid here under the button, or above it when there is no room below
 @mixin selectBox() {
-    --selectBox-icon: var(--icon-glyph-chevronDown);
-    --selectBox-timing: 300ms;
-    // the room between what the button holds (the value, the chevron) and between the chips of selectBoxChips
-    --selectBox-gap: var(--gap-details);
-    // the room round the search field of selectBoxSearch, the same on every side: the side padding of the
-    // options, so it starts where their text starts
-    --selectBox-panel-search-margin: var(--padding-paragraphs);
     position: relative;
     display: block;
     width: 100%;
@@ -227,8 +202,8 @@
             display: block;
             width: 100%;
             // one line, as the button: no block padding, the height of the controls
-            --input-paddingBlock: 0px;
-            height: var(--input-minHeight);
+            --_input-paddingBlock: 0px;
+            height: var(--_input-minHeight);
             overflow: hidden;
             scrollbar-width: none;
             color: transparent;
@@ -333,7 +308,7 @@
         @include controlBox();
         // the one control of one line that wraps, as a button: one row of chips (btnMini, --control-height-details)
         // is still --control-height tall, the room left above and below it shared out inside the border
-        --input-paddingBlock: calc((var(--control-height) - var(--control-height-details)) / 2 - var(--border-width));
+        --_input-paddingBlock: calc((var(--control-height) - var(--control-height-details)) / 2 - var(--border-width));
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -382,8 +357,8 @@
     // the select failed formValidate: its button shows it, as an input would (the whole box with chips)
     &:has(> :is([pgs~="select"], [pgs*="select\5B"])[pgs-state~=errorField])>:where([pgs~="_selectBox-button"]),
     &:where([pgs*="'selectBoxChips'"]):has(> :is([pgs~="select"], [pgs*="select\5B"])[pgs-state~=errorField]):has(> [pgs~="_selectBox-chips"]) {
-        outline: var(--formValidate-outline, var(--border-width) var(--border-style));
-        outline-color: var(--formValidate-outlineColor, var(--color-error));
+        outline: var(--formValidate-outline);
+        outline-color: var(--formValidate-outlineColor);
         background-color: var(--color-error-soft);
         color: var(--color-error);
     }
@@ -396,26 +371,23 @@
 
 //# FIELD
 @mixin field() {
-    --field-gap: var(--gap-details);
-    --field-padding: var(--padding-paragraphs);
-    --field-borderRadius: var(--control-borderRadius);
-    --field-paddingTop: calc(var(--field-padding) + var(--font-size-text) + var(--field-gap));
-    --field-label-paddingTop: calc(var(--border-width) + var(--field-padding) + (var(--font-size-text) + var(--field-gap)) / 2);
-    --field-background: var(--color-white);
-    background-color: var(--field-background);
+    // the room above the control for one line of the label, and where the label stands while the control is empty
+    --_field-paddingTop: var(--field-paddingTop, calc(var(--field-padding) + var(--font-size-text) + var(--field-gap)));
+    --_field-label-paddingTop: var(--field-label-paddingTop, calc(var(--border-width) + var(--field-padding) + (var(--font-size-text) + var(--field-gap)) / 2));
+    --_field-background: var(--field-background);
+    background-color: var(--_field-background);
     position: relative;
     border-radius: var(--field-borderRadius);
 
     //## LABEL
     :where([pgs~="label"], [pgs*="label\5B"], [pgs~="legend"], [pgs*="legend\5B"]) {
-        // the gray of the palette is 2.5:1 on white: light takes a darker one (5.1:1), dark keeps it (8.4:1)
-        --label-color: light-dark(#6e6e6e, var(--color-gray));
-        --label-border: unset;
-        --label-paddingBlock: var(--field-padding) .25em;
-        --label-paddingInline: var(--field-padding);
-        --label-background: transparent;
+        --_label-color: var(--field-label-color);
+        --_label-border: initial;
+        --_label-paddingBlock: var(--field-padding) .25em;
+        --_label-paddingInline: var(--field-padding);
+        --_label-background: transparent;
         // the text size: --field-paddingTop and --field-label-paddingTop make room for one line of it
-        --label-fontSize: 1em;
+        --_label-fontSize: 1em;
         position: absolute;
         top: 0;
         left: 0;
@@ -427,7 +399,7 @@
         pointer-events: none;
 
         //## NOT focus
-        &:where(:has(+ :is([pgs~="input"], [pgs*="input\5B"]):not(:focus, :not(:placeholder-shown)))) { padding-top: var(--field-label-paddingTop); }
+        &:where(:has(+ :is([pgs~="input"], [pgs*="input\5B"]):not(:focus, :not(:placeholder-shown)))) { padding-top: var(--_field-label-paddingTop); }
     }
 
     //## checkbox radio
@@ -445,37 +417,41 @@
     // the button of a select box stands in for its select, so it takes the same room for the label. The control
     // fills the field, so it takes the radius of the field too: its corners would otherwise cover the field's
     :where([pgs~="input"], [pgs*="input\5B"], [pgs~="select"], [pgs*="select\5B"], [pgs~="_selectBox-button"]) {
-        --input-padding: var(--field-padding);
-        --input-paddingBlock: var(--field-padding);
-        --input-borderRadius: var(--field-borderRadius);
-        padding-top: var(--field-paddingTop);
+        --_input-padding: var(--field-padding);
+        --_input-paddingBlock: var(--field-padding);
+        --_input-borderRadius: var(--field-borderRadius);
+        padding-top: var(--_field-paddingTop);
     }
 
     //## ERROR
     //### error - fieldset
     &[pgs-state~=errorFieldset] {
-        background: var(--color-error-soft);
+        --_field-background: var(--color-error-soft);
         border-color: var(--color-error);
 
         :where(legend) {
-            --label-color: var(--color-error);
-            --label-border: unset;
+            --_label-color: var(--color-error);
+            --_label-border: initial;
         }
     }
 
     //### error - label
     &:has([pgs-state~=errorLabel]) {
-        background: var(--color-error-soft);
+        --_field-background: var(--color-error-soft);
         border-color: var(--color-error);
 
         // the label of a field floats with no border of its own, in error too (formValidate gives it one)
-        :where([pgs-state~=errorLabel]) { --label-border: unset; }
+        :where([pgs-state~=errorLabel]) { --_label-border: initial; }
     }
 
     //+ no input
-    &:where([pgs*="'noInput'"]) {
-        padding: var(--field-padding);
-        padding-top: var(--field-paddingTop);
-        border: var(--border-width) var(--border-color) var(--border-style);
-    }
+    &:where([pgs*="'noInput'"]) { @include _fieldNoInput(); }
+}
+
+//## NO INPUT
+// a field around a control that draws no box of its own: the field has the padding and the border
+@mixin _fieldNoInput() {
+    padding: var(--field-padding);
+    padding-top: var(--_field-paddingTop);
+    border: var(--border-width) var(--border-color) var(--border-style);
 }
