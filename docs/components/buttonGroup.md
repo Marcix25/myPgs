@@ -2,7 +2,7 @@
 
 # Button group
 
-A set of buttons on a background of its own, with padding, rounded corners and a hairline between them: a toolbar, a segmented choice, the separate buttons of darkmodeButtons, the list of a menu. It is only a look, with no JavaScript: the meaning comes from the markup, so give the group role="group" and an aria-label, and mark the chosen button with aria-pressed="true": it takes the checked colors of a two-state button (--button-*-twoState). Switching aria-pressed is up to your script; darkmodeButtons does it for the theme. The two lines that touch a button that is pressed, current, hovered or focused with the keyboard fade out, so its background is not cut by a hairline. On a list (the ul of a menu or of a navSmart bar) its items are the li, each holding its link, with no bullets and no margin of the list: write btgVertical on the list of a vertical menu, whose items the menu already stacks, so the lines are horizontal, and btgFill to make the list as wide as the menu. Tune it with --buttonGroup-background (--color-box), --buttonGroup-padding (half of --padding-details, also how far the lines stop from the edges), --buttonGroup-gap (half of --gap-details, with the line in its middle), --buttonGroup-borderWidth (0px, no border; btgBorder sets it to --border-width) and --buttonGroup-borderColor (--border-color) for a border round the group, --buttonGroup-borderRadius-inner (the radius its buttons really have: half their height, never more than --borderRadius-elements; set it when they have another, as btnText), --buttonGroup-borderRadius (that radius plus the padding and the border, so the corners stay concentric) and --buttonGroup-timing (400ms ease-out, how long a line takes to fade).
+A set of buttons on a background of its own, with padding, rounded corners and a hairline between them: a toolbar, a segmented choice, the separate buttons of darkmodeButtons, the list of a menu. It is only a look, with no JavaScript: the meaning comes from the markup, so give the group role="group" and an aria-label, and mark the chosen button with aria-pressed="true": it takes the checked colors of a two-state button (--button-*-twoState). Switching aria-pressed is up to your script; darkmodeButtons does it for the theme. The two lines that touch a button that is pressed, current, hovered or focused with the keyboard fade out, so its background is not cut by a hairline. On a list (the ul of a menu or of a navSmart bar) its items are the li, each holding its link, with no bullets and no margin of the list: write btgVertical on the list of a vertical menu, whose items the menu already stacks, so the lines are horizontal, and btgFill to make the list as wide as the menu. Tune it with --buttonGroup-background (--color-box), --buttonGroup-padding (half of --padding-details, also how far the lines stop from the edges), --buttonGroup-gap (half of --gap-details, with the line in its middle), --buttonGroup-borderWidth (0px, no border) and --buttonGroup-borderColor (--border-color) for a border round the group, --buttonGroup-borderRadius-inner (the radius its buttons really have: half their height, never more than --borderRadius-elements; set it when they have another, as btnText), --buttonGroup-borderRadius (that radius plus the padding and the border, so the corners stay concentric) and --buttonGroup-timing (400ms ease-out, how long a line takes to fade). An option reads the variables that carry its name instead of the plain ones: --buttonGroup-joined-background (transparent), --buttonGroup-joined-padding and --buttonGroup-joined-gap (0px) and --buttonGroup-joined-borderRadius-inner (--borderRadius-elements) for btgJoined, --buttonGroup-navSmart-borderRadius (999px) for btgForNavSmart, --buttonGroup-border-borderWidth (--border-width) for btgBorder. Set them all on :root for every group of the project, or in a class for one.
 
 ## PGS
 
@@ -54,11 +54,17 @@ A set of buttons on a background of its own, with padding, rounded corners and a
 ## CSS Variables
 
 - `--buttonGroup-background`
+- `--buttonGroup-border-borderWidth`
 - `--buttonGroup-borderColor`
 - `--buttonGroup-borderRadius`
 - `--buttonGroup-borderRadius-inner`
 - `--buttonGroup-borderWidth`
 - `--buttonGroup-gap`
+- `--buttonGroup-joined-background`
+- `--buttonGroup-joined-borderRadius-inner`
+- `--buttonGroup-joined-gap`
+- `--buttonGroup-joined-padding`
+- `--buttonGroup-navSmart-borderRadius`
 - `--buttonGroup-padding`
 - `--buttonGroup-timing`
 

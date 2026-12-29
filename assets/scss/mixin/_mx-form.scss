@@ -254,7 +254,7 @@
 @mixin inputForButtonGroup() {
     --input-border: var(--border-width) var(--border-style) transparent;
     --input-background: transparent;
-    --input-borderRadius: var(--buttonGroup-borderRadius-inner, var(--borderRadius-paragraphs));
+    --input-borderRadius: var(--_buttonGroup-borderRadius-inner, var(--borderRadius-paragraphs));
     // --_control-inset comes from the group (padding + border), 0 outside one. The height and the least room
     // round the text both lose it, as on btnForButtonGroup: the room alone would push a small group past a small
     // control (a btnMini group with a border of 1px, say)

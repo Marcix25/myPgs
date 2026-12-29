@@ -831,7 +831,7 @@
 :is([pgs~=input], [pgs*="input["]):where([pgs*="'inputForButtonGroup'"]) {
   --input-border: var(--border-width) var(--border-style) transparent;
   --input-background: transparent;
-  --input-borderRadius: var(--buttonGroup-borderRadius-inner, var(--borderRadius-paragraphs));
+  --input-borderRadius: var(--_buttonGroup-borderRadius-inner, var(--borderRadius-paragraphs));
   --input-paddingBlock: max(0px, calc(var(--input-padding) / 2 - var(--_control-inset, 0px)));
   min-block-size: max(0px, var(--input-minHeight) - var(--_control-inset, 0px) * 2);
   width: auto;
@@ -3176,26 +3176,39 @@
   justify-content: start;
 }
 
-:is([pgs~=buttonGroup], [pgs*="buttonGroup["]) {
+:where(:root) {
   --buttonGroup-background: var(--color-box);
   --buttonGroup-padding: calc(var(--padding-details) / 2);
   --buttonGroup-gap: calc(var(--gap-details) / 2);
   --buttonGroup-borderWidth: 0px;
   --buttonGroup-borderColor: var(--border-color);
-  --_control-inset: calc(var(--buttonGroup-padding) + var(--buttonGroup-borderWidth));
-  --buttonGroup-borderRadius-inner: calc(var(--control-borderRadius) - var(--_control-inset));
-  --buttonGroup-borderRadius: calc(var(--buttonGroup-borderRadius-inner) + var(--_control-inset));
   --buttonGroup-timing: 400ms ease-out;
+  --buttonGroup-joined-background: transparent;
+  --buttonGroup-joined-padding: 0px;
+  --buttonGroup-joined-gap: 0px;
+  --buttonGroup-joined-borderRadius-inner: var(--borderRadius-elements);
+  --buttonGroup-navSmart-borderRadius: 999px;
+  --buttonGroup-border-borderWidth: var(--border-width);
+}
+
+:is([pgs~=buttonGroup], [pgs*="buttonGroup["]) {
+  --_buttonGroup-background: var(--buttonGroup-background);
+  --_buttonGroup-padding: var(--buttonGroup-padding);
+  --_buttonGroup-gap: var(--buttonGroup-gap);
+  --_buttonGroup-borderWidth: var(--buttonGroup-borderWidth);
+  --_control-inset: calc(var(--_buttonGroup-padding) + var(--_buttonGroup-borderWidth));
+  --_buttonGroup-borderRadius-inner: var(--buttonGroup-borderRadius-inner, calc(var(--control-borderRadius) - var(--_control-inset)));
+  --_buttonGroup-borderRadius: var(--buttonGroup-borderRadius, calc(var(--_buttonGroup-borderRadius-inner) + var(--_control-inset)));
   display: flex;
   flex-wrap: nowrap;
   align-items: stretch;
   width: fit-content;
   max-width: 100%;
-  gap: var(--buttonGroup-gap);
-  padding: var(--buttonGroup-padding);
-  border: var(--buttonGroup-borderWidth) var(--border-style) var(--buttonGroup-borderColor);
-  border-radius: var(--buttonGroup-borderRadius);
-  background: var(--buttonGroup-background);
+  gap: var(--_buttonGroup-gap);
+  padding: var(--_buttonGroup-padding);
+  border: var(--_buttonGroup-borderWidth) var(--border-style) var(--buttonGroup-borderColor);
+  border-radius: var(--_buttonGroup-borderRadius);
+  background: var(--_buttonGroup-background);
 }
 
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where(ul, ol) {
@@ -3217,9 +3230,9 @@
   pointer-events: none;
   border: 0;
   border-inline-start: var(--border-complete);
-  inset-block: var(--buttonGroup-padding);
+  inset-block: var(--_buttonGroup-padding);
   inset-inline: auto;
-  inset-inline-start: calc(var(--buttonGroup-gap) / -2);
+  inset-inline-start: calc(var(--_buttonGroup-gap) / -2);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -3237,9 +3250,9 @@
   pointer-events: none;
   border: 0;
   border-inline-start: var(--border-complete);
-  inset-block: var(--buttonGroup-padding);
+  inset-block: var(--_buttonGroup-padding);
   inset-inline: auto;
-  inset-inline-end: calc(var(--buttonGroup-gap) / -2);
+  inset-inline-end: calc(var(--_buttonGroup-gap) / -2);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -3279,23 +3292,23 @@
   border: 0;
   border-block-start: var(--border-complete);
   inset-block: auto;
-  inset-block-start: calc(var(--buttonGroup-gap) / -2);
-  inset-inline: var(--buttonGroup-padding);
+  inset-block-start: calc(var(--_buttonGroup-gap) / -2);
+  inset-inline: var(--_buttonGroup-padding);
 }
 
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgVertical'"]) > :where(*):has(+ [pgs*="'inputForButtonGroup'"])::after {
   border: 0;
   border-block-end: var(--border-complete);
   inset-block: auto;
-  inset-block-end: calc(var(--buttonGroup-gap) / -2);
-  inset-inline: var(--buttonGroup-padding);
+  inset-block-end: calc(var(--_buttonGroup-gap) / -2);
+  inset-inline: var(--_buttonGroup-padding);
 }
 
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgJoined'"]) {
-  --buttonGroup-padding: 0px;
-  --buttonGroup-gap: 0px;
-  --buttonGroup-background: transparent;
-  --buttonGroup-borderRadius-inner: var(--borderRadius-elements);
+  --_buttonGroup-background: var(--buttonGroup-joined-background);
+  --_buttonGroup-padding: var(--buttonGroup-joined-padding);
+  --_buttonGroup-gap: var(--buttonGroup-joined-gap);
+  --_buttonGroup-borderRadius-inner: var(--buttonGroup-joined-borderRadius-inner);
 }
 
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgJoined'"]):where(:not([pgs*="'btgVertical'"])) > :where(:not(:first-child)):where(a, button, [pgs~=button], [pgs*="button["]),
@@ -3331,11 +3344,11 @@
 }
 
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgForNavSmart'"]) {
-  --buttonGroup-borderRadius: 999px;
+  --_buttonGroup-borderRadius: var(--buttonGroup-navSmart-borderRadius);
 }
 
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgBorder'"]) {
-  --buttonGroup-borderWidth: var(--border-width);
+  --_buttonGroup-borderWidth: var(--buttonGroup-border-borderWidth);
 }
 
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgNotLines'"]) > :where(*) + :where(*)::before,

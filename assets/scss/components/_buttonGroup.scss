@@ -4,36 +4,60 @@
 // Its children are the items: buttons, or elements that hold one as a direct child (the li of a menu around its
 // link). It is only a look, with no JavaScript, so the meaning comes from the markup. A row by default, a column
 // with btgVertical. It loads after menu, so on the ul of a menu its own gap and alignment win over the menu's
-:is([pgs~="buttonGroup"], [pgs*="buttonGroup\5B"]) {
+
+//# VARIABLES
+// every public variable of the group, at no specificity, so a project's own :root always wins; a class sets them on one
+// group. An option reads the variables that carry its name (--buttonGroup-joined-* for btgJoined), not the plain ones.
+// --buttonGroup-borderRadius-inner, the radius of the buttons inside, and --buttonGroup-borderRadius, that radius plus
+// the padding and the border, are worked out from the others: they have no value here, set one to fix it
+:where(:root) {
     --buttonGroup-background: var(--color-box);
     --buttonGroup-padding: calc(var(--padding-details) / 2);
     --buttonGroup-gap: calc(var(--gap-details) / 2);
-    // no border by default; btnForButtonGroup takes its width off the buttons too, so a group with a border is
-    // still as tall as a button
+    // no border by default (btgBorder draws it)
     --buttonGroup-borderWidth: 0px;
     --buttonGroup-borderColor: var(--border-color);
+    --buttonGroup-timing: 400ms ease-out;
+
+    //# OPTION
+    //## btgJoined
+    --buttonGroup-joined-background: transparent;
+    --buttonGroup-joined-padding: 0px;
+    --buttonGroup-joined-gap: 0px;
+    --buttonGroup-joined-borderRadius-inner: var(--borderRadius-elements);
+    //## btgForNavSmart
+    --buttonGroup-navSmart-borderRadius: 999px;
+    //## btgBorder
+    --buttonGroup-border-borderWidth: var(--border-width);
+}
+
+//# BASE
+@mixin _buttonGroup() {
+    // the values in use: an option changes these, the properties are written here and nowhere else
+    --_buttonGroup-background: var(--buttonGroup-background);
+    --_buttonGroup-padding: var(--buttonGroup-padding);
+    --_buttonGroup-gap: var(--buttonGroup-gap);
+    --_buttonGroup-borderWidth: var(--buttonGroup-borderWidth);
     // how far the items sit from the outer edge, padding and border: btnForButtonGroup and inputForButtonGroup take
-    // twice this off their height, so the group is as tall as a control. Worked out here once, the items inherit it.
-    // --_control-inset is shared: any container of controls (the bar of a search) sets it the same way
-    --_control-inset: calc(var(--buttonGroup-padding) + var(--buttonGroup-borderWidth));
+    // twice this off their height, so the group is as tall as a control, with a border too. Worked out here once, the
+    // items inherit it. --_control-inset is shared: any container of controls (the bar of a search) sets it the same way
+    --_control-inset: calc(var(--_buttonGroup-padding) + var(--_buttonGroup-borderWidth));
     // the radius the buttons inside really have: as --button-borderRadius, half their height but never more than
     // --borderRadius-elements; their height is a control's less the inset above and below. In a row the group is
     // a pill anyway; in a column (btgVertical) it is tall, and a radius worked out from the full value went
-    // rounder than its buttons
-    --buttonGroup-borderRadius-inner: calc(var(--control-borderRadius) - var(--_control-inset));
-    --buttonGroup-borderRadius: calc(var(--buttonGroup-borderRadius-inner) + var(--_control-inset));
-    --buttonGroup-timing: 400ms ease-out;
-
+    // rounder than its buttons. inputForButtonGroup reads it
+    --_buttonGroup-borderRadius-inner: var(--buttonGroup-borderRadius-inner, calc(var(--control-borderRadius) - var(--_control-inset)));
+    --_buttonGroup-borderRadius: var(--buttonGroup-borderRadius, calc(var(--_buttonGroup-borderRadius-inner) + var(--_control-inset)));
     display: flex;
     flex-wrap: nowrap;
     align-items: stretch;
     width: fit-content;
     max-width: 100%;
-    gap: var(--buttonGroup-gap);
-    padding: var(--buttonGroup-padding);
-    border: var(--buttonGroup-borderWidth) var(--border-style) var(--buttonGroup-borderColor);
-    border-radius: var(--buttonGroup-borderRadius);
-    background: var(--buttonGroup-background);
+    gap: var(--_buttonGroup-gap);
+    padding: var(--_buttonGroup-padding);
+    border: var(--_buttonGroup-borderWidth) var(--border-style) var(--buttonGroup-borderColor);
+    border-radius: var(--_buttonGroup-borderRadius);
+    background: var(--_buttonGroup-background);
 
     // on a list (the ul of a menu or of a bar) the items are the li: no bullets and no margin of the list, and each
     // li lays out the button it holds
@@ -43,10 +67,12 @@
 
         >:where(li) { display: flex; }
     }
+}
 
-    //# LINES
-    // vertical lines between the items of a row; keep the row on one line, or a wrapped row would carry a line
-    // at its start
+//# LINES
+// vertical lines between the items of a row; keep the row on one line, or a wrapped row would carry a line
+// at its start
+@mixin _buttonGroupLines() {
     >:where(*)+:where(*) {
         position: relative;
 
@@ -56,9 +82,9 @@
             pointer-events: none;
             border: 0;
             border-inline-start: var(--border-complete);
-            inset-block: var(--buttonGroup-padding);
+            inset-block: var(--_buttonGroup-padding);
             inset-inline: auto;
-            inset-inline-start: calc(var(--buttonGroup-gap) / -2);
+            inset-inline-start: calc(var(--_buttonGroup-gap) / -2);
         }
 
         @media (prefers-reduced-motion: no-preference) {
@@ -77,9 +103,9 @@
             pointer-events: none;
             border: 0;
             border-inline-start: var(--border-complete);
-            inset-block: var(--buttonGroup-padding);
+            inset-block: var(--_buttonGroup-padding);
             inset-inline: auto;
-            inset-inline-end: calc(var(--buttonGroup-gap) / -2);
+            inset-inline-end: calc(var(--_buttonGroup-gap) / -2);
         }
 
         @media (prefers-reduced-motion: no-preference) {
@@ -112,107 +138,125 @@
             &+*::before { opacity: 0; }
         }
     }
+}
 
-    //+ OPTION
-    //## vertical
-    // the buttons stacked in a column, all as wide as the widest, with horizontal lines between them. Write it on
-    // the ul of a vertical menu too: the menu stacks the items, the option draws the lines that go with it
+//# OPTION
+//## VERTICAL
+// the buttons stacked in a column, all as wide as the widest, with horizontal lines between them. Write it on
+// the ul of a vertical menu too: the menu stacks the items, the option draws the lines that go with it
+@mixin _buttonGroupVertical() {
+    flex-direction: column;
+
+    // the items stretch to the widest: a button is fit-content on its own, which would keep each as wide as its label
+    >:where(*) { width: auto; }
+
+    // stretched to the widest, a shorter label would sit in the middle: a column reads as a list, so the icon
+    // and the label start on one line. btnIconOnly keeps its icon in the middle
+    $label: ':where(a, button, [pgs~="button"], [pgs*="button\5B"]):where(:not([pgs*="\'btnIconOnly\'"]))';
+    >#{$label},
+    >:where(*)>#{$label} { justify-content: flex-start; }
+
+    >:where(*)+:where(*)::before {
+        border: 0;
+        border-block-start: var(--border-complete);
+        inset-block: auto;
+        inset-block-start: calc(var(--_buttonGroup-gap) / -2);
+        inset-inline: var(--_buttonGroup-padding);
+    }
+
+    >:where(*):has(+ [pgs*="'inputForButtonGroup'"])::after {
+        border: 0;
+        border-block-end: var(--border-complete);
+        inset-block: auto;
+        inset-block-end: calc(var(--_buttonGroup-gap) / -2);
+        inset-inline: var(--_buttonGroup-padding);
+    }
+}
+
+//## JOINED
+// the buttons side by side with no room between them and the group: no padding, no gap and no background of
+// the group, each button keeps its own look, squared where it meets the next, with the line between them. For
+// a button with two actions: a link and the arrow of its dropdown. The item is the button, or holds it as a
+// direct child (the dropdown around the arrow)
+@mixin _buttonGroupJoined() {
+    --_buttonGroup-background: var(--buttonGroup-joined-background);
+    --_buttonGroup-padding: var(--buttonGroup-joined-padding);
+    --_buttonGroup-gap: var(--buttonGroup-joined-gap);
+    --_buttonGroup-borderRadius-inner: var(--buttonGroup-joined-borderRadius-inner);
+
+    $notFirst: ':where(:not(:first-child))';
+    $notLast: ':where(:not(:last-child))';
+
+    // in a row the start corners belong to the first item, the end corners to the last
+    &:where(:not([pgs*="'btgVertical'"])) {
+        >#{$notFirst}:where(a, button, [pgs~="button"], [pgs*="button\5B"]),
+        >#{$notFirst}>:where(a, button, [pgs~="button"], [pgs*="button\5B"]) {
+            border-start-start-radius: 0;
+            border-end-start-radius: 0;
+        }
+
+        >#{$notLast}:where(a, button, [pgs~="button"], [pgs*="button\5B"]),
+        >#{$notLast}>:where(a, button, [pgs~="button"], [pgs*="button\5B"]) {
+            border-start-end-radius: 0;
+            border-end-end-radius: 0;
+        }
+    }
+
+    // in a column the top corners belong to the first item, the bottom corners to the last
     &:where([pgs*="'btgVertical'"]) {
-        flex-direction: column;
-
-        // the items stretch to the widest: a button is fit-content on its own, which would keep each as wide as its label
-        >:where(*) { width: auto; }
-
-        // stretched to the widest, a shorter label would sit in the middle: a column reads as a list, so the icon
-        // and the label start on one line. btnIconOnly keeps its icon in the middle
-        $label: ':where(a, button, [pgs~="button"], [pgs*="button\5B"]):where(:not([pgs*="\'btnIconOnly\'"]))';
-        >#{$label},
-        >:where(*)>#{$label} { justify-content: flex-start; }
-
-        >:where(*)+:where(*)::before {
-            border: 0;
-            border-block-start: var(--border-complete);
-            inset-block: auto;
-            inset-block-start: calc(var(--buttonGroup-gap) / -2);
-            inset-inline: var(--buttonGroup-padding);
+        >#{$notFirst}:where(a, button, [pgs~="button"], [pgs*="button\5B"]),
+        >#{$notFirst}>:where(a, button, [pgs~="button"], [pgs*="button\5B"]) {
+            border-start-start-radius: 0;
+            border-start-end-radius: 0;
         }
 
-        >:where(*):has(+ [pgs*="'inputForButtonGroup'"])::after {
-            border: 0;
-            border-block-end: var(--border-complete);
-            inset-block: auto;
-            inset-block-end: calc(var(--buttonGroup-gap) / -2);
-            inset-inline: var(--buttonGroup-padding);
+        >#{$notLast}:where(a, button, [pgs~="button"], [pgs*="button\5B"]),
+        >#{$notLast}>:where(a, button, [pgs~="button"], [pgs*="button\5B"]) {
+            border-end-start-radius: 0;
+            border-end-end-radius: 0;
         }
     }
+}
 
-    //## joined
-    // the buttons side by side with no room between them and the group: no padding, no gap and no background of
-    // the group, each button keeps its own look, squared where it meets the next, with the line between them. For
-    // a button with two actions: a link and the arrow of its dropdown. The item is the button, or holds it as a
-    // direct child (the dropdown around the arrow)
-    &:where([pgs*="'btgJoined'"]) {
-        --buttonGroup-padding: 0px;
-        --buttonGroup-gap: 0px;
-        --buttonGroup-background: transparent;
-        --buttonGroup-borderRadius-inner: var(--borderRadius-elements);
+//## FILL
+// the group takes the whole width of its container; in a row the buttons share it in equal parts
+@mixin _buttonGroupFill() {
+    width: auto;
 
-        $notFirst: ':where(:not(:first-child))';
-        $notLast: ':where(:not(:last-child))';
+    &:where(:not([pgs*="'btgVertical'"]))>:where(*) { flex: 1 1 0; }
+}
 
-        // in a row the start corners belong to the first item, the end corners to the last
-        &:where(:not([pgs*="'btgVertical'"])) {
-            >#{$notFirst}:where(a, button, [pgs~="button"], [pgs*="button\5B"]),
-            >#{$notFirst}>:where(a, button, [pgs~="button"], [pgs*="button\5B"]) {
-                border-start-start-radius: 0;
-                border-end-start-radius: 0;
-            }
+//## FOR NAV SMART
+// as round as the pill of a navSmart bar, whatever the height of its items (btnForNavSmart makes them taller than
+// a control, and the radius worked out from a control would no longer be a pill)
+@mixin _buttonGroupForNavSmart() {
+    --_buttonGroup-borderRadius: var(--buttonGroup-navSmart-borderRadius);
+}
 
-            >#{$notLast}:where(a, button, [pgs~="button"], [pgs*="button\5B"]),
-            >#{$notLast}>:where(a, button, [pgs~="button"], [pgs*="button\5B"]) {
-                border-start-end-radius: 0;
-                border-end-end-radius: 0;
-            }
-        }
+//## BORDER
+// a border round the group, the width and color of every other border (--border-width, --border-color). The
+// inset counts it, so btnForButtonGroup keeps the group as tall as a control and the corners stay concentric
+@mixin _buttonGroupBorder() {
+    --_buttonGroup-borderWidth: var(--buttonGroup-border-borderWidth);
+}
 
-        // in a column the top corners belong to the first item, the bottom corners to the last
-        &:where([pgs*="'btgVertical'"]) {
-            >#{$notFirst}:where(a, button, [pgs~="button"], [pgs*="button\5B"]),
-            >#{$notFirst}>:where(a, button, [pgs~="button"], [pgs*="button\5B"]) {
-                border-start-start-radius: 0;
-                border-start-end-radius: 0;
-            }
+//## NOT LINES
+// no hairline between the items: the gap alone parts them (the line before an inputForButtonGroup too)
+@mixin _buttonGroupNotLines() {
+    >:where(*)+:where(*)::before,
+    >:where(*):has(+ [pgs*="'inputForButtonGroup'"])::after { content: none; }
+}
 
-            >#{$notLast}:where(a, button, [pgs~="button"], [pgs*="button\5B"]),
-            >#{$notLast}>:where(a, button, [pgs~="button"], [pgs*="button\5B"]) {
-                border-end-start-radius: 0;
-                border-end-end-radius: 0;
-            }
-        }
-    }
+//# BUTTON GROUP
+:is([pgs~="buttonGroup"], [pgs*="buttonGroup\5B"]) {
+    @include _buttonGroup();
+    @include _buttonGroupLines();
 
-    //## fill
-    // the group takes the whole width of its container; in a row the buttons share it in equal parts
-    &:where([pgs*="'btgFill'"]) {
-        width: auto;
-
-        &:where(:not([pgs*="'btgVertical'"]))>:where(*) { flex: 1 1 0; }
-    }
-
-    //## navSmart
-    // as round as the pill of a navSmart bar, whatever the height of its items (btnForNavSmart makes them taller than
-    // a control, and the radius worked out from a control would no longer be a pill)
-    &:where([pgs*="'btgForNavSmart'"]) { --buttonGroup-borderRadius: 999px; }
-
-    //## border
-    // a border round the group, the width and color of every other border (--border-width, --border-color). The
-    // inset counts it, so btnForButtonGroup keeps the group as tall as a control and the corners stay concentric
-    &:where([pgs*="'btgBorder'"]) { --buttonGroup-borderWidth: var(--border-width); }
-
-    //## no lines
-    // no hairline between the items: the gap alone parts them (the line before an inputForButtonGroup too)
-    &:where([pgs*="'btgNotLines'"]) {
-        >:where(*)+:where(*)::before,
-        >:where(*):has(+ [pgs*="'inputForButtonGroup'"])::after { content: none; }
-    }
+    &:where([pgs*="'btgVertical'"]) { @include _buttonGroupVertical(); }
+    &:where([pgs*="'btgJoined'"]) { @include _buttonGroupJoined(); }
+    &:where([pgs*="'btgFill'"]) { @include _buttonGroupFill(); }
+    &:where([pgs*="'btgForNavSmart'"]) { @include _buttonGroupForNavSmart(); }
+    &:where([pgs*="'btgBorder'"]) { @include _buttonGroupBorder(); }
+    // after btgVertical, whose lines it removes too
+    &:where([pgs*="'btgNotLines'"]) { @include _buttonGroupNotLines(); }
 }
