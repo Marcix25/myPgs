@@ -2,7 +2,7 @@
 
 # Badge
 
-Collection of compact indicators for displaying categories, priorities, and visual states with consistent color variants.
+Collection of compact indicators for displaying categories, priorities, and visual states with consistent color variants. Its variables have their value on :root, so a project restyles every badge from its own :root and one badge from a class: --badge-color, --badge-background, --badge-borderRadius, --badge-padding, --badge-fontSize, --badge-fontWeight, --badge-icon-size, and --badge-gap, the space after the icon or the dot, half the padding unless it is set. An option reads the variables that carry its name, not the plain ones: --badge-large-padding, --badge-large-fontSize and --badge-large-icon-size for badgeLarge, --badge-dot-size for badgeDot, --badge-primary-background and --badge-primary-color for badgePrimary, and the same two for every color.
 
 ## PGS
 

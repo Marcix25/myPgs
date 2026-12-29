@@ -1,24 +1,75 @@
+//# VARIABLES
+// every public variable of the badge, at no specificity, so a project's own :root always wins; a class sets them on one
+// badge. An option reads the variables that carry its name (--badge-large-* for badgeLarge), not the plain ones
+:where(:root) {
+    --badge-color: var(--color-black);
+    --badge-background: var(--color-box);
+    --badge-borderRadius: var(--borderRadius-paragraphs);
+    // --badge-gap, the space after the icon or the dot, is half the padding: it has no value here, set one to fix it
+    --badge-padding: 0.85rem;
+    --badge-fontSize: 1.25rem;
+    --badge-fontWeight: 600;
+    --badge-icon-size: 1.10rem;
+
+    //# OPTION
+    //## badgeLarge
+    // the text at the size of the body text, the icon and the padding in the same proportion as the base badge
+    --badge-large-padding: calc(var(--font-size-text) * 0.68);
+    --badge-large-fontSize: var(--font-size-text);
+    --badge-large-icon-size: calc(var(--font-size-text) * 0.88);
+    //## badgeDot
+    --badge-dot-size: 0.65em;
+    //## emphasis
+    // Primary and Strong are the looks of btnPrimary and btnStrong: the solid primary color and the stronger one. Soft has
+    // no button of its own: the light background with the strong text
+    --badge-primary-background: var(--color-primary);
+    --badge-primary-color: var(--color-primary-text);
+    --badge-strong-background: var(--color-primary-strong);
+    --badge-strong-color: var(--color-white);
+    --badge-soft-background: var(--color-primary-soft);
+    --badge-soft-color: var(--color-primary-strong);
+    // Secondary is the look of btnSecondary; SecondarySoft is badgeSoft in the secondary color
+    --badge-secondary-background: var(--color-secondary);
+    --badge-secondary-color: var(--color-secondary-text);
+    --badge-secondarySoft-background: var(--color-secondary-soft);
+    --badge-secondarySoft-color: var(--color-secondary-strong);
+    --badge-success-background: var(--color-success-soft);
+    --badge-success-color: var(--color-success);
+    --badge-warning-background: var(--color-warning-soft);
+    --badge-warning-color: var(--color-warning);
+    --badge-error-background: var(--color-error-soft);
+    --badge-error-color: var(--color-error);
+    --badge-info-background: var(--color-info-soft);
+    --badge-info-color: var(--color-info);
+    --badge-neutral-background: var(--color-box-transparent);
+    --badge-neutral-color: var(--color-text);
+}
+
+//# BASE
 // The badge stays on one line and, when it is wider than its container, ends its text with an ellipsis:
 // an inline-block, since a text-overflow needs the text in a block container (in a flex container the
 // text is an anonymous item and is only clipped). The space after the icon is its margin, so the icon
 // goes before the text. badgeWrap lets the text go to the next line beside the icon
 @mixin _badge() {
-    --badge-background: var(--color-box);
-    --badge-color: var(--color-black);
-    --badge-size: 0.85rem;
-    --badge-fontSize: 1.25rem;
-    --badge-icon-size: 1.10rem;
+    // the values in use: an option changes these, the properties are written here and nowhere else
+    --_badge-color: var(--badge-color);
+    --_badge-background: var(--badge-background);
+    --_badge-padding: var(--badge-padding);
+    --_badge-gap: var(--badge-gap, calc(var(--_badge-padding) / 2));
+    --_badge-fontSize: var(--badge-fontSize);
+    --_badge-icon-size: var(--badge-icon-size);
     display: inline-block;
     vertical-align: middle;
     width: max-content;
     max-width: 100%;
     min-width: 0;
-    padding: var(--badge-size);
-    border-radius: var(--borderRadius-paragraphs);
-    background: var(--badge-background);
-    color: var(--badge-color);
-    font-size: var(--badge-fontSize);
-    font-weight: 600;
+    gap: var(--_badge-gap);
+    padding: var(--_badge-padding);
+    border-radius: var(--badge-borderRadius);
+    background: var(--_badge-background);
+    color: var(--_badge-color);
+    font-size: var(--_badge-fontSize);
+    font-weight: var(--badge-fontWeight);
     line-height: 1;
     text-decoration: none;
     white-space: nowrap;
@@ -27,9 +78,9 @@
     text-overflow: ellipsis;
 
     :where(i, [pgs~="icon"], [pgs*="icon\5B"]) {
-        color: var(--badge-color);
-        font-size: var(--badge-icon-size);
-        --icon-size: var(--badge-icon-size);
+        color: var(--_badge-color);
+        font-size: var(--_badge-icon-size);
+        --icon-size: var(--_badge-icon-size);
         // a box of its own for the outline icons too: they are inline, and an inline element takes no scale
         display: inline-grid;
         place-items: center;
@@ -37,16 +88,39 @@
         // on the baseline of the text the glyph is level with the capitals, and the two are rounded to the
         // pixel together: with middle the icon sat lower, by an amount that changed with the place on the page
         vertical-align: baseline;
-        margin-inline-end: calc(var(--badge-size) / 2);
+        margin-inline-end: var(--_badge-gap);
     }
 }
 
-// Wrap: a flex row, the icon on the left and the text that goes to the next line beside it, with no
+//# OPTION
+//## LARGE
+@mixin _badgeLarge() {
+    --_badge-padding: var(--badge-large-padding);
+    --_badge-fontSize: var(--badge-large-fontSize);
+    --_badge-icon-size: var(--badge-large-icon-size);
+}
+
+//## DOT
+@mixin _badgeDot() {
+    &::before {
+        content: "";
+        display: inline-block;
+        vertical-align: middle;
+        margin-inline-end: var(--_badge-gap);
+        inline-size: var(--badge-dot-size);
+        block-size: var(--badge-dot-size);
+        flex: 0 0 auto;
+        border-radius: 50%;
+        background: currentColor;
+    }
+}
+
+//## WRAP
+// a flex row, the icon on the left and the text that goes to the next line beside it, with no
 // ellipsis
 @mixin _badgeWrap() {
     display: inline-flex;
     align-items: center;
-    gap: calc(var(--badge-size) / 2);
     line-height: 1.25;
     white-space: normal;
     overflow: visible;
@@ -61,84 +135,86 @@
     &::before { margin-inline-end: 0; }
 }
 
+//# EMPHASIS
+//## PRIMARY
+@mixin _badgePrimary() {
+    --_badge-background: var(--badge-primary-background);
+    --_badge-color: var(--badge-primary-color);
+}
+
+//## STRONG
+@mixin _badgeStrong() {
+    --_badge-background: var(--badge-strong-background);
+    --_badge-color: var(--badge-strong-color);
+}
+
+//## SOFT
+@mixin _badgeSoft() {
+    --_badge-background: var(--badge-soft-background);
+    --_badge-color: var(--badge-soft-color);
+}
+
+//## SECONDARY
+@mixin _badgeSecondary() {
+    --_badge-background: var(--badge-secondary-background);
+    --_badge-color: var(--badge-secondary-color);
+}
+
+//## SECONDARY SOFT
+@mixin _badgeSecondarySoft() {
+    --_badge-background: var(--badge-secondarySoft-background);
+    --_badge-color: var(--badge-secondarySoft-color);
+}
+
+//## SUCCESS
+@mixin _badgeSuccess() {
+    --_badge-background: var(--badge-success-background);
+    --_badge-color: var(--badge-success-color);
+}
+
+//## WARNING
+@mixin _badgeWarning() {
+    --_badge-background: var(--badge-warning-background);
+    --_badge-color: var(--badge-warning-color);
+}
+
+//## ERROR
+@mixin _badgeError() {
+    --_badge-background: var(--badge-error-background);
+    --_badge-color: var(--badge-error-color);
+}
+
+//## INFO
+@mixin _badgeInfo() {
+    --_badge-background: var(--badge-info-background);
+    --_badge-color: var(--badge-info-color);
+}
+
+//## NEUTRAL
+@mixin _badgeNeutral() {
+    --_badge-background: var(--badge-neutral-background);
+    --_badge-color: var(--badge-neutral-color);
+}
+
+//# BADGE
 :is([pgs~="badge"], [pgs*="badge\5B"]) {
     @include _badge();
 
-    // Primary and Strong are the looks of btnPrimary and btnStrong: the solid primary color and the
-    // stronger one. Soft has no button of its own: the light background with the strong text
-    &:where([pgs*="'badgePrimary'"]) {
-        --badge-background: var(--color-primary);
-        --badge-color: var(--color-primary-text);
-    }
-
-    &:where([pgs*="'badgeStrong'"]) {
-        --badge-background: var(--color-primary-strong);
-        --badge-color: var(--color-white);
-    }
-
-    &:where([pgs*="'badgeSoft'"]) {
-        --badge-background: var(--color-primary-soft);
-        --badge-color: var(--color-primary-strong);
-    }
-
-    // Secondary is the look of btnSecondary; SecondarySoft is badgeSoft in the secondary color
-    &:where([pgs*="'badgeSecondary'"]) {
-        --badge-background: var(--color-secondary);
-        --badge-color: var(--color-secondary-text);
-    }
-
-    &:where([pgs*="'badgeSecondarySoft'"]) {
-        --badge-background: var(--color-secondary-soft);
-        --badge-color: var(--color-secondary-strong);
-    }
-
-    &:where([pgs*="'badgeSuccess'"]) {
-        --badge-background: var(--color-success-soft);
-        --badge-color: var(--color-success);
-    }
-
-    &:where([pgs*="'badgeWarning'"]) {
-        --badge-background: var(--color-warning-soft);
-        --badge-color: var(--color-warning);
-    }
-
-    &:where([pgs*="'badgeError'"]) {
-        --badge-background: var(--color-error-soft);
-        --badge-color: var(--color-error);
-    }
-
-    &:where([pgs*="'badgeInfo'"]) {
-        --badge-background: var(--color-info-soft);
-        --badge-color: var(--color-info);
-    }
-
-    &:where([pgs*="'badgeNeutral'"]) {
-        --badge-background: var(--color-box-transparent);
-        --badge-color: var(--color-text);
-    }
-
-    // Large: the text at the size of the body text, the icon and the padding in the same proportion
-    // as the base badge
-    &:where([pgs*="'badgeLarge'"]) {
-        --badge-fontSize: var(--font-size-text);
-        --badge-icon-size: calc(var(--font-size-text) * 0.88);
-        --badge-size: calc(var(--font-size-text) * 0.68);
-    }
-
-    &:where([pgs*="'badgeDot'"]) {
-        &::before {
-            content: "";
-            display: inline-block;
-            vertical-align: middle;
-            margin-inline-end: calc(var(--badge-size) / 2);
-            inline-size: 0.65em;
-            block-size: 0.65em;
-            flex: 0 0 auto;
-            border-radius: 50%;
-            background: currentColor;
-        }
-    }
-
+    //## type
+    &:where([pgs*="'badgeLarge'"]) { @include _badgeLarge(); }
+    &:where([pgs*="'badgeDot'"]) { @include _badgeDot(); }
     // after badgeDot, so that the margin of its dot gives way to the gap
     &:where([pgs*="'badgeWrap'"]) { @include _badgeWrap(); }
+
+    //## emphasis
+    &:where([pgs*="'badgePrimary'"]) { @include _badgePrimary(); }
+    &:where([pgs*="'badgeStrong'"]) { @include _badgeStrong(); }
+    &:where([pgs*="'badgeSoft'"]) { @include _badgeSoft(); }
+    &:where([pgs*="'badgeSecondary'"]) { @include _badgeSecondary(); }
+    &:where([pgs*="'badgeSecondarySoft'"]) { @include _badgeSecondarySoft(); }
+    &:where([pgs*="'badgeSuccess'"]) { @include _badgeSuccess(); }
+    &:where([pgs*="'badgeWarning'"]) { @include _badgeWarning(); }
+    &:where([pgs*="'badgeError'"]) { @include _badgeError(); }
+    &:where([pgs*="'badgeInfo'"]) { @include _badgeInfo(); }
+    &:where([pgs*="'badgeNeutral'"]) { @include _badgeNeutral(); }
 }

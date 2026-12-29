@@ -57,7 +57,7 @@
     position: absolute;
     inset-block-start: -0.35rem;
     inset-inline-end: -0.35rem;
-    /* --badge-size: 0.25rem;
+    /* --badge-padding: 0.25rem;
     --badge-fontSize: 0.7rem; */
     text-transform: uppercase;
     letter-spacing: 0.05em;
