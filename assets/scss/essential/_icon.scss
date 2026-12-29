@@ -27,45 +27,111 @@
 // Every glyph has the same weight, --icon-weight (500 by default, a little heavier than the 2px stroke of Lucide, which is 400; 100 to 900), whatever the text around it. A glyph is drawn as
 // its outline; iconSolid draws the solid shape instead, iconDuotone the outline over a tint of the solid shape.
 
-// the size of every icon, unless a container or the icon itself sets its own: 1.25em, a quarter larger than
-// the text around it, the size the Lucide drawings are made for (their 2px stroke reads as in Lucide). An unregistered custom property is inherited as written, so the em is resolved where
-// the icon reads it, not on :root. At no specificity, so a project's own :root always wins
+//# VARIABLES
 :where(:root) {
+    //+ the icon
+    // these are read by the icon from what is around it: a component, a container or the icon itself sets them, and
+    // the nearest one wins. So the options below write them too, with no private copy: an icon inside the
+    // element, or an icon font that reads --icon-size, follows
+    // 1.25em, a quarter larger than the text around it, the size the Lucide drawings are made for (their 2px stroke
+    // reads as in Lucide). An unregistered custom property is inherited as written, so the em is resolved where
+    // the icon reads it, not here
     --icon-size: 1.25em;
+    --icon-weight: 500;
+    --icon-fill: 0; // 1 draws the solid shape
+    // --icon-color: the color of the text, unless it is set
+
+    // the font of another icon pack: with it go --icon-weight and the --icon-glyph-* below
+    --icon-font: myIcons;
+
+    //+ iconDuotone
+    // --icon-duotone-color: the color of the icon, unless it is set
+    --icon-duotone-opacity: .32;
+
+    //+ iconMedium, iconLarge
+    // one and a half times the text, then the same step again
+    --icon-medium-size: 1.5em;
+    --icon-large-size: 2.25em;
+
+    //+ iconBoxed
+    // --icon-boxed-size: the diameter of the circle, twice --icon-size unless it is set
+    --icon-boxed-padding: .5rem;
+    --icon-boxed-background: var(--color-box-transparent);
+
+    //+ iconBoxedInverted
+    // currentColor is resolved on the icon, so color tints the circle
+    --icon-boxedInverted-color: var(--color-background);
+    --icon-boxedInverted-background: currentColor;
+
+    //+ the glyphs
+    // a character of the system for every glyph the components or the examples write, so that none is ever a gap: the
+    // ones of the myIcons font take their place, from features/_iconFont.scss (the 4 core ones, the iconFont feature)
+    // and from the myIcons stylesheet (all of them), both on :root. At no specificity, so any :root wins
+    --icon-glyph-chevronDown: "\25BE";
+    --icon-glyph-check: "\2713";
+    --icon-glyph-close: "\2715";
+    --icon-glyph-circle: "\25CB";
+    --icon-glyph-circleXmark: var(--icon-glyph-close);
+    --icon-glyph-circleCheck: var(--icon-glyph-check);
+    --icon-glyph-circleInfo: "i";
+    --icon-glyph-triangleExclamation: "!";
+    --icon-glyph-magnifyingGlass: "\1F50D\FE0E";
+    --icon-glyph-hamburger: "\2261";
+    --icon-glyph-hamburgerTwo: "=";
+    --icon-glyph-sun: "\2600\FE0E";
+    --icon-glyph-moon: "\263E\FE0E";
+    --icon-glyph-star: "\2605";
 }
 
-// a character of the system for every glyph the components or the examples write, so that none is ever a gap: the
-// ones of the myIcons font take their place, from features/_iconFont.scss (the 4 core ones, the iconFont feature)
-// and from the myIcons stylesheet (all of them), both on :root. At no specificity, so any :root wins
-$icons-system: (
-    chevronDown: '"\\25BE"',
-    check: '"\\2713"',
-    close: '"\\2715"',
-    circle: '"\\25CB"',
-    circleXmark: var(--icon-glyph-close),
-    circleCheck: var(--icon-glyph-check),
-    circleInfo: '"i"',
-    triangleExclamation: '"!"',
-    magnifyingGlass: '"\\1F50D\\FE0E"',
-    hamburger: '"\\2261"',
-    hamburgerTwo: '"="',
-    sun: '"\\2600\\FE0E"',
-    moon: '"\\263E\\FE0E"',
-    star: '"\\2605"',
-);
+//# OPTIONS
+//## iconBoxedInverted
+// the colors swapped: the surface takes the text color and the glyph the page background, so
+// the box reads as a filled mark instead of a tint
+@mixin _iconBoxedInverted() {
+    --_icon-boxed-background: var(--icon-boxedInverted-background);
+    --icon-color: var(--icon-boxedInverted-color);
+}
 
-:where(:root) {
-    @each $name, $char in $icons-system {
-        --icon-glyph-#{$name}: #{$char};
+//## iconDuotone
+// the outline over the solid shape in a second color, the same character twice in one grid cell:
+// --icon-duotone-color (the icon color by default) at --icon-duotone-opacity
+// The outline is laid over the solid shape out of the flow, at the place the solid one would take alone: the
+// top of the inline grid of a plain icon, the middle of the circle of iconBoxed, which is a flex box and
+// would otherwise put the two layers side by side
+// In the active state of its control (--icon-fill: 1) it turns solid like an outline icon: the solid shape takes
+// the icon color at full opacity and the outline goes, or it would close the details cut out of the shape
+@mixin _iconDuotone() {
+    display: inline-grid;
+    place-items: center;
+    position: relative;
+    isolation: isolate;
+    // the grid takes the line in place of its ::before: the same offset of iconBase(), or a duotone icon
+    // would sit higher than an outline one beside the same text
+    vertical-align: calc(var(--icon-size) * -.125);
+
+    &::before {
+        font-variation-settings: "FILL" 1, "TONE" 0;
+        color: color-mix(in srgb, var(--icon-color, currentColor) calc(var(--icon-fill) * 100%), var(--icon-duotone-color, var(--icon-color, currentColor)));
+        opacity: max(var(--icon-duotone-opacity), var(--icon-fill));
+    }
+
+    &::after {
+        @include iconBase();
+        @include iconGlyph();
+        position: absolute;
+        font-variation-settings: "FILL" 0, "TONE" 0;
+        opacity: calc(1 - var(--icon-fill));
+        z-index: 1;
     }
 }
 
+//# COMPONENT
 :is([pgs~="icon"], [pgs*="icon\5B"]) {
     &::before{ @include iconBase(); }
 
     // the second layer of a two-layer font glyph (Font Awesome duotone draws it on ::after) at the size
     // of the first, which iconBase() gives ::before: the two layers then stay one glyph at any --icon-size
-    &::after { font-size: var(--icon-size, 1.25em); }
+    &::after { font-size: var(--icon-size); }
 
     // the character of the option, in the font of myIcons: the icon-* options, the ones carried here and the
     // ones of the myIcons pack, written the same way
@@ -74,12 +140,22 @@ $icons-system: (
     // the paint of a glyph of your own drawn through a mask, a class that starts with icon- (.icon-cookie)
     &:where([class^="icon-"], [class*=" icon-"])::before { @include iconPaint(); }
 
-    // the key is the bare glyph name, so both prefixes are written out here: the character goes on
-    // --icon-glyph-*, away from the icon's own configuration, and the option keeps the icon- form that is
-    // written in the markup
-    @each $name, $char in $icons-system {
-        &:where([pgs*="'icon-#{$name}'"]) { --icon: var(--icon-glyph-#{$name}); }
-    }
+    // the character of each glyph goes on --icon-glyph-*, away from the icon's own configuration, and the option
+    // keeps the icon- form that is written in the markup
+    &:where([pgs*="'icon-chevronDown'"]) { --icon: var(--icon-glyph-chevronDown); }
+    &:where([pgs*="'icon-check'"]) { --icon: var(--icon-glyph-check); }
+    &:where([pgs*="'icon-close'"]) { --icon: var(--icon-glyph-close); }
+    &:where([pgs*="'icon-circle'"]) { --icon: var(--icon-glyph-circle); }
+    &:where([pgs*="'icon-circleXmark'"]) { --icon: var(--icon-glyph-circleXmark); }
+    &:where([pgs*="'icon-circleCheck'"]) { --icon: var(--icon-glyph-circleCheck); }
+    &:where([pgs*="'icon-circleInfo'"]) { --icon: var(--icon-glyph-circleInfo); }
+    &:where([pgs*="'icon-triangleExclamation'"]) { --icon: var(--icon-glyph-triangleExclamation); }
+    &:where([pgs*="'icon-magnifyingGlass'"]) { --icon: var(--icon-glyph-magnifyingGlass); }
+    &:where([pgs*="'icon-hamburger'"]) { --icon: var(--icon-glyph-hamburger); }
+    &:where([pgs*="'icon-hamburgerTwo'"]) { --icon: var(--icon-glyph-hamburgerTwo); }
+    &:where([pgs*="'icon-sun'"]) { --icon: var(--icon-glyph-sun); }
+    &:where([pgs*="'icon-moon'"]) { --icon: var(--icon-glyph-moon); }
+    &:where([pgs*="'icon-star'"]) { --icon: var(--icon-glyph-star); }
 
     //+ ICON SOLID
     // the solid shape of the glyph instead of its outline, the default: the FILL axis of the font
@@ -87,7 +163,7 @@ $icons-system: (
 
     //+ ICON WEIGHT
     // the stroke of the glyph, one option per step of the wght axis of the font: iconWeight100 to iconWeight900
-    // set --icon-weight (500 when none is written; 400 is the 2px stroke of Lucide)
+    // set --icon-weight (500 on :root; 400 is the 2px stroke of Lucide)
     &:where([pgs*="'iconWeight100'"]) { --icon-weight: 100; }
     &:where([pgs*="'iconWeight200'"]) { --icon-weight: 200; }
     &:where([pgs*="'iconWeight300'"]) { --icon-weight: 300; }
@@ -99,68 +175,26 @@ $icons-system: (
     &:where([pgs*="'iconWeight900'"]) { --icon-weight: 900; }
 
     //+ ICON DUOTONE
-    // the outline over the solid shape in a second color, the same character twice in one grid cell:
-    // --icon-duotone-color (the icon color by default) at --icon-duotone-opacity (.32)
-    // The outline is laid over the solid shape out of the flow, at the place the solid one would take alone: the
-    // top of the inline grid of a plain icon, the middle of the circle of iconBoxed, which is a flex box and
-    // would otherwise put the two layers side by side
-    // In the active state of its control (--icon-fill: 1) it turns solid like an outline icon: the solid shape takes
-    // the icon color at full opacity and the outline goes, or it would close the details cut out of the shape
-    &:where([pgs*="'iconDuotone'"]) {
-        display: inline-grid;
-        place-items: center;
-        position: relative;
-        isolation: isolate;
-        // the grid takes the line in place of its ::before: the same offset of iconBase(), or a duotone icon
-        // would sit higher than an outline one beside the same text
-        vertical-align: calc(var(--icon-size, 1.25em) * -.125);
+    &:where([pgs*="'iconDuotone'"]) { @include _iconDuotone(); }
 
-        &::before {
-            font-variation-settings: "FILL" 1, "TONE" 0;
-            color: color-mix(in srgb, var(--icon-color, currentColor) calc(var(--icon-fill, 0) * 100%), var(--icon-duotone-color, var(--icon-color, currentColor)));
-            opacity: max(var(--icon-duotone-opacity, .32), var(--icon-fill, 0));
-        }
-
-        &::after {
-            @include iconBase();
-            @include iconGlyph();
-            position: absolute;
-            font-variation-settings: "FILL" 0, "TONE" 0;
-            opacity: calc(1 - var(--icon-fill, 0));
-            z-index: 1;
-        }
-    }
+    //+ ICON MEDIUM, ICON LARGE
+    &:where([pgs*="'iconMedium'"]) { --icon-size: var(--icon-medium-size); }
+    &:where([pgs*="'iconLarge'"]) { --icon-size: var(--icon-large-size); }
 
     //+ ICON BOX
     // iconBoxedInverted is a boxed icon on its own, so it does not need iconBoxed next to it
     &:where([pgs*="'iconBoxed'"], [pgs*="'iconBoxedInverted'"]) { @include boxed(); }
+    &:where([pgs*="'iconBoxedInverted'"]) { @include _iconBoxedInverted(); }
 
     // the shape of the circle once more, outside :where(): the box is the element itself, and an icon
     // font sets display and width on it with a class of the same weight (Font Awesome: inline-block,
-    // 1.25em), which, loaded after, would turn the circle into a strip as wide as its container. Only
-    // the shape: the colors and --boxed-* stay at the weight of an option, for a project to set them
+    // 1.25em), which, loaded after, would turn the circle into a strip as wide as its container
     &[pgs*="'iconBoxed'"],
     &[pgs*="'iconBoxedInverted'"] { @include boxedGeometry(); }
-
-    //+ ICON BOXED INVERTED
-    // the colors swapped: the surface takes the text color and the glyph the page background, so
-    // the box reads as a filled mark instead of a tint. color tints it, --boxed-color repaints the glyph
-    &:where([pgs*="'iconBoxedInverted'"]) {
-        --boxed-color: var(--color-background);
-        --boxed-background: currentColor;
-        --icon-color: var(--boxed-color);
-    }
 
     // a font glyph is a character: it takes color, not --icon-color, and the text color is the one of
     // the surface. Outside :where(), for a font sets the color of its layers (Font Awesome duotone) with
     // a class and the pseudo-element, the same weight
     &[pgs*="'iconBoxedInverted'"]::before,
-    &[pgs*="'iconBoxedInverted'"]::after { color: var(--boxed-color); }
-
-    //+ ICON MEDIUM
-    // one and a half times the text, then the same step again for iconLarge
-    &:where([pgs*="'iconMedium'"]) { --icon-size: 1.5em; }
-
-    //+ ICON LARGE
-    &:where([pgs*="'iconLarge'"]) { --icon-size: 2.25em; }
+    &[pgs*="'iconBoxedInverted'"]::after { color: var(--icon-boxedInverted-color); }
 }

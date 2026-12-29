@@ -228,7 +228,7 @@
     // the other way round, and two variables that read each other are both lost
     --_button-paddingInline: max(0px, calc(var(--button-paddingBlock, var(--_button-padding) / 2) - var(--_button-inset)));
     // as wide as the height of the button, or as the icon and its padding when the button has no height of its own
-    --_button-minInlineSize: max(calc(var(--_button-minHeight) - var(--_button-inset) * 2), calc(var(--icon-size, 1.25em) + var(--_button-paddingBlock) * 2));
+    --_button-minInlineSize: max(calc(var(--_button-minHeight) - var(--_button-inset) * 2), calc(var(--icon-size) + var(--_button-paddingBlock) * 2));
     flex: 0 0;
     aspect-ratio: 1;
     justify-content: center;
@@ -237,8 +237,8 @@
     :where(i, [pgs~="icon"], [pgs*="icon\5B"]) {
         display: inline-grid;
         place-items: center;
-        inline-size: var(--icon-size, 1.25em);
-        block-size: var(--icon-size, 1.25em);
+        inline-size: var(--icon-size);
+        block-size: var(--icon-size);
         line-height: 1;
         aspect-ratio: 1;
     }

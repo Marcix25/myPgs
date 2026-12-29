@@ -12,7 +12,7 @@
 // Which glyphs mypgs carries is the CORE_ICONS list below, and the pack marks the same ones core in its
 // ICONS.md (its scripts/package_icons.py cuts the core font from those): the two lists have to agree, the
 // script stops if they do not. The other glyphs a component writes (alerts, search) come from the myIcons
-// stylesheet, with a character of the system in their place without it ($icons-system, essential/_icon.scss).
+// stylesheet, with a character of the system in their place without it (the --icon-glyph-* of essential/_icon.scss).
 // The core glyphs and the star are drawings of our own, not of Lucide: that is why its license is not here.
 // Redraw a glyph of Lucide before adding it.
 // Add a name only when a component of the library draws that glyph on its own,

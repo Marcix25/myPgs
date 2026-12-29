@@ -6,14 +6,14 @@ The glyphs the library draws itself, as characters of the myIcons variable font,
 
 ## PGS
 
-- `icon`: draws a glyph on the element, taking its size from the font size and its color from the text color, so it follows whatever surrounds it. Set --icon-size on it, or on anything above it, to size a glyph away from the text around it, and --icon-color to paint it away from the text color; both are read with a fallback (1.25em, a quarter larger than the text around it, and currentColor), so an icon that is given neither keeps following its surroundings.
+- `icon`: draws a glyph on the element, taking its size from the font size and its color from the text color, so it follows whatever surrounds it. Set --icon-size on it, or on anything above it, to size a glyph away from the text around it, and --icon-color to paint it away from the text color; the first is 1.25em on :root, a quarter larger than the text around it, and the second has no value, which is the color of the text, so an icon that is given neither keeps following its surroundings.
 
 ## PGS Options (component brackets)
 
-- `iconBoxed`: turns the element into the circular surface a glyph sits inside. It is the container and says nothing about what it holds, so a built-in glyph and an icon from any other set sit in it alike, on the same element, `<i class="fa-duotone fa-solid fa-users" pgs="icon['iconBoxed']"></i>`: the shape of the circle outweighs the display and width an icon font sets with its own class, while its colors and --boxed-* keep the weight of an option, for a project to set them.
-- `iconBoxedInverted`: the surface of iconBoxed with its colors swapped, written on its own, `icon['iconBoxedInverted' 'icon-check']`, with no iconBoxed next to it: the surface is filled with the text color and the glyph takes the page background (--color-background), so the box reads as a solid mark rather than a tint. Set color on it to change the fill, and --boxed-color to paint the glyph another color; a font glyph takes it as its color.
-- `iconMedium`: sets --icon-size to 1.5em, a preset for a glyph that needs to stand out a little more than the size it inherits from the surrounding text.
-- `iconLarge`: sets --icon-size to 2.25em, the next preset up from iconMedium (the same step of one and a half), for a glyph that has to stand out clearly from the text around it.
+- `iconBoxed`: turns the element into the circular surface a glyph sits inside. It is the container and says nothing about what it holds, so a built-in glyph and an icon from any other set sit in it alike, on the same element, `<i class="fa-duotone fa-solid fa-users" pgs="icon['iconBoxed']"></i>`: the shape of the circle outweighs the display and width an icon font sets with its own class, while its colors keep the weight of an option, for a project to set them. Its variables are --icon-boxed-background, --icon-boxed-padding and --icon-boxed-size, the diameter, which is twice --icon-size and has no value until you set one.
+- `iconBoxedInverted`: the surface of iconBoxed with its colors swapped, written on its own, `icon['iconBoxedInverted' 'icon-check']`, with no iconBoxed next to it: the surface is filled with the text color and the glyph takes the page background (--color-background), so the box reads as a solid mark rather than a tint. Set color on it to change the fill, --icon-boxedInverted-background to fill it with a color that is not the one of the text, and --icon-boxedInverted-color to paint the glyph another color; a font glyph takes it as its color.
+- `iconMedium`: sets --icon-size to --icon-medium-size (1.5em), a preset for a glyph that needs to stand out a little more than the size it inherits from the surrounding text.
+- `iconLarge`: sets --icon-size to --icon-large-size (2.25em), the next preset up from iconMedium (the same step of one and a half), for a glyph that has to stand out clearly from the text around it.
 - `iconSolid`: draws the solid shape of the glyph instead of its outline, which is the default (the FILL axis of the font, --icon-fill: 1). Its weight is still --icon-weight, `icon['icon-star' 'iconSolid']`.
 - `iconWeight100`: sets --icon-weight to 100, the thinnest stroke.
 - `iconWeight200`: sets --icon-weight to 200, a very thin stroke.
@@ -58,6 +58,11 @@ The glyphs the library draws itself, as characters of the myIcons variable font,
 
 ## CSS Variables
 
+- `--icon-boxed-background`
+- `--icon-boxed-padding`
+- `--icon-boxed-size`
+- `--icon-boxedInverted-background`
+- `--icon-boxedInverted-color`
 - `--icon-color`
 - `--icon-duotone-color`
 - `--icon-duotone-opacity`
@@ -66,8 +71,19 @@ The glyphs the library draws itself, as characters of the myIcons variable font,
 - `--icon-glyph-check`
 - `--icon-glyph-chevronDown`
 - `--icon-glyph-circle`
+- `--icon-glyph-circleCheck`
+- `--icon-glyph-circleInfo`
 - `--icon-glyph-circleXmark`
 - `--icon-glyph-close`
+- `--icon-glyph-hamburger`
+- `--icon-glyph-hamburgerTwo`
+- `--icon-glyph-magnifyingGlass`
+- `--icon-glyph-moon`
+- `--icon-glyph-star`
+- `--icon-glyph-sun`
+- `--icon-glyph-triangleExclamation`
+- `--icon-large-size`
+- `--icon-medium-size`
 - `--icon-size`
 - `--icon-weight`
 

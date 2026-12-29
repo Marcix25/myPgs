@@ -8,13 +8,12 @@
 
 //## iconBase
 // the font-size takes --icon-size and the box is 1em of it: --icon-size read again for the width would be
-// resolved at that font-size, and a value in em (iconMedium, a vertical button) would count twice. Unset,
-// --icon-size is 1em, the size of the text around the icon.
+// resolved at that font-size, and a value in em (iconMedium, a vertical button) would count twice.
 // Only the box: the glyph is iconGlyph(), given only where a glyph of myIcons is written. The box alone draws
 // nothing, so an icon font of its own (Font Awesome) still paints its character on the same ::before
 @mixin iconBase() {
     line-height: 1;
-    font-size: var(--icon-size, 1.25em);
+    font-size: var(--icon-size);
     display: inline-block;
     width: 1em;
     height: 1em;
@@ -29,10 +28,10 @@
 // --icon-font is the font of another icon pack: with it go --icon-glyph-*, the characters the library draws by itself,
 // and --icon-weight, all on :root
 @mixin iconFont() {
-    font-family: var(--icon-font, myIcons), sans-serif;
+    font-family: var(--icon-font), sans-serif;
     font-style: normal;
-    font-weight: var(--icon-weight, 500);
-    font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+    font-weight: var(--icon-weight);
+    font-variation-settings: "FILL" var(--icon-fill), "TONE" 0;
     font-synthesis: none;
     letter-spacing: normal;
     text-indent: 0;
@@ -103,26 +102,27 @@
 @mixin boxedGeometry() {
     display: flex;
     flex-shrink: 0;
-    width: calc(var(--boxed-size, var(--font-size-text)) * 3);
-    height: calc(var(--boxed-size, var(--font-size-text)) * 3);
+    width: var(--_icon-boxed-size);
+    height: var(--_icon-boxed-size);
 }
 
+//### boxed
+// the circle of iconBoxed, also for an element of a project that is not an icon: its variables are --icon-boxed-*
 @mixin boxed() {
-    --boxed-size: calc(var(--icon-size, 1.25em) / 1.5);
-    --boxed-padding: .5rem;
-    --boxed-background: var(--color-box-transparent);
+    --_icon-boxed-size: var(--icon-boxed-size, calc(var(--icon-size) * 2));
+    --_icon-boxed-background: var(--icon-boxed-background);
     border-radius: 50%;
     aspect-ratio: 1;
     justify-content: center;
     align-items: center;
-    background-color: var(--boxed-background);
-    padding: var(--boxed-padding);
+    background-color: var(--_icon-boxed-background);
+    padding: var(--icon-boxed-padding);
     @include boxedGeometry();
 
     :where(i, [pgs~="icon"], [pgs*="icon\5B"]) {
         display: inline-grid;
         place-items: center;
-        block-size: var(--boxed-size);
+        block-size: calc(var(--_icon-boxed-size) / 3);
         aspect-ratio: 1;
     }
 }

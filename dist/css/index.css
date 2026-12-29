@@ -1212,17 +1212,17 @@
   transition: var(--clickable-transition);
   --icon: var(--checkbox-icon);
   line-height: 1;
-  font-size: var(--icon-size, 1.25em);
+  font-size: var(--icon-size);
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
   content: "";
   content: var(--icon);
-  font-family: var(--icon-font, myIcons), sans-serif;
+  font-family: var(--icon-font), sans-serif;
   font-style: normal;
-  font-weight: var(--icon-weight, 500);
-  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-weight: var(--icon-weight);
+  font-variation-settings: "FILL" var(--icon-fill), "TONE" 0;
   font-synthesis: none;
   letter-spacing: normal;
   text-indent: 0;
@@ -1837,17 +1837,17 @@
 
 :where([pgs~=listbox]) :where([pgs~=listbox-list-group]:not([hidden])):is([pgs-state~=open], [pgs-state~=closed])::after {
   line-height: 1;
-  font-size: var(--icon-size, 1.25em);
+  font-size: var(--icon-size);
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
   content: "";
   content: var(--icon);
-  font-family: var(--icon-font, myIcons), sans-serif;
+  font-family: var(--icon-font), sans-serif;
   font-style: normal;
-  font-weight: var(--icon-weight, 500);
-  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-weight: var(--icon-weight);
+  font-variation-settings: "FILL" var(--icon-fill), "TONE" 0;
   font-synthesis: none;
   letter-spacing: normal;
   text-indent: 0;
@@ -2089,17 +2089,17 @@
   color: inherit;
   --icon: var(--buttonChip-checkbox-icon);
   line-height: 1;
-  font-size: var(--icon-size, 1.25em);
+  font-size: var(--icon-size);
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
   content: "";
   content: var(--icon);
-  font-family: var(--icon-font, myIcons), sans-serif;
+  font-family: var(--icon-font), sans-serif;
   font-style: normal;
-  font-weight: var(--icon-weight, 500);
-  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-weight: var(--icon-weight);
+  font-variation-settings: "FILL" var(--icon-fill), "TONE" 0;
   font-synthesis: none;
   letter-spacing: normal;
   text-indent: 0;
@@ -2114,17 +2114,17 @@
   color: inherit;
   --icon: var(--buttonChip-radio-icon);
   line-height: 1;
-  font-size: var(--icon-size, 1.25em);
+  font-size: var(--icon-size);
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
   content: "";
   content: var(--icon);
-  font-family: var(--icon-font, myIcons), sans-serif;
+  font-family: var(--icon-font), sans-serif;
   font-style: normal;
-  font-weight: var(--icon-weight, 500);
-  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-weight: var(--icon-weight);
+  font-variation-settings: "FILL" var(--icon-fill), "TONE" 0;
   font-synthesis: none;
   letter-spacing: normal;
   text-indent: 0;
@@ -2174,7 +2174,7 @@
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnIconOnly'"]) {
   --_button-paddingInline: max(0px, calc(var(--button-paddingBlock, var(--_button-padding) / 2) - var(--_button-inset)));
-  --_button-minInlineSize: max(calc(var(--_button-minHeight) - var(--_button-inset) * 2), calc(var(--icon-size, 1.25em) + var(--_button-paddingBlock) * 2));
+  --_button-minInlineSize: max(calc(var(--_button-minHeight) - var(--_button-inset) * 2), calc(var(--icon-size) + var(--_button-paddingBlock) * 2));
   flex: 0 0;
   aspect-ratio: 1;
   justify-content: center;
@@ -2184,8 +2184,8 @@
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnIconOnly'"]) :where(i, [pgs~=icon], [pgs*="icon["]) {
   display: inline-grid;
   place-items: center;
-  inline-size: var(--icon-size, 1.25em);
-  block-size: var(--icon-size, 1.25em);
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
   line-height: 1;
   aspect-ratio: 1;
 }
@@ -2285,9 +2285,16 @@
 }
 :where(:root) {
   --icon-size: 1.25em;
-}
-
-:where(:root) {
+  --icon-weight: 500;
+  --icon-fill: 0;
+  --icon-font: myIcons;
+  --icon-duotone-opacity: .32;
+  --icon-medium-size: 1.5em;
+  --icon-large-size: 2.25em;
+  --icon-boxed-padding: .5rem;
+  --icon-boxed-background: var(--color-box-transparent);
+  --icon-boxedInverted-color: var(--color-background);
+  --icon-boxedInverted-background: currentColor;
   --icon-glyph-chevronDown: "\25BE";
   --icon-glyph-check: "\2713";
   --icon-glyph-close: "\2715";
@@ -2306,7 +2313,7 @@
 
 :is([pgs~=icon], [pgs*="icon["])::before {
   line-height: 1;
-  font-size: var(--icon-size, 1.25em);
+  font-size: var(--icon-size);
   display: inline-block;
   width: 1em;
   height: 1em;
@@ -2315,15 +2322,15 @@
 }
 
 :is([pgs~=icon], [pgs*="icon["])::after {
-  font-size: var(--icon-size, 1.25em);
+  font-size: var(--icon-size);
 }
 
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'icon-"])::before {
   content: var(--icon);
-  font-family: var(--icon-font, myIcons), sans-serif;
+  font-family: var(--icon-font), sans-serif;
   font-style: normal;
-  font-weight: var(--icon-weight, 500);
-  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-weight: var(--icon-weight);
+  font-variation-settings: "FILL" var(--icon-fill), "TONE" 0;
   font-synthesis: none;
   letter-spacing: normal;
   text-indent: 0;
@@ -2449,28 +2456,28 @@
   place-items: center;
   position: relative;
   isolation: isolate;
-  vertical-align: calc(var(--icon-size, 1.25em) * -0.125);
+  vertical-align: calc(var(--icon-size) * -0.125);
 }
 
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconDuotone'"])::before {
   font-variation-settings: "FILL" 1, "TONE" 0;
-  color: color-mix(in srgb, var(--icon-color, currentColor) calc(var(--icon-fill, 0) * 100%), var(--icon-duotone-color, var(--icon-color, currentColor)));
-  opacity: max(var(--icon-duotone-opacity, 0.32), var(--icon-fill, 0));
+  color: color-mix(in srgb, var(--icon-color, currentColor) calc(var(--icon-fill) * 100%), var(--icon-duotone-color, var(--icon-color, currentColor)));
+  opacity: max(var(--icon-duotone-opacity), var(--icon-fill));
 }
 
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconDuotone'"])::after {
   line-height: 1;
-  font-size: var(--icon-size, 1.25em);
+  font-size: var(--icon-size);
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
   content: "";
   content: var(--icon);
-  font-family: var(--icon-font, myIcons), sans-serif;
+  font-family: var(--icon-font), sans-serif;
   font-style: normal;
-  font-weight: var(--icon-weight, 500);
-  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-weight: var(--icon-weight);
+  font-variation-settings: "FILL" var(--icon-fill), "TONE" 0;
   font-synthesis: none;
   letter-spacing: normal;
   text-indent: 0;
@@ -2480,56 +2487,54 @@
   color: var(--icon-color, inherit);
   position: absolute;
   font-variation-settings: "FILL" 0, "TONE" 0;
-  opacity: calc(1 - var(--icon-fill, 0));
+  opacity: calc(1 - var(--icon-fill));
   z-index: 1;
 }
 
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconMedium'"]) {
+  --icon-size: var(--icon-medium-size);
+}
+
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconLarge'"]) {
+  --icon-size: var(--icon-large-size);
+}
+
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconBoxed'"], [pgs*="'iconBoxedInverted'"]) {
-  --boxed-size: calc(var(--icon-size, 1.25em) / 1.5);
-  --boxed-padding: .5rem;
-  --boxed-background: var(--color-box-transparent);
+  --_icon-boxed-size: var(--icon-boxed-size, calc(var(--icon-size) * 2));
+  --_icon-boxed-background: var(--icon-boxed-background);
   border-radius: 50%;
   aspect-ratio: 1;
   justify-content: center;
   align-items: center;
-  background-color: var(--boxed-background);
-  padding: var(--boxed-padding);
+  background-color: var(--_icon-boxed-background);
+  padding: var(--icon-boxed-padding);
   display: flex;
   flex-shrink: 0;
-  width: calc(var(--boxed-size, var(--font-size-text)) * 3);
-  height: calc(var(--boxed-size, var(--font-size-text)) * 3);
+  width: var(--_icon-boxed-size);
+  height: var(--_icon-boxed-size);
 }
 
 :is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconBoxed'"], [pgs*="'iconBoxedInverted'"]) :where(i, [pgs~=icon], [pgs*="icon["]) {
   display: inline-grid;
   place-items: center;
-  block-size: var(--boxed-size);
+  block-size: calc(var(--_icon-boxed-size) / 3);
   aspect-ratio: 1;
+}
+
+:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconBoxedInverted'"]) {
+  --_icon-boxed-background: var(--icon-boxedInverted-background);
+  --icon-color: var(--icon-boxedInverted-color);
 }
 
 :is([pgs~=icon], [pgs*="icon["])[pgs*="'iconBoxed'"], :is([pgs~=icon], [pgs*="icon["])[pgs*="'iconBoxedInverted'"] {
   display: flex;
   flex-shrink: 0;
-  width: calc(var(--boxed-size, var(--font-size-text)) * 3);
-  height: calc(var(--boxed-size, var(--font-size-text)) * 3);
-}
-
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconBoxedInverted'"]) {
-  --boxed-color: var(--color-background);
-  --boxed-background: currentColor;
-  --icon-color: var(--boxed-color);
+  width: var(--_icon-boxed-size);
+  height: var(--_icon-boxed-size);
 }
 
 :is([pgs~=icon], [pgs*="icon["])[pgs*="'iconBoxedInverted'"]::before, :is([pgs~=icon], [pgs*="icon["])[pgs*="'iconBoxedInverted'"]::after {
-  color: var(--boxed-color);
-}
-
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconMedium'"]) {
-  --icon-size: 1.5em;
-}
-
-:is([pgs~=icon], [pgs*="icon["]):where([pgs*="'iconLarge'"]) {
-  --icon-size: 2.25em;
+  color: var(--icon-boxedInverted-color);
 }
 
 :where(:root) {
@@ -2899,17 +2904,17 @@
 
 :is([pgs~=selectBox], [pgs*="selectBox["]) > :where([pgs~=_selectBox-button])::after {
   line-height: 1;
-  font-size: var(--icon-size, 1.25em);
+  font-size: var(--icon-size);
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
   content: "";
   content: var(--icon);
-  font-family: var(--icon-font, myIcons), sans-serif;
+  font-family: var(--icon-font), sans-serif;
   font-style: normal;
-  font-weight: var(--icon-weight, 500);
-  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-weight: var(--icon-weight);
+  font-variation-settings: "FILL" var(--icon-fill), "TONE" 0;
   font-synthesis: none;
   letter-spacing: normal;
   text-indent: 0;
@@ -3473,7 +3478,7 @@
 }
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol):where(:has(> :where(li) > :where(*) > :where([pgs*="'iconBoxed'"], [pgs*="'iconBoxedInverted'"]):first-child)) {
-  --_listGroup-item-paddingInline: calc((var(--listGroup-item-minHeight) - var(--icon-size, 1.25em) * 2) / 2);
+  --_listGroup-item-paddingInline: calc((var(--listGroup-item-minHeight) - var(--icon-size) * 2) / 2);
 }
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) {
@@ -3496,11 +3501,11 @@
   }
 }
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li):has(> :where(*) > :where(i, [pgs~=icon], [pgs*="icon["]):first-child) {
-  --_listGroup-item-inset: calc(var(--_listGroup-item-paddingInline) + var(--icon-size, 1.25em) + var(--listGroup-item-gap));
+  --_listGroup-item-inset: calc(var(--_listGroup-item-paddingInline) + var(--icon-size) + var(--listGroup-item-gap));
 }
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li):has(> :where(*) > :where([pgs*="'iconBoxed'"], [pgs*="'iconBoxedInverted'"]):first-child) {
-  --_listGroup-item-inset: calc(var(--_listGroup-item-paddingInline) + var(--icon-size, 1.25em) * 2 + var(--listGroup-item-gap));
+  --_listGroup-item-inset: calc(var(--_listGroup-item-paddingInline) + var(--icon-size) * 2 + var(--listGroup-item-gap));
 }
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li):has(> :where(a, button, label):is(:hover, :focus-visible, :has(:focus-visible)))::before, :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li):has(> :where(a, button, label):is(:hover, :focus-visible, :has(:focus-visible))) + :where(li)::before {
@@ -3574,17 +3579,17 @@
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a)::after {
   line-height: 1;
-  font-size: var(--icon-size, 1.25em);
+  font-size: var(--icon-size);
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
   content: "";
   content: var(--icon);
-  font-family: var(--icon-font, myIcons), sans-serif;
+  font-family: var(--icon-font), sans-serif;
   font-style: normal;
-  font-weight: var(--icon-weight, 500);
-  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-weight: var(--icon-weight);
+  font-variation-settings: "FILL" var(--icon-fill), "TONE" 0;
   font-synthesis: none;
   letter-spacing: normal;
   text-indent: 0;
@@ -3614,17 +3619,17 @@
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(label) > :where(input[type=radio])::after {
   line-height: 1;
-  font-size: var(--icon-size, 1.25em);
+  font-size: var(--icon-size);
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
   content: "";
   content: var(--icon);
-  font-family: var(--icon-font, myIcons), sans-serif;
+  font-family: var(--icon-font), sans-serif;
   font-style: normal;
-  font-weight: var(--icon-weight, 500);
-  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-weight: var(--icon-weight);
+  font-variation-settings: "FILL" var(--icon-fill), "TONE" 0;
   font-synthesis: none;
   letter-spacing: normal;
   text-indent: 0;
@@ -3637,8 +3642,8 @@
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(label) > :where(input[type=radio]) {
   display: inline-grid;
   place-items: center;
-  width: var(--icon-size, 1.25em);
-  height: var(--icon-size, 1.25em);
+  width: var(--icon-size);
+  height: var(--icon-size);
   appearance: none;
   flex-shrink: 0;
   margin: 0;
@@ -3727,17 +3732,17 @@
 
 :is([pgs~=accordion], [pgs*="accordion["]) :where([pgs~=accordion-button])::after {
   line-height: 1;
-  font-size: var(--icon-size, 1.25em);
+  font-size: var(--icon-size);
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
   content: "";
   content: var(--icon);
-  font-family: var(--icon-font, myIcons), sans-serif;
+  font-family: var(--icon-font), sans-serif;
   font-style: normal;
-  font-weight: var(--icon-weight, 500);
-  font-variation-settings: "FILL" var(--icon-fill, 0), "TONE" 0;
+  font-weight: var(--icon-weight);
+  font-variation-settings: "FILL" var(--icon-fill), "TONE" 0;
   font-synthesis: none;
   letter-spacing: normal;
   text-indent: 0;
