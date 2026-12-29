@@ -2,7 +2,7 @@
 
 # Button
 
-Button and action-link variants with sizes, emphasis, and icon-text composition defined by the design system. Its size is two settings, as for every control: the height is --button-minHeight, --control-height by default (4.8rem), the height every control shares, so the size of its own label does not change it and changing --control-height resizes buttons and inputs together; --button-padding is the room on the sides (four thirds of it, the same beside an icon, wherever the icon is written, the label and its icon centered as one, as the buttons of Apple: 2rem on a button of 4.8rem, 1.2rem on btnMini) and the gap (half of it), and changes nothing of the height. A smaller button takes the small step, --control-height-details (btnMini, 3.6rem). The block padding (--button-paddingBlock, half of --button-padding) is only the least room round a label that wraps onto more lines.
+Button and action-link variants with sizes, emphasis, and icon-text composition defined by the design system. Its size is two settings, as for every control: the height is --button-minHeight, --control-height by default (4.8rem), the height every control shares, so the size of its own label does not change it and changing --control-height resizes buttons and inputs together; --button-padding is the room on the sides (four thirds of it, the same beside an icon, wherever the icon is written, the label and its icon centered as one, as the buttons of Apple: 2rem on a button of 4.8rem, 1.2rem on btnMini) and the gap (half of it), and changes nothing of the height. A smaller button takes the small step, --control-height-details (btnMini, 3.6rem). The block padding (--button-paddingBlock, half of --button-padding) is only the least room round a label that wraps onto more lines. Every variable has its value on :root, so a project restyles all its buttons from its own :root, and one button from a class. An option reads the variables that carry its name, not the plain ones: --button-mini-padding and --button-mini-minHeight for btnMini, --button-primary-background for btnPrimary, --button-transparent-* for btnTransparent and btnForButtonGroup, --button-text-*, --button-strong-*, --button-iconTop-*, --button-navSmart-*; what an option does not change it still reads from the plain ones. --button-gap, --button-paddingBlock, --button-paddingInline and --button-borderRadius are worked out from the padding and the height and have no value on :root: set one to fix it.
 
 ## PGS
 
@@ -13,14 +13,14 @@ Button and action-link variants with sizes, emphasis, and icon-text composition 
 - `btnForButtonGroup`: for a button inside a buttonGroup, or inside another container of controls that says how much room it takes (the bar of a search): transparent like btnTransparent, so the background of the group shows through; the item whose panel is open (aria-expanded) takes the current look, as the page you are on; and its height less the padding and the border of the group on both sides (--buttonGroup-padding, --buttonGroup-borderWidth; never below 0), and its least block padding less the same, so the group with its buttons is as tall as a button outside it. An icon-only button stays square. Outside a group only the transparency is left.
 - `btnForHeader`: for a button in a header: a long label breaks instead of overflowing. It keeps the border of the button: add btnTransparent or btnText for a button with none.
 - `btnStrong`: applies the variant with stronger visual emphasis.
-- `btnIconOnly`: identifies a compact button composed primarily of an icon: a square as wide as the button is tall, or as the icon and its padding when the button has no height of its own (--button-minHeight: 0px).
-- `btnMini`: applies the smallest size variant: --control-height-details tall (3.6rem by default) with --button-padding 0.9rem; the buttons of an alert are the same size, and btnMini with btnChip makes a small chip.
+- `btnIconOnly`: identifies a compact button composed primarily of an icon: a square as wide as the button is tall, or as the icon and its padding when the button has no height of its own (a --button-minHeight of 0px).
+- `btnMini`: applies the smallest size variant: --control-height-details tall (3.6rem by default, --button-mini-minHeight) with a padding of 0.9rem (--button-mini-padding); the buttons of an alert are the same size, and btnMini with btnChip makes a small chip.
 - `btnIconTop`: the icon above the label, in the middle, with the same padding on every side: a tab of a tab bar, a tile of a toolbar. Only the shape: the size is the button's, or btnForNavSmart in the navSmart bar.
 - `btnTwoState`: for a label marked as a button that wraps its own checkbox or radio: hides the input, which still carries the semantics and the keyboard, and draws the checked state with --button-background-twoState, --button-color-twoState, --button-borderColor-twoState and --button-shadow-twoState. Without it the input stays visible and nothing changes when it is checked.
 - `btnChip`: a two-state button (it includes btnTwoState) that shows its choice as a chip: its icon pale until the pointer is over it or it is checked, and, with no icon of its own, a mark once it is checked, a crossed circle for a checkbox (a plain cross without the myIcons stylesheet) and a dot for a radio (--buttonChip-checkbox-icon and --buttonChip-radio-icon, a --icon-glyph-* or any character of --icon-font). The size is the button's: write btnMini for a small chip. A group of chips is a row, flex['row'] on the fieldset or the div that holds them.
 - `btnForNavSmart`: the size of an item of the floating navSmart bar, and only that: no height of the controls, a small label on one line, the icon at the bar's --navSmart-icon-size, at least --navSmart-item-minWidth wide and --navSmart-item-height tall, pill-shaped. Write it with btnForButtonGroup (transparency, open item) and btnIconTop (the icon above the label); with btnIconOnly it is a square as wide as the bar is tall.
 - `btnTransparent`: drops the background and the border at rest, so only the label shows; on hover it fills like any other button. Unlike btnText it leaves the other states alone, so the same button still fills in when it carries btnStrong or aria-current.
-- `btnText`: text only: no border, no radius, no shadow and a transparent background in every state, so it never fills in on hover, aria-current or checked. Only the label color changes: --clickable-onlyText-color at rest, --hover-onlyText-color on hover, --current-onlyText-color when it is current (aria-current="page" or aria-selected="true") and --twoState-onlyText-color when checked (with btnTwoState). It has no padding on the sides (--button-paddingInline: 0px), so the button is exactly as wide as the label.
+- `btnText`: text only: no border, no radius, no shadow and a transparent background in every state, so it never fills in on hover, aria-current or checked. Only the label color changes: --clickable-onlyText-color at rest, --hover-onlyText-color on hover, --current-onlyText-color when it is current (aria-current="page" or aria-selected="true") and --twoState-onlyText-color when checked (with btnTwoState). It has no padding on the sides (--button-text-paddingInline: 0px), so the button is exactly as wide as the label.
 - `btnNotHover`: the button does not answer the pointer, so it keeps its look on hover; a button that is a container for something else, such as a search form or a step dot, takes it.
 - `btnPrimary`: applies the primary color palette.
 - `btnSecondary`: replaces the primary button accent with the secondary color palette.
@@ -68,16 +68,53 @@ Button and action-link variants with sizes, emphasis, and icon-text composition 
 - `--button-color-hover`
 - `--button-color-twoState`
 - `--button-fontSize`
+- `--button-fontWeight`
 - `--button-gap`
 - `--button-height`
+- `--button-iconTop-height`
+- `--button-iconTop-iconSize`
 - `--button-minHeight`
+- `--button-mini-minHeight`
+- `--button-mini-padding`
+- `--button-navSmart-borderRadius`
+- `--button-navSmart-fontSize`
+- `--button-navSmart-fontWeight`
+- `--button-navSmart-gap`
+- `--button-navSmart-minHeight`
+- `--button-navSmart-padding`
 - `--button-padding`
 - `--button-paddingBlock`
 - `--button-paddingInline`
+- `--button-primary-background`
+- `--button-primary-color`
+- `--button-quaternary-background`
+- `--button-quaternary-color`
+- `--button-secondary-background`
+- `--button-secondary-color`
 - `--button-shadow`
 - `--button-shadow-current`
 - `--button-shadow-hover`
 - `--button-shadow-twoState`
+- `--button-strong-background`
+- `--button-strong-color`
+- `--button-tertiary-background`
+- `--button-tertiary-color`
+- `--button-text-background`
+- `--button-text-background-current`
+- `--button-text-background-hover`
+- `--button-text-background-twoState`
+- `--button-text-borderColor`
+- `--button-text-borderRadius`
+- `--button-text-borderWidth`
+- `--button-text-color`
+- `--button-text-color-current`
+- `--button-text-color-hover`
+- `--button-text-color-twoState`
+- `--button-text-paddingInline`
+- `--button-text-shadow`
+- `--button-transparent-background`
+- `--button-transparent-borderColor`
+- `--button-transparent-color`
 
 ## Output
 

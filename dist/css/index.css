@@ -1836,11 +1836,7 @@
   display: none;
 }
 
-:is([pgs~=button], [pgs*="button["]) {
-  --button-shadow: unset;
-  --button-shadow-hover: unset;
-  --button-shadow-current: unset;
-  --button-shadow-twoState: unset;
+:where(:root) {
   --button-color: var(--clickable-color);
   --button-color-hover: var(--hover-color);
   --button-color-current: var(--current-color);
@@ -1855,68 +1851,117 @@
   --button-borderColor-twoState: var(--twoState-borderColor);
   --button-borderWidth: var(--border-width);
   --button-borderStyle: var(--border-style);
-  --button-borderRadius: min(var(--borderRadius-elements), calc(var(--button-minHeight) / 2));
+  --button-shadow: none;
+  --button-shadow-hover: none;
+  --button-shadow-current: none;
+  --button-shadow-twoState: none;
   --button-padding: var(--SIZE-paragraphs);
-  --button-gap: calc(var(--button-padding) / 2);
-  --button-fontSize: var(--font-size-text);
   --button-minHeight: var(--control-height);
-  --button-paddingBlock: calc(var(--button-padding) / 2);
-  --button-paddingInline: calc(var(--button-padding) * 4 / 3);
   --button-height: max-content;
-  color: var(--button-color);
-  background: var(--button-background);
-  border-color: var(--button-borderColor);
-  box-shadow: var(--button-shadow);
+  --button-fontSize: var(--font-size-text);
+  --button-fontWeight: var(--font-weight-bold);
+  --button-mini-padding: 0.9rem;
+  --button-mini-minHeight: var(--control-height-details);
+  --button-iconTop-height: 100%;
+  --button-iconTop-iconSize: 1.45em;
+  --button-transparent-color: var(--clickable-onlyText-color);
+  --button-transparent-background: transparent;
+  --button-transparent-borderColor: transparent;
+  --button-text-color: var(--clickable-onlyText-color);
+  --button-text-color-hover: var(--hover-onlyText-color);
+  --button-text-color-current: var(--current-onlyText-color);
+  --button-text-color-twoState: var(--twoState-onlyText-color);
+  --button-text-background: transparent;
+  --button-text-background-hover: transparent;
+  --button-text-background-current: transparent;
+  --button-text-background-twoState: transparent;
+  --button-text-borderColor: transparent;
+  --button-text-borderWidth: 0px;
+  --button-text-borderRadius: 0px;
+  --button-text-shadow: none;
+  --button-text-paddingInline: 0px;
+  --button-strong-background: var(--color-primary-strong);
+  --button-strong-color: var(--color-white);
+  --button-primary-background: var(--color-primary);
+  --button-primary-color: var(--color-primary-text);
+  --button-secondary-background: var(--color-secondary);
+  --button-secondary-color: var(--color-secondary-text);
+  --button-tertiary-background: var(--color-tertiary);
+  --button-tertiary-color: var(--color-tertiary-text);
+  --button-quaternary-background: var(--color-quaternary);
+  --button-quaternary-color: var(--color-quaternary-text);
+  --button-navSmart-padding: .35rem;
+  --button-navSmart-minHeight: 0px;
+  --button-navSmart-fontSize: 1.1rem;
+  --button-navSmart-fontWeight: var(--font-weight-text);
+  --button-navSmart-borderRadius: 999px;
+  --button-navSmart-gap: calc(var(--gap-details) / 2);
+  --buttonChip-checkbox-icon: var(--icon-glyph-circleXmark);
+  --buttonChip-radio-icon: var(--icon-glyph-circle);
+}
+
+:is([pgs~=button], [pgs*="button["]) {
+  --_button-color: var(--button-color);
+  --_button-color-hover: var(--button-color-hover);
+  --_button-color-current: var(--button-color-current);
+  --_button-color-twoState: var(--button-color-twoState);
+  --_button-background: var(--button-background);
+  --_button-background-hover: var(--button-background-hover);
+  --_button-background-current: var(--button-background-current);
+  --_button-background-twoState: var(--button-background-twoState);
+  --_button-borderColor: var(--button-borderColor);
+  --_button-borderColor-hover: var(--button-borderColor-hover);
+  --_button-borderColor-current: var(--button-borderColor-current);
+  --_button-borderColor-twoState: var(--button-borderColor-twoState);
+  --_button-shadow: var(--button-shadow);
+  --_button-shadow-hover: var(--button-shadow-hover);
+  --_button-shadow-current: var(--button-shadow-current);
+  --_button-shadow-twoState: var(--button-shadow-twoState);
+  --_button-borderWidth: var(--button-borderWidth);
+  --_button-borderRadius: var(--button-borderRadius, min(var(--borderRadius-elements), calc(var(--_button-minHeight) / 2)));
+  --_button-padding: var(--button-padding);
+  --_button-gap: var(--button-gap, calc(var(--_button-padding) / 2));
+  --_button-paddingBlock: max(0px, calc(var(--button-paddingBlock, var(--_button-padding) / 2) - var(--_button-inset)));
+  --_button-paddingInline: var(--button-paddingInline, calc(var(--_button-padding) * 4 / 3));
+  --_button-minHeight: var(--button-minHeight);
+  --_button-height: var(--button-height);
+  --_button-fontSize: var(--button-fontSize);
+  --_button-fontWeight: var(--button-fontWeight);
+  --_button-inset: 0px;
+  --_button-minBlockSize: max(0px, calc(var(--_button-minHeight) - var(--_button-inset) * 2));
+  --_button-minInlineSize: auto;
+  --_button-width: fit-content;
+  color: var(--_button-color);
+  background: var(--_button-background);
+  border-color: var(--_button-borderColor);
+  box-shadow: var(--_button-shadow);
   cursor: pointer;
   -moz-user-select: none;
   -webkit-user-select: none;
   font-family: var(--font);
-  font-size: var(--button-fontSize);
-  font-weight: var(--font-weight-bold);
+  font-size: var(--_button-fontSize);
+  font-weight: var(--_button-fontWeight);
   line-height: 1.2;
   text-decoration: none;
   user-select: none;
   border-style: var(--button-borderStyle);
-  border-width: var(--button-borderWidth);
-  border-radius: var(--button-borderRadius);
+  border-width: var(--_button-borderWidth);
+  border-radius: var(--_button-borderRadius);
   transition: var(--clickable-transition);
   display: flex;
-  gap: var(--button-gap);
+  gap: var(--_button-gap);
   align-items: center;
   justify-content: center;
-  padding: var(--button-paddingBlock) var(--button-paddingInline);
-  height: var(--button-height);
-  min-block-size: var(--button-minHeight);
-  width: fit-content;
+  padding: var(--_button-paddingBlock) var(--_button-paddingInline);
+  height: var(--_button-height);
+  min-block-size: var(--_button-minBlockSize);
+  min-inline-size: var(--_button-minInlineSize);
+  width: var(--_button-width);
 }
 
 :is([pgs~=button], [pgs*="button["]):disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  :is([pgs~=button], [pgs*="button["]):where(:not([pgs*="'btnNotHover'"])):hover:where(:not(:disabled, [disabled])) {
-    color: var(--button-color-hover);
-    background: var(--button-background-hover);
-    border-color: var(--button-borderColor-hover);
-    box-shadow: var(--button-shadow-hover);
-  }
-}
-:is([pgs~=button], [pgs*="button["]):where([aria-current]:not([aria-current=false], [aria-current=""])), :is([pgs~=button], [pgs*="button["]):where([aria-selected=true]) {
-  color: var(--button-color-current);
-  background: var(--button-background-current);
-  border-color: var(--button-borderColor-current);
-  box-shadow: var(--button-shadow-current);
-  --icon-fill: 1;
-}
-
-:is([pgs~=button], [pgs*="button["]):where([aria-pressed=true]) {
-  color: var(--button-color-twoState);
-  background: var(--button-background-twoState);
-  border-color: var(--button-borderColor-twoState);
-  box-shadow: var(--button-shadow-twoState);
-  --icon-fill: 1;
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnTwoState'"]) {
@@ -1933,10 +1978,10 @@
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnTwoState'"]):has(input:checked) {
-  color: var(--button-color-twoState);
-  background: var(--button-background-twoState);
-  border-color: var(--button-borderColor-twoState);
-  box-shadow: var(--button-shadow-twoState);
+  --_button-color: var(--_button-color-twoState);
+  --_button-background: var(--_button-background-twoState);
+  --_button-borderColor: var(--_button-borderColor-twoState);
+  --_button-shadow: var(--_button-shadow-twoState);
   --icon-fill: 1;
 }
 
@@ -1945,8 +1990,6 @@
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]) {
-  --buttonChip-checkbox-icon: var(--icon-glyph-circleXmark);
-  --buttonChip-radio-icon: var(--icon-glyph-circle);
   position: relative;
   isolation: isolate;
   cursor: pointer;
@@ -1960,10 +2003,10 @@
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked) {
-  color: var(--button-color-twoState);
-  background: var(--button-background-twoState);
-  border-color: var(--button-borderColor-twoState);
-  box-shadow: var(--button-shadow-twoState);
+  --_button-color: var(--_button-color-twoState);
+  --_button-background: var(--_button-background-twoState);
+  --_button-borderColor: var(--_button-borderColor-twoState);
+  --_button-shadow: var(--_button-shadow-twoState);
   --icon-fill: 1;
 }
 
@@ -1981,10 +2024,6 @@
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked) :where([pgs~=icon], [pgs*="icon["], i) {
   opacity: 1;
-}
-
-:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i)) {
-  padding-right: var(--button-paddingInline);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=checkbox]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
@@ -2009,10 +2048,6 @@
   text-transform: none;
   text-align: center;
   color: var(--icon-color, inherit);
-}
-
-:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i)) {
-  padding-left: var(--button-paddingInline);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnChip'"]):has(input:checked):has(input[type=radio]:checked):not(:has([pgs~=icon], [pgs*="icon["], i))::after {
@@ -2040,10 +2075,48 @@
   color: var(--icon-color, inherit);
 }
 
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnMini'"]) {
+  --_button-padding: var(--button-mini-padding);
+  --_button-minHeight: var(--button-mini-minHeight);
+  display: inline-flex;
+}
+
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnIconTop'"]) {
+  --_button-paddingBlock: var(--_button-paddingInline);
+  --_button-height: var(--button-iconTop-height);
+  --icon-size: var(--button-iconTop-iconSize);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnTransparent'"]) {
+  --_button-color: var(--button-transparent-color);
+  --_button-background: var(--button-transparent-background);
+  --_button-borderColor: var(--button-transparent-borderColor);
+}
+
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnText'"]) {
+  --_button-color: var(--button-text-color);
+  --_button-color-hover: var(--button-text-color-hover);
+  --_button-color-current: var(--button-text-color-current);
+  --_button-color-twoState: var(--button-text-color-twoState);
+  --_button-background: var(--button-text-background);
+  --_button-background-hover: var(--button-text-background-hover);
+  --_button-background-current: var(--button-text-background-current);
+  --_button-background-twoState: var(--button-text-background-twoState);
+  --_button-borderColor: var(--button-text-borderColor);
+  --_button-borderWidth: var(--button-text-borderWidth);
+  --_button-borderRadius: var(--button-text-borderRadius);
+  --_button-shadow: var(--button-text-shadow);
+  --_button-paddingInline: var(--button-text-paddingInline);
+}
+
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnIconOnly'"]) {
-  padding: var(--button-paddingBlock);
+  --_button-paddingInline: max(0px, calc(var(--button-paddingBlock, var(--_button-padding) / 2) - var(--_button-inset)));
+  --_button-minInlineSize: max(calc(var(--_button-minHeight) - var(--_button-inset) * 2), calc(var(--icon-size, 1.25em) + var(--_button-paddingBlock) * 2));
   flex: 0 0;
-  min-inline-size: max(var(--button-minHeight), var(--icon-size, 1.25em) + var(--button-paddingBlock) * 2);
   aspect-ratio: 1;
   justify-content: center;
   align-items: center;
@@ -2058,70 +2131,15 @@
   aspect-ratio: 1;
 }
 
-:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnMini'"]) {
-  --button-padding: 0.9rem;
-  --button-minHeight: var(--control-height-details);
-  display: inline-flex;
-}
-
-:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnIconTop'"]) {
-  padding: var(--button-paddingInline);
-  --button-height: 100%;
-  --icon-size: 1.45em;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  text-align: center;
-}
-
-:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnTransparent'"]) {
-  --button-borderColor: transparent;
-  --button-background: transparent;
-  --button-color: var(--clickable-onlyText-color);
-}
-
-:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnText'"]) {
-  --button-shadow: unset;
-  --button-borderColor: transparent;
-  --button-borderWidth: 0px 0px 0px 0px;
-  --button-borderRadius: 0px;
-  --button-background: transparent;
-  --button-background-current: transparent;
-  --button-background-twoState: transparent;
-  --button-background-hover: transparent;
-  --button-color: var(--clickable-onlyText-color);
-  --button-color-hover: var(--hover-onlyText-color);
-  --button-color-current: var(--current-onlyText-color);
-  --button-color-twoState: var(--twoState-onlyText-color);
-  --button-paddingInline: 0px;
-}
-
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnPaddingEqual'"]) {
-  padding-block: var(--button-paddingBlock);
-  padding-inline: var(--button-padding);
+  --_button-paddingInline: var(--_button-padding);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForButtonGroup'"]) {
-  --button-borderColor: transparent;
-  --button-background: transparent;
-  --button-color: var(--clickable-onlyText-color);
-}
-
-:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForButtonGroup'"]):where([aria-expanded=true]) {
-  color: var(--button-color-current);
-  background: var(--button-background-current);
-  border-color: var(--button-borderColor-current);
-  box-shadow: var(--button-shadow-current);
-  --icon-fill: 1;
-}
-
-:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForButtonGroup'"]) {
-  --button-paddingBlock: max(0px, calc(var(--button-padding) / 2 - var(--_control-inset, 0px)));
-  min-block-size: max(0px, var(--button-minHeight) - var(--_control-inset, 0px) * 2);
-}
-
-:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForButtonGroup'"]):where([pgs*="'btnIconOnly'"]) {
-  min-inline-size: max(0px, var(--button-minHeight) - var(--_control-inset, 0px) * 2);
+  --_button-color: var(--button-transparent-color);
+  --_button-background: var(--button-transparent-background);
+  --_button-borderColor: var(--button-transparent-borderColor);
+  --_button-inset: var(--_control-inset, 0px);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForHeader'"]) {
@@ -2129,52 +2147,83 @@
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForNavSmart'"]) {
-  --button-padding: .35rem;
-  --button-paddingBlock: var(--button-padding);
-  --button-minHeight: 0px;
-  --button-fontSize: 1.1rem;
-  --button-borderRadius: 999px;
-  --button-gap: calc(var(--gap-details) / 2);
+  --_button-padding: var(--button-navSmart-padding);
+  --_button-paddingBlock: var(--_button-padding);
+  --_button-paddingInline: calc(var(--_button-padding) * 4);
+  --_button-minHeight: var(--button-navSmart-minHeight);
+  --_button-minBlockSize: var(--navSmart-item-height, auto);
+  --_button-minInlineSize: var(--navSmart-item-minWidth, 0px);
+  --_button-fontSize: var(--button-navSmart-fontSize);
+  --_button-fontWeight: var(--button-navSmart-fontWeight);
+  --_button-borderRadius: var(--button-navSmart-borderRadius);
+  --_button-gap: var(--button-navSmart-gap);
   --icon-size: var(--navSmart-icon-size, 2rem);
-  padding-block: var(--button-paddingBlock);
-  padding-inline: calc(var(--button-padding) * 4);
-  min-height: var(--navSmart-item-height, auto);
   white-space: nowrap;
-  font-weight: var(--font-weight-text);
-  min-inline-size: var(--navSmart-item-minWidth, 0px);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForNavSmart'"]):where([pgs*="'btnIconOnly'"]) {
-  padding-inline: var(--button-paddingBlock);
-  min-width: 100%;
-  width: var(--navSmart-item-height, auto);
+  --_button-paddingInline: var(--_button-padding);
+  --_button-minInlineSize: 100%;
+  --_button-width: var(--navSmart-item-height, auto);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnStrong'"]) {
-  --button-background: var(--color-primary-strong);
-  --button-color: var(--color-white);
+  --_button-background: var(--button-strong-background);
+  --_button-color: var(--button-strong-color);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnPrimary'"]) {
-  --button-background: var(--color-primary);
-  --button-color: var(--color-primary-text);
+  --_button-background: var(--button-primary-background);
+  --_button-color: var(--button-primary-color);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnSecondary'"]) {
-  --button-background: var(--color-secondary);
-  --button-color: var(--color-secondary-text);
+  --_button-background: var(--button-secondary-background);
+  --_button-color: var(--button-secondary-color);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnTertiary'"]) {
-  --button-background: var(--color-tertiary);
-  --button-color: var(--color-tertiary-text);
+  --_button-background: var(--button-tertiary-background);
+  --_button-color: var(--button-tertiary-color);
 }
 
 :is([pgs~=button], [pgs*="button["]):where([pgs*="'btnQuaternary'"]) {
-  --button-background: var(--color-quaternary);
-  --button-color: var(--color-quaternary-text);
+  --_button-background: var(--button-quaternary-background);
+  --_button-color: var(--button-quaternary-color);
 }
 
+:is([pgs~=button], [pgs*="button["]):where([aria-current]:not([aria-current=false], [aria-current=""])), :is([pgs~=button], [pgs*="button["]):where([aria-selected=true]) {
+  --_button-color: var(--_button-color-current);
+  --_button-background: var(--_button-background-current);
+  --_button-borderColor: var(--_button-borderColor-current);
+  --_button-shadow: var(--_button-shadow-current);
+  --icon-fill: 1;
+}
+
+:is([pgs~=button], [pgs*="button["]):where([aria-pressed=true]) {
+  --_button-color: var(--_button-color-twoState);
+  --_button-background: var(--_button-background-twoState);
+  --_button-borderColor: var(--_button-borderColor-twoState);
+  --_button-shadow: var(--_button-shadow-twoState);
+  --icon-fill: 1;
+}
+
+:is([pgs~=button], [pgs*="button["]):where([pgs*="'btnForButtonGroup'"]):where([aria-expanded=true]) {
+  --_button-color: var(--_button-color-current);
+  --_button-background: var(--_button-background-current);
+  --_button-borderColor: var(--_button-borderColor-current);
+  --_button-shadow: var(--_button-shadow-current);
+  --icon-fill: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is([pgs~=button], [pgs*="button["]):where(:not([pgs*="'btnNotHover'"])):hover:where(:not(:disabled, [disabled])) {
+    --_button-color: var(--_button-color-hover);
+    --_button-background: var(--_button-background-hover);
+    --_button-borderColor: var(--_button-borderColor-hover);
+    --_button-shadow: var(--_button-shadow-hover);
+  }
+}
 :where(:root) {
   --icon-size: 1.25em;
 }

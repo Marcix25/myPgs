@@ -1,51 +1,124 @@
 @use "../mixin/mixin" as *;
 
+//# VARIABLES
+// every public variable of the button, at no specificity, so a project's own :root always wins; a class sets them on
+// one button. An option reads the variables that carry its name (--button-mini-* for btnMini), not the plain ones: a
+// class that changes the height of a btnMini sets --button-mini-minHeight. No value here is worked out from another
+// --button-* variable: on :root it would be fixed there, deaf to the options and to a class (see buttonBase())
+:where(:root) {
+    //## color
+    --button-color: var(--clickable-color);
+    --button-color-hover: var(--hover-color);
+    --button-color-current: var(--current-color);
+    --button-color-twoState: var(--twoState-color);
+    //## background
+    --button-background: var(--clickable-background);
+    --button-background-hover: var(--hover-background);
+    --button-background-current: var(--current-background);
+    --button-background-twoState: var(--twoState-background);
+    //## border
+    --button-borderColor: var(--clickable-borderColor);
+    --button-borderColor-hover: var(--hover-borderColor);
+    --button-borderColor-current: var(--current-borderColor);
+    --button-borderColor-twoState: var(--twoState-borderColor);
+    --button-borderWidth: var(--border-width);
+    --button-borderStyle: var(--border-style);
+    //## shadow
+    --button-shadow: none;
+    --button-shadow-hover: none;
+    --button-shadow-current: none;
+    --button-shadow-twoState: none;
+    //## size
+    // the height is --control-height, the one of every control, whatever its text and its padding. --button-gap,
+    // --button-paddingBlock, --button-paddingInline and --button-borderRadius follow the padding and the height: they
+    // have no value here, set one to fix it
+    --button-padding: var(--SIZE-paragraphs);
+    --button-minHeight: var(--control-height);
+    --button-height: max-content;
+    --button-fontSize: var(--font-size-text);
+    --button-fontWeight: var(--font-weight-bold);
+
+    //# OPTION
+    //## btnMini
+    --button-mini-padding: 0.9rem;
+    --button-mini-minHeight: var(--control-height-details);
+    //## btnIconTop
+    --button-iconTop-height: 100%;
+    --button-iconTop-iconSize: 1.45em;
+    //## btnTransparent, btnForButtonGroup
+    --button-transparent-color: var(--clickable-onlyText-color);
+    --button-transparent-background: transparent;
+    --button-transparent-borderColor: transparent;
+    //## btnText
+    --button-text-color: var(--clickable-onlyText-color);
+    --button-text-color-hover: var(--hover-onlyText-color);
+    --button-text-color-current: var(--current-onlyText-color);
+    --button-text-color-twoState: var(--twoState-onlyText-color);
+    --button-text-background: transparent;
+    --button-text-background-hover: transparent;
+    --button-text-background-current: transparent;
+    --button-text-background-twoState: transparent;
+    --button-text-borderColor: transparent;
+    --button-text-borderWidth: 0px;
+    --button-text-borderRadius: 0px;
+    --button-text-shadow: none;
+    --button-text-paddingInline: 0px;
+    //## btnStrong
+    --button-strong-background: var(--color-primary-strong);
+    --button-strong-color: var(--color-white);
+    //## btnPrimary, btnSecondary, btnTertiary, btnQuaternary
+    --button-primary-background: var(--color-primary);
+    --button-primary-color: var(--color-primary-text);
+    --button-secondary-background: var(--color-secondary);
+    --button-secondary-color: var(--color-secondary-text);
+    --button-tertiary-background: var(--color-tertiary);
+    --button-tertiary-color: var(--color-tertiary-text);
+    --button-quaternary-background: var(--color-quaternary);
+    --button-quaternary-color: var(--color-quaternary-text);
+    //## btnForNavSmart
+    --button-navSmart-padding: .35rem;
+    --button-navSmart-minHeight: 0px;
+    --button-navSmart-fontSize: 1.1rem;
+    --button-navSmart-fontWeight: var(--font-weight-text);
+    --button-navSmart-borderRadius: 999px;
+    --button-navSmart-gap: calc(var(--gap-details) / 2);
+    //## btnChip
+    --buttonChip-checkbox-icon: var(--icon-glyph-circleXmark);
+    --buttonChip-radio-icon: var(--icon-glyph-circle);
+}
+
 //# BUTTON
 :is([pgs~="button"], [pgs*="button\5B"]) {
     @include buttonBase();
 
-    //## state
-    &:where(:not([pgs*="'btnNotHover'"])) { @include buttonHover(); }
-    // the current look follows the markup: a button that is the page you are on or the selected one says so
-    // with aria-current="page" or aria-selected="true", and that alone draws it
-    @include buttonCurrent();
-    @include buttonPressed();
+    //# OPTION
+    //## type
     &:where([pgs*="'btnTwoState'"]) { @include buttonTwoState(); }
     &:where([pgs*="'btnChip'"]) { @include buttonChip(); }
-    //## type
-    &:where([pgs*="'btnIconOnly'"]) { @include buttonIconOnly(); }
     &:where([pgs*="'btnMini'"]) { @include buttonMini(); }
     &:where([pgs*="'btnIconTop'"]) { @include buttonIconTop(); }
     &:where([pgs*="'btnTransparent'"]) { @include buttonTransparent(); }
     &:where([pgs*="'btnText'"]) { @include buttonText(); }
+    // after btnText, which has no room on the sides: an icon alone keeps its own
+    &:where([pgs*="'btnIconOnly'"]) { @include buttonIconOnly(); }
     &:where([pgs*="'btnPaddingEqual'"]) { @include buttonPaddingEqual(); }
     //## buttonGroup, header & navSmart
     &:where([pgs*="'btnForButtonGroup'"]) { @include buttonForButtonGroup(); }
     &:where([pgs*="'btnForHeader'"]) { @include buttonForHeader(); }
     &:where([pgs*="'btnForNavSmart'"]) { @include buttonForNavSmart(); }
+    //## emphasis
+    &:where([pgs*="'btnStrong'"]) { @include buttonStrong(); }
+    &:where([pgs*="'btnPrimary'"]) { @include buttonPrimary(); }
+    &:where([pgs*="'btnSecondary'"]) { @include buttonSecondary(); }
+    &:where([pgs*="'btnTertiary'"]) { @include buttonTertiary(); }
+    &:where([pgs*="'btnQuaternary'"]) { @include buttonQuaternary(); }
 
-    &:where([pgs*="'btnStrong'"]) {
-        --button-background: var(--color-primary-strong);
-        --button-color: var(--color-white);
-    }
-
-    &:where([pgs*="'btnPrimary'"]) {
-        --button-background: var(--color-primary);
-        --button-color: var(--color-primary-text);
-    }
-
-    &:where([pgs*="'btnSecondary'"]) {
-        --button-background: var(--color-secondary);
-        --button-color: var(--color-secondary-text);
-    }
-
-    &:where([pgs*="'btnTertiary'"]) {
-        --button-background: var(--color-tertiary);
-        --button-color: var(--color-tertiary-text);
-    }
-
-    &:where([pgs*="'btnQuaternary'"]) {
-        --button-background: var(--color-quaternary);
-        --button-color: var(--color-quaternary-text);
-    }
+    //# STATE
+    // after the options: they write the same variables, and a primary button that is the current page has to show it.
+    // The current look follows the markup: a button that is the page you are on or the selected one says so
+    // with aria-current="page" or aria-selected="true", and that alone draws it
+    @include buttonCurrent();
+    @include buttonPressed();
+    &:where([pgs*="'btnForButtonGroup'"]) { @include buttonOpen(); }
+    &:where(:not([pgs*="'btnNotHover'"])) { @include buttonHover(); }
 }

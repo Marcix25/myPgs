@@ -278,7 +278,7 @@ body {
     }
 
     a {
-        --button-borderWidth: 0 0 0 4px;
+        --button-text-borderWidth: 0 0 0 4px;
         --button-borderColor-hover: var(--color-secondary);
         --button-borderColor-current: var(--color-primary);
 
