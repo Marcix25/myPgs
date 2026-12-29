@@ -2,7 +2,7 @@
 
 # Logo
 
-Component for displaying a graphical or text logo, with image variants that support dark mode.
+Component for displaying a graphical or text logo, with image variants that support dark mode. The look reads --logo-height, --logo-text-fontSize and --logo-filter (what inverts the image). Every variable is on :root, at the top of the component file, so a project sets it in its own :root, or in a class for one element or for all the ones inside it.
 
 ## PGS
 
@@ -14,7 +14,7 @@ Component for displaying a graphical or text logo, with image variants that supp
 
 - `logoDarkmode`: inverts the logo image when the global darkmode state is active.
 - `logoDarkmodeFixed`: keeps the image inversion enabled regardless of the current theme.
-- `logoFooter`: the big logo of a footer's brand column: --logo-height becomes 200px with the image in a square box, and --logo-text-fontSize 4rem.
+- `logoFooter`: the big logo of a footer's brand column: the image in a square box as tall as --logo-footer-height (200px), the text in --logo-footer-text-fontSize (4rem).
 
 ## PGS States
 
@@ -23,6 +23,8 @@ Component for displaying a graphical or text logo, with image variants that supp
 ## CSS Variables
 
 - `--logo-filter`
+- `--logo-footer-height`
+- `--logo-footer-text-fontSize`
 - `--logo-height`
 - `--logo-text-fontSize`
 

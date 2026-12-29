@@ -1,10 +1,20 @@
 @use "../mixin/mixin" as *;
 
-[pgs~="summary"] {
+//= SUMMARY
+//# VARIABLES
+// every public variable of the summary, at no specificity, so a project's own :root always wins; a class sets them on one
+// summary or on what holds it
+:where(:root) {
+    // how many lines stay visible while the content is closed (the module reads it too)
+    --summary-lines: 3;
+    //## fade
+    // the end of the closed content fades into what is behind it: on a card or a box, set its background here
     --summary-fade-size: 4rem;
     --summary-fade-background: var(--color-background);
-    // how many lines stay visible while the content is closed
-    --summary-lines: 3;
+}
+
+//# COMPONENT
+[pgs~="summary"] {
     position: relative;
     @include column();
     isolation: isolate;

@@ -3179,7 +3179,7 @@
   border: var(--border-width) var(--border-color) var(--border-style);
 }
 
-:is([pgs~=menu], [pgs*="menu["]) {
+:where(:root) {
   --menu-columnGap: var(--gap-details);
   --menu-rowGap: var(--gap-details);
 }
@@ -3871,10 +3871,13 @@
   display: none;
 }
 
-[pgs~=pagination] {
+:where(:root) {
   --pagination-gap: var(--gap-details);
   --pagination-justifyContent: flex-start;
   --pagination-ellipsis-color: var(--color-text);
+}
+
+[pgs~=pagination] {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -5039,6 +5042,13 @@
   display: none !important;
 }
 
+:where(:root) {
+  --stepTabs-dots-dot-icon-size: 1.8rem;
+  --stepTabs-dots-dot-background-completed: var(--button-background-twoState);
+  --stepTabs-dots-dot-color-completed: var(--button-color-twoState);
+  --stepTabs-dots-dot-borderColor-completed: var(--button-borderColor-twoState);
+}
+
 [pgs~=stepTabs] :where([pgs~=stepTabs-container]) :where([pgs~=stepTabs-container-tab]) {
   display: flex;
 }
@@ -5071,24 +5081,27 @@
 
 [pgs~=stepTabs] :where([pgs~=stepTabs-dots]) :where([pgs~=_stepTabs-dots-dot]) {
   border-radius: 50%;
-  --icon-size: 1.8rem;
+  --icon-size: var(--stepTabs-dots-dot-icon-size);
 }
 
 [pgs~=stepTabs] :where([pgs~=stepTabs-dots]) :where([pgs~=_stepTabs-dots-dot])[pgs-state~=completed] {
   cursor: pointer;
-  --button-background: var(--button-background-twoState);
-  --button-color: var(--button-color-twoState);
-  --button-borderColor: var(--button-borderColor-twoState);
+  background: var(--stepTabs-dots-dot-background-completed);
+  color: var(--stepTabs-dots-dot-color-completed);
+  border-color: var(--stepTabs-dots-dot-borderColor-completed);
 }
 
 [pgs~=stepTabs] :where([pgs~=stepTabs-dots]) :where([pgs~=_stepTabs-dots-dot])[pgs-state~=active] {
   scale: 1.2;
 }
 
-[pgs~=summary] {
+:where(:root) {
+  --summary-lines: 3;
   --summary-fade-size: 4rem;
   --summary-fade-background: var(--color-background);
-  --summary-lines: 3;
+}
+
+[pgs~=summary] {
   position: relative;
   display: flex;
   --gap: var(--gap-paragraphs);
@@ -5644,15 +5657,22 @@
   clip-path: inset(-10px -10px 0);
 }
 
+:where(:root) {
+  --logo-height: calc(var(--SIZE) + var(--font-size-text));
+  --logo-filter: invert(1) hue-rotate(180deg) brightness(1.5);
+  --logo-text-fontSize: 20px;
+  --logo-footer-height: 200px;
+  --logo-footer-text-fontSize: 4.0rem;
+}
+
 :is([pgs~=logo], [pgs*="logo["]) {
+  --_logo-height: var(--logo-height);
+  --_logo-text-fontSize: var(--logo-text-fontSize);
   display: flex;
   min-width: max-content;
   background-color: transparent;
   color: var(--color-black);
   text-decoration: none;
-  --logo-height: calc(var(--SIZE) + var(--font-size-text));
-  --logo-text-fontSize: 20px;
-  --logo-filter: invert(1) hue-rotate(180deg) brightness(1.5);
 }
 
 :is([pgs~=logo], [pgs*="logo["]):is([pgs-state~=darkmode] [pgs*="'logoDarkmode'"]) :where([pgs~=logo-image]) {
@@ -5665,11 +5685,11 @@
 
 @media (max-width: 800px) {
   :is([pgs~=logo], [pgs*="logo["]) {
-    min-width: var(--logo-height);
+    min-width: var(--_logo-height);
   }
 }
 :is([pgs~=logo], [pgs*="logo["]) > *:not(:where([pgs~=logo-text])) {
-  height: var(--logo-height);
+  height: var(--_logo-height);
   object-fit: contain;
   object-position: left;
   align-items: center;
@@ -5677,7 +5697,7 @@
 }
 
 :is([pgs~=logo], [pgs*="logo["]) > *:not(:where([pgs~=logo-text])) :where(lottie-player, object) {
-  max-width: var(--logo-height);
+  max-width: var(--_logo-height);
 }
 
 :is([pgs~=logo], [pgs*="logo["]):has(:where([pgs~=logo-text])) {
@@ -5687,14 +5707,14 @@
 
 :is([pgs~=logo], [pgs*="logo["]):has(:where([pgs~=logo-text])) :where([pgs~=logo-text]) {
   font-family: var(--font-heading);
-  font-size: var(--logo-text-fontSize);
+  font-size: var(--_logo-text-fontSize);
   font-weight: var(--font-weight-bold);
   text-wrap: nowrap;
 }
 
 :is([pgs~=logo], [pgs*="logo["]):where([pgs*="'logoFooter'"]) {
-  --logo-height: 200px;
-  --logo-text-fontSize: 4.0rem;
+  --_logo-height: var(--logo-footer-height);
+  --_logo-text-fontSize: var(--logo-footer-text-fontSize);
 }
 
 :is([pgs~=logo], [pgs*="logo["]):where([pgs*="'logoFooter'"]) > :where([pgs~=logo-image]) {

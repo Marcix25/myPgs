@@ -1,16 +1,43 @@
 @use "../mixin/mixin" as *;
 
 //= LOGO
+//# VARIABLES
+// every public variable of the logo, at no specificity, so a project's own :root always wins; a class sets them on one
+// logo or on what holds it. logoFooter reads the variables that carry its name (--logo-footer-*), not the plain ones
+:where(:root) {
+    --logo-height: calc(var(--SIZE) + var(--font-size-text));
+    // what turns an image made for a light page into one for a dark page (logoDarkmode, logoDarkmodeFixed)
+    --logo-filter: invert(1) hue-rotate(180deg) brightness(1.5);
+    //## text
+    --logo-text-fontSize: 20px;
+
+    //# OPTION
+    //## logoFooter
+    --logo-footer-height: 200px;
+    --logo-footer-text-fontSize: 4.0rem;
+}
+
+//# LOGO OPTION
+//## FOOTER
+// the big logo of a footer's brand column: the image in a square box
+@mixin _logoFooter() {
+    --_logo-height: var(--logo-footer-height);
+    --_logo-text-fontSize: var(--logo-footer-text-fontSize);
+
+    >:where([pgs~="logo-image"]) { aspect-ratio: 1; }
+}
+
+//# COMPONENT
 :is([pgs~="logo"], [pgs*="logo\5B"]) {
+    // the values in use: logoFooter changes these, the properties are written here
+    --_logo-height: var(--logo-height);
+    --_logo-text-fontSize: var(--logo-text-fontSize);
     display: flex;
     min-width: max-content;
     background-color: transparent;
     color: var(--color-black);
     // a logo is usually a link: never underlined, wherever it sits (a footer underlines its links)
     text-decoration: none;
-    --logo-height: calc(var(--SIZE) + var(--font-size-text));
-    --logo-text-fontSize: 20px;
-    --logo-filter: invert(1) hue-rotate(180deg) brightness(1.5);
 
     //## DARKMODE
     &:is([pgs-state~="darkmode"] [pgs*="'logoDarkmode'"]) :where([pgs~="logo-image"]) { filter: var(--logo-filter); }
@@ -19,17 +46,17 @@
     &:where([pgs*="'logoDarkmodeFixed'"]) :where([pgs~="logo-image"]) { filter: var(--logo-filter); }
 
     //- tablet
-    @media (max-width: $tablet) { min-width: var(--logo-height); }
+    @media (max-width: $tablet) { min-width: var(--_logo-height); }
 
     //# LOGO
     >*:not(:where([pgs~="logo-text"])) {
-        height: var(--logo-height);
+        height: var(--_logo-height);
         object-fit: contain;
         object-position: left;
         align-items: center;
         width: initial;
 
-        :where(lottie-player, object) { max-width: var(--logo-height); }
+        :where(lottie-player, object) { max-width: var(--_logo-height); }
     }
 
     //# TEXT ONLY
@@ -41,18 +68,12 @@
 
         :where([pgs~="logo-text"]) {
             font-family: var(--font-heading);
-            font-size: var(--logo-text-fontSize);
+            font-size: var(--_logo-text-fontSize);
             font-weight: var(--font-weight-bold);
             text-wrap: nowrap;
         }
     }
 
     //+ logoFooter
-    // the big logo of a footer's brand column: the image in a square box 200px tall, the text at 4rem
-    &:where([pgs*="'logoFooter'"]) {
-        --logo-height: 200px;
-        --logo-text-fontSize: 4.0rem;
-
-        >:where([pgs~="logo-image"]) { aspect-ratio: 1; }
-    }
+    &:where([pgs*="'logoFooter'"]) { @include _logoFooter(); }
 }

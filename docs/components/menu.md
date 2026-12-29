@@ -2,7 +2,7 @@
 
 # Menu
 
-A list of links drawn by the stylesheet alone, with no JavaScript: a row (menuHorizontal) or a column (menuVertical, the default). The menu is layout only: a submenu, a plain ul written in the item after its link, is hidden. To show it, make the item a component that opens it, as the usage examples do: a dropdown for a panel, an accordion for a list that unfolds; its ul then becomes the content of that component, which shows and hides it. A buttonGroup on the list draws a grouped menu.
+A list of links drawn by the stylesheet alone, with no JavaScript: a row (menuHorizontal) or a column (menuVertical, the default). The menu is layout only: a submenu, a plain ul written in the item after its link, is hidden. To show it, make the item a component that opens it, as the usage examples do: a dropdown for a panel, an accordion for a list that unfolds; its ul then becomes the content of that component, which shows and hides it. A buttonGroup on the list draws a grouped menu. --menu-columnGap and --menu-rowGap space the items. Every variable is on :root, at the top of the component file, so a project sets it in its own :root, or in a class for one element or for all the ones inside it.
 
 ## PGS
 

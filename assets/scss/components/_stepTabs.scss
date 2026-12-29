@@ -1,5 +1,19 @@
 @use "../mixin/mixin" as *;
 
+//= STEP TABS
+//# VARIABLES
+// every public variable of the wizard, at no specificity, so a project's own :root always wins; a class sets them on one
+// wizard or on what holds it
+:where(:root) {
+    //## dots
+    --stepTabs-dots-dot-icon-size: 1.8rem;
+    // a step behind the current one: the checked colors of a two-state button
+    --stepTabs-dots-dot-background-completed: var(--button-background-twoState);
+    --stepTabs-dots-dot-color-completed: var(--button-color-twoState);
+    --stepTabs-dots-dot-borderColor-completed: var(--button-borderColor-twoState);
+}
+
+//# COMPONENT
 [pgs~="stepTabs"] {
     :where([pgs~="stepTabs-container"]) {
         :where([pgs~="stepTabs-container-tab"]) {
@@ -39,16 +53,15 @@
 
         :where([pgs~="_stepTabs-dots-dot"]) {
             border-radius: 50%;
-            --icon-size: 1.8rem;
+            --icon-size: var(--stepTabs-dots-dot-icon-size);
 
-            // the dot is a button: its states set the button's own values, as a button flag does, and the
-            // icon takes the color of the button
+            // the dot is a button with no hover (btnNotHover, written by the script), and the icon takes its color
             // a step behind the current one: done, and a click goes back to it
             &[pgs-state~=completed] {
                 cursor: pointer;
-                --button-background: var(--button-background-twoState);
-                --button-color: var(--button-color-twoState);
-                --button-borderColor: var(--button-borderColor-twoState);
+                background: var(--stepTabs-dots-dot-background-completed);
+                color: var(--stepTabs-dots-dot-color-completed);
+                border-color: var(--stepTabs-dots-dot-borderColor-completed);
             }
 
             // the current step: the script writes aria-current="step", which the button reads by itself

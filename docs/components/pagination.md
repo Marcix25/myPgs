@@ -2,7 +2,7 @@
 
 # Pagination
 
-Links to the pages of a list split in several pages, such as an archive, a shop or search results. Each page is a button you write, the one the reader is on carries aria-current="page", which gives it the current look of the button; the component lays them in a row that wraps and draws the ellipsis between distant pages. --pagination-justifyContent aligns the row (flex-start by default, center or flex-end), --pagination-gap spaces it.
+Links to the pages of a list split in several pages, such as an archive, a shop or search results. Each page is a button you write, the one the reader is on carries aria-current="page", which gives it the current look of the button; the component lays them in a row that wraps and draws the ellipsis between distant pages. --pagination-justifyContent aligns the row (flex-start by default, center or flex-end), --pagination-gap spaces it, --pagination-ellipsis-color is the color of the ellipsis. Every variable is on :root, at the top of the component file, so a project sets it in its own :root, or in a class for one element or for all the ones inside it.
 
 ## PGS
 

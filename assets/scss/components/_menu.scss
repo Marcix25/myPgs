@@ -5,11 +5,18 @@
 // (menuVertical, the default). A submenu, a plain ul in an item, is hidden: the menu is the base, and what opens
 // a submenu is written in the markup with the component that does it, a dropdown or an accordion, whose content
 // that ul becomes
-:is([pgs~="menu"], [pgs*="menu\5B"]) {
+
+//# VARIABLES
+// every public variable of the menu, at no specificity, so a project's own :root always wins; a class sets them on one
+// menu or on what holds it
+:where(:root) {
     // the gaps are menu's own; the colors come from the button tokens
     --menu-columnGap: var(--gap-details);
     --menu-rowGap: var(--gap-details);
+}
 
+//# COMPONENT
+:is([pgs~="menu"], [pgs*="menu\5B"]) {
     :where(ul) {
         display: flex;
         font-weight: var(--font-weight-bold);
