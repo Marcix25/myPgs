@@ -3424,24 +3424,28 @@
   content: none;
 }
 
-:is([pgs~=listGroup], [pgs*="listGroup["]) {
+:where(:root) {
   --listGroup-background: var(--color-box);
-  --listGroup-borderRadius: min(var(--borderRadius-elements), calc(var(--listGroup-item-minHeight) / 2));
   --listGroup-gap: calc(var(--gap-details) / 2);
+  --listGroup-timing: 400ms ease-out;
   --listGroup-item-minHeight: calc(var(--control-height) * 1.5);
   --listGroup-item-paddingInline: var(--padding-paragraphs);
   --listGroup-item-paddingBlock: var(--padding-paragraphs);
   --listGroup-item-gap: var(--gap-paragraphs);
   --listGroup-item-color: var(--color-black);
-  --listGroup-item-background-hover: var(--hover-background);
   --listGroup-item-color-hover: var(--hover-color);
+  --listGroup-item-background-hover: var(--hover-background);
   --listGroup-item-action-color: var(--color-link);
   --listGroup-detail-color: var(--color-text);
   --listGroup-small-fontSize: calc(var(--font-size-text) * .875);
   --listGroup-chevron-icon: var(--icon-glyph-chevronDown);
   --listGroup-check-icon: var(--icon-glyph-check);
   --listGroup-check-color: var(--twoState-color);
-  --listGroup-timing: 400ms ease-out;
+  --listGroup-plain-background: transparent;
+  --listGroup-plain-borderRadius: 0px;
+}
+
+:is([pgs~=listGroup], [pgs*="listGroup["]) {
   display: flex;
   flex-direction: column;
   gap: var(--listGroup-gap);
@@ -3457,11 +3461,13 @@
 }
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) {
+  --_listGroup-background: var(--listGroup-background);
+  --_listGroup-borderRadius: var(--listGroup-borderRadius, min(var(--borderRadius-elements), calc(var(--listGroup-item-minHeight) / 2)));
   list-style: none;
   margin: 0;
   padding: 0;
-  background: var(--listGroup-background);
-  border-radius: var(--listGroup-borderRadius);
+  background: var(--_listGroup-background);
+  border-radius: var(--_listGroup-borderRadius);
   overflow: clip;
   --_listGroup-item-paddingInline: var(--listGroup-item-paddingInline);
 }
@@ -3502,6 +3508,8 @@
 }
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a, button, label, div) {
+  --_listGroup-item-background: transparent;
+  --_listGroup-item-color: var(--listGroup-item-color);
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -3511,8 +3519,8 @@
   margin: 0;
   padding: var(--listGroup-item-paddingBlock) var(--_listGroup-item-paddingInline);
   border: 0;
-  background: transparent;
-  color: var(--listGroup-item-color);
+  background: var(--_listGroup-item-background);
+  color: var(--_listGroup-item-color);
   font: inherit;
   line-height: 1.2;
   text-align: start;
@@ -3545,9 +3553,9 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a, button, label):hover {
-  background: var(--listGroup-item-background-hover);
-  color: var(--listGroup-item-color-hover);
+:is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a, button, label):hover:where(:not(:disabled, :has(input:disabled))) {
+  --_listGroup-item-background: var(--listGroup-item-background-hover);
+  --_listGroup-item-color: var(--listGroup-item-color-hover);
 }
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a, button, label):focus-visible, :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a, button, label):has(:focus-visible) {
@@ -3558,7 +3566,6 @@
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a, button, label):where(:disabled, :has(input:disabled)) {
   opacity: 0.5;
   cursor: not-allowed !important;
-  background: transparent;
 }
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(a) {
@@ -3598,7 +3605,7 @@
 }
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(button) {
-  color: var(--listGroup-item-action-color);
+  --_listGroup-item-color: var(--listGroup-item-action-color);
 }
 
 :is([pgs~=listGroup], [pgs*="listGroup["]) > :where(ul, ol) > :where(li) > :where(label) > :where(input[type=radio]) {
@@ -3646,12 +3653,9 @@
   opacity: 1;
 }
 
-:is([pgs~=listGroup], [pgs*="listGroup["]):where([pgs*="'lsgPlain'"]) {
-  --listGroup-background: transparent;
-  --listGroup-borderRadius: 0px;
-}
-
 :is([pgs~=listGroup], [pgs*="listGroup["]):where([pgs*="'lsgPlain'"]) > :where(ul, ol) {
+  --_listGroup-background: var(--listGroup-plain-background);
+  --_listGroup-borderRadius: var(--listGroup-plain-borderRadius);
   border-block-end: var(--border-complete);
 }
 

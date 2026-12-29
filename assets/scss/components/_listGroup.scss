@@ -1,37 +1,70 @@
 @use "../mixin/mixin" as *;
 
-//# LIST GROUP
+//= LIST GROUP
 // the list of rows of an app, as the settings of a phone: a group on a background of its own with rounded
 // corners, a title above it (listGroup-header), a note below it (listGroup-footer) and a hairline between the rows that
 // starts where the text starts. Each row is a li holding one element that fills it, and that element says what
 // the row does: a link goes somewhere (a chevron at the end), a button does something, a label holds a toggle
 // (the switch at the end) or a radio (a check mark at the end of the one chosen), a div only shows. It is only a
 // look, with no JavaScript: the meaning comes from the elements themselves
-:is([pgs~="listGroup"], [pgs*="listGroup\5B"]) {
+
+//# VARIABLES
+// every public variable of the list group, at no specificity, so a project's own :root always wins; a class sets them on
+// one list group or on what holds it. lsgPlain reads the variables that carry its name (--listGroup-plain-*), not the
+// plain ones
+:where(:root) {
     --listGroup-background: var(--color-box);
-    // half a row, as a button is half its height, never more than --borderRadius-elements: the corners go round
-    // the first and the last row, and round a boxed icon at the same distance as above and below it
-    --listGroup-borderRadius: min(var(--borderRadius-elements), calc(var(--listGroup-item-minHeight) / 2));
+    // --listGroup-borderRadius is half a row, as a button is half its height, never more than --borderRadius-elements:
+    // the corners go round the first and the last row, and round a boxed icon at the same distance as above and below
+    // it. It has no value here, set one to fix it
+    // the room between the title, the group and the note
     --listGroup-gap: calc(var(--gap-details) / 2);
-    // the rows: as tall as a control at least, the room on the sides is also where the hairline starts
+    // how long a hairline takes to fade
+    --listGroup-timing: 400ms ease-out;
+
+    //## item
+    // as tall as a control and a half at least; the room on the sides is also where the hairline starts
     --listGroup-item-minHeight: calc(var(--control-height) * 1.5);
     --listGroup-item-paddingInline: var(--padding-paragraphs);
     --listGroup-item-paddingBlock: var(--padding-paragraphs);
     --listGroup-item-gap: var(--gap-paragraphs);
     --listGroup-item-color: var(--color-black);
-    --listGroup-item-background-hover: var(--hover-background);
     --listGroup-item-color-hover: var(--hover-color);
+    --listGroup-item-background-hover: var(--hover-background);
     // the row of a button: an action, in the color of a link
     --listGroup-item-action-color: var(--color-link);
+
+    //## detail, small
     // the value at the end of a row, the second line of a label, the title and the note
     --listGroup-detail-color: var(--color-text);
     --listGroup-small-fontSize: calc(var(--font-size-text) * .875);
+
+    //## chevron, check
     // the chevron of a link and the check mark of the chosen radio
     --listGroup-chevron-icon: var(--icon-glyph-chevronDown);
     --listGroup-check-icon: var(--icon-glyph-check);
     --listGroup-check-color: var(--twoState-color);
-    --listGroup-timing: 400ms ease-out;
 
+    //# OPTION
+    //## lsgPlain
+    --listGroup-plain-background: transparent;
+    --listGroup-plain-borderRadius: 0px;
+}
+
+//# LIST GROUP OPTION
+//## PLAIN
+// the rows on the page itself: no background and no rounded corners, only the hairlines, with one under the
+// last row too. For a long list that is the content of the page, the contacts, a feed
+@mixin _listGroupPlain() {
+    >:where(ul, ol) {
+        --_listGroup-background: var(--listGroup-plain-background);
+        --_listGroup-borderRadius: var(--listGroup-plain-borderRadius);
+        border-block-end: var(--border-complete);
+    }
+}
+
+//# COMPONENT
+:is([pgs~="listGroup"], [pgs*="listGroup\5B"]) {
     display: flex;
     flex-direction: column;
     gap: var(--listGroup-gap);
@@ -49,11 +82,14 @@
 
     //## GROUP
     >:where(ul, ol) {
+        // the values in use: lsgPlain changes these, the properties are written here
+        --_listGroup-background: var(--listGroup-background);
+        --_listGroup-borderRadius: var(--listGroup-borderRadius, min(var(--borderRadius-elements), calc(var(--listGroup-item-minHeight) / 2)));
         list-style: none;
         margin: 0;
         padding: 0;
-        background: var(--listGroup-background);
-        border-radius: var(--listGroup-borderRadius);
+        background: var(--_listGroup-background);
+        border-radius: var(--_listGroup-borderRadius);
         // the rows paint their hover up to the rounded corners
         overflow: clip;
         // the room on the sides of the rows, worked out here once: the rows and their hairlines read it
@@ -97,6 +133,9 @@
     //### ROW
     // the one element of the row: it fills it, the text takes the room left and anything after it goes to the end
     >:where(ul, ol)>:where(li)>:where(a, button, label, div) {
+        // the values in use: a button and the hover change these, the properties are written here
+        --_listGroup-item-background: transparent;
+        --_listGroup-item-color: var(--listGroup-item-color);
         box-sizing: border-box;
         display: flex;
         align-items: center;
@@ -106,8 +145,8 @@
         margin: 0;
         padding: var(--listGroup-item-paddingBlock) var(--_listGroup-item-paddingInline);
         border: 0;
-        background: transparent;
-        color: var(--listGroup-item-color);
+        background: var(--_listGroup-item-background);
+        color: var(--_listGroup-item-color);
         font: inherit;
         line-height: 1.2;
         text-align: start;
@@ -142,9 +181,10 @@
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
 
-        &:hover {
-            background: var(--listGroup-item-background-hover);
-            color: var(--listGroup-item-color-hover);
+        // not a disabled row
+        &:hover:where(:not(:disabled, :has(input:disabled))) {
+            --_listGroup-item-background: var(--listGroup-item-background-hover);
+            --_listGroup-item-color: var(--listGroup-item-color-hover);
         }
 
         // inside the group, which clips: the ring is drawn inside the row
@@ -155,10 +195,7 @@
             outline-offset: -3px;
         }
 
-        &:where(:disabled, :has(input:disabled)) {
-            @include disabled();
-            background: transparent;
-        }
+        &:where(:disabled, :has(input:disabled)) { @include disabled(); }
     }
 
     //### LINK
@@ -177,7 +214,7 @@
 
     //### ACTION
     // it does something: in the color of a link, with no chevron
-    >:where(ul, ol)>:where(li)>:where(button) { color: var(--listGroup-item-action-color); }
+    >:where(ul, ol)>:where(li)>:where(button) { --_listGroup-item-color: var(--listGroup-item-action-color); }
 
     //### CHOICE
     // a radio is the check mark at the end of the row, shown on the one chosen. The glyph is a character, so it
@@ -200,14 +237,6 @@
         &:checked { opacity: 1; }
     }
 
-    //+ OPTION
-    //## plain
-    // the rows on the page itself: no background and no rounded corners, only the hairlines, with one under the
-    // last row too. For a long list that is the content of the page, the contacts, a feed
-    &:where([pgs*="'lsgPlain'"]) {
-        --listGroup-background: transparent;
-        --listGroup-borderRadius: 0px;
-
-        >:where(ul, ol) { border-block-end: var(--border-complete); }
-    }
+    //+ lsgPlain
+    &:where([pgs*="'lsgPlain'"]) { @include _listGroupPlain(); }
 }

@@ -2,7 +2,7 @@
 
 # List group
 
-The list of rows of an app, as the settings of a phone: a group on a background of its own with rounded corners, a title above it, a note below it and a hairline between the rows that starts where the text starts and stops as far from the other side as the rows are. Each row is a li holding one element that fills it, and the element says what the row does: a link goes somewhere and takes a chevron at the end, a button does something and takes the color of a link, a label holds a toggle (the switch at the end, the whole row turns it) or a radio (a check mark at the end of the row chosen, the radio itself is not drawn), a div only shows a value. Inside the element, in this order: an icon if any, the label in a span (the first span takes the room left, a small under it is its second line), then what goes at the end: listGroup-detail, the toggle's input, the radio. It is only a look, with no JavaScript: the meaning comes from the elements, so give the ul an aria-labelledby that names its listGroup-header. A row is as tall as a control at least. Tune it with --listGroup-background (--color-box), --listGroup-borderRadius (half a row, never more than --borderRadius-elements, as a button), --listGroup-gap (the room between the title, the group and the note), --listGroup-item-minHeight (--control-height), --listGroup-item-paddingInline (--padding-paragraphs, also where the hairline starts), --listGroup-item-paddingBlock (--padding-details), --listGroup-item-gap (--gap-paragraphs), --listGroup-item-color (--color-black), --listGroup-item-background-hover and --listGroup-item-color-hover (the hover tokens), --listGroup-item-action-color (--color-link, the row of a button), --listGroup-detail-color (--color-text, the value, the second line, the title and the note), --listGroup-small-fontSize (seven eighths of the text), --listGroup-chevron-icon, --listGroup-check-icon, --listGroup-check-color (--twoState-color) and --listGroup-timing (400ms ease-out, how long a hairline takes to fade).
+The list of rows of an app, as the settings of a phone: a group on a background of its own with rounded corners, a title above it, a note below it and a hairline between the rows that starts where the text starts and stops as far from the other side as the rows are. Each row is a li holding one element that fills it, and the element says what the row does: a link goes somewhere and takes a chevron at the end, a button does something and takes the color of a link, a label holds a toggle (the switch at the end, the whole row turns it) or a radio (a check mark at the end of the row chosen, the radio itself is not drawn), a div only shows a value. Inside the element, in this order: an icon if any, the label in a span (the first span takes the room left, a small under it is its second line), then what goes at the end: listGroup-detail, the toggle's input, the radio. It is only a look, with no JavaScript: the meaning comes from the elements, so give the ul an aria-labelledby that names its listGroup-header. A row is as tall as a control and a half at least. Every variable is on :root, at the top of the component file, so a project sets it in its own :root, or in a class for one list group or for all the ones inside an element. Tune it with --listGroup-background (--color-box), --listGroup-borderRadius (half a row, never more than --borderRadius-elements, as a button: worked out, set one to fix it), --listGroup-gap (the room between the title, the group and the note), --listGroup-item-minHeight (one and a half --control-height), --listGroup-item-paddingInline (--padding-paragraphs, also where the hairline starts), --listGroup-item-paddingBlock (--padding-paragraphs), --listGroup-item-gap (--gap-paragraphs), --listGroup-item-color (--color-black), --listGroup-item-background-hover and --listGroup-item-color-hover (the hover tokens), --listGroup-item-action-color (--color-link, the row of a button), --listGroup-detail-color (--color-text, the value, the second line, the title and the note), --listGroup-small-fontSize (seven eighths of the text), --listGroup-chevron-icon, --listGroup-check-icon, --listGroup-check-color (--twoState-color) and --listGroup-timing (400ms ease-out, how long a hairline takes to fade).
 
 ## PGS
 
@@ -13,7 +13,7 @@ The list of rows of an app, as the settings of a phone: a group on a background 
 
 ## PGS Options (component brackets)
 
-- `lsgPlain`: the rows on the page itself, with no background and no rounded corners, only the hairlines, one under the last row too: for a long list that is the content of the page, as the contacts or a feed.
+- `lsgPlain`: the rows on the page itself, with no background and no rounded corners (--listGroup-plain-background, --listGroup-plain-borderRadius), only the hairlines, one under the last row too: for a long list that is the content of the page, as the contacts or a feed.
 
 ## Related elements
 
@@ -56,6 +56,8 @@ The list of rows of an app, as the settings of a phone: a group on a background 
 - `--listGroup-item-minHeight`
 - `--listGroup-item-paddingBlock`
 - `--listGroup-item-paddingInline`
+- `--listGroup-plain-background`
+- `--listGroup-plain-borderRadius`
 - `--listGroup-small-fontSize`
 - `--listGroup-timing`
 
