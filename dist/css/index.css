@@ -4084,6 +4084,23 @@
   display: none;
 }
 
+:where(:root) {
+  --modal-backdrop: var(--backdrop);
+  --modal-offset: var(--gap-paragraphs);
+  --modal-paddingInline: var(--page-padding);
+  --modal-animation-timing: 333ms;
+  --modal-animation-easing: cubic-bezier(0.4, 0, 0.22, 1);
+  --modal-background: var(--color-background);
+  --modal-color: var(--color-black);
+  --modal-maxWidth: var(--page-width);
+  --modal-borderRadius-inner: var(--borderRadius-details);
+  --modal-dialog-content-padding: var(--padding-elements);
+  --modal-dialog-content-footer-gap: var(--gap-details);
+  --modal-small-maxWidth: min(calc(var(--page-width) / 3), 100%);
+  --modal-medium-maxWidth: min(calc(var(--page-width) / 2), 100%);
+  --modal-full-maxWidth: 100%;
+}
+
 :is([pgs~=modal], [pgs*="modal["]) {
   display: flex;
 }
@@ -4092,21 +4109,57 @@
   --icon: var(--icon-glyph-close);
 }
 
+@keyframes modalAnimationBackdrop {
+  from {
+    background-color: transparent;
+  }
+}
+@keyframes modalAnimationFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes modalAnimationZoom {
+  from {
+    transform: translate(var(--_modal-zoom-x), var(--_modal-zoom-y)) scale(var(--_modal-zoom-scaleX), var(--_modal-zoom-scaleY));
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes modalAnimationLeft {
+  from {
+    transform: translateX(-100vw);
+  }
+}
+@keyframes modalAnimationRight {
+  from {
+    transform: translateX(100vw);
+  }
+}
+@keyframes modalAnimationTop {
+  from {
+    transform: translateY(-100dvh);
+  }
+}
+@keyframes modalAnimationBottom {
+  from {
+    transform: translateY(100dvh);
+  }
+}
 :where(dialog[pgs~=modal-dialog]) {
-  --modal-backdrop: var(--backdrop);
-  --modal-background: var(--color-background);
-  --modal-color: var(--color-black);
-  --modal-dialog-content-padding: var(--padding-elements);
-  --modal-offset: var(--gap-paragraphs);
-  --modal-borderRadius-inner: var(--borderRadius-details);
-  --modal-borderRadius: calc(var(--modal-borderRadius-inner) + var(--modal-dialog-content-padding));
-  --modal-animation-timing: 333ms;
-  --modal-animation-easing: cubic-bezier(0.4, 0, 0.22, 1);
+  --_modal-backdrop: var(--modal-backdrop);
+  --_modal-paddingInline: var(--modal-paddingInline);
   border: none;
   min-width: 100%;
   height: 100dvh;
   min-height: 100dvh;
-  padding-inline: var(--page-padding);
+  padding-inline: var(--_modal-paddingInline);
   padding-bottom: calc(var(--_navSmart-heightScroll) + var(--modal-offset));
   padding-top: calc(var(--_header-heightScroll) + var(--modal-offset));
   margin: 0;
@@ -4119,7 +4172,7 @@
   position: fixed;
   inset: 0;
   cursor: pointer;
-  background: var(--modal-backdrop);
+  background: var(--_modal-backdrop);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -4138,8 +4191,10 @@
 }
 
 :where(dialog[pgs~=modal-dialog]) :where([pgs~=modal-dialog-content]) {
+  --_modal-maxWidth: var(--modal-maxWidth);
+  --_modal-borderRadius: var(--modal-borderRadius, calc(var(--modal-borderRadius-inner) + var(--modal-dialog-content-padding)));
   width: 100%;
-  max-width: var(--page-width);
+  max-width: var(--_modal-maxWidth);
   position: relative;
   container-type: inline-size;
   display: flex;
@@ -4149,7 +4204,7 @@
   cursor: auto;
   background: var(--modal-background);
   color: var(--modal-color);
-  border-radius: var(--modal-borderRadius);
+  border-radius: var(--_modal-borderRadius);
   padding: var(--modal-dialog-content-padding);
 }
 
@@ -4205,7 +4260,6 @@
 }
 
 :where(dialog[pgs~=modal-dialog]) :where([pgs~=modal-dialog-content]) :where([pgs~=modal-dialog-content-footer]) {
-  --modal-dialog-content-footer-gap: var(--gap-details);
   display: flex;
   --gap: var(--modal-dialog-content-footer-gap);
   gap: var(--gap);
@@ -4264,7 +4318,7 @@
 }
 
 :where(dialog[pgs~=modal-dialog]):where([pgs*="'dialogDragClose'"])[pgs-state~=dragging] {
-  background-color: color-mix(in srgb, var(--modal-backdrop) calc((1 - var(--_modal-drag-progress, 0)) * 100%), transparent);
+  --_modal-backdrop: color-mix(in srgb, var(--modal-backdrop) calc((1 - var(--_modal-drag-progress, 0)) * 100%), transparent);
   transition: none;
 }
 
@@ -4279,7 +4333,7 @@
 }
 
 :where(dialog[pgs~=modal-dialog]):where([pgs*="'dialogDragClose'"])[pgs-state~=dragClose] {
-  background-color: transparent;
+  --_modal-backdrop: transparent;
 }
 
 :where(dialog[pgs~=modal-dialog]):where([pgs*="'dialogDragClose'"])[pgs-state~=dragClose]::backdrop {
@@ -4297,15 +4351,15 @@
   }
 }
 :where(dialog[pgs~=modal-dialog]):where([pgs*="'dialogSmall'"]) :where([pgs~=modal-dialog-content]) {
-  max-width: min(var(--page-width) / 3, 100%);
+  --_modal-maxWidth: var(--modal-small-maxWidth);
 }
 
 :where(dialog[pgs~=modal-dialog]):where([pgs*="'dialogMedium'"]) :where([pgs~=modal-dialog-content]) {
-  max-width: min(var(--page-width) / 2, 100%);
+  --_modal-maxWidth: var(--modal-medium-maxWidth);
 }
 
 :where(dialog[pgs~=modal-dialog]):where([pgs*="'dialogFull'"]) :where([pgs~=modal-dialog-content]) {
-  max-width: 100%;
+  --_modal-maxWidth: var(--modal-full-maxWidth);
 }
 
 :where(dialog[pgs~=modal-dialog]):where([pgs*="'dialogCenter'"]) {
@@ -4314,13 +4368,13 @@
 }
 
 :where(dialog[pgs~=modal-dialog]):where([pgs*="'dialogLeft'"]) {
+  --_modal-paddingInline: var(--modal-offset);
   justify-content: safe flex-start;
-  padding-inline: var(--modal-offset);
 }
 
 :where(dialog[pgs~=modal-dialog]):where([pgs*="'dialogRight'"]) {
+  --_modal-paddingInline: var(--modal-offset);
   justify-content: safe flex-end;
-  padding-inline: var(--modal-offset);
 }
 
 :where(dialog[pgs~=modal-dialog]):where([pgs*="'dialogTop'"]) {
@@ -4332,14 +4386,15 @@
 }
 
 :where(dialog[pgs~=modal-dialog]):where([pgs*="'modalSheet'"]) {
+  --_modal-paddingInline: 0px;
   z-index: calc(max(var(--zIndex-navSmart), var(--zIndex-header)) + 1);
-  padding-inline: 0;
   padding-bottom: 0;
 }
 
 :where(dialog[pgs~=modal-dialog]):where([pgs*="'modalSheet'"]) :where([pgs~=modal-dialog-content]) {
   width: 100%;
-  border-radius: var(--modal-borderRadius) var(--modal-borderRadius) 0 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
   padding-top: calc(var(--modal-dialog-content-padding) + 1.2rem);
   padding-bottom: calc(var(--modal-dialog-content-padding) + env(safe-area-inset-bottom, 0px));
 }
@@ -4372,16 +4427,6 @@
     animation: none;
   }
 }
-@keyframes modalAnimationBackdrop {
-  from {
-    background-color: transparent;
-  }
-}
-@keyframes modalAnimationFade {
-  from {
-    opacity: 0;
-  }
-}
 :where(dialog[pgs~=modal-dialog]):where([pgs*="'dialogAnimationZoom'"]):is([pgs-state~=animationIn], [pgs-state~=animationOut]) :where([pgs~=modal-dialog-content]) {
   transform-origin: 0 0;
   animation-name: modalAnimationZoom;
@@ -4406,39 +4451,6 @@
 @media (prefers-reduced-motion: reduce) {
   :where(dialog[pgs~=modal-dialog]):where([pgs*="'dialogAnimationZoom'"], [pgs*="'dialogAnimationLeft'"], [pgs*="'dialogAnimationRight'"], [pgs*="'dialogAnimationTop'"], [pgs*="'dialogAnimationBottom'"]):is([pgs-state~=animationIn], [pgs-state~=animationOut]) :where([pgs~=modal-dialog-content]) {
     animation-name: none;
-  }
-}
-@keyframes modalAnimationZoom {
-  from {
-    transform: translate(var(--_modal-zoom-x), var(--_modal-zoom-y)) scale(var(--_modal-zoom-scaleX), var(--_modal-zoom-scaleY));
-    opacity: 0;
-  }
-  35% {
-    opacity: 1;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
-@keyframes modalAnimationLeft {
-  from {
-    transform: translateX(-100vw);
-  }
-}
-@keyframes modalAnimationRight {
-  from {
-    transform: translateX(100vw);
-  }
-}
-@keyframes modalAnimationTop {
-  from {
-    transform: translateY(-100dvh);
-  }
-}
-@keyframes modalAnimationBottom {
-  from {
-    transform: translateY(100dvh);
   }
 }
 :is([pgs~=pageNav], [pgs*="pageNav["]) :where([pgs~=pageNav-panels]) :where([pgs~=pageNav-panels-content]) {
@@ -8079,10 +8091,6 @@
 :is([pgs~=header], [pgs*="header["]) :where([pgs~=header-element]) :where([pgs~=header-element-onlyCompact]) {
   display: none;
   gap: var(--header-gap);
-}
-
-:is([pgs~=header], [pgs*="header["]) dialog[pgs~=modal-dialog] {
-  --modal-background: var(--color-background);
 }
 
 :is([pgs~=header], [pgs*="header["]) dialog[pgs~=modal-dialog][open] {

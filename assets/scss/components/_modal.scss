@@ -23,10 +23,42 @@
 // stays out of sight, as a closed <dialog> does by itself
 [pgs~="modal-dialog"]:not(dialog) { display: none; }
 
-//# MODAL
+//# VARIABLES
+// every public variable of the modal, at no specificity, so a project's own :root always wins; a class sets them on one
+// dialog or on its modal-dialog-content. An option reads the variables that carry its name (--modal-small-maxWidth for
+// dialogSmall), not the plain ones
+:where(:root) {
+    //## dialog
+    --modal-backdrop: var(--backdrop);
+    // the room over and under the panel, and beside it with dialogLeft and dialogRight
+    --modal-offset: var(--gap-paragraphs);
+    // the room beside the panel
+    --modal-paddingInline: var(--page-padding);
+    // dialogAnimation*: duration and curve of every opening and closing animation (PhotoSwipe's own defaults)
+    --modal-animation-timing: 333ms;
+    --modal-animation-easing: cubic-bezier(0.4, 0, 0.22, 1);
+    //## content
+    --modal-background: var(--color-background);
+    --modal-color: var(--color-black);
+    --modal-maxWidth: var(--page-width);
+    // the radius of what is inside the content: the corner of the dialog goes round it at the distance of the
+    // padding, as on box and card, so changing either keeps the two concentric. --modal-borderRadius is the sum: it
+    // has no value here, set one to fix it
+    --modal-borderRadius-inner: var(--borderRadius-details);
+    --modal-dialog-content-padding: var(--padding-elements);
+    --modal-dialog-content-footer-gap: var(--gap-details);
+
+    //# OPTION
+    //## dialogSmall, dialogMedium, dialogFull
+    --modal-small-maxWidth: min(calc(var(--page-width) / 3), 100%);
+    --modal-medium-maxWidth: min(calc(var(--page-width) / 2), 100%);
+    --modal-full-maxWidth: 100%;
+}
+
+//# WRAPPER
 :is([pgs~="modal"], [pgs*="modal\5B"]) {
     display: flex;
-    
+
     //## MODAL BUTTON
     :where([pgs~="modal-button"]) {}
 
@@ -69,24 +101,15 @@
 }
 
 //# DIALOG
-:where(dialog[pgs~="modal-dialog"]) {
-    --modal-backdrop: var(--backdrop);
-    --modal-background: var(--color-background);
-    --modal-color: var(--color-black);
-    --modal-dialog-content-padding: var(--padding-elements);
-    --modal-offset: var(--gap-paragraphs);
-    // the radius of what is inside the content: the corner of the dialog goes round it at the distance of the
-    // padding, as on box and card, so changing either keeps the two concentric
-    --modal-borderRadius-inner: var(--borderRadius-details);
-    --modal-borderRadius: calc(var(--modal-borderRadius-inner) + var(--modal-dialog-content-padding));
-    // dialogAnimation*: duration and curve of every opening and closing animation (PhotoSwipe's own defaults)
-    --modal-animation-timing: 333ms;
-    --modal-animation-easing: cubic-bezier(0.4, 0, 0.22, 1);
+@mixin _modalDialog() {
+    // the values in use: an option or a state changes these, the properties are written here and nowhere else
+    --_modal-backdrop: var(--modal-backdrop);
+    --_modal-paddingInline: var(--modal-paddingInline);
     border: none;
     min-width: 100%;
     height: 100dvh;
     min-height: 100dvh;
-    padding-inline: var(--page-padding);
+    padding-inline: var(--_modal-paddingInline);
     padding-bottom: calc(var(--_navSmart-heightScroll) + var(--modal-offset));
     padding-top: calc(var(--_header-heightScroll) + var(--modal-offset));
     margin: 0;
@@ -99,7 +122,7 @@
     position: fixed;
     inset: 0;
     cursor: pointer;
-    background: var(--modal-backdrop);
+    background: var(--_modal-backdrop);
 
     @media (prefers-reduced-motion: no-preference) { transition: opacity 600ms ease; }
     // the initial-focus landing the module makes by itself (tabindex="-1"); one the author made focusable keeps its ring
@@ -110,239 +133,244 @@
         align-items: safe flex-start;
         justify-content: safe center;
     }
+}
 
-    //### CONTENT
-    :where([pgs~="modal-dialog-content"]) {
-        // as wide as the dialog lets it, never wider than the page, and a container for what is inside (the
-        // container queries of a component in the panel answer to it, not to the screen)
-        width: 100%;
-        max-width: var(--page-width);
-        position: relative;
-        container-type: inline-size;
-        @include column(0);
-        cursor: auto;
-        background: var(--modal-background);
-        color: var(--modal-color);
-        border-radius: var(--modal-borderRadius);
-        padding: var(--modal-dialog-content-padding);
+//## CONTENT
+@mixin _modalContent() {
+    // the values in use, on the content, so a class can set the public ones there too
+    --_modal-maxWidth: var(--modal-maxWidth);
+    --_modal-borderRadius: var(--modal-borderRadius, calc(var(--modal-borderRadius-inner) + var(--modal-dialog-content-padding)));
+    // as wide as the dialog lets it, never wider than the page, and a container for what is inside (the
+    // container queries of a component in the panel answer to it, not to the screen)
+    width: 100%;
+    max-width: var(--_modal-maxWidth);
+    position: relative;
+    container-type: inline-size;
+    @include column(0);
+    cursor: auto;
+    background: var(--modal-background);
+    color: var(--modal-color);
+    border-radius: var(--_modal-borderRadius);
+    padding: var(--modal-dialog-content-padding);
+}
 
-        //#### HEADER
-        :where([pgs~="modal-dialog-content-header"]) {
-            @include row(nowrap);
-            z-index: 1;
-            border-bottom: var(--border-width) var(--border-color) var(--border-style);
-            padding-bottom: calc(var(--modal-dialog-content-padding) / 2);
-            margin-bottom: calc(var(--modal-dialog-content-padding) / 2);
+//### HEADER
+@mixin _modalHeader() {
+    @include row(nowrap);
+    z-index: 1;
+    border-bottom: var(--border-width) var(--border-color) var(--border-style);
+    padding-bottom: calc(var(--modal-dialog-content-padding) / 2);
+    margin-bottom: calc(var(--modal-dialog-content-padding) / 2);
 
-            // same as the dialog's own &:focus above: this is the initial-focus landing
-            // point (see _modal.js), never reached via Tab
-            &[tabindex="-1"]:focus { outline: none; }
+    // same as the dialog's own &:focus above: this is the initial-focus landing
+    // point (see _modal.js), never reached via Tab
+    &[tabindex="-1"]:focus { outline: none; }
 
-            :where([pgs~="modal-close"]),
-            :where([pgs~="_modal-close"]) {
-                margin-left: auto;
-            }
-
-            // over a part that scrolls, the room under the border goes inside that part (its padding-top,
-            // below): the text scrolls up to the border and is cut by it, as it is by the border of a footer
-            &:has(~ :where([pgs~="modal-dialog-content-scroll"])) { margin-bottom: 0; }
-        }
-
-        //### SCROLL
-        &:has(:where([pgs~="modal-dialog-content-scroll"])) {
-            max-height: 100%;
-            overflow: hidden;
-        }
-
-        :where([pgs~="modal-dialog-content-scroll"]) {
-            overflow: auto;
-            overscroll-behavior: contain;
-            max-height: 100%;
-            // it takes the right padding of the panel too: the scrollbar runs along the edge of the panel
-            margin-inline: calc(var(--modal-dialog-content-padding) * -1);
-            padding-inline: var(--modal-dialog-content-padding);
-
-            // the last part of the panel takes its bottom padding too: the text scrolls down to the bottom edge,
-            // with no empty strip under it that looks like the end
-            &:not(:has(~ :where([pgs~="modal-dialog-content-footer"]))) {
-                margin-bottom: calc(var(--modal-dialog-content-padding) * -1);
-                padding-bottom: var(--modal-dialog-content-padding);
-            }
-
-            // over a footer the text is cut by its border, and the room at the end of the scroll stays inside
-            &:has(~ :where([pgs~="modal-dialog-content-footer"])) { padding-bottom: calc(var(--modal-dialog-content-padding) / 2); }
-        }
-
-        // under a header: the room the header no longer keeps under its border (see the header above)
-        :where([pgs~="modal-dialog-content-header"]) ~ :where([pgs~="modal-dialog-content-scroll"]) { padding-top: calc(var(--modal-dialog-content-padding) / 2); }
-
-        //#### FOOTER
-        // the actions of the panel (a Cancel, a confirm), under the part that scrolls and always in view: the
-        // mirror of the header, a row on the right that wraps on a narrow screen
-        :where([pgs~="modal-dialog-content-footer"]) {
-            --modal-dialog-content-footer-gap: var(--gap-details);
-            @include row(wrap, var(--modal-dialog-content-footer-gap));
-            justify-content: flex-end;
-            align-items: center;
-            flex-shrink: 0;
-            border-top: var(--border-width) var(--border-color) var(--border-style);
-            padding-top: calc(var(--modal-dialog-content-padding) / 2);
-        }
+    :where([pgs~="modal-close"]),
+    :where([pgs~="_modal-close"]) {
+        margin-left: auto;
     }
 
-    //## CLOSE
-    >:where([pgs~="modal-close"]),
-    >:where([pgs~="_modal-close"]) {
-        position: fixed !important;
-        right: var(--page-padding);
-        top: calc(var(--_header-heightScroll) + var(--padding-elements));
-        z-index: 1;
+    // over a part that scrolls, the room under the border goes inside that part (its padding-top,
+    // below): the text scrolls up to the border and is cut by it, as it is by the border of a footer
+    &:has(~ :where([pgs~="modal-dialog-content-scroll"])) { margin-bottom: 0; }
+}
+
+//### SCROLL
+// the part of the panel that scrolls, with the header and the footer still
+@mixin _modalScroll() {
+    &:has(:where([pgs~="modal-dialog-content-scroll"])) {
+        max-height: 100%;
+        overflow: hidden;
     }
 
-    //+ OPTION
-    //+ TOP LEVEL
-    &:where([pgs*="'dialogTopLevel'"]) {
-        overflow-y: auto;
-        height: auto;
-        z-index: auto;
-        align-items: safe flex-start;
-    }
+    :where([pgs~="modal-dialog-content-scroll"]) {
+        overflow: auto;
+        overscroll-behavior: contain;
+        max-height: 100%;
+        // it takes the right padding of the panel too: the scrollbar runs along the edge of the panel
+        margin-inline: calc(var(--modal-dialog-content-padding) * -1);
+        padding-inline: var(--modal-dialog-content-padding);
 
-    //+ DISABLED BACKDROP CLOSE
-    &:where([pgs*="'dialogDisableBackdropClose'"]) { cursor: auto; }
-
-    //+ DRAG CLOSE
-    // _modal.js tracks the finger: --_modal-drag-y is how far the panel has been pulled down,
-    // --_modal-drag-progress how much of the backdrop has faded (0 to 1). While dragging the
-    // panel follows with no transition; let go and the transitions below either spring it back
-    // (the state is removed) or carry it off the bottom of the screen (dragClose), which
-    // _modal.js waits for before it really closes the dialog
-    &:where([pgs*="'dialogDragClose'"]) {
-        transition: opacity 600ms ease, background-color var(--modal-animation-timing) var(--modal-animation-easing);
-
-        :where([pgs~="modal-dialog-content"])::before {
-            content: "";
-            position: absolute;
-            height: 4px;
-            width: 30px;
-            max-width: 100px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--color-gray);
-            opacity: .5;
-            top: 11px;
-            border-radius: 4px;
+        // the last part of the panel takes its bottom padding too: the text scrolls down to the bottom edge,
+        // with no empty strip under it that looks like the end
+        &:not(:has(~ :where([pgs~="modal-dialog-content-footer"]))) {
+            margin-bottom: calc(var(--modal-dialog-content-padding) * -1);
+            padding-bottom: var(--modal-dialog-content-padding);
         }
 
-        &::backdrop { transition: opacity var(--modal-animation-timing) var(--modal-animation-easing); }
-        :where([pgs~="modal-dialog-content"]) { transition: transform var(--modal-animation-timing) var(--modal-animation-easing); }
+        // over a footer the text is cut by its border, and the room at the end of the scroll stays inside
+        &:has(~ :where([pgs~="modal-dialog-content-footer"])) { padding-bottom: calc(var(--modal-dialog-content-padding) / 2); }
+    }
 
-        //### DRAGGING
-        &[pgs-state~="dragging"] {
-            background-color: color-mix(in srgb, var(--modal-backdrop) calc((1 - var(--_modal-drag-progress, 0)) * 100%), transparent);
+    // under a header: the room the header no longer keeps under its border (see the header above)
+    :where([pgs~="modal-dialog-content-header"]) ~ :where([pgs~="modal-dialog-content-scroll"]) { padding-top: calc(var(--modal-dialog-content-padding) / 2); }
+}
+
+//### FOOTER
+// the actions of the panel (a Cancel, a confirm), under the part that scrolls and always in view: the
+// mirror of the header, a row on the right that wraps on a narrow screen
+@mixin _modalFooter() {
+    @include row(wrap, var(--modal-dialog-content-footer-gap));
+    justify-content: flex-end;
+    align-items: center;
+    flex-shrink: 0;
+    border-top: var(--border-width) var(--border-color) var(--border-style);
+    padding-top: calc(var(--modal-dialog-content-padding) / 2);
+}
+
+//## CLOSE
+@mixin _modalClose() {
+    position: fixed !important;
+    right: var(--page-padding);
+    top: calc(var(--_header-heightScroll) + var(--padding-elements));
+    z-index: 1;
+}
+
+//# OPTION
+//## TOP LEVEL
+@mixin _modalTopLevel() {
+    overflow-y: auto;
+    height: auto;
+    z-index: auto;
+    align-items: safe flex-start;
+}
+
+//## DISABLED BACKDROP CLOSE
+@mixin _modalDisableBackdropClose() {
+    cursor: auto;
+}
+
+//## DRAG CLOSE
+// _modal.js tracks the finger: --_modal-drag-y is how far the panel has been pulled down,
+// --_modal-drag-progress how much of the backdrop has faded (0 to 1). While dragging the
+// panel follows with no transition; let go and the transitions below either spring it back
+// (the state is removed) or carry it off the bottom of the screen (dragClose), which
+// _modal.js waits for before it really closes the dialog
+@mixin _modalDragClose() {
+    transition: opacity 600ms ease, background-color var(--modal-animation-timing) var(--modal-animation-easing);
+
+    :where([pgs~="modal-dialog-content"])::before {
+        content: "";
+        position: absolute;
+        height: 4px;
+        width: 30px;
+        max-width: 100px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--color-gray);
+        opacity: .5;
+        top: 11px;
+        border-radius: 4px;
+    }
+
+    &::backdrop { transition: opacity var(--modal-animation-timing) var(--modal-animation-easing); }
+    :where([pgs~="modal-dialog-content"]) { transition: transform var(--modal-animation-timing) var(--modal-animation-easing); }
+
+    //### DRAGGING
+    &[pgs-state~="dragging"] {
+        --_modal-backdrop: color-mix(in srgb, var(--modal-backdrop) calc((1 - var(--_modal-drag-progress, 0)) * 100%), transparent);
+        transition: none;
+
+        &::backdrop {
+            opacity: calc(1 - var(--_modal-drag-progress, 0));
             transition: none;
-
-            &::backdrop {
-                opacity: calc(1 - var(--_modal-drag-progress, 0));
-                transition: none;
-            }
-
-            :where([pgs~="modal-dialog-content"]) {
-                transform: translateY(var(--_modal-drag-y, 0px));
-                transition: none;
-            }
         }
-
-        //### CLOSE
-        // a whole viewport further down is always off screen, wherever the panel was let go
-        &[pgs-state~="dragClose"] {
-            background-color: transparent;
-
-            &::backdrop { opacity: 0; }
-            :where([pgs~="modal-dialog-content"]) { transform: translateY(100dvh); }
-        }
-
-        //#### reduced motion
-        // the panel still follows the finger, but springs back and leaves at once: _modal.js
-        // finds no transition to wait for and closes straight away
-        @media (prefers-reduced-motion: reduce) {
-
-            &,
-            &::backdrop,
-            :where([pgs~="modal-dialog-content"]) {
-                transition: none;
-            }
-        }
-    }
-
-    //+ SIZE
-    //### SMALL
-    &:where([pgs*="'dialogSmall'"]) {
-        :where([pgs~="modal-dialog-content"]) { max-width: min(calc(var(--page-width)/3), 100%); }
-    }
-
-    //### MEDIUM
-    &:where([pgs*="'dialogMedium'"]) {
-        :where([pgs~="modal-dialog-content"]) { max-width: min(calc(var(--page-width)/2), 100%); }
-    }
-
-    //### FULL
-    &:where([pgs*="'dialogFull'"]) {
-        :where([pgs~="modal-dialog-content"]) { max-width: 100%; }
-    }
-
-    //+ POSITION
-    //### CENTER
-    &:where([pgs*="'dialogCenter'"]) {
-        justify-content: safe center;
-        align-items: safe center;
-    }
-
-    //### LEFT
-    &:where([pgs*="'dialogLeft'"]) {
-        justify-content: safe flex-start;
-        padding-inline: var(--modal-offset);
-    }
-
-    //### RIGHT
-    &:where([pgs*="'dialogRight'"]) {
-        justify-content: safe flex-end;
-        padding-inline: var(--modal-offset);
-    }
-
-    //### TOP
-    &:where([pgs*="'dialogTop'"]) { align-items: safe flex-start; }
-
-    //### BOTTOM
-    &:where([pgs*="'dialogBottom'"]) { align-items: safe flex-end; }
-
-    //+ SHEET
-    // a bottom sheet: _modal.js adds the options that put it at the bottom, modal (the top layer), entering
-    // from the bottom and pulled down to close (the grip is the one dialogDragClose draws), and the width of
-    // dialogSmall unless the author chose dialogMedium or dialogFull: the panel keeps that max-width and the
-    // dialog centers it, and it is as wide as the screen where the screen is narrower. What is left here is the shape: round at the top only, flush with the bottom of the
-    // screen, clear of the home indicator of a phone. A sheet covers the floating navSmart bar and the header,
-    // the way a sheet of the system covers the tab bar: on the top layer it is over everything already, and
-    // the z-index is for a sheet moved into a container (modalContainerID, modalContainerPGS), which is not
-    // on it
-    &:where([pgs*="'modalSheet'"]) {
-        z-index: calc(max(var(--zIndex-navSmart), var(--zIndex-header)) + 1);
-        padding-inline: 0;
-        padding-bottom: 0;
 
         :where([pgs~="modal-dialog-content"]) {
-            width: 100%;
-            border-radius: var(--modal-borderRadius) var(--modal-borderRadius) 0 0;
-            padding-top: calc(var(--modal-dialog-content-padding) + 1.2rem);
-            padding-bottom: calc(var(--modal-dialog-content-padding) + env(safe-area-inset-bottom, 0px));
+            transform: translateY(var(--_modal-drag-y, 0px));
+            transition: none;
         }
     }
 
-    //+ ANIMATION
-    // _modal.js sets animationIn on open and animationOut on close, and waits for these
-    // animations to finish before it really closes the dialog. Each dialogAnimation* option picks
-    // the panel's keyframes; the backdrop fades the same way for all of them. The dialog paints
-    // the backdrop itself, and dialogTopLevel adds the browser's ::backdrop
+    //### CLOSE
+    // a whole viewport further down is always off screen, wherever the panel was let go
+    &[pgs-state~="dragClose"] {
+        --_modal-backdrop: transparent;
+
+        &::backdrop { opacity: 0; }
+        :where([pgs~="modal-dialog-content"]) { transform: translateY(100dvh); }
+    }
+
+    //#### reduced motion
+    // the panel still follows the finger, but springs back and leaves at once: _modal.js
+    // finds no transition to wait for and closes straight away
+    @media (prefers-reduced-motion: reduce) {
+
+        &,
+        &::backdrop,
+        :where([pgs~="modal-dialog-content"]) {
+            transition: none;
+        }
+    }
+}
+
+//## SMALL
+@mixin _modalSmall() { --_modal-maxWidth: var(--modal-small-maxWidth); }
+
+//## MEDIUM
+@mixin _modalMedium() { --_modal-maxWidth: var(--modal-medium-maxWidth); }
+
+//## FULL
+@mixin _modalFull() { --_modal-maxWidth: var(--modal-full-maxWidth); }
+
+//## CENTER
+@mixin _modalCenter() {
+    justify-content: safe center;
+    align-items: safe center;
+}
+
+//## LEFT
+@mixin _modalLeft() {
+    --_modal-paddingInline: var(--modal-offset);
+    justify-content: safe flex-start;
+}
+
+//## RIGHT
+@mixin _modalRight() {
+    --_modal-paddingInline: var(--modal-offset);
+    justify-content: safe flex-end;
+}
+
+//## TOP
+@mixin _modalTop() {
+    align-items: safe flex-start;
+}
+
+//## BOTTOM
+@mixin _modalBottom() {
+    align-items: safe flex-end;
+}
+
+//## SHEET
+// a bottom sheet: _modal.js adds the options that put it at the bottom, modal (the top layer), entering
+// from the bottom and pulled down to close (the grip is the one dialogDragClose draws), and the width of
+// dialogSmall unless the author chose dialogMedium or dialogFull: the panel keeps that max-width and the
+// dialog centers it, and it is as wide as the screen where the screen is narrower. What is left here is the shape: round at
+// the top only, flush with the bottom of the screen, clear of the home indicator of a phone. A sheet covers the floating navSmart bar and the header,
+// the way a sheet of the system covers the tab bar: on the top layer it is over everything already, and
+// the z-index is for a sheet moved into a container (modalContainerID, modalContainerPGS), which is not
+// on it
+@mixin _modalSheet() {
+    --_modal-paddingInline: 0px;
+    z-index: calc(max(var(--zIndex-navSmart), var(--zIndex-header)) + 1);
+    padding-bottom: 0;
+
+    :where([pgs~="modal-dialog-content"]) {
+        width: 100%;
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        padding-top: calc(var(--modal-dialog-content-padding) + 1.2rem);
+        padding-bottom: calc(var(--modal-dialog-content-padding) + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+//# ANIMATION
+// _modal.js sets animationIn on open and animationOut on close, and waits for these
+// animations to finish before it really closes the dialog. Each dialogAnimation* option picks
+// the panel's keyframes; the backdrop fades the same way for all of them. The dialog paints
+// the backdrop itself, and dialogTopLevel adds the browser's ::backdrop
+@mixin _modalAnimation() {
     &:where([pgs*="'dialogAnimationZoom'"], [pgs*="'dialogAnimationLeft'"], [pgs*="'dialogAnimationRight'"], [pgs*="'dialogAnimationTop'"], [pgs*="'dialogAnimationBottom'"]) {
         &:is([pgs-state~="animationIn"], [pgs-state~="animationOut"]) {
             animation: modalAnimationBackdrop var(--modal-animation-timing) var(--modal-animation-easing) both;
@@ -356,7 +384,7 @@
             }
         }
 
-        //### IN
+        //## IN
         // a panel pushed right or down, off screen, makes the dialog scrollable in that direction
         // for as long as it travels back, and Safari scrolls it — the panel seems to come in
         // from the other side, or to overshoot and settle. clip is no scroll container at all,
@@ -366,7 +394,7 @@
             overflow: clip;
         }
 
-        //### OUT
+        //## OUT
         // the same keyframes played backwards: the panel goes back where it came from
         &[pgs-state~="animationOut"] {
 
@@ -377,7 +405,7 @@
             }
         }
 
-        //#### reduced motion
+        //### reduced motion
         // no animation at all: _modal.js finds none to wait for and opens and closes at once
         // (the panel's own keyframes are turned off after the options that name them, below)
         @media (prefers-reduced-motion: reduce) {
@@ -389,17 +417,9 @@
                 }
             }
         }
-
-        @keyframes modalAnimationBackdrop {
-            from { background-color: transparent; }
-        }
-
-        @keyframes modalAnimationFade {
-            from { opacity: 0; }
-        }
     }
 
-    //### ZOOM
+    //## ZOOM
     // _modal.js measures the button and the panel and writes the offset and scale that lay the
     // panel over the button as --_modal-zoom-* on the panel
     &:where([pgs*="'dialogAnimationZoom'"]):is([pgs-state~="animationIn"], [pgs-state~="animationOut"]) :where([pgs~="modal-dialog-content"]) {
@@ -407,7 +427,7 @@
         animation-name: modalAnimationZoom;
     }
 
-    //### SLIDE
+    //## SLIDE
     // the panel slides in from the edge of the screen: a whole viewport of travel is always
     // enough to start it off screen, wherever the position options put it
     &:where([pgs*="'dialogAnimationLeft'"]):is([pgs-state~="animationIn"], [pgs-state~="animationOut"]) :where([pgs~="modal-dialog-content"]) { animation-name: modalAnimationLeft; }
@@ -415,42 +435,88 @@
     &:where([pgs*="'dialogAnimationTop'"]):is([pgs-state~="animationIn"], [pgs-state~="animationOut"]) :where([pgs~="modal-dialog-content"]) { animation-name: modalAnimationTop; }
     &:where([pgs*="'dialogAnimationBottom'"]):is([pgs-state~="animationIn"], [pgs-state~="animationOut"]) :where([pgs~="modal-dialog-content"]) { animation-name: modalAnimationBottom; }
 
-    //### reduced motion
+    //## reduced motion
     // after the options, so it wins over the animation-name each of them sets
     @media (prefers-reduced-motion: reduce) {
         &:where([pgs*="'dialogAnimationZoom'"], [pgs*="'dialogAnimationLeft'"], [pgs*="'dialogAnimationRight'"], [pgs*="'dialogAnimationTop'"], [pgs*="'dialogAnimationBottom'"]):is([pgs-state~="animationIn"], [pgs-state~="animationOut"]) :where([pgs~="modal-dialog-content"]) { animation-name: none; }
     }
+}
 
-    //## ANIMATION KEYFRAMES
-    // the zoomed panel stays transparent while it still has the button's shape, so the squashed
-    // text of the first frames never shows: it only appears as it grows past the button
-    @keyframes modalAnimationZoom {
-        from {
-            transform: translate(var(--_modal-zoom-x), var(--_modal-zoom-y)) scale(var(--_modal-zoom-scaleX), var(--_modal-zoom-scaleY));
-            opacity: 0;
-        }
+//## KEYFRAMES
+@keyframes modalAnimationBackdrop {
+    from { background-color: transparent; }
+}
 
-        35% { opacity: 1; }
+@keyframes modalAnimationFade {
+    from { opacity: 0; }
+}
 
-        to {
-            transform: none;
-            opacity: 1;
-        }
+// the zoomed panel stays transparent while it still has the button's shape, so the squashed
+// text of the first frames never shows: it only appears as it grows past the button
+@keyframes modalAnimationZoom {
+    from {
+        transform: translate(var(--_modal-zoom-x), var(--_modal-zoom-y)) scale(var(--_modal-zoom-scaleX), var(--_modal-zoom-scaleY));
+        opacity: 0;
     }
 
-    @keyframes modalAnimationLeft {
-        from { transform: translateX(-100vw); }
+    35% { opacity: 1; }
+
+    to {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+@keyframes modalAnimationLeft {
+    from { transform: translateX(-100vw); }
+}
+
+@keyframes modalAnimationRight {
+    from { transform: translateX(100vw); }
+}
+
+@keyframes modalAnimationTop {
+    from { transform: translateY(-100dvh); }
+}
+
+@keyframes modalAnimationBottom {
+    from { transform: translateY(100dvh); }
+}
+
+//# MODAL
+:where(dialog[pgs~="modal-dialog"]) {
+    @include _modalDialog();
+
+    :where([pgs~="modal-dialog-content"]) {
+        @include _modalContent();
+
+        :where([pgs~="modal-dialog-content-header"]) { @include _modalHeader(); }
+        @include _modalScroll();
+        :where([pgs~="modal-dialog-content-footer"]) { @include _modalFooter(); }
     }
 
-    @keyframes modalAnimationRight {
-        from { transform: translateX(100vw); }
-    }
+    >:where([pgs~="modal-close"]),
+    >:where([pgs~="_modal-close"]) { @include _modalClose(); }
 
-    @keyframes modalAnimationTop {
-        from { transform: translateY(-100dvh); }
-    }
+    //## option
+    &:where([pgs*="'dialogTopLevel'"]) { @include _modalTopLevel(); }
+    &:where([pgs*="'dialogDisableBackdropClose'"]) { @include _modalDisableBackdropClose(); }
+    &:where([pgs*="'dialogDragClose'"]) { @include _modalDragClose(); }
 
-    @keyframes modalAnimationBottom {
-        from { transform: translateY(100dvh); }
-    }
+    //## size
+    &:where([pgs*="'dialogSmall'"]) :where([pgs~="modal-dialog-content"]) { @include _modalSmall(); }
+    &:where([pgs*="'dialogMedium'"]) :where([pgs~="modal-dialog-content"]) { @include _modalMedium(); }
+    &:where([pgs*="'dialogFull'"]) :where([pgs~="modal-dialog-content"]) { @include _modalFull(); }
+
+    //## position
+    &:where([pgs*="'dialogCenter'"]) { @include _modalCenter(); }
+    &:where([pgs*="'dialogLeft'"]) { @include _modalLeft(); }
+    &:where([pgs*="'dialogRight'"]) { @include _modalRight(); }
+    &:where([pgs*="'dialogTop'"]) { @include _modalTop(); }
+    &:where([pgs*="'dialogBottom'"]) { @include _modalBottom(); }
+    // after dialogDragClose, dialogBottom and the sizes, which _modal.js adds to it
+    &:where([pgs*="'modalSheet'"]) { @include _modalSheet(); }
+
+    //## animation
+    @include _modalAnimation();
 }

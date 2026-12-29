@@ -52,11 +52,7 @@
     }
 
     //# DIALOG
-    dialog[pgs~="modal-dialog"] {
-        --modal-background: var(--color-background);
-
-        &[open] { z-index: -1; }
-    }
+    dialog[pgs~="modal-dialog"][open] { z-index: -1; }
 
     //+ OPTION
     // forces the compact layout at a breakpoint even when the content would still fit,
