@@ -8307,7 +8307,7 @@
   --navSmart-edge: calc(var(--page-padding) / 2);
   --navSmart-edge-pwa: 2.0rem;
   --navSmart-edge-homeIndicator: 2.1rem;
-  --navSmart-item-minWidth: 7.2rem;
+  --navSmart-item-minWidth: 8.5rem;
   --navSmart-item-height: 5.5rem;
   --navSmart-icon-size: 2rem;
 }
