@@ -467,30 +467,6 @@ declare global {
     update(): void;
   }
 
-  //== summary
-  interface PgsSummaryMessageOptions {
-    showLess?: string;
-    showMore?: string;
-  }
-
-  interface PgsSummaryOptions {
-    message?: PgsSummaryMessageOptions;
-  }
-
-  interface PgsSummaryInstance extends PgsInstance<PgsSummaryInstance> {
-    content: Element;
-    button: Element;
-    open(): void;
-    close(): void;
-    toggle(): void;
-    isOpen(): boolean;
-  }
-
-  interface PgsSummaryModule {
-    init(root?: Document | Element, options?: PgsSummaryOptions): void;
-    api(selector: Element): PgsSummaryInstance | undefined;
-  }
-
   //== tabs
   interface PgsTabsInstance extends PgsInstance<PgsTabsInstance> {
     list: Element;
@@ -576,7 +552,6 @@ declare global {
     stepTabs?: PgsModule<PgsStepTabsInstance>;
     range?: PgsModule<PgsRangeInstance>;
     selectBox?: PgsModule<PgsSelectBoxInstance>;
-    summary?: PgsSummaryModule;
     tabs?: PgsModule<PgsTabsInstance>;
     position?: PgsModule<PgsPositionInstance>;
     [moduleName: string]: any;

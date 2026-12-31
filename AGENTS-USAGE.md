@@ -14,7 +14,7 @@ On top of them it ships:
 
 - layouts (section, container, grid, flex, page shell), components, utilities for spacing, size, color, border, typography and visibility;
 - CSS custom properties for the whole design (colors, spacing scale, radii, control height, typography) and public SCSS mixins;
-- JavaScript behaviors, each registered as `pgs.<module>`: `accordion`, `alert`, `dropdown`, `modal`, `toast`, `pageNav`, `header`, `navSmart`, `listbox`, `search`, `selectBox`, `range`, `slides`, `stepTabs`, `summary`, `tabs`, `position`, plus the `darkmode` and `svg` features and form validation (`pgs.helper.formValidate`);
+- JavaScript behaviors, each registered as `pgs.<module>`: `accordion`, `alert`, `dropdown`, `modal`, `toast`, `pageNav`, `header`, `navSmart`, `listbox`, `search`, `selectBox`, `range`, `slides`, `stepTabs`, `tabs`, `position`, plus the `darkmode` and `svg` features and form validation (`pgs.helper.formValidate`);
 - canonical HTML examples in the package's `reference/` directory, a machine-readable map of every token in `reference/pgs-map.json`, and the compiled CSS and JavaScript in `dist/`.
 
 ## 2. The Rule: mypgs First

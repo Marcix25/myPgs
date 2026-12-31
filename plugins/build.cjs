@@ -31,7 +31,8 @@ const MODULES = Object.assign({}, ...SECTIONS.map(section => MANIFEST[section]))
 const PREFIX = "[mypgs]";
 // parts taken out of the library: a config that still names one is told what replaces it
 const REMOVED = {
-    notification: "notification was removed: a message that goes away is a toast, a panel of messages is a modal with alert cards (see migration.md)"
+    notification: "notification was removed: a message that goes away is a toast, a panel of messages is a modal with alert cards (see migration.md)",
+    summary: "summary was removed: text that opens on a click is an accordion (see migration.md)"
 };
 
 // the parts set to true, or null for all of them

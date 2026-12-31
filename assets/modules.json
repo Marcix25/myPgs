@@ -29,7 +29,6 @@
         "toast": { "scss": "components/toast", "js": "toast", "requires": ["alerts"] },
         "stepTabs": { "scss": "components/stepTabs", "js": "stepTabs" },
         "badges": { "scss": "components/badges" },
-        "summary": { "scss": "components/summary", "js": "summary" },
         "card": { "scss": "components/card" },
         "search": { "scss": "components/search", "js": "search", "requires": ["listbox"] },
         "formAddon": { "scss": "components/formAddon", "js": "formAddon", "requires": ["form", "listbox"] },

@@ -25,7 +25,6 @@
         "toast": true,
         "stepTabs": true,
         "badges": true,
-        "summary": true,
         "card": true,
         "search": true,
         "formAddon": true,

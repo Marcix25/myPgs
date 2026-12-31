@@ -1501,18 +1501,6 @@
             "stepTabsIcon"
         ]
     },
-    "summary": {
-        "pgs": [
-            "summary-button",
-            "summary-content"
-        ],
-        "pgs-generated": [],
-        "pgs-options": [],
-        "pgs-data": [
-            "summaryShowLess",
-            "summaryShowMore"
-        ]
-    },
     "table": {
         "pgs": [],
         "pgs-generated": [],

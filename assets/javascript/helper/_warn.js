@@ -7,7 +7,7 @@ export function PGS_warn(scope, message, ...details) {
     console.warn(`pgs.${scope}(): ${message}`, ...details);
 }
 
-// invalid input to a public method: `throw PGS_invalid("summary.init", "message must be an object")`
+// invalid input to a public method: `throw PGS_invalid("search.init", "message must be an object")`
 export function PGS_invalid(scope, message) {
     return new TypeError(`pgs.${scope}(): ${message}`);
 }

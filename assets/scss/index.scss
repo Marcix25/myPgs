@@ -49,7 +49,6 @@ $pgs-exclude: () !default;
 @if pgs-module("table") { @include loader.load("components/table"); }
 @if pgs-module("tabs") { @include loader.load("components/tabs"); }
 @if pgs-module("stepTabs") { @include loader.load("components/stepTabs"); }
-@if pgs-module("summary") { @include loader.load("components/summary"); }
 @if pgs-module("badges") { @include loader.load("components/badges"); }
 @if pgs-module("alerts") { @include loader.load("components/alerts"); }
 @if pgs-module("toast") { @include loader.load("components/toast"); }

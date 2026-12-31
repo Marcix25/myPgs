@@ -37,10 +37,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _modules_formAddon_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./modules/formAddon.js */ "./assets/javascript/modules/formAddon.js");
 /* harmony import */ var _modules_slides_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./modules/slides.js */ "./assets/javascript/modules/slides.js");
 /* harmony import */ var _modules_stepTabs_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./modules/stepTabs.js */ "./assets/javascript/modules/stepTabs.js");
-/* harmony import */ var _modules_summary_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./modules/summary.js */ "./assets/javascript/modules/summary.js");
-/* harmony import */ var _modules_tabs_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./modules/tabs.js */ "./assets/javascript/modules/tabs.js");
-/* harmony import */ var _modules_position_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./modules/position.js */ "./assets/javascript/modules/position.js");
-/* harmony import */ var _modules_formValidate_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./modules/formValidate.js */ "./assets/javascript/modules/formValidate.js");
+/* harmony import */ var _modules_tabs_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./modules/tabs.js */ "./assets/javascript/modules/tabs.js");
+/* harmony import */ var _modules_position_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./modules/position.js */ "./assets/javascript/modules/position.js");
+/* harmony import */ var _modules_formValidate_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./modules/formValidate.js */ "./assets/javascript/modules/formValidate.js");
 
 
 
@@ -50,7 +49,6 @@ __webpack_require__.r(__webpack_exports__);
 // its build (mypgs/build) resolves the others to an empty module. The order is the order the modules are
 // published in, which pgs.helper.init walks: the features first, so every page reads the theme before
 // the components start
-
 
 
 
@@ -4896,217 +4894,6 @@ const PGS_stepTabs = {
 
 /***/ },
 
-/***/ "./assets/javascript/components/_summary.js"
-/*!**************************************************!*\
-  !*** ./assets/javascript/components/_summary.js ***!
-  \**************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   PGS_summary: () => (/* binding */ PGS_summary)
-/* harmony export */ });
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-
-
-//# SUMMARY
-const API = new WeakMap();
-const MESSAGE_DEFAULTS = {
-    showLess: "Show less",
-    showMore: "Show more"
-};
-
-// the keys of the message option passed to init(), and the pgs-data key each one is written under
-const MESSAGE_DATA_KEYS = {
-    showLess: "summaryShowLess",
-    showMore: "summaryShowMore"
-};
-
-function getLineHeight(element) {
-    const style = window.getComputedStyle(element);
-    const lineHeight = parseFloat(style.lineHeight);
-    if (Number.isFinite(lineHeight)) return lineHeight;
-
-    const fontSize = parseFloat(style.fontSize);
-    return Number.isFinite(fontSize) ? fontSize * 1.2 : 0;
-}
-
-function validateMessages(value) {
-    if (value === undefined) return;
-    if (!value || typeof value !== "object" || Array.isArray(value)) {
-        throw _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.invalid("summary.init", "message must be an object");
-    }
-
-    Object.entries(value).forEach(([key, message]) => {
-        if (!(key in MESSAGE_DEFAULTS)) {
-            throw _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.invalid("summary.init", `unknown message option: ${key}`);
-        }
-        if (message !== undefined && typeof message !== "string") {
-            throw _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.invalid("summary.init", `message option ${key} must be a string`);
-        }
-    });
-}
-
-function getInitialMessages(value = {}) {
-    validateMessages(value);
-
-    return {
-        ...MESSAGE_DEFAULTS,
-        ...Object.fromEntries(
-            Object.entries(value).filter(([, message]) => message !== undefined)
-        )
-    };
-}
-
-function initializeMessages(summary, messages) {
-    const summaryData = (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(summary).data;
-    Object.entries(messages).forEach(([key, message]) => {
-        const dataKey = MESSAGE_DATA_KEYS[key];
-        if (summaryData.getValueBrackets(dataKey) === undefined) summaryData.setValueBrackets(dataKey, message);
-    });
-}
-
-function initializeSummary(summary, initialMessages) {
-    if (API.has(summary)) return;
-
-    const content = _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.directChild(summary, "summary-content");
-    const button = _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.directChild(summary, "summary-button");
-    if (!content || !button) {
-        _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.warn("summary.init", "a summary needs a direct summary-content and a direct summary-button child, skipped", summary);
-        return;
-    }
-
-    const controller = new AbortController();
-    const { signal } = controller;
-
-    initializeMessages(summary, initialMessages);
-
-    if (!content.id) content.id = _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.uniqueId("summary-content");
-
-    // .type reads "submit" on a button with no type, so only the attribute tells it was left out
-    if (button.matches("button") && !button.hasAttribute("type")) button.type = "button";
-    button.setAttribute("aria-controls", content.id);
-
-    function isOpen() {
-        return (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(summary).state.contains("open");
-    }
-
-    // --summary-lines is the author's setting, read here and never written
-    function getCollapsedHeight() {
-        const lines = parseFloat(window.getComputedStyle(content).getPropertyValue("--summary-lines"));
-        return getLineHeight(content) * (Number.isFinite(lines) && lines > 0 ? lines : 3);
-    }
-
-    function isOverflowing() {
-        return content.scrollHeight > Math.ceil(getCollapsedHeight()) + 1;
-    }
-
-    function setExpanded(expanded) {
-        const overflow = isOverflowing();
-
-        (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(summary).state.toggle("overflow", overflow);
-        (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(summary).state.toggle("open", expanded && overflow);
-
-        button.hidden = !overflow;
-        button.setAttribute("aria-hidden", String(!overflow));
-        button.setAttribute("aria-expanded", String(expanded && overflow));
-        button.textContent = (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(summary).data.getValueBrackets(
-            expanded && overflow ? "summaryShowLess" : "summaryShowMore"
-        );
-
-        const nextHeight = expanded && overflow ? content.scrollHeight : getCollapsedHeight();
-        content.style.setProperty("--_summary-content-height", `${nextHeight}px`);
-    }
-
-    // measures the content again, keeping it open or closed as it was
-    function measure() {
-        const wasOpen = isOpen();
-        content.style.setProperty("--_summary-content-height", "none");
-        setExpanded(wasOpen);
-    }
-
-    function toggle() {
-        setExpanded(!isOpen());
-    }
-
-    button.addEventListener("click", toggle, { signal });
-
-    // a window resize is not the only way content's real size changes: a summary
-    // initialized while its own tab/panel is hidden measures a scrollHeight of 0, so it
-    // has to redo that measurement once the element actually gets a layout box. A
-    // ResizeObserver catches both, throttled to a single pending frame so measure()'s own
-    // max-height write doesn't feed back into itself
-    let rafId = 0;
-    let firstFrameId = 0;
-    const resizeObserver = new ResizeObserver(() => {
-        if (rafId) return;
-        rafId = requestAnimationFrame(() => {
-            rafId = 0;
-            measure();
-        });
-    });
-    resizeObserver.observe(content);
-
-    measure();
-    firstFrameId = requestAnimationFrame(measure);
-
-    function destroy() {
-        // a stale instance (already replaced by a refresh) must not tear down the live one
-        if (API.get(summary) !== api) return;
-
-        controller.abort();
-        resizeObserver.disconnect();
-        cancelAnimationFrame(rafId);
-        cancelAnimationFrame(firstFrameId);
-        API.delete(summary);
-    }
-
-    const api = {
-        element: summary,
-        content,
-        button,
-        open: () => setExpanded(true),
-        close: () => setExpanded(false),
-        toggle,
-        destroy,
-        refresh: () => {
-            const live = API.get(summary);
-            if (live && live !== api) return live;
-            destroy();
-            initializeSummary(summary, getInitialMessages());
-            return API.get(summary);
-        },
-        isOpen,
-    };
-    API.set(summary, api);
-}
-
-function PGS_summary_init(root = document, options = {}) {
-    if (!options || typeof options !== "object" || Array.isArray(options)) {
-        throw _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.invalid("summary.init", "options must be an object");
-    }
-
-    const initialMessages = getInitialMessages(options.message);
-
-    _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.roots(root, "summary").forEach(summary => initializeSummary(summary, initialMessages));
-}
-
-//# INIT
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.onDocumentReady(PGS_summary_init);
-
-//# API
-function PGS_summary_api(selector) {
-    return API.get(selector);
-}
-
-const PGS_summary = {
-    init: PGS_summary_init,
-    api: PGS_summary_api
-};
-
-
-/***/ },
-
 /***/ "./assets/javascript/components/_tabs.js"
 /*!***********************************************!*\
   !*** ./assets/javascript/components/_tabs.js ***!
@@ -6552,7 +6339,7 @@ function PGS_warn(scope, message, ...details) {
     console.warn(`pgs.${scope}(): ${message}`, ...details);
 }
 
-// invalid input to a public method: `throw PGS_invalid("summary.init", "message must be an object")`
+// invalid input to a public method: `throw PGS_invalid("search.init", "message must be an object")`
 function PGS_invalid(scope, message) {
     return new TypeError(`pgs.${scope}(): ${message}`);
 }
@@ -6861,25 +6648,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ stepTabs: _components_stepTabs_js__WEBPACK_IMPORTED_MODULE_1__.PGS_stepTabs });
-
-
-/***/ },
-
-/***/ "./assets/javascript/modules/summary.js"
-/*!**********************************************!*\
-  !*** ./assets/javascript/modules/summary.js ***!
-  \**********************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _pgs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_pgs.js */ "./assets/javascript/_pgs.js");
-/* harmony import */ var _components_summary_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/_summary.js */ "./assets/javascript/components/_summary.js");
-// summary: left out by a project whose mypgs.config.json does not include it (see assets/modules.json),
-// where the build resolves this file to an empty module: the component is neither imported nor started
-
-
-
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.registerModules({ summary: _components_summary_js__WEBPACK_IMPORTED_MODULE_1__.PGS_summary });
 
 
 /***/ },

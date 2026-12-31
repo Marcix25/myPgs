@@ -212,7 +212,6 @@ Always loaded: a project cannot leave them out.
 - [slides](docs/components/slides.md)
 - [steps](docs/components/steps.md)
 - [stepTabs](docs/components/stepTabs.md)
-- [summary](docs/components/summary.md)
 - [table](docs/components/table.md)
 - [tabs](docs/components/tabs.md)
 - [toast](docs/components/toast.md)
