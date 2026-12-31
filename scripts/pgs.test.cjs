@@ -240,6 +240,43 @@ function loadVitePlugin() {
     return vm.runInNewContext(`${source}\npgsVite`, {});
 }
 
+// the part of pageNav that needs no page: how a hash is matched to a name, and which links it marks
+const pageNavUtil = (() => {
+    const source = read('assets/javascript/components/_pageNav.js');
+    const start = source.indexOf('const pageNavUtil = {');
+    const end = source.indexOf('\n};\n', start);
+    assert(start >= 0 && end > start, 'pageNavUtil is a plain object of _pageNav.js');
+    return vm.runInNewContext(`${source.slice(start, end)}\n}; pageNavUtil`);
+})();
+
+test('pageNav matches a hash to a name by whole segments, the longest first', () => {
+    const names = ['docs', 'docs/api', '/settings'];
+    assert.equal(pageNavUtil.match('docs', names, false), 'docs');
+    assert.equal(pageNavUtil.match('docs/x', names, false), null);
+    assert.equal(pageNavUtil.match('docs/x', names, true), 'docs');
+    assert.equal(pageNavUtil.match('docs/api/x', names, true), 'docs/api');
+    assert.equal(pageNavUtil.match('docsearch', names, true), null);
+    assert.equal(pageNavUtil.match('/planner', [...names, ''], true), null);
+});
+
+test('pageNav gives what follows the name decoded, and a wrong escape as it is', () => {
+    const rest = (...args) => [...pageNavUtil.restOf(...args)];
+    assert.deepEqual(rest('docs/a%20b/c', 'docs'), ['a b', 'c']);
+    assert.deepEqual(rest('docs/%E0%A4', 'docs'), ['%E0%A4']);
+    assert.deepEqual(rest('docs', 'docs'), []);
+    assert.deepEqual(rest('', 'docs'), []);
+    assert.deepEqual(rest('docs/x', null), []);
+});
+
+test('pageNav marks the link of the page and the ones it lies under', () => {
+    assert.equal(pageNavUtil.currentOf('/planner/reminders', '/planner/reminders'), 'page');
+    assert.equal(pageNavUtil.currentOf('/planner', '/planner/reminders'), 'true');
+    assert.equal(pageNavUtil.currentOf('/plan', '/planner/reminders'), null);
+    // href="#" is no name: it does not stand for every address that starts with /
+    assert.equal(pageNavUtil.currentOf('', '/planner'), null);
+    assert.equal(pageNavUtil.currentOf(null, '/planner'), null);
+});
+
 test('the vite plugin renames pgsHtml only where it is a JSX attribute', () => {
     const plugin = loadVitePlugin()();
     const run = (code, id = 'App.tsx') => plugin.transform(code, id)?.code ?? code;

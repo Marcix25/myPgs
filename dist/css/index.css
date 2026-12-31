@@ -4548,12 +4548,12 @@
   display: block;
 }
 
-:is([pgs~=pageNav], [pgs*="pageNav["]) :where([pgs~=pageNav-panels]):not(:has([pgs~=pageNav-panels-content][pgs-state~=active])) {
+:is([pgs~=pageNav], [pgs*="pageNav["]):not([pgs*="'pageNavLinksOnly'"]) :where([pgs~=pageNav-panels]):not(:has([pgs~=pageNav-panels-content][pgs-state~=active])) {
   position: relative;
   overflow: hidden;
 }
 
-:is([pgs~=pageNav], [pgs*="pageNav["]) :where([pgs~=pageNav-panels]):not(:has([pgs~=pageNav-panels-content][pgs-state~=active]))::after {
+:is([pgs~=pageNav], [pgs*="pageNav["]):not([pgs*="'pageNavLinksOnly'"]) :where([pgs~=pageNav-panels]):not(:has([pgs~=pageNav-panels-content][pgs-state~=active]))::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -4562,7 +4562,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is([pgs~=pageNav], [pgs*="pageNav["]) :where([pgs~=pageNav-panels]):not(:has([pgs~=pageNav-panels-content][pgs-state~=active]))::after {
+  :is([pgs~=pageNav], [pgs*="pageNav["]):not([pgs*="'pageNavLinksOnly'"]) :where([pgs~=pageNav-panels]):not(:has([pgs~=pageNav-panels-content][pgs-state~=active]))::after {
     animation: pageNavLoading 1.4s ease-in-out infinite;
   }
 }

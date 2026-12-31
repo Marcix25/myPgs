@@ -445,6 +445,7 @@ Silent changes and new features of `search`:
 | `--search-border` | declared, never read | gone: `--search-borderWidth` and `--search-borderColor` |
 | `stepTabs` steps | focused only when the markup gave them `tabindex="-1"` | the module adds `tabindex="-1"` where there is none (and removes it on `destroy()`); the current dot carries `aria-current="step"` |
 | `pgs.modal.api(el).button` of a modal with no button of its own | could be the `modal-button` of a modal written inside its dialog | `null` |
+| `pageNav` mounted after the page has loaded | opened the panel of the hash the page was opened with | reads the URL as it is by then |
 | `search` with `searchOnFocus` | choosing a suggestion opened the list again | the list stays closed after a choice |
 
 ### New (opt-in)
@@ -484,6 +485,11 @@ Silent changes and new features of `search`:
   with the list. The root carries the state `home` while the URL names no panel, and `pgs:pageNav:change` has
   `detail.home`.
 - `pgs-data="pageNavHash[name]"` on a panel: the browser never scrolls to it on load.
+- `pageNav` in an app: `pgs-data="pageNavHome[name]"` gives the list a hash of its own, `pageNav['pageNavNested']`
+  makes a name stand for the addresses under it, `pageNav['pageNavLinksOnly']` marks the links and leaves the pages
+  to the app; `update()` reads the links again, and `pgs:pageNav:change` has `detail.name` and `detail.rest`. In
+  `index.d.ts` `panels`, `getCurrentPanel()` and `detail.panel` are `Element | null` (null only with
+  `pageNavLinksOnly`): strict TypeScript asks for a check.
 - `pagination` (`pagination-item`, `pagination-ellipsis`): the links to the pages of a list split in several
   pages, written as buttons; the current one carries `aria-current="page"`.
 - `rating` (`rating-star`): a score drawn as a row of stars (`--rating-value`, `--rating-max`); `rating['ratingInput']`

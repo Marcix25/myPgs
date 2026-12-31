@@ -17,6 +17,10 @@
 // links kept in sync across as many pageNav-list navs as the markup holds (a desktop sidebar and
 // a mobile one inside a dialog, for example).
 :is([pgs~="pageNav"], [pgs*="pageNav\5B"]) {
+    //## DATA
+    // read by the JavaScript only, declared here so editors suggest it: the hash of the list, instead of none
+    &[pgs-data~="pageNavHome[]"] {}
+
     :where([pgs~="pageNav-list"]) {
         :where([pgs~="pageNav-list-item"]) {}
     }
@@ -34,31 +38,32 @@
             display: none;
             &[pgs-state~="active"] { display: block; }
         }
+    }
 
-        //### LOADING
-        // until the module has marked a panel active every panel is hidden and the wrapper would stand empty: a
-        // light band sweeps across it instead, a sign the page is still loading
-        &:not(:has([pgs~="pageNav-panels-content"][pgs-state~="active"])) {
-            position: relative;
-            overflow: hidden;
+    //## LOADING
+    // until the module has marked a panel active every panel is hidden and the wrapper would stand empty: a
+    // light band sweeps across it instead, a sign the page is still loading. Not with
+    // pageNavLinksOnly: the app draws the page and no panel is ever marked active
+    &:not([pgs*="'pageNavLinksOnly'"]) :where([pgs~="pageNav-panels"]):not(:has([pgs~="pageNav-panels-content"][pgs-state~="active"])) {
+        position: relative;
+        overflow: hidden;
 
-            &::after {
-                content: "";
-                position: absolute;
-                inset: 0;
-                background: linear-gradient(90deg,
-                        transparent 25%,
-                        var(--color-box-transparent) 50%,
-                        transparent 75%);
-                transform: translateX(-100%);
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    transparent 25%,
+                    var(--color-box-transparent) 50%,
+                    transparent 75%);
+            transform: translateX(-100%);
 
-                // an endless shimmer: only for a visitor who has not asked for less motion
-                @media (prefers-reduced-motion: no-preference) { animation: pageNavLoading 1.4s ease-in-out infinite; }
-            }
+            // an endless shimmer: only for a visitor who has not asked for less motion
+            @media (prefers-reduced-motion: no-preference) { animation: pageNavLoading 1.4s ease-in-out infinite; }
+        }
 
-            @keyframes pageNavLoading {
-                to { transform: translateX(100%); }
-            }
+        @keyframes pageNavLoading {
+            to { transform: translateX(100%); }
         }
     }
 
@@ -69,6 +74,11 @@
     &:not([pgs*="'pageNavDrillDown'"]) :where([pgs~="pageNav-back"]) { display: none; }
 
     //+ OPTION
+    //+ pageNavNested, pageNavLinksOnly
+    // read by the JavaScript only: declared here so editors suggest them
+    &:where([pgs*="'pageNavNested'"]),
+    &:where([pgs*="'pageNavLinksOnly'"]) {}
+
     //+ pageNavDrillDown
     // the list is the first screen, as in the settings of a phone, whenever it would otherwise lie above the
     // panels: a link opens its panel on a screen of its own, with pageNav-back to go back. pageNav-home marks

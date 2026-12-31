@@ -232,19 +232,28 @@ declare global {
 
   //== pageNav
   interface PgsPageNavInstance extends PgsInstance<PgsPageNavInstance> {
-    panels: Element;
-    /** Sets the hash and selects the panel; throws for an id no panel has. */
-    select(id: string): void;
-    /** Index of the current panel. */
+    /** The pageNav-panels wrapper; null with pageNavLinksOnly. */
+    panels: Element | null;
+    /** Sets the hash and selects the panel; throws for a name no panel has. With pageNavLinksOnly it only sets the hash, whatever the name. */
+    select(name: string): void;
+    /** Index of the current panel; -1 with pageNavLinksOnly. */
     getCurrent(): number;
-    getCurrentPanel(): Element;
+    /** The current panel; null with pageNavLinksOnly. */
+    getCurrentPanel(): Element | null;
+    /** Reads the links again and marks the current ones, with no event and no scroll: for links added without a change of the hash. */
+    update(): void;
   }
 
   interface PgsPageNavChangeDetail extends PgsEventDetail {
-    panel: Element;
+    /** The panel on screen; null with pageNavLinksOnly. */
+    panel: Element | null;
     items: Element[];
-    /** True when the URL names no panel: the list is the first screen (pageNavDrillDown). */
+    /** True when the URL names no panel, or is the one of pageNavHome: the list is the first screen (pageNavDrillDown). */
     home: boolean;
+    /** The name the hash was matched to; null on the list and, with pageNavLinksOnly, when no link has it. */
+    name: string | null;
+    /** What follows the name in the hash, one decoded item per segment (pageNavNested, pageNavLinksOnly). */
+    rest: string[];
   }
 
   //== listbox

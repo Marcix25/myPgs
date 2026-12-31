@@ -2597,6 +2597,9 @@ const API = new WeakMap();
 // it is by then, so it can never force the hash the page was opened with back onto the reader
 const loadHash = typeof window === "undefined" ? "" : window.location.hash;
 const loadHashTaken = new WeakSet();
+// only the roots of the first pass were in the page the hash was opened with: one an app mounts later
+// reads the URL as it is by then
+let firstPass = true;
 
 const pageNavUtil = {
     // the name a panel is addressed by in the URL hash: its pageNavHash[...], or its own id when it has none.
@@ -2605,6 +2608,51 @@ const pageNavUtil = {
     // addressed by its id, which the browser would otherwise scroll to while the page loads
     keyOf(panel) {
         return (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(panel).data.getValueBrackets("pageNavHash") || panel.id;
+    },
+
+    // the name among `names` the hash stands for: the same one or, when nested, the longest one it lies under
+    // (docs/api is under docs, docsearch is not)
+    match(hash, names, nested) {
+        if (names.includes(hash)) return hash;
+        if (!nested) return null;
+        return names.filter(name => name && hash.startsWith(`${name}/`)).sort((a, b) => b.length - a.length)[0] ?? null;
+    },
+
+    // the aria-current of a link: page when the hash is its own, true when what is open lies under it, so the
+    // link of a section stays marked together with the one of the page inside it. null: no mark
+    currentOf(name, hash) {
+        if (!name || !hash) return null;
+        if (hash === name) return "page";
+        return hash.startsWith(`${name}/`) ? "true" : null;
+    },
+
+    mark(item, current) {
+        if (current) item.setAttribute("aria-current", current);
+        else item.removeAttribute("aria-current");
+    },
+
+    // what follows the name in the hash, one item per segment
+    restOf(hash, name) {
+        if (!name || !hash.startsWith(`${name}/`)) return [];
+        return hash.slice(name.length).split("/").filter(Boolean).map(part => {
+            try { return decodeURIComponent(part); } catch { return part; }
+        });
+    },
+
+    // the hash of the URL as it is now, without the #
+    liveHash() {
+        return window.location.hash.slice(1);
+    },
+
+    // the name a link points at, null when it is not a link to a hash
+    nameOf(item) {
+        const href = item.getAttribute("href") || "";
+        return href.startsWith("#") ? href.slice(1) : null;
+    },
+
+    // the hash of the list: none, unless pageNavHome[name] gives it one
+    homeHashOf(pageNav) {
+        return (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(pageNav).data.getValueBrackets("pageNavHome") || "";
     },
 
     // the browser scrolls to the element whose id is in the hash: true when one exists
@@ -2637,13 +2685,18 @@ const pageNavUtil = {
 //# BUILD
 // builds the instance of one pageNav root and returns its API, or null when its markup cannot be initialized
 function PGS_pageNav_build(pageNav) {
+    if ((0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(pageNav).option("pageNav").contains("pageNavLinksOnly")) return PGS_pageNav_buildLinks(pageNav);
+
+    const nested = (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(pageNav).option("pageNav").contains("pageNavNested");
+    const homeHash = pageNavUtil.homeHashOf(pageNav);
+    const { keyOf, liveHash, nameOf } = pageNavUtil;
     const panelsRoot = (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(pageNav).querySelector("pageNav-panels");
     // every pageNav-list is its own <nav>: the desktop sidebar and the one inside the
     // mobile dialog both hold the same links, kept in sync together, so items are read
     // across every list at once instead of assuming there is only one
-    const items = Array.from((0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(pageNav).querySelectorAll("pageNav-list-item"));
+    const readItems = () => Array.from((0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(pageNav).querySelectorAll("pageNav-list-item"));
+    const items = readItems();
     const panelItems = panelsRoot ? Array.from((0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(panelsRoot).querySelectorAll("pageNav-panels-content")) : [];
-    const keyOf = pageNavUtil.keyOf;
 
     if (!panelItems.length) {
         _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.warn("pageNav.init", "the pageNav has no pageNav-panels-content inside a pageNav-panels, so it was not initialized", pageNav);
@@ -2676,45 +2729,51 @@ function PGS_pageNav_build(pageNav) {
         // by whichever way arrives first: instance.select() applies the panel right away and
         // records the hash it just set, so the hashchange that hash raises finds it applied
         appliedHash: window.location.hash,
-
-        // a panel is addressed by its pageNavHash (or its own id), matched against an item's href
-        // fragment, so no extra bookkeeping is needed to keep several lists and one panel set in agreement
-        panelIdFor(item) {
-            const href = item.getAttribute("href") || "";
-            return href.startsWith("#") ? href.slice(1) : null;
-        },
+        // the same hash without the #, with what follows the name of the panel: kept rather than read from
+        // the URL, which while the page loads may have been stripped of it
+        openHash: "",
+        // the URL was on the list just before this navigation. The state home does not say it: it stays on
+        // while an app goes from the list to a page of its own, whose hash is not of this pageNav
+        fromList: false,
 
         // the links of the current panel are the current page, unless the panels are out of sight: on the
         // first screen of pageNavDrillDown the list is alone, and no link stands for a page on screen. The
         // CSS decides when the panels hide, so this reads it rather than repeating the breakpoint
         markItems() {
+            this.items = readItems(); // an app adds and removes links
+            const key = keyOf(this.current);
+            const open = nested && this.openHash.startsWith(`${key}/`) ? this.openHash : key;
             const listAlone = (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(pageNav).state.contains("home") && this.panelsRoot.getClientRects().length === 0;
             this.items.forEach(item => {
-                if (!listAlone && this.panelIdFor(item) === keyOf(this.current)) item.setAttribute("aria-current", "page");
-                else item.removeAttribute("aria-current");
+                const current = listAlone ? null : pageNavUtil.currentOf(nameOf(item), open);
+                pageNavUtil.mark(item, nested || current === "page" ? current : null);
             });
         },
 
+        // a panel is addressed by its pageNavHash (or its own id), matched against an item's href
+        // fragment, so no extra bookkeeping is needed to keep several lists and one panel set in agreement
         itemsFor(panelId) {
-            return this.items.filter(item => this.panelIdFor(item) === panelId);
+            return this.items.filter(item => nameOf(item) === panelId);
         },
 
         // home: the URL names no panel. The current panel is still shown (a wide layout keeps it beside the
         // list), and the root carries the state home, which pageNavDrillDown reads on a narrow screen to show
         // the list on its own, as the first screen
-        select(panelId, { resetScroll = true, home = false } = {}) {
+        select(panelId, { resetScroll = true, home = false, hash = liveHash() } = {}) {
             const panel = this.panelItems.find(item => keyOf(item) === panelId);
             const wasHome = (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(pageNav).state.contains("home");
             this.current = panel;
             this.appliedHash = window.location.hash;
+            this.openHash = hash;
 
             // leaving the list for a panel: where the list was scrolled to is kept for the way back, and the
             // history entry of the panel is marked, so the back button knows the list is the entry before it
             if (wasHome && !home) {
                 this.homeScroll = window.scrollY;
-                if (window.location.hash) history.replaceState({ ...history.state, pgsPageNavFromHome: true }, "");
+                if (window.location.hash && this.fromList) history.replaceState({ ...history.state, pgsPageNavFromHome: true }, "");
             }
-            ;(0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(pageNav).state.toggle("home", home);
+            this.fromList = home && liveHash() === homeHash;
+            (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(pageNav).state.toggle("home", home);
             this.markItems();
 
             this.panelItems.forEach(item => (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(item).state.toggle("active", item === panel));
@@ -2726,11 +2785,17 @@ function PGS_pageNav_build(pageNav) {
 
             if (resetScroll) window.scrollTo({ top: 0, behavior: "instant" });
 
-            _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.dispatch(pageNav, "pgs:pageNav:change", { panel, items: this.itemsFor(keyOf(panel)), home });
+            _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.dispatch(pageNav, "pgs:pageNav:change", {
+                panel,
+                items: this.itemsFor(keyOf(panel)),
+                home,
+                name: home ? null : keyOf(panel),
+                rest: home ? [] : pageNavUtil.restOf(hash, keyOf(panel)),
+            });
         },
 
         // back to the list: the URL no longer names a panel (the back button, or a back move of the browser
-        // onto the entry with no hash), and the page is scrolled where the list was left
+        // onto the entry of the list), and the page is scrolled where the list was left
         home() {
             if ((0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(pageNav).state.contains("home")) return;
             this.select(keyOf(this.current), { resetScroll: false, home: true });
@@ -2745,13 +2810,19 @@ function PGS_pageNav_build(pageNav) {
                 history.back();
                 return;
             }
+            // a list with a name is an address of the app: unlike replaceState(), replace() raises the
+            // hashchange its router listens to, and the one that brings this pageNav home
+            if (homeHash) {
+                window.location.replace(`#${homeHash}`);
+                return;
+            }
             history.replaceState(history.state, "", window.location.pathname + window.location.search);
             this.home();
         },
 
         idFromHash(hash) {
             const id = hash.slice(1);
-            return id && this.panelItems.some(panel => keyOf(panel) === id) ? id : null;
+            return id ? pageNavUtil.match(id, this.panelItems.map(keyOf), nested) : null;
         },
 
         fromHash() {
@@ -2762,7 +2833,9 @@ function PGS_pageNav_build(pageNav) {
     window.addEventListener("hashchange", () => {
         const id = nav.fromHash();
         if (id && window.location.hash !== nav.appliedHash) nav.select(id);
-        else if (!window.location.hash) nav.home();
+        else if (!id && liveHash() === homeHash) nav.home();
+        // on the list, or on a page of the app this pageNav knows nothing about
+        if (!id) nav.fromList = liveHash() === homeHash;
     }, { signal });
 
     // a screen that turns wide or narrow shows or hides the panels beside the list: the marks follow. An
@@ -2788,14 +2861,16 @@ function PGS_pageNav_build(pageNav) {
         element: pageNav,
         panels: nav.panelsRoot,
         select: (panelId) => {
-            if (!panelId || !nav.panelItems.some(panel => keyOf(panel) === panelId)) {
+            const name = panelId ? nav.idFromHash(`#${panelId}`) : null;
+            if (!name) {
                 throw _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.invalid("pageNav.select", `no pageNav-panels-content has the name (pageNavHash) or id "${panelId}"`);
             }
             window.location.hash = panelId;
-            nav.select(panelId);
+            nav.select(name);
         },
         getCurrent: () => nav.panelItems.indexOf(nav.current),
         getCurrentPanel: () => nav.current,
+        update: () => nav.markItems(),
         destroy,
         refresh: () => {
             const live = API.get(pageNav);
@@ -2811,17 +2886,82 @@ function PGS_pageNav_build(pageNav) {
     // first init of this root it reads the hash captured once at the top of this module, not
     // the live window.location.hash, which another pageNav root's own init pass may have
     // already stripped or restored by the time this one runs. Any later init of the same root
-    // (a refresh) reads the live one, and leaves the URL as it is
-    const firstInit = !loadHashTaken.has(pageNav);
+    // (a refresh), and any root mounted after the first pass, reads the live one, and leaves the
+    // URL as it is
+    const firstInit = firstPass && !loadHashTaken.has(pageNav);
     loadHashTaken.add(pageNav);
-    const initialPanelId = nav.idFromHash(firstInit ? loadHash : window.location.hash);
+    const initialHash = (firstInit ? loadHash : window.location.hash).slice(1);
+    const initialPanelId = nav.idFromHash(`#${initialHash}`);
 
     // only a hash that is also the id of an element makes the browser scroll: with pageNavHash the URL is left alone
-    const juggleHash = initialPanelId && firstInit && pageNavUtil.hashNamesElement(initialPanelId);
+    const juggleHash = initialPanelId && firstInit && pageNavUtil.hashNamesElement(initialHash);
 
     if (juggleHash) pageNavUtil.stripHash();
-    nav.select(initialPanelId || keyOf(nav.current), { resetScroll: false, home: !initialPanelId });
-    if (juggleHash) pageNavUtil.restoreHash(initialPanelId, () => keyOf(nav.current) === initialPanelId, signal);
+    nav.select(initialPanelId || keyOf(nav.current), { resetScroll: false, home: !initialPanelId, hash: initialHash });
+    if (juggleHash) pageNavUtil.restoreHash(initialHash, () => keyOf(nav.current) === initialPanelId, signal);
+
+    return api;
+}
+
+//# BUILD LINKS ONLY
+// pageNavLinksOnly: the pages belong to the app. The module marks the links and says where the URL points; it
+// touches neither the panels, nor the scroll, nor an open dialog
+function PGS_pageNav_buildLinks(pageNav) {
+    const { liveHash, nameOf } = pageNavUtil;
+    const homeHash = pageNavUtil.homeHashOf(pageNav);
+    const eventController = new AbortController();
+
+    // marks the links and returns where the URL points, as the detail of the event
+    const mark = () => {
+        const hash = liveHash();
+        const items = Array.from((0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(pageNav).querySelectorAll("pageNav-list-item"));
+        const name = pageNavUtil.match(hash, items.map(nameOf).filter(Boolean), true);
+        const home = hash === homeHash;
+
+        items.forEach(item => pageNavUtil.mark(item, pageNavUtil.currentOf(nameOf(item), hash)));
+        (0,_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs)(pageNav).state.toggle("home", home);
+
+        return {
+            panel: null,
+            items: name ? items.filter(item => nameOf(item) === name) : [],
+            home,
+            name,
+            rest: pageNavUtil.restOf(hash, name),
+        };
+    };
+
+    window.addEventListener("hashchange", () => {
+        _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.dispatch(pageNav, "pgs:pageNav:change", mark());
+    }, { signal: eventController.signal });
+
+    const destroy = () => {
+        if (API.get(pageNav) !== api) return;
+        eventController.abort();
+        API.delete(pageNav);
+    };
+
+    const api = {
+        element: pageNav,
+        panels: null,
+        select: (name) => {
+            if (!name) throw _pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.invalid("pageNav.select", "the name is empty");
+            window.location.hash = name;
+        },
+        getCurrent: () => -1,
+        getCurrentPanel: () => null,
+        update: () => void mark(),
+        destroy,
+        refresh: () => {
+            const live = API.get(pageNav);
+            if (live && live !== api) return live;
+            destroy();
+            return PGS_pageNav_build(pageNav) ?? undefined;
+        },
+    };
+    API.set(pageNav, api);
+
+    // no event here: the app reads the first page from the URL by itself
+    mark();
 
     return api;
 }
@@ -2834,7 +2974,10 @@ function PGS_pageNav_init(root = document) {
     });
 }
 
-_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.onDocumentReady(PGS_pageNav_init);
+_pgs_js__WEBPACK_IMPORTED_MODULE_0__.pgs.helper.onDocumentReady(() => {
+    PGS_pageNav_init();
+    firstPass = false;
+});
 
 function PGS_pageNav_api(selector) {
     return API.get(selector);

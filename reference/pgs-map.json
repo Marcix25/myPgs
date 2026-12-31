@@ -1277,10 +1277,13 @@
         ],
         "pgs-generated": [],
         "pgs-options": [
-            "pageNavDrillDown"
+            "pageNavDrillDown",
+            "pageNavLinksOnly",
+            "pageNavNested"
         ],
         "pgs-data": [
-            "pageNavHash"
+            "pageNavHash",
+            "pageNavHome"
         ]
     },
     "pageShell": {
