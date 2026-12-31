@@ -10,7 +10,7 @@ A set of buttons on a background of its own, with padding, rounded corners and a
 
 ## PGS Options (component brackets)
 
-- `btgVertical`: stacks the buttons in a column, all as wide as the widest, their icon and label at the start as in a list, with horizontal lines between them.
+- `btgVertical`: stacks the buttons in a column, all as wide as the widest, their icon and label at the start as in a list, with horizontal lines between them. The room between them is --buttonGroup-vertical-gap, twice the one of a row (--buttonGroup-gap), so a finger does not hit the next one.
 - `btgFill`: the group takes the whole width of its container and the buttons share it in equal parts.
 - `btgForNavSmart`: as round as the pill of a navSmart bar, whatever the height of its items; write it on the group of every pill of the bar, with btnForNavSmart on its buttons.
 - `btgNotLines`: no hairline between the items, the gap alone parts them.
@@ -67,6 +67,7 @@ A set of buttons on a background of its own, with padding, rounded corners and a
 - `--buttonGroup-navSmart-borderRadius`
 - `--buttonGroup-padding`
 - `--buttonGroup-timing`
+- `--buttonGroup-vertical-gap`
 
 ## Output
 

@@ -20,6 +20,9 @@
     --buttonGroup-timing: 400ms ease-out;
 
     //# OPTION
+    //## btgVertical
+    // twice the one of a row: stacked buttons are as wide as the group, and a finger misses up and down
+    --buttonGroup-vertical-gap: var(--gap-details);
     //## btgJoined
     --buttonGroup-joined-background: transparent;
     --buttonGroup-joined-padding: 0px;
@@ -145,6 +148,7 @@
 // the buttons stacked in a column, all as wide as the widest, with horizontal lines between them. Write it on
 // the ul of a vertical menu too: the menu stacks the items, the option draws the lines that go with it
 @mixin _buttonGroupVertical() {
+    --_buttonGroup-gap: var(--buttonGroup-vertical-gap);
     flex-direction: column;
 
     // the items stretch to the widest: a button is fit-content on its own, which would keep each as wide as its label

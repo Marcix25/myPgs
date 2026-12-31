@@ -3256,6 +3256,7 @@
   --buttonGroup-borderWidth: 0px;
   --buttonGroup-borderColor: var(--border-color);
   --buttonGroup-timing: 400ms ease-out;
+  --buttonGroup-vertical-gap: var(--gap-details);
   --buttonGroup-joined-background: transparent;
   --buttonGroup-joined-padding: 0px;
   --buttonGroup-joined-gap: 0px;
@@ -3349,6 +3350,7 @@
   }
 }
 :is([pgs~=buttonGroup], [pgs*="buttonGroup["]):where([pgs*="'btgVertical'"]) {
+  --_buttonGroup-gap: var(--buttonGroup-vertical-gap);
   flex-direction: column;
 }
 
